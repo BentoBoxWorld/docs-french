@@ -310,7 +310,7 @@ Versions minimales requises :
 
 ### Que puis-je faire quand mon monde devient trop grand ?
 
-Si le dossier de votre monde BentoBox est devenu énorme et que vous voulez le réduire, lancez une **purge**. Depuis BentoBox 3.15.0, c'est intégré — BentoBox supprime directement les fichiers de région (`.mca`) sous-jacents, vous n'avez donc plus besoin d'un outil tiers comme Regionerator.
+Si le dossier de votre monde BentoBox est devenu énorme et que vous voulez le réduire, lancez une **purge**. BentoBox supprime directement les fichiers de région (`.mca`) sous-jacents, vous n'avez donc plus besoin d'un outil tiers.
 
 Les deux gros dévoreurs d'espace sont (1) les anciennes régions d'île laissées après les réinitialisations, et (2) les chunks générés par des joueurs qui ne sont jamais revenus. Il y a deux façons de récupérer cet espace :
 
@@ -537,7 +537,6 @@ paste-speed: 64
 # Millisecondes par tick que le collage et la copie de blueprints peuvent utiliser. Les blocs sont collés par lots de
 # paste-speed jusqu'à épuisement de ce temps, si bien que les grandes îles se collent beaucoup plus vite quand le serveur a du temps disponible.
 # Un tick dure 50 ms. Baissez cette valeur si la création d'îles cause du lag. 0 colle un seul lot par tick (l'ancien comportement).
-# Ajouté dans la 3.24.0.
 paste-time-budget: 10
 ```
 

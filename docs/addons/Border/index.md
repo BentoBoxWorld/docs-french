@@ -28,7 +28,6 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 **Commande**: `/[player command] border`
 **Description**: Active/désactive la bordure.
 **Permission**: `[gamemode].border.toggle`. Défaut: `op`.
-**Notes**: Depuis la version 3.0.0, cela nécessite une permission.
 
 ### border type {...}
 **Commande**: `/[player command] border type {barrier | vanilla}`

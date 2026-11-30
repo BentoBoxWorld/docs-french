@@ -88,13 +88,11 @@ L'onglet **Paramètres** répertorie les **drapeaux de paramètres** de l'île :
 
 Chaque paramètre a également besoin de la permission `[gamemode].settings.<FLAG_ID>` (ou `[gamemode].settings.*`). Cela permet à un serveur de retirer complètement un paramètre aux joueurs, par exemple pour les empêcher de désactiver le PVP. Certains paramètres, comme le PVP, ont un refroidissement entre les changements.
 
-Depuis BentoBox 3.24.0, il existe aussi un paramètre **Dégâts de creeper aux blocs** (`CREEPER_BLOCK_DAMAGE`), qui permet à un propriétaire d'empêcher les creepers de casser des blocs sur son île. L'explosion a toujours lieu et blesse toujours les joueurs et les mobs. Il est [masqué](#hide-flags) par défaut : les joueurs ne le voient pas tant qu'un opérateur ne l'a pas affiché. Si le paramètre mondial *Explosions de creeper* (`CREEPER_DAMAGE`) est désactivé, les creepers ne cassent aucun bloc nulle part, quelle que soit la valeur de ce paramètre.
+Il existe aussi un paramètre **Dégâts de creeper aux blocs** (`CREEPER_BLOCK_DAMAGE`), qui permet à un propriétaire d'empêcher les creepers de casser des blocs sur son île. L'explosion a toujours lieu et blesse toujours les joueurs et les mobs. Il est [masqué](#hide-flags) par défaut : les joueurs ne le voient pas tant qu'un opérateur ne l'a pas affiché. Si le paramètre mondial *Explosions de creeper* (`CREEPER_DAMAGE`) est désactivé, les creepers ne cassent aucun bloc nulle part, quelle que soit la valeur de ce paramètre.
 
 Cet onglet a également l'icône [Rangs de Commande](#command-ranks).
 
 ### Vue des Protections Mondiales { #world-protection-view }
-
-!!! new "Ajouté dans BentoBox 3.22.0"
 
 Un joueur qui n'a pas d'île dans le monde et ne se tient pas dans la zone d'une autre île voit à la place un onglet **Protections Mondiales** en lecture seule. Il montre ce que n'importe qui peut faire en dehors de l'île, tel que défini par l'administrateur sur l'onglet [Protections Mondiales](#world-protections). C'est pour l'information uniquement et ne peut pas être modifié d'ici.
 
@@ -116,8 +114,7 @@ Selon le **mode d'affichage**, le Panneau des Paramètres affiche plus ou moins 
 
 ![Drapeaux de Protection Expert](https://user-images.githubusercontent.com/20014332/80592793-4df96d00-8a20-11ea-891e-8833578642e4.png)
 
-!!! new "Modifié dans BentoBox 3.23.3"
-    Le Panneau des Paramètres se souvient du mode d'affichage que chaque joueur a choisi en dernier et s'ouvre dedans la prochaine fois. Un mode est partagé par les onglets Protection et Paramètres. Si un onglet n'a aucun drapeau à afficher dans le mode choisi, il affiche le mode suivant sans modifier le choix du joueur. Le panneau des paramètres administrateur s'ouvre toujours en `EXPERT`.
+Le Panneau des Paramètres se souvient du mode d'affichage que chaque joueur a choisi en dernier et s'ouvre dedans la prochaine fois. Un mode est partagé par les onglets Protection et Paramètres. Si un onglet n'a aucun drapeau à afficher dans le mode choisi, il affiche le mode suivant sans modifier le choix du joueur. Le panneau des paramètres administrateur s'ouvre toujours en `EXPERT`.
 
 ### Masquer les Drapeaux { #hide-flags }
 
@@ -139,8 +136,7 @@ Masquer un drapeau ne le supprime que du panneau. Le drapeau garde sa valeur act
 
 ### Personnaliser le Panneau des Paramètres { #customizing-the-settings-panel }
 
-!!! new "Ajouté dans BentoBox 3.23.0"
-    Le Panneau des Paramètres est disposé par un fichier modèle, comme les autres [GUIs personnalisables](/en/latest/Tutorials/generic/Customizable-GUI/).
+Le Panneau des Paramètres est disposé par un fichier modèle, comme les autres [GUIs personnalisables](/en/latest/Tutorials/generic/Customizable-GUI/).
 
 La disposition du Panneau des Paramètres provient de `plugins/BentoBox/panels/settings_panel.yml`, que BentoBox écrit au premier démarrage. Un addon de mode de jeu peut en fournir sa propre copie dans son dossier `panels` (par exemple `plugins/BentoBox/addons/BSkyBlock/panels/settings_panel.yml`), et celle-ci est utilisée pour ce mode de jeu à la place. Le fichier par défaut reproduit le panneau exactement comme il était avant, donc rien ne change jusqu'à ce que vous le modifiiez. Si le fichier ne peut pas être lu, BentoBox enregistre une erreur et affiche le panneau intégré.
 
@@ -156,18 +152,17 @@ Chaque bouton est placé avec un `data.type` :
 
 **Le titre et les noms des onglets sont séparés.** Le titre du panneau est le `title` du modèle, par défaut l'entrée de locale `panels.settings.title`, qui est traduite avec `[tab]` (le nom de l'onglet affiché) et `[world_name]`. La valeur par défaut est juste `[tab]`. Chaque bouton d'onglet a son propre `title` et `description`, par défaut les entrées `protection.panel.PROTECTION.title` et similaires. Donc vous pouvez styliser le titre d'une manière et les boutons d'onglet d'une autre, soit dans le modèle, soit dans la locale.
 
-**Disposition du lore.** Le lore d'un drapeau est construit à partir de `protection.panel.flag-item.description-layout` (drapeaux de protection), `setting-layout` (paramètres) ou `menu-layout` (drapeaux qui ouvrent un sous-panneau) dans la locale. À partir de 3.23.0, ces dispositions peuvent contenir `[ranks]`, où la liste des rangs d'un drapeau de protection est insérée, et `[tooltips]`, où les bulles d'aide des actions du bouton drapeau dans le modèle sont insérées. Sans `[ranks]`, la liste des rangs est ajoutée après la disposition, comme avant ; sans `[tooltips]`, les bulles d'aide sont ajoutées après une ligne vide. Pour déplacer les conseils de clic sous la liste des rangs, supprimez-les de la disposition, mettez `[ranks]` et `[tooltips]` où vous les voulez, et déclarez les conseils comme des bulles d'aide sur `flag_button` dans le modèle. Le propre `title` et `description` d'un bouton drapeau dans le modèle peuvent nommer une autre entrée de locale à utiliser comme nom et disposition du lore pour ce panneau uniquement.
+**Disposition du lore.** Le lore d'un drapeau est construit à partir de `protection.panel.flag-item.description-layout` (drapeaux de protection), `setting-layout` (paramètres) ou `menu-layout` (drapeaux qui ouvrent un sous-panneau) dans la locale. Ces dispositions peuvent contenir `[ranks]`, où la liste des rangs d'un drapeau de protection est insérée, et `[tooltips]`, où les bulles d'aide des actions du bouton drapeau dans le modèle sont insérées. Sans `[ranks]`, la liste des rangs est ajoutée après la disposition, comme avant ; sans `[tooltips]`, les bulles d'aide sont ajoutées après une ligne vide. Pour déplacer les conseils de clic sous la liste des rangs, supprimez-les de la disposition, mettez `[ranks]` et `[tooltips]` où vous les voulez, et déclarez les conseils comme des bulles d'aide sur `flag_button` dans le modèle. Le propre `title` et `description` d'un bouton drapeau dans le modèle peuvent nommer une autre entrée de locale à utiliser comme nom et disposition du lore pour ce panneau uniquement.
 
 ### Rangs de Commande { #command-ranks }
 
 L'icône **Rangs de Commande** sur l'onglet Paramètres ouvre un panneau où le propriétaire de l'île choisit le [rang](#ranks) minimum qui peut utiliser chaque commande d'équipe, par exemple qui peut inviter, expulser ou définir le nom de l'île. **Clic gauche** et **clic droit** sur une commande parcourt les rangs, comme pour un Drapeau de Protection. Les opérateurs peuvent masquer une commande aux joueurs avec ++shift+left-button++, de la même manière que [masquer un Drapeau](#hide-flags).
 
-À partir de BentoBox 3.23.3, un joueur ne voit que les commandes qu'il a la permission d'utiliser. Si vous refusez la permission d'une commande sur votre serveur, par exemple `[gamemode].island.border`, elle n'apparaît plus dans ce panneau non plus. Auparavant, seule la commande de niveau supérieur était vérifiée, donc les sous-commandes que le joueur ne pouvait pas exécuter étaient toujours répertoriées.
+Un joueur ne voit que les commandes qu'il a la permission d'utiliser. Si vous refusez la permission d'une commande sur votre serveur, par exemple `[gamemode].island.border`, elle n'apparaît pas dans ce panneau non plus.
 
 #### Personnaliser le panneau Rangs de Commande { #customizing-the-command-ranks-panel }
 
-!!! new "Ajouté dans BentoBox 3.23.3"
-    Le panneau Rangs de Commande est disposé par un fichier modèle, comme le [Panneau des Paramètres](#customizing-the-settings-panel).
+Le panneau Rangs de Commande est disposé par un fichier modèle, comme le [Panneau des Paramètres](#customizing-the-settings-panel).
 
 La disposition provient de `plugins/BentoBox/panels/command_ranks_panel.yml`, que BentoBox écrit au premier démarrage. Un addon de mode de jeu peut en fournir sa propre copie dans son dossier `panels`, et celle-ci est utilisée pour ce mode de jeu à la place. Le fichier par défaut maintient le panneau tel qu'il était avant : une carte pour chaque commande, pas de remplissage, et seulement autant de lignes que les commandes en ont besoin. Si le fichier ne peut pas être lu, BentoBox affiche le panneau intégré.
 
@@ -213,8 +208,7 @@ Exécutez `/[admin_command] settings` **sans arguments** tout en jouant dans le 
 !!! tip
     Chaque mode de jeu a sa propre commande administrative et ses propres paramètres. Exécutez la commande du mode de jeu que vous voulez modifier, par exemple `/bsbadmin settings` pour BSkyBlock ou `/acid settings` pour AcidIsland.
 
-!!! new "Ajouté dans BentoBox 3.23.0"
-    Le Panneau des Paramètres Administrateur est disposé par `plugins/BentoBox/panels/admin_settings_panel.yml`, de la même manière que le [Panneau des Paramètres du joueur](#customizing-the-settings-panel). Ses types d'onglets sont `WORLD_SETTING`, `WORLD_DEFAULTS` et `ISLAND_DEFAULTS` ; les deux derniers ont besoin de la permission `[gamemode].admin.set-world-defaults` et sont masqués sans elle. Le même fichier dispose `/[admin_command] settings <player_name>` : chaque onglet de monde nomme un onglet d'île (`PROTECTION`, `SETTING`) comme son `fallback`, qui est ce qui est montré quand il y a une île.
+Le Panneau des Paramètres Administrateur est disposé par `plugins/BentoBox/panels/admin_settings_panel.yml`, de la même manière que le [Panneau des Paramètres du joueur](#customizing-the-settings-panel). Ses types d'onglets sont `WORLD_SETTING`, `WORLD_DEFAULTS` et `ISLAND_DEFAULTS` ; les deux derniers ont besoin de la permission `[gamemode].admin.set-world-defaults` et sont masqués sans elle. Le même fichier dispose `/[admin_command] settings <player_name>` : chaque onglet de monde nomme un onglet d'île (`PROTECTION`, `SETTING`) comme son `fallback`, qui est ce qui est montré quand il y a une île.
 
 Les modifications apportées dans ces onglets sont enregistrées dans le `config.yml` du mode de jeu immédiatement.
 
@@ -228,8 +222,7 @@ Les paramètres mondiaux peuvent également être définis à partir de la conso
 /[admin_command] settings <FLAG_ID> <Active|Disabled>
 ```
 
-!!! new "Ajouté dans BentoBox 3.23.6"
-    L'élément **Types d'entité toujours autorisés** (lingot de fer) ouvre une liste de chaque type d'entité vivante. Les types verts apparaissent même lorsque la génération d'animaux ou de monstres est désactivée, sur n'importe quelle île ou dans le monde ; Golem de Fer est vert par défaut pour que les fermes de fer du village continuent à fonctionner. La liste de blocage **Génération de créatures mondiale** a toujours priorité. La liste est stockée par BentoBox, pas dans le `config.yml` du mode de jeu ; voir [Précédence de la génération de créatures](#mob-spawning-precedence). Nécessite `[gamemode].admin.settings.ALLOW_MOBS`.
+L'élément **Types d'entité toujours autorisés** (lingot de fer) ouvre une liste de chaque type d'entité vivante. Les types verts apparaissent même lorsque la génération d'animaux ou de monstres est désactivée, sur n'importe quelle île ou dans le monde ; Golem de Fer est vert par défaut pour que les fermes de fer du village continuent à fonctionner. La liste de blocage **Génération de créatures mondiale** a toujours priorité. La liste est stockée par BentoBox, pas dans le `config.yml` du mode de jeu ; voir [Précédence de la génération de créatures](#mob-spawning-precedence). Nécessite `[gamemode].admin.settings.ALLOW_MOBS`.
 
 #### Ce que chaque paramètre mondial fait { #what-each-world-setting-does }
 
@@ -255,7 +248,7 @@ Ce sont les paramètres mondiaux que la plupart des serveurs voudront examiner. 
 | **Croissance des plantes hors ligne** | Arrêter la croissance des cultures et des plantes sur une île quand aucun membre de l'équipe n'est en ligne, même si un visiteur charge les chunks. | Désactivé |
 | **Redstone hors ligne** | Désactiver les circuits Redstone sur une île quand aucun membre de l'équipe n'est en ligne. | Désactivé |
 | **Piston en dehors de la limite** | Arrêter les pistons de pousser des blocs au-delà de la limite de protection de l'île — un exploit courant pour griever les îles adjacentes. | Activé |
-| **PVP en dehors des îles** | Autoriser le PVP dans les parties du monde où il n'y a pas d'île. Sur une île, c'est toujours le paramètre PVP de l'île qui décide. Nécessite BentoBox 3.24.0 ou une version ultérieure ; auparavant, le PVP était toujours désactivé là où il n'y avait pas d'île. | Désactivé |
+| **PVP en dehors des îles** | Autoriser le PVP dans les parties du monde où il n'y a pas d'île. Sur une île, c'est toujours le paramètre PVP de l'île qui décide. | Désactivé |
 | **Supprimer les créatures au moment de la téléportation** | Supprimer les créatures hostiles de la zone quand un joueur se téléporte à son foyer d'île, en prévenant les décès par surprise à l'arrivée. | Activé |
 | **Protection du type de générateur** | Empêcher les joueurs de changer le type de créature des blocs de générateur à l'aide d'œufs de génération. Utile quand les générateurs sont donnés comme récompenses. | Activé |
 | **Limite de croissance des arbres** | Empêcher les arbres de croître au-delà de la limite de protection de l'île. Sans cela, les arbres peuvent empiéter sur d'autres îles ou créer des blocs inaccessibles. | Activé |
@@ -297,9 +290,6 @@ La plupart des drapeaux de protection sont **non autorisés** en dehors de l'îl
 Les joueurs sans île peuvent voir ces valeurs (lecture seule) dans `/[player_command] settings`. Voir [Vue des Protections Mondiales](#world-protection-view).
 
 ### Défauts de l'Île { #island-defaults }
-
-!!! new "Ajouté dans BentoBox 3.14.0"
-    L'onglet **Défauts de l'Île** définit les drapeaux que les **îles nouvellement créées** commencent avec. Avant, cela ne pouvait être fait que dans le `config.yml` du mode de jeu.
 
 Le troisième onglet définit la valeur de départ de chaque drapeau pour les **nouvelles îles** :
 
