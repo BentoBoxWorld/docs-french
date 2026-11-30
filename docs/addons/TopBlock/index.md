@@ -49,11 +49,11 @@ Cette section définit un certain nombre de paramètres généraux pour l'addon.
 
 ### Interfaces graphiques personnalisables
 
-BentoBox 1.17 API a introduit une fonction qui permet de mettre en œuvre des interfaces graphiques personnalisables. Nous avons essayé d'être aussi simples que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
+Cet addon utilise les modèles d'interfaces graphiques personnalisables de BentoBox. Nous avons essayé d'être aussi simples que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
 Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Interfaces graphiques personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "Comment puis-je personnaliser les interfaces graphiques"
-     L'addon créera un nouveau répertoire sous `/plugins/bentobox/addons/topblock` portant le nom `panels`
+    L'addon crée un nouveau répertoire sous `/plugins/bentobox/addons/topblock` portant le nom `panels`
 
     Actuellement, vous pouvez personnaliser les interfaces graphiques :
 

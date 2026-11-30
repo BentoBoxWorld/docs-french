@@ -1,10 +1,10 @@
 # Îles Concurrentes
 
-Bentobox 2.0.0 et ultérieur permettent aux administrateurs de permettre aux joueurs d'avoir plus d'une île par monde. Cette page explique comment cela fonctionne et certaines des implications de l'autorisation.
+BentoBox permet aux administrateurs d'autoriser les joueurs à avoir plus d'une île par monde. Cette page explique comment cela fonctionne et certaines des implications.
 
 ## Comment Activer
 
-Par défaut, les joueurs ont une île. Le nombre peut être augmenté globalement via le paramètre `island.concurrent-islands` du `config.yml` BentoBox. Cette valeur peut être remplacée par les paramètres de configuration individuels du mode de jeu s'ils offrent également ce paramètre.
+Par défaut, les joueurs ont une île. Augmentez le nombre pour tous les modes de jeu avec `island.concurrent-islands` dans le `config.yml` de BentoBox, ou pour un mode de jeu avec `world.concurrent-islands` dans son propre `config.yml` (`0` utilise la valeur de BentoBox). Donnez aux joueurs individuels une limite différente avec la permission `[gamemode].island.number.<n>`.
 
 ## Comment Utiliser
 
@@ -32,15 +32,15 @@ Les joueurs peuvent définir l'emplacement par défaut de leur île en exécutan
 
 La propriété de l'île peut être transférée à d'autres joueurs dans l'équipe en utilisant la commande `setowner`. La propriété ne peut pas être transférée si le destinataire a déjà atteint son nombre maximum d'îles concurrentes.
 
-Depuis BentoBox 3.16.0, ce plafond est appliqué à la fois sur `/island team setowner` et `/[admin] team setowner`. Les versions précédentes n'émettaient un avertissement qu'après un transfert admin (et la commande joueur n'avait aucun contrôle), ce qui permettait aux joueurs de dépasser leur limite `concurrent-islands`. Pour autoriser davantage d'îles au destinataire, augmentez d'abord sa permission `[gamemode].island.number.<n>`.
+Le plafond s'applique à la fois à `/island team setowner` et `/[admin] team setowner`. Pour autoriser davantage d'îles au destinataire, augmentez d'abord sa permission `[gamemode].island.number.<n>`.
 
-*NOUVEAU :* Quand un joueur transfère la propriété, il quitte désormais automatiquement l'équipe.
+Après `/island team setowner`, le propriétaire précédent reste sur l'île en tant que Sous-Propriétaire. Après la commande d'admin, il reste en tant que Membre.
 
 #### Transfert depuis la console (admin)
 
 Exécutée en jeu, `/[gamemode] admin team setowner <player>` transfère l'île sur laquelle l'admin se **tient** et demande une confirmation.
 
-Depuis BentoBox 3.18.0, vous pouvez aussi nommer le propriétaire actuel de l'île :
+Vous pouvez aussi nommer le propriétaire actuel de l'île :
 
 `/[gamemode] admin team setowner <newOwner> <islandOwner>`
 
@@ -53,36 +53,36 @@ Le plafond d'îles concurrentes s'applique toujours : si `<newOwner>` a déjà a
 
 ### Équipes
 
-- Les équipes sont basées sur l'île et les équipes ne s'étendent pas sur les îles.
-- À partir de BentoBox 2.3.0, il y a un paramètre pour permettre aux membres de l'équipe d'avoir leurs propres îles, auquel cas les joueurs peuvent être membres de plusieurs équipes sur différentes îles.
+- Les équipes appartiennent à une île et ne s'étendent pas entre les îles.
+- Par défaut, un joueur dans une équipe ne peut pas posséder une autre île. Définez `world.disallow-team-member-islands: false` dans le `config.yml` du mode de jeu pour permettre aux membres de l'équipe d'avoir leurs propres îles, auquel cas les joueurs peuvent être membres de plusieurs équipes sur différentes îles.
 
 ## Support du Mode de Jeu
 
-Tous les modes de jeu doivent supporter les îles concurrentes.
+Tous les modes de jeu supportent les îles concurrentes.
 
 ## Support des Compléments
 
-Cela répertorie les compléments et leur compatibilité avec les îles concurrentes. À partir de 2024-04-03 :
+Quand un complément a besoin de « l'île du joueur » (pour une commande, un placeholder ou un panneau), BentoBox lui donne l'île sur laquelle le joueur se tient s'il y appartient, sinon l'île sur laquelle il s'était trouvé la dernière fois. Ainsi, les joueurs avec plusieurs îles devraient exécuter les commandes d'île en se tenant sur l'île qu'ils visent.
 
-| Complément | Commentaires          |
-|-------|-------------------|
-| Bank 1.7.0 | Les banques sont par île. L'argent ne s'accumule pas entre les îles |
-| Biomes 2.1.1 | Compatible |
-| Border 4.1.1 | Compatible  |
-| CauldronWitchery 2.0.1 |   |
-| Challenges 1.2.0 |   |
-| Chat 1.1.4 |   |
-| CheckMeOut 1.1.1 | Compatible  |
-| DimensionalTrees 1.6.0 |   |
-| ExtraMobs 1.12 |   |
-| Greenhouses 1.7.3 | Compatible  |
-| InvSwitcher 1.11.0 | Compatible  |
-| IslandFly 1.11.0 | Compatible  |
-| Level 2.11.0 | Les niveaux sont calculés par île. Le Top Ten affichera le score pour la dernière île calculée. Si la téléportation est autorisée lors du clic sur la tête Top Ten, les joueurs iront à l'île actuelle du joueur.  |
-| Likes 2.3.1 |   |
-| Limits 1.19.1 | Compatible. Les limites sont par île.  |
-| MagicCobblestoneGenerator 2.5.1 |   |
-| TwerkingForTrees 1.4.3 | Compatible  |
-| Visit 1.6.0 |   |
-| VoidPortals 1.5.0.0 |   |
-| Warps 1.13.0 | Comme d'habitude, les joueurs ne peuvent avoir qu'un seul panneau warp actif.   |
+| Complément | Avec îles concurrentes |
+|-------|-------------------------|
+| Bank | Chaque île a son propre compte bancaire. L'argent n'est pas partagé entre les îles d'un joueur. |
+| Biomes | Les achats et changements de biomes s'appliquent à une île. |
+| Border | Chaque île a sa propre bordure. Le type et la couleur de bordure qu'un joueur choisit sont personnels, donc ils s'appliquent sur toutes ses îles. |
+| Challenges | Avec `store-island-data: true` (par défaut), la progression est conservée par île, donc chaque île commence ses défis à zéro. Avec `false`, la progression appartient au joueur et est partagée par toutes ses îles. Les défis d'équipe sont toujours par île. |
+| Chat | Le chat de l'île va à l'équipe de l'île sur laquelle le joueur se trouve. |
+| CheckMeOut | Un joueur a une soumission par monde, pas une par île. |
+| DeathChest | Les coffres sont liés à l'île sur laquelle ils ont été placés et sont supprimés quand cette île est supprimée. |
+| Greenhouses | Les serres appartiennent à l'île sur laquelle elles sont construites. |
+| InvSwitcher | Les inventaires passent par monde. Avec `options.islands.active: true` (par défaut), un joueur qui possède plusieurs îles obtient également des objets séparés sur chaque île. Choisissez ce qui est conservé séparé sous `options.islands`. |
+| IslandFly | Le vol fonctionne sur n'importe quelle île sur laquelle le joueur se trouve, si son rang là-bas le permet. |
+| IslandStats | Les statistiques sont conservées par île. |
+| Level | Chaque île a son propre niveau. Le Top Ten liste les îles, donc un joueur avec plusieurs îles peut apparaître plusieurs fois. |
+| Likes | Les likes, dislikes et étoiles sont conservés par île. |
+| Limits | Les comptages et limites de blocs et d'entités sont par île. |
+| MagicCobblestoneGenerator | Les générateurs déverrouillés et actifs sont conservés par île. |
+| Upgrades | Les niveaux d'amélioration sont achetés et conservés par île. |
+| Visit | Les paramètres de visite sont par île. `/visit <player>` va à l'île que BentoBox choisit pour ce joueur, comme décrit ci-dessus. |
+| Warps | Un joueur a un seul panneau warp par monde, entre toutes ses îles. |
+
+CauldronWitchery, DimensionalTrees, ExtraMobs, FarmersDance et TwerkingForTrees ne conservent aucune donnée d'île, donc ils fonctionnent de la même manière quel que soit le nombre d'îles qu'un joueur possède.

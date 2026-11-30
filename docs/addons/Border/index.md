@@ -49,10 +49,7 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 Chaque couleur nécessite ensuite sa propre permission : `[gamemode].border.color.red`, `[gamemode].border.color.green`, `[gamemode].border.color.blue` (ou `[gamemode].border.color.*` pour toutes). Défaut: `op`.  
 **Exemple**: `/[player command] border color green`
 
-!!! warning "Changements de permissions en 4.8.5"
-    `[gamemode].border.color` n'avait jamais été déclarée avant la 4.8.5 : elle retombait donc silencieusement sur op uniquement, et les joueurs ordinaires ne pouvaient pas du tout utiliser la commande de couleur. Elle est désormais déclarée avec `true` par défaut.
-
-    Le nœud déclaré `[gamemode].bordertype` a également été renommé en `[gamemode].border.bordertype`, qui est le nœud réellement vérifié par la commande. Si vous aviez accordé ou refusé `[gamemode].bordertype` dans LuckPerms (ou équivalent), mettez la règle à jour — l'ancien nœud n'a jamais eu le moindre effet.
+!!! warning "Upgrading from before 4.8.5"
 
 !!! tip
     `[gamemode]` est un préfixe qui diffère selon le mode de jeu que vous exécutez.

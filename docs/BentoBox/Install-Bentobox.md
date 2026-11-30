@@ -6,7 +6,7 @@
 
 BentoBox est un plugin puissant mais spécifique à installer et exécuter sur votre serveur. Nous chez BentoBoxWorld avons discuté longuement de la méthode d'installation la plus conviviale qui correspondrait le mieux aux fonctionnalités déterminantes de BentoBox.
 
-Comparé à la plupart des plugins Spigot, l'installation de BentoBox prendra un peu plus de temps qu'une simple glisser-déposer dans le dossier plugins de votre serveur ; mais les innombrables possibilités qu'elle vous apportera en valent la peine.
+Comparé à la plupart des plugins Paper, l'installation de BentoBox prendra un peu plus de temps qu'une simple glisser-déposer dans le dossier plugins de votre serveur ; mais les innombrables possibilités qu'elle vous apportera en valent la peine.
 
 Commençons !
 
@@ -14,7 +14,7 @@ Commençons !
 
 # Téléchargez BentoBox
 
-Vous pouvez télécharger BentoBox **gratuitement** sur différents sites Web. Les versions officielles peuvent être trouvées sur la page Spigot du plugin ou dans l'[onglet GitHub `Releases`](https://github.com/BentoBoxWorld/bentobox/releases), tandis que les builds de développement **non testés** peuvent être téléchargés depuis [Jenkins](https://ci.codemc.io/job/BentoBoxWorld/job/BentoBox/).
+Vous pouvez télécharger BentoBox **gratuitement** sur différents sites Web. Les versions officielles peuvent être trouvées sur [Hangar](https://download.bentobox.world/Hangar) ou dans l'[onglet GitHub `Releases`](https://github.com/BentoBoxWorld/bentobox/releases). Les builds de développement **non testés** peuvent être téléchargés depuis [Jenkins](https://ci.codemc.io/job/BentoBoxWorld/job/BentoBox/).
 
 # Configurez BentoBox
 

@@ -173,7 +173,7 @@ Le addon.yml est requis pour décrire votre addon à BentoBox. C'est presque ide
 name: Bank
 main: world.bentobox.bank.Bank
 version: 1.0.0
-api-version: 1.15.4
+api-version: 3.24.0
 authors: tastybento
 ```
 Les balises ci-dessus sont obligatoires et doivent être incluses dans chaque addon.yml.<br>

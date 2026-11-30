@@ -6,8 +6,7 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 {{ addon_description("Upgrades", true) }}
 
-!!! warning "La version 1.0.0 est une réécriture complète"
-    Upgrades 1.0.0 a remplacé l'ancien système basé sur les fichiers de configuration par une architecture entièrement **pilotée par base de données**. Les définitions d'amélioration, les niveaux, les prix et les récompenses sont maintenant stockés dans la base de données de BentoBox et gérés entièrement en jeu. **L'ancien `config.yml` ne définit plus les améliorations** — supprimez-le avant d'installer 1.0.0 si vous mettez à jour depuis la version 0.x. Le fichier 1.0.x généré ne contient que quelques paramètres ; voir [Ce que `config.yml` fait toujours](#ce-que-configyml-fait-toujours).
+!!! warning "Upgrading from 0.x"
 
 ## Installation
 
@@ -22,16 +21,13 @@ Les améliorations, leurs niveaux, prix et récompenses sont stockés dans la ba
 
 Au premier démarrage, 8 exemples d'améliorations sont créés. Une fois qu'une amélioration exemple est supprimée, elle ne sera plus recréée au prochain redémarrage. Pour déclencher à nouveau la création, supprimez le fichier marqueur `.seeded-gamemodes` du dossier de données de l'addon.
 
-### Ce que `config.yml` fait toujours
+### Ce que `config.yml` fait
 
-!!! info "Depuis 1.0.4"
-    Le `config.yml` indique maintenant clairement que les améliorations **ne** sont pas définies là, et les sections inertes `range-upgrade`, `command-upgrade`, `entity-icon`, `entity-group-icon` et `command-icon` de l'ancien système axé sur la configuration ont été supprimées. Le dernier fichier est [ici](https://github.com/BentoBoxWorld/Upgrades/blob/develop/src/main/resources/config.yml).
+Les améliorations **ne** sont pas définies dans `config.yml`. Le dernier fichier est [ici](https://github.com/BentoBoxWorld/Upgrades/blob/develop/src/main/resources/config.yml).
 
-    Trois sections sont toujours lues — `block-limits-upgrade`, `entity-limits-upgrade` et `entity-group-limits-upgrade` — mais elles **ne** créent pas d'améliorations. Elles indiquent à Upgrades quelles limites il possède, afin que les limites basées sur les permissions du propre addon [Limits](../Limits/index.md) soient supprimées pour elles et que les deux ne se battent pas sur la même limite. **Seuls les noms de clés importent** (`HOPPER`, `CHICKEN`, `group1`…) ; les valeurs de palier au-dessous d'elles sont ignorées et conservées uniquement pour que les fichiers plus anciens se chargent toujours. Un bloc `gamemodes:` peut remplacer l'ensemble par mode de jeu.
+Trois sections sont toujours lues — `block-limits-upgrade`, `entity-limits-upgrade` et `entity-group-limits-upgrade` — mais elles **ne** créent pas d'améliorations. Elles indiquent à Upgrades quelles limites il possède, afin que les limites basées sur les permissions du propre addon [Limits](../Limits/index.md) soient supprimées pour elles et que les deux ne se battent pas sur la même limite. **Seuls les noms de clés importent** (`HOPPER`, `CHICKEN`, `group1`…) ; les valeurs de palier au-dessous d'elles sont ignorées et conservées uniquement pour que les fichiers plus anciens se chargent toujours. Un bloc `gamemodes:` peut remplacer l'ensemble par mode de jeu.
 
-    `disabled-gamemodes` (modes de jeu où Upgrades est inactif) et `chat-input-escape` (la chaîne qui annule une invite de chat dans les panneaux admin, défaut `END`) s'appliquent aussi toujours. Tout le reste dans un fichier plus ancien est inerte et peut être supprimé ; les fichiers existants ne sont pas réécrits lors de la mise à jour.
-
-    🔺 Avant 1.0.4, une entrée `entity-limits-upgrade` n'avait d'effet que si la même entité apparaissait aussi dans la section `entity-icon` maintenant supprimée. Les entrées d'entité ont maintenant effet d'elles-mêmes — si vous aviez une entité listée sans icône correspondante, ses permissions Limits sont maintenant supprimées là où auparavant elles ne l'étaient pas.
+`disabled-gamemodes` (modes de jeu où Upgrades est inactif) et `chat-input-escape` (la chaîne qui annule une invite de chat dans les panneaux admin, défaut `END`) s'appliquent aussi toujours. Tout le reste dans un fichier plus ancien est inerte et peut être supprimé ; les fichiers existants ne sont pas réécrits lors de la mise à jour.
 
 ## Niveaux et paliers
 

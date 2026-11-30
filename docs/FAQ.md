@@ -113,13 +113,13 @@ Si vous utilisez d'autres bases de données comme MySQL, alors les étapes sont 
 
 ### Comment activer la liaison entre les portails du Nether ?
 
-Dans BentoBox 1.16, nous avons implémenté une option pour lier correctement les portails entre eux. Cependant, cette option ne fonctionne que si `allow-nether` est activé dans server.properties et `allow-end` dans bukkit.yml.
+BentoBox peut lier les portails du Nether correctement. Cela ne fonctionne que si `allow-nether` est activé dans server.properties et `allow-end` dans bukkit.yml.
 
 Pour activer la liaison des portails du Nether, vous devez trouver l'option dans la config du mode de jeu : `create-and-link-portals` et la définir sur `true`.
 
 Pour activer la création d'une plateforme d'obsidienne d'End correcte (comme dans le End vanilla), vous devez trouver l'option `create-obsidian-platform` et la définir sur `true`.
 
-Si `create-obsidian-platform` est à `false`, BentoBox (3.23.4 et versions ultérieures) vérifie l'endroit où un joueur arrive dans l'End. S'il n'y a pas de sol, il l'envoie vers l'emplacement sûr le plus proche, puis vers le bloc le plus haut, et construit une petite capsule s'il n'y a ni l'un ni l'autre, afin que les joueurs ne puissent pas tomber dans le vide.
+Si `create-obsidian-platform` est à `false`, BentoBox vérifie l'endroit où un joueur arrive dans l'End. S'il n'y a pas de sol, il l'envoie vers l'emplacement sûr le plus proche, puis vers le bloc le plus haut, et construit une petite capsule s'il n'y a ni l'un ni l'autre, afin que les joueurs ne puissent pas tomber dans le vide.
 
 Soyez conscient que l'activation de ces options ouvre les mêmes exploits avec une génération illimitée d'obsidienne que ceux du Minecraft original.
 
