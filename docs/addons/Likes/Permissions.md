@@ -1,4 +1,4 @@
-#### Permissions LikesAddon (à partir de 1.7.0)
+#### Permissions LikesAddon
 
 | Permission                      | Permission parent     | Valeur par défaut | Description                                          |
 |---------------------------------|-----------------------|---------------|------------------------------------------------------|

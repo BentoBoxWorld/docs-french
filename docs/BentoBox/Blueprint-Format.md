@@ -51,11 +51,11 @@ L'objet au niveau supérieur d'un fichier `.blueprint`. Il décrit un volume de 
 | `icon` | string | Matériau d'icône : un nom `Material` Bukkit (`DIAMOND`), une clé vanilla (`minecraft:diamond`), ou une clé de modèle personnalisé de pack de ressources. Défaut `PAPER`. |
 | `description` | string[] | Lignes de lore affichées sous l'icône dans les interfaces de sélection. |
 | `bedrock` | Vector | Point d'ancrage. Quand collé, le blueprint `(0,0,0)` est traduit pour que `bedrock` atterrisse sur la cible de collage. S'il est omis, BentoBox en auto-crée un à `(xSize/2, ySize/2, zSize/2)` au moment du chargement. |
-| `xSize`, `ySize`, `zSize` | integer | Taille de la zone copiée en blocs, en comptant les deux blocs de coin. Les blueprints copiés avant la 3.24.0 peuvent avoir un bloc de moins sur un axe. |
+| `xSize`, `ySize`, `zSize` | integer | Taille de la zone copiée en blocs, en comptant les deux blocs de coin. Les blueprints copiés avant BentoBox 3.24.0 peuvent avoir un bloc de moins sur un axe. |
 | `sink` | boolean | Si true, le blueprint descend jusqu'à ce qu'il trouve une surface au moment du collage au lieu de coller à l'Y exact de l'ancre. |
 | `blocks` | Vector-keyed map | Blocs primaires, indexés par position relative à l'origine du blueprint (`0..size-1` sur chaque axe). Voir [BlueprintBlock](#blueprintblock). Avec un `fill`, les positions de la boîte de remplissage absentes ici reçoivent le bloc de remplissage. |
-| `fill` | [BlueprintBlock](#blueprintblock) | Depuis la 3.24.0. Bloc collé à chaque position de `fillMin` à `fillMax` qui n'a pas d'entrée dans `blocks`. Absent signifie aucun remplissage. Voir [Blueprints compacts](#compact-blueprints-fill). |
-| `fillMin`, `fillMax` | Vector | Depuis la 3.24.0. Coins de la boîte de remplissage, inclus, relatifs à l'origine du blueprint. Présents en même temps que `fill`. |
+| `fill` | [BlueprintBlock](#blueprintblock) | Bloc collé à chaque position de `fillMin` à `fillMax` qui n'a pas d'entrée dans `blocks`. Absent signifie aucun remplissage. Voir [Blueprints compacts](#compact-blueprints-fill). |
+| `fillMin`, `fillMax` | Vector | Coins de la boîte de remplissage, inclus, relatifs à l'origine du blueprint. Présents en même temps que `fill`. |
 | `attached` | Vector-keyed map | Blocs collés **après** `blocks` parce qu'ils s'attachent à un support : torches, échelles, rails, lits, portes, panneaux, etc. Mêmes conventions de coordonnées que `blocks`. |
 | `entities` | Vector-keyed map of lists | Entités à apparaître par position de bloc. Plusieurs entités peuvent partager une clé ; les fins de décalage fin en bloc se trouvent sur [BlueprintEntity](#blueprintentity). |
 
@@ -86,13 +86,13 @@ Un exemple minimal :
 
 Une position absente de `blocks` signifie normalement « laisser le monde tel quel ici ». Une copie faite avec `air` enregistre pourtant chaque position de sa boîte, et la plupart sont de l'air simple, ou de l'eau pour une île construite en mer.
 
-Depuis la 3.24.0, quand les `blocks` d'un blueprint couvrent **chaque** position de leur boîte englobante, BentoBox enregistre une seule fois le bloc *simple* le plus courant comme `fill`, avec les coins de la boîte dans `fillMin` et `fillMax`, et retire ces blocs de `blocks`. Un bloc simple n'a que `blockData` et éventuellement `biome` : pas de texte de panneau, d'inventaire, de générateur, de motifs de bannière ni d'identifiant ItemsAdder. Les blocs dont le biome diffère de celui du remplissage restent dans `blocks`.
+Quand les `blocks` d'un blueprint couvrent **chaque** position de leur boîte englobante, BentoBox enregistre une seule fois le bloc *simple* le plus courant comme `fill`, avec les coins de la boîte dans `fillMin` et `fillMax`, et retire ces blocs de `blocks`. Un bloc simple n'a que `blockData` et éventuellement `biome` : pas de texte de panneau, d'inventaire, de générateur, de motifs de bannière ni d'identifiant ItemsAdder. Les blocs dont le biome diffère de celui du remplissage restent dans `blocks`.
 
 Pour coller un blueprint avec remplissage, placez le bloc de remplissage à chaque position de `fillMin` à `fillMax` qui n'a pas d'entrée dans `blocks`, puis collez `blocks`, `attached` et `entities` comme d'habitude. Le résultat est identique au blueprint non compacté.
 
 - Une copie qui omet des positions, faite sans `air` ou avec `air nowater`, ne peut pas utiliser de remplissage, car il écraserait les emplacements censés rester intacts. Elle est écrite sans remplissage.
 - Les blueprints sans remplissage sont lus exactement comme avant. BentoBox compacte en mémoire un ancien blueprint entièrement couvert quand il le charge, et écrit la forme compacte la prochaine fois qu'il l'enregistre.
-- Les versions de BentoBox antérieures à la 3.24.0 ignorent les champs de remplissage : un blueprint compact collé par un ancien BentoBox n'a donc pas son air ni son eau.
+- Les versions de BentoBox antérieures à la 3.24.0 ignorent les champs de remplissage, donc ne partagez pas les blueprints compacts avec les serveurs exécutant un ancien BentoBox : ils sont collés sans leur air ni leur eau.
 
 ```json
 {
@@ -121,15 +121,15 @@ Une cellule de bloc. Seul `blockData` est obligatoire ; tous les autres champs n
 | Champ | Type | Description |
 |---|---|---|
 | `blockData` | string | **Obligatoire.** Chaîne `BlockData` Bukkit, c'est-à-dire la sortie de `BlockData#getAsString()` — par exemple `minecraft:chest[facing=north,type=single,waterlogged=false]`. |
-| `signLines` | string[] (≤4) | Lignes du panneau du côté avant. Codes de couleur `§` hérités soutenus. Déprécié depuis 1.24.0 en faveur de champs spécifiques aux côtés mais toujours écrit et lu. |
-| `signLines2` | string[] (≤4) | Lignes du panneau du côté arrière (panneaux à deux faces, ajoutés dans 1.24.0). |
+| `signLines` | string[] (≤4) | Lignes du panneau du côté avant. Codes de couleur `§` hérités soutenus. Déprécié en faveur des champs spécifiques aux côtés, mais toujours écrit et lu. |
+| `signLines2` | string[] (≤4) | Lignes du panneau du côté arrière (panneaux à deux faces). |
 | `glowingText` | boolean | Le côté avant du panneau a du texte brillant. |
 | `glowingText2` | boolean | Le côté arrière du panneau a du texte brillant. |
 | `inventory` | slot map | Contenu du conteneur (coffres, tonneaux, entonnoirs, shulkers, fourneaux, supports de brassage, …). Les clés sont des indices de slot stringifiés ; les valeurs sont des ItemStacks codés en YAML. |
 | `bannerPatterns` | object[] | Couches de motif de bannière, appliquées dans l'ordre. Chaque entrée a `pattern` (code court hérité, par exemple `bri`) et `color` (un nom de `DyeColor`). |
 | `biome` | string | Remplacement de biome pour cette cellule de bloc (nom de `Biome` Bukkit). |
 | `creatureSpawner` | object | Présent uniquement quand `blockData` est un spawner. Voir [BlueprintCreatureSpawner](#blueprintcreaturespawner). |
-| `trialSpawner` | object | Présent uniquement quand `blockData` est un spawner d'essai (1.21+, ajouté dans BentoBox 3.4.2). Mutuellement exclusif avec `creatureSpawner`. Voir [BlueprintTrialSpawner](#blueprinttrialspawner). |
+| `trialSpawner` | object | Présent uniquement quand `blockData` est un spawner d'essai (Minecraft 1.21+). Mutuellement exclusif avec `creatureSpawner`. Voir [BlueprintTrialSpawner](#blueprinttrialspawner). |
 | `itemsAdderBlock` | string | Id de bloc personnalisé ItemsAdder (par exemple `myserver:custom_ore`). Significatif uniquement quand ItemsAdder est installé ; sinon le bloc revient à `blockData`. |
 
 ### BlueprintCreatureSpawner
@@ -170,7 +170,7 @@ Une entité à faire apparaître. Seul `type` est obligatoire. Les champs non d�
 |---|---|---|
 | `type` | string | **Obligatoire.** Nom du type d'entité Bukkit (`VILLAGER`, `ARMOR_STAND`, `ITEM_FRAME`, …). |
 | `customName` | string | Nom d'affichage ; codes de couleur `§` hérités soutenus. |
-| `x`, `y`, `z` | number | Décalage dans la cellule de position (généralement `0.0 ≤ v < 1.0`). Les entités d'affichage utilisent les trois. Depuis la 3.24.0, les autres entités non accrochées enregistrent `y`, la hauteur à laquelle elles se trouvaient dans le bloc (un bateau qui flotte, un mob sur une dalle), et apparaissent à cette hauteur ; elles apparaissent toujours au centre horizontal de la cellule. `0` les fait apparaître au bas de la cellule. |
+| `x`, `y`, `z` | number | Décalage dans la cellule de position (généralement `0.0 ≤ v < 1.0`). Les entités d'affichage utilisent les trois. Les autres entités non accrochées enregistrent `y`, la hauteur à laquelle elles se trouvaient dans le bloc (un bateau qui flotte, un mob sur une dalle), et apparaissent à cette hauteur ; elles apparaissent toujours au centre horizontal de la cellule. `0` les fait apparaître au bas de la cellule. |
 | `glowing` | boolean | Effet de brillance. |
 | `gravity` | boolean | Si la gravité s'applique. |
 | `visualFire` | boolean | Rendre le feu indépendamment de `fireTicks`. |
@@ -209,7 +209,7 @@ Une entité à faire apparaître. Seul `type` est obligatoire. Les champs non d�
 | `blockDisp` | object | Charge de BlockDisplay : le bloc affiché, comme un [BlueprintBlock](#blueprintblock). |
 | `itemDisp` | object | Charge de ItemDisplay : `item` (ItemStack codé en YAML) et `itemDispTrans` (un nom `ItemDisplayTransform` : `NONE`, `HEAD`, `GUI`, `GROUND`, `FIXED`, `THIRDPERSON_LEFTHAND`, …). |
 | `textDisp` | object | Charge de TextDisplay — voir ci-dessous. |
-| `itemFrame` | object | Charge de ItemFrame (depuis 3.2.6) : `item` (ItemStack codé en YAML), `rotation` (nom de Bukkit `Rotation`), `isFixed`, `isVisible`, `dropChance` (0.0–1.0). |
+| `itemFrame` | object | Charge de ItemFrame : `item` (ItemStack codé en YAML), `rotation` (nom de Bukkit `Rotation`), `isFixed`, `isVisible`, `dropChance` (0.0–1.0). |
 
 Champs de charge de TextDisplay : `text` (codes `§` hérités acceptés), `alignment` (`CENTER`/`LEFT`/`RIGHT`), `bgColor` (objet Couleur), `face` (un nom de `BlockFace`), `lWidth` (largeur de renvoi de ligne en pixels), `opacity` (octet signé, −1 = défaut), `isShadowed`, `isSeeThrough`, `isDefaultBg`.
 
@@ -241,7 +241,7 @@ Un bundle regroupe jusqu'à trois blueprints — un par environnement du monde �
 | `slot` | integer | Slot d'interface préféré 0-indexé ; limité au moment du runtime. |
 | `times` | integer | Îles maximales qu'un seul joueur peut créer avec ce bundle ; `0` = illimité. |
 | `cost` | number | Coût d'économie Vault ; `0` = gratuit. Requiert un plugin d'économie. |
-| `commands` | string[] | Commandes exécutées quand une île est créée avec ce bundle (ajouté dans 2.6.0). `[player]` et `[owner]` sont substitués ; les entrées préfixées `[SUDO]` s'exécutent comme le joueur, d'autres en tant que console. |
+| `commands` | string[] | Commandes exécutées quand une île est créée avec ce bundle. `[player]` et `[owner]` sont substitués ; les entrées préfixées `[SUDO]` s'exécutent comme le joueur, d'autres en tant que console. |
 
 Exemple `default.json` :
 

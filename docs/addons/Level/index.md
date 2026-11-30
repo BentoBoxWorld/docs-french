@@ -67,7 +67,7 @@ Cette section définit un certain nombre de paramètres généraux pour le modul
     Par défaut : `true`
 
 ??? note "zero-disabled-game-modes"
-    Une liste de modes de jeu dans lesquels les niveaux des îles ne sont pas mis à zéro. Depuis Level 2.31.0.
+    Une liste de modes de jeu dans lesquels les niveaux des îles ne sont pas mis à zéro.
 
     La mise à zéro convient aux mondes vides (void), où les seuls blocs au départ sont ceux de l'île de départ. Dans les mondes à terrain généré, comme CaveBlock, donnez une valeur de 0 aux blocs naturels de ce monde dans [`blockconfig.yml`](#blockconfigyml) et ajoutez le mode de jeu à cette liste.
 
@@ -158,16 +158,16 @@ Cette section définit un certain nombre de paramètres généraux pour le modul
     Combien de valeurs de blocs l'île perdra par mort.
     La valeur par défaut de 100 signifie que pour chaque mort, l'île perdra 1 niveau (si levelcost est 100).
 
-    Depuis la v2.29.0 les morts sont suivies **par île** par Level lui-même : seules les morts qui se produisent dans l'espace propre de l'île, par l'un de ses membres, comptent contre elle, et elles restent avec l'île même si ce membre la quitte plus tard. Consultez [Comment fonctionne la pénalité de mort ?](#faq) pour les règles complètes et comment cela interagit avec les paramètres `deaths` du mode de jeu.
+    Les morts sont suivies **par île** par Level lui-même : seules les morts qui se produisent dans l'espace propre de l'île, par l'un de ses membres, comptent contre elle, et elles restent avec l'île même si ce membre la quitte plus tard. Consultez [Comment fonctionne la pénalité de mort ?](#faq) pour les règles complètes et comment cela interagit avec les paramètres `deaths` du mode de jeu.
 
     Définir à zéro pour ne pas utiliser cette fonctionnalité.
 
     Par défaut : `100`
 
 ??? note "sumteamdeaths"
-    **Dépréciée depuis la v2.29.0.** Level compte maintenant toutes les morts qui se sont produites sur l'île, indépendamment du membre qui a décédé.
+    Level compte maintenant toutes les morts qui se sont produites sur l'île, indépendamment du membre qui a décédé.
 
-    Ce paramètre est lu exactement une fois par île, lorsque Level migre les anciens comptages de morts par monde de BentoBox lors du premier calcul après la mise à niveau. Si `true`, le comptage migré est la somme de toutes les anciennes morts des membres ; si `false`, seul celui du propriétaire. Laissez-le à la valeur que vous aviez lors de la mise à niveau pour que les niveaux migrés correspondent, puis ignorez-le.
+    Ce paramètre est lu exactement une fois par île, lorsque Level migre les anciens comptages de morts. Si `true`, le comptage migré est la somme de toutes les anciennes morts des membres ; si `false`, seul celui du propriétaire. Laissez-le à la valeur que vous aviez lors de la mise à niveau pour que les niveaux migrés correspondent, puis ignorez-le.
 
     Par défaut : `false`
 
@@ -245,7 +245,7 @@ Cette section définit les valeurs des blocs et les limites pour ceux-ci.
 
 ### Interfaces graphiques personnalisables
 
-L'API BentoBox 1.17 a introduit une fonction qui permet d'implémenter des interfaces graphiques personnalisables. Nous avons essayé d'être aussi simple que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
+Cet addon utilise les modèles de GUI personnalisables de BentoBox. Nous avons essayé d'être aussi simple que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
 Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "Comment puis-je personnaliser les interfaces graphiques ?"
@@ -630,7 +630,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ## API
 
-Depuis Level 2.7.2 et BentoBox 1.17, d'autres plugins peuvent accéder directement aux données du module Level. Cependant, les demandes d'addon sont toujours une bonne solution pour les plugins qui ne veulent pas utiliser trop de dépendances.
+D'autres plugins peuvent accéder directement aux données du module Level. Cependant, les demandes d'addon sont toujours une bonne solution pour les plugins qui ne veulent pas utiliser trop de dépendances.
 
 ### Maven Dependency
 Le module Level fournit une API pour d'autres plugins. Cela couvre Level 2.8.1 et ultérieure.

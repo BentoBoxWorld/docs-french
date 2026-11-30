@@ -22,9 +22,7 @@ Le paquet API principal est `world.bentobox.bentobox.api.*`. Les méthodes dans 
 
 # Événements annulables de réinitialisation de joueur
 
-*Ajouté dans BentoBox 3.17.0.*
-
-Quand un joueur quitte une équipe ou que son île est réinitialisée, BentoBox peut vider son inventaire, son coffre de l'End, son argent, sa santé, sa faim et son XP, et déclasser ses animaux apprivoisés — selon les paramètres `island.reset.on-leave` de chaque mode de jeu. Chacune de ces actions de réinitialisation déclenche désormais un événement **annulable** **avant** son exécution, de sorte qu'un addon peut opposer son veto à une réinitialisation individuelle au lieu de tout ou rien. Si un écouteur annule l'événement, BentoBox ignore cette action.
+Quand un joueur quitte une équipe ou que son île est réinitialisée, BentoBox peut vider son inventaire, son coffre de l'End, son argent, sa santé, sa faim et son XP, et déclasser ses animaux apprivoisés — selon les paramètres `island.reset.on-leave` de chaque mode de jeu. Chacune de ces actions de réinitialisation déclenche un événement **annulable** **avant** son exécution, de sorte qu'un addon peut opposer son veto à une réinitialisation individuelle au lieu de tout ou rien. Si un écouteur annule l'événement, BentoBox ignore cette action.
 
 Ces événements se trouvent dans `world.bentobox.bentobox.api.events.player` :
 
@@ -64,8 +62,6 @@ C'est purement additif — toutes les classes sont nouvelles et aucune API exist
 
 # Boîtes de dialogue modales { #modal-dialogs }
 
-*Ajouté dans BentoBox 3.21.0.*
-
 `world.bentobox.bentobox.api.dialogs` encapsule le système de boîtes de dialogue modales de Paper, qui nécessite **Minecraft 26 ou une version ultérieure**. Les boîtes de dialogue viennent compléter l'API Panels : un panneau est un inventaire que le joueur peut refermer d'un clic, une boîte de dialogue est une fenêtre modale à laquelle le joueur doit répondre. Le cœur les utilise pour les confirmations de commandes, le sélecteur de destination de `/island go`, les invitations d'équipe et le choix du mode de jeu à la première connexion.
 
 | Classe | Rôle |
@@ -100,8 +96,6 @@ Voir [Release 3.21.0](https://github.com/BentoBoxWorld/BentoBox/releases/tag/3.2
 
 ## Formulaires de dialogue { #dialog-forms }
 
-*Ajouté dans BentoBox 3.24.0.*
-
 Un dialogue peut comporter des champs de saisie. Ajoutez-les avec `DialogBuilder.input(DialogField)` et lisez ce que le joueur a saisi dans le `DialogResponse` transmis à un bouton de validation.
 
 | Classe | Rôle |
@@ -128,8 +122,6 @@ new DialogBuilder()
 `DialogBuilder` dispose aussi désormais de `body(ItemStack, Component)` pour afficher un objet dans le corps du dialogue, de `notice(DialogButton)` pour un message avec un seul bouton, et de `afterAction(AfterAction)` pour choisir ce que fait le client après un clic. L'API de dialogue existante est inchangée.
 
 # Panneaux paginés et sélecteurs de valeur
-
-*Ajoutés dans BentoBox 3.24.0.*
 
 Deux ajouts à l'API des panneaux (`world.bentobox.bentobox.api.panels`) pour les listes qui ne tiennent pas dans un seul inventaire.
 

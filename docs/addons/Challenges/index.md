@@ -29,29 +29,29 @@ Le dernier config.yml se trouve [ici](https://github.com/BentoBoxWorld/Challenge
 
     - `VISIBLE` — les défis non déployés sont toujours affichés.
     - `HIDDEN` — les défis non déployés ne sont jamais affichés.
-    - `TOGGLEABLE` — l'interface graphique du joueur reçoit un bouton permettant à chaque joueur d'afficher ou de masquer les défis non déployés pour lui-même. Ils sont affichés par défaut, le comportement initial est donc celui de `VISIBLE`. Pratique pour faire monter l'attente autour des défis à venir tout en laissant les joueurs alléger leur vue. Réellement implémenté en 1.8.0 ; auparavant ce mode se comportait comme `VISIBLE`.
+    - `TOGGLEABLE` — l'interface graphique du joueur reçoit un bouton permettant à chaque joueur d'afficher ou de masquer les défis non déployés pour lui-même. Ils sont affichés par défaut, le comportement initial est donc celui de `VISIBLE`. Pratique pour faire monter l'attente autour des défis à venir tout en laissant les joueurs alléger leur vue.
 
     Par défaut : `VISIBLE`
 
 ??? note "gui-settings.open-anywhere"
     Permet aux joueurs d'ouvrir l'interface graphique des défis sans se trouver sur leur île. Terminer un défi nécessite toujours d'être sur l'île lorsque la protection du monde est activée.
 
-    Par défaut : `false` (ajouté en 1.8.0)
+    Par défaut : `false`
 
 ??? note "gui-settings.description-color"
     Couleur par défaut appliquée à chaque ligne du texte de description propre à un défi, pour ne pas avoir à préfixer chaque défi avec la même couleur. Utilise les balises MiniMessage, y compris hexadécimales (par exemple `<white>`, `<#55FFFF>` ou `<color:#55FFFF>`) ; les anciens codes `&` fonctionnent également toujours. Laissez vide pour ne pas définir de couleur par défaut. Une couleur écrite dans la description elle-même l'emporte toujours sur ce réglage. Sans effet sur les substitutions de locale propres à un défi.
 
-    Par défaut : `''` (ajouté en 1.8.0)
+    Par défaut : `''`
 
 ??? note "gui-settings.reward-text-color"
     Couleur par défaut appliquée à chaque ligne du texte de récompense propre à un défi, aussi bien pour la première fois que pour les répétitions. Même format que `description-color`. Laissez vide pour ne pas définir de couleur par défaut.
 
-    Par défaut : `''` (ajouté en 1.8.0)
+    Par défaut : `''`
 
 ??? note "include-undeployed"
     Détermine si les défis non déployés comptent pour l'achèvement d'un niveau. En désactivant cette option, seuls les défis déployés sont comptés, si bien qu'un défi non déployé n'empêchera pas un niveau d'être terminé.
 
-    Par défaut : `true` (fourni dans `config.yml` depuis la 1.8.0)
+    Par défaut : `true`
 
 ### Template
 
@@ -99,11 +99,11 @@ Le fichier template d'exemple : [template.yml](https://github.com/BentoBoxWorld/
 
 ### Interface graphique personnalisable
 
-L'API BentoBox 1.17 a introduit une fonction qui permet d'implémenter des interfaces graphiques personnalisables. Le module challenges est l'un des premiers à utiliser cette fonctionnalité. Nous avons essayé d'être aussi simple que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
+Le module challenges utilise les modèles d'interfaces graphiques personnalisables de BentoBox. Nous avons essayé d'être aussi simple que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
 Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "Comment puis-je personnaliser les interfaces graphiques ?"
-    Pour personnaliser les interfaces graphiques du module Challenges, vous devez avoir la version 1.0. C'est la première version qui les a implémentées. Le module créera un nouveau répertoire sous `/plugins/bentobox/addons/challenges` nommé `panels`
+    Le module créera un nouveau répertoire sous `/plugins/bentobox/addons/challenges` nommé `panels`
 
     Actuellement, vous pouvez personnaliser 3 interfaces graphiques :
 
@@ -407,7 +407,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ## API
 
-Depuis Challenges 1.0 et BentoBox 1.17, d'autres plugins peuvent accéder directement aux données du module Challenges. Cependant, les demandes d'addon sont toujours une bonne solution pour les plugins qui ne veulent pas utiliser trop de dépendances.
+D'autres plugins peuvent accéder directement aux données du module Challenges. Cependant, les demandes d'addon sont toujours une bonne solution pour les plugins qui ne veulent pas utiliser trop de dépendances.
 
 ### Maven Dependency
 
@@ -440,7 +440,7 @@ Les JavaDocs pour Challenges peuvent être trouvés [ici](https://ci.codemc.io/j
 
 ### Events
 
-Depuis l'API BentoBox 1.17 a implémenté une fonctionnalité qui a résolu un problème avec les class loaders. Les plugins qui veulent utiliser les événements directement peuvent maintenant le faire.
+Les plugins peuvent utiliser directement les événements de cet addon.
 
 === "ChallengeCompletedEvent"
     !!! summary "Description"
@@ -551,9 +551,7 @@ Depuis l'API BentoBox 1.17 a implémenté une fonctionnalité qui a résolu un p
 
 ### Addon Request Handlers
 
-Jusqu'à BentoBox 1.17, nous avions un problème avec l'accès aux données en dehors de l'environnement BentoBox en raison du class loader que nous utilisions pour charger les addons.
-Cela signifiait que les données n'étaient accessibles que depuis d'autres addons. Mais BentoBox a implémenté la fonctionnalité PlAddon, ce qui signifie que les handlers de demande
-ne sont plus nécessaires.
+Les addons sont chargés en tant que Pladdons : les plugins peuvent donc utiliser directement l'API de l'addon, et les gestionnaires de requêtes sont facultatifs. Ils restent disponibles pour les plugins qui préfèrent ne pas ajouter de dépendance.
 
 Plus d'informations sur les handlers de demande d'addon peuvent être trouvées [ici](/en/latest/BentoBox/Request-Handler-API---How-plugins-can-get-data-from-addons/)
 

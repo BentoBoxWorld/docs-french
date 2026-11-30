@@ -84,16 +84,16 @@ Le fichier de configuration principal a deux paramètres :
     ```
 
 ??? note "template-file"
-    (**1.16.1+**) Le fichier modèle à partir duquel les panneaux de contrôle sont importés. Il est lu lors de la première création des panneaux et relu à chaque `/{admin} bentobox reload`, afin que l'édition et le rechargement appliquent vos modifications. Il doit exister dans le dossier de l'addon (`plugins/BentoBox/addons/ControlPanel/`). Le rechargement, la commande admin `import` et la création initiale honorent tous ce paramètre, afin que vous puissiez pointer l'addon vers votre propre fichier.
+    Le fichier modèle à partir duquel les panneaux de contrôle sont importés. Il est lu lors de la première création des panneaux et relu à chaque `/{admin} bentobox reload`, afin que l'édition et le rechargement appliquent vos modifications. Il doit exister dans le dossier de l'addon (`plugins/BentoBox/addons/ControlPanel/`). Le rechargement, la commande admin `import` et la création initiale honorent tous ce paramètre, afin que vous puissiez pointer l'addon vers votre propre fichier.
 
     Défaut : `controlPanelTemplate.yml`
 
 ### controlPanelTemplate.yml
 
-Ce fichier définit tous les panneaux de contrôle et leurs boutons. Après l'avoir modifié, exécutez `/{admin} bentobox reload` (**1.16.1+**) ou `/{admin} cp import` pour charger vos modifications.
+Ce fichier définit tous les panneaux de contrôle et leurs boutons. Après l'avoir modifié, exécutez `/{admin} bentobox reload` ou `/{admin} cp import` pour charger vos modifications.
 
-!!! warning "Le rechargement remplace les panneaux stockés (1.16.1+)"
-    Les panneaux vivent dans la base de données de BentoBox, et avant la version 1.16.1, le modèle était seulement une création ponctuelle : modifier le fichier et exécuter `bbox reload` ne faisait silencieusement rien, à moins que vous ne lanciez aussi `cp import`. Depuis **1.16.1**, chaque rechargement efface les panneaux stockés de chaque mode de jeu actif et les réimporte à partir du fichier modèle. Les panneaux que vous *avez supprimés* du modèle disparaissent également, et tout ce qui existait uniquement dans la base de données est perdu — gardez tous vos changements dans le fichier modèle.
+!!! warning "Le rechargement remplace les panneaux stockés"
+    Les panneaux vivent dans la base de données de BentoBox. Chaque rechargement efface les panneaux stockés de chaque mode de jeu actif et les réimporte à partir du fichier modèle. Les panneaux que vous *avez supprimés* du modèle disparaissent également, et tout ce qui existait uniquement dans la base de données est perdu — gardez tous vos changements dans le fichier modèle.
 
 #### Structure du panneau
 
@@ -323,12 +323,12 @@ panel-list:
     ```
 
 ??? tip "Recharger après les modifications"
-    Après avoir modifié `controlPanelTemplate.yml`, exécutez `/{admin} bentobox reload` (depuis **1.16.1**, ceci réimporte le modèle) ou `/{admin} cp import`. Les modifications à `config.yml` nécessitent également `/{admin} bentobox reload`.
+    Après avoir modifié `controlPanelTemplate.yml`, exécutez `/{admin} bentobox reload` (ceci réimporte le modèle) ou `/{admin} cp import`. Les modifications à `config.yml` nécessitent également `/{admin} bentobox reload`.
 
 ## FAQ
 
 ??? question "Comment puis-je modifier le ControlPanel?"
-    ControlPanel stocke les panneaux dans la base de données, mais vous les modifiez via le fichier modèle. Après avoir apporté des modifications à `controlPanelTemplate.yml`, exécutez `/{admin} bentobox reload` (**1.16.1+**) ou importez-les avec `/{admin} controlpanel import`. Vous pouvez également créer des fichiers modèles supplémentaires et les importer par nom : `/{admin} controlpanel import myPanels`, ou pointer l'option de configuration `template-file` vers votre propre fichier.
+    ControlPanel stocke les panneaux dans la base de données, mais vous les modifiez via le fichier modèle. Après avoir apporté des modifications à `controlPanelTemplate.yml`, exécutez `/{admin} bentobox reload` ou importez-les avec `/{admin} controlpanel import`. Vous pouvez également créer des fichiers modèles supplémentaires et les importer par nom : `/{admin} controlpanel import myPanels`, ou pointer l'option de configuration `template-file` vers votre propre fichier.
 
 ??? question "Puis-je avoir différents panneaux pour différents utilisateurs?"
     Oui. Définissez plusieurs panneaux dans le fichier modèle, chacun avec un suffixe `permission` différent. Assignez ensuite aux joueurs la permission correspondante, par exemple `bskyblock.controlpanel.panel.vip`. Les joueurs sans une permission de panneau spécifique voient le panneau marqué `defaultPanel: true`.

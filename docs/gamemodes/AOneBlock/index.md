@@ -34,22 +34,22 @@ Le fichier `config.yml` principal contient les informations de base sur la confi
 Après que l'addon soit installé avec succès, il créera un fichier config.yml. Chaque option de ce fichier est accompagnée de commentaires les expliquant. Veuillez vérifier le fichier pour plus d'informations.
 Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/AOneBlock/blob/develop/src/main/resources/config.yml)
 
-!!! new "Depuis AOneBlock 1.27.0 — `island.save-every`"
+!!! info "`island.save-every`"
     À quelle fréquence la progression de l'île est écrite dans la base de données, en blocs cassés. La progression est aussi sauvegardée à chaque changement de phase, quand un joueur se déconnecte, et à l'arrêt, donc cela ne décide que combien peut être perdu si le serveur meurt *sans* s'arrêter proprement (un crash, un `kill -9`, un forçage de redémarrage du panneau d'hébergement). Plus bas est plus sûr mais écrit plus souvent ; le minimum est `1`.
 
-    Défaut: `10` (remplaçant l'ancien hardcodé 50). Les configs existantes récupèrent le défaut automatiquement.
+    Défaut: `10`. Les configs existantes récupèrent le défaut automatiquement.
 
-!!! new "Depuis AOneBlock 1.29.0 — `island.phase-finales`"
+!!! info "`island.phase-finales`"
     Indique si les phases se terminent par un combat de boss. Une phase dont le fichier comporte une section `finale:` se termine par un boss qui doit être vaincu avant que le bloc magique ne passe à la phase suivante. Réglez-le sur `false` pour désactiver toutes les finales. Voir [Finales de phase](Phases.md#phase-finales-the-boss-that-ends-a-phase).
 
     Par défaut : `true`. Il est ajouté automatiquement aux configs existantes.
 
-!!! new "Depuis AOneBlock 1.30.0 — `island.teams-disabled`"
+!!! info "`island.teams-disabled`"
     Désactive le système d'équipe dans les mondes AOneBlock. Les joueurs ne peuvent pas inviter, accepter d'invitations, expulser, quitter l'équipe, promouvoir, rétrograder ni changer le propriétaire de l'île. La confiance et la coopération fonctionnent toujours. Après l'avoir activé, exécutez une fois `/obadmin team disbandall` pour retirer les membres d'équipe existants.
 
     Par défaut : `false`. Il est ajouté automatiquement aux configs existantes.
 
-!!! new "Depuis AOneBlock 1.30.0 — `world.structure-settings`"
+!!! info "`world.structure-settings`"
     Active ou désactive individuellement des structures vanilla dans les mondes AOneBlock, en remplaçant la liste globale `world.disabled-structures` du `config.yml` de BentoBox. La clé est l'identifiant vanilla de la structure ; `false` la désactive et `true` la force. Les structures que vous ne listez pas suivent le paramètre de BentoBox. Le générateur de vide propre à AOneBlock ne place aucune structure : cela ne compte donc qu'avec `use-own-generator: true`.
 
     ```yaml
@@ -63,7 +63,7 @@ Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/
 
 ### L'index des phases — `phases_index.yml`
 
-!!! new "Ajouté dans AOneBlock 1.26.0"
+!!! note "L'index des phases"
     `phases_index.yml` se trouve à côté du dossier `phases` et fait autorité sur les phases qui se chargent, dans quel ordre, sur la longueur de chacune, et sur la version de Minecraft requise par chacune. Il est lu **avant** qu'aucun fichier de phase ne soit analysé, donc une phase nécessitant une version de Minecraft plus récente est ignorée sans que son YAML — ni aucun objet qu'il contient — ne soit jamais touché.
 
 Chaque entrée de la liste `phases:` accepte ces champs :
@@ -303,7 +303,7 @@ Le premier nombre de tout fichier est le nombre de blocs qui doivent être miné
 
 === "Custom Blocks"
     !!! summary "Description"
-        Depuis la version 1.11, vous pouvez maintenant spécifier des blocs personnalisés (grâce à [@HSGamer](https://github.com/HSGamer)).
+        Vous pouvez spécifier des blocs personnalisés (grâce à [@HSGamer](https://github.com/HSGamer)).
         Vous pouvez le faire dans les deux endroits : blocs et blocs fixes.
 
         Pour définir des blocs personnalisés dans la section `blocks`, vous devez ajouter un `-` avant chaque élément.
@@ -370,7 +370,7 @@ Dans le fichier de coffres, il y a simplement le numéro de phase et une section
 
 ### Interfaces utilisateur personnalisables
 
-BentoBox 1.17 API a introduit une fonction qui permet d'implémenter des interfaces utilisateur personnalisables. Cet addon est l'un des premiers qui utilise cette fonctionnalité. Nous avons essayé d'être aussi simple que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
+AOneBlock utilise les modèles de GUI personnalisables de BentoBox. Nous avons essayé d'être aussi simple que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
 Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces utilisateur personnalisées BentoBox ici : [Interfaces utilisateur personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "Comment puis-je personnaliser les interfaces utilisateur"
@@ -629,7 +629,7 @@ Par défaut, les addons du mode de jeu BentoBox sont livrés avec [l'ensemble de
 
 ## Api
 
-Depuis que BentoBox 1.17 API a implémenté une fonctionnalité qui a résolu un problème avec les classloaders. Les plugins qui souhaitent accéder au code directement peuvent maintenant le faire.
+Les plugins peuvent utiliser directement l'API d'AOneBlock.
 
 Vous avez juste besoin d'ajouter AOneBlock à votre projet en tant que dépendance. Vous pouvez utiliser Maven pour cela :
 

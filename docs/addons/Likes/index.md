@@ -43,11 +43,11 @@ Vous ne pouvez utiliser qu'un seul mode à la fois.
 
 ### Interfaces graphiques personnalisables
 
-BentoBox 1.17 API a introduit une fonction qui permet de mettre en œuvre des interfaces graphiques personnalisables. Cet addon est l'un des premiers à utiliser cette fonctionnalité. Nous avons essayé d'être aussi simples que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
+Cet addon utilise les modèles d'interfaces graphiques personnalisables de BentoBox. Nous avons essayé d'être aussi simples que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
 Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Interfaces graphiques personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "Comment puis-je personnaliser les interfaces graphiques"
-    Pour personnaliser les interfaces graphiques d'addon, vous devez avoir la version 2.2. C'est la première version qui les a implémentées. L'addon créera un nouveau répertoire sous `/plugins/BentoBox/addons/Likes` portant le nom `panels`
+    L'addon crée un nouveau répertoire sous `/plugins/BentoBox/addons/Likes` portant le nom `panels`
 
     Actuellement, vous pouvez personnaliser 3 interfaces graphiques :
 
@@ -134,7 +134,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ## API
 
-Depuis Likes 2.2.0 et BentoBox 1.17, les autres plugins peuvent accéder directement aux données de l'addon Likes.
+Les autres plugins peuvent accéder directement aux données de l'addon Likes.
 
 ### Dépendance Maven
 
@@ -298,8 +298,7 @@ Les JavaDocs pour Likes peuvent être trouvés [ici](https://ci.codemc.io/job/Be
 
 ### Gestionnaires de Demandes d'Addon
 
-Jusqu'à BentoBox 1.17, nous avions un problème pour accéder aux données en dehors de l'environnement BentoBox en raison du chargeur de classe que nous utilisions pour charger les addons.
-Cela signifiait que les données n'étaient accessibles que depuis d'autres addons. Mais BentoBox a implémenté la fonctionnalité PlAddon, ce qui signifie que les gestionnaires de demandes ne sont plus nécessaires.
+Les addons sont chargés en tant que Pladdons : les plugins peuvent donc utiliser directement l'API de l'addon, et les gestionnaires de requêtes sont facultatifs. Ils restent disponibles pour les plugins qui préfèrent ne pas ajouter de dépendance.
 
 Plus d'informations sur les gestionnaires de demandes d'addon peuvent être trouvées [ici](/en/latest/BentoBox/Request-Handler-API---How-plugins-can-get-data-from-addons/)
 

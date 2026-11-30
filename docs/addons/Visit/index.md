@@ -25,11 +25,11 @@ Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/
 
 ### Interfaces graphiques personnalisables
 
-BentoBox 1.17 API a introduit une fonction qui permet de mettre en œuvre des interfaces graphiques personnalisables. Cet addon est l'un des premiers à utiliser cette fonctionnalité. Nous avons essayé d'être aussi simples que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
+Cet addon utilise les modèles d'interfaces graphiques personnalisables de BentoBox. Nous avons essayé d'être aussi simples que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
 Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Interfaces graphiques personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "Comment puis-je personnaliser les interfaces graphiques"
-    Pour personnaliser les interfaces graphiques d'addon, vous devez avoir la version 1.5. C'est la première version qui les a implémentées. L'addon créera un nouveau répertoire sous `/plugins/BentoBox/addons/Visit` portant le nom `panels`
+    L'addon crée un nouveau répertoire sous `/plugins/BentoBox/addons/Visit` portant le nom `panels`
 
     Actuellement, vous pouvez personnaliser 2 interfaces graphiques :
 
@@ -258,7 +258,7 @@ L'addon introduit 2 drapeaux de protection BentoBox :
 
 ## API
 
-Depuis Visit 1.4.0 et BentoBox 1.17, d'autres plugins peuvent accéder directement aux données du addon Visit.
+D'autres plugins peuvent accéder directement aux données de l'addon Visit.
 
 ### Dépendance Maven
 

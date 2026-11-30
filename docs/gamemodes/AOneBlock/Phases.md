@@ -209,8 +209,8 @@ Le tout premier hologramme — celui affiché avant le début de la phase 1 — 
 
 ## Ordre et durée des phases — `phases_index.yml`
 
-!!! new "Depuis AOneBlock 1.26.0"
-    L'ordre et la durée des phases ne sont **plus** pris à partir des noms de fichiers ou des clés de niveau supérieur. `phases_index.yml` est la source de vérité.
+!!! note "L'ordre des phases provient de l'index"
+    L'ordre et la durée des phases ne sont **pas** pris à partir des noms de fichiers ou des clés de niveau supérieur. `phases_index.yml` est la source de vérité.
 
 ```yaml
 phases:
@@ -264,7 +264,7 @@ Le moyen le plus facile de changer tout cela est en jeu avec `/[admin_command] p
   end-commands: [ ... ]
   end-commands-first-time: [ ... ]
   requirements: { ... }
-  finale: { ... }             # optional boss that ends the phase (1.29.0+)
+  finale: { ... }             # optional boss that ends the phase
 ```
 
 === "name"
@@ -333,9 +333,7 @@ end-commands-first-time:
 
 ## Finales de phase — le boss qui termine une phase { #phase-finales-the-boss-that-ends-a-phase }
 
-*Ajouté dans AOneBlock 1.29.0.*
-
-Une phase dotée d'une section `finale:` se termine par un combat de boss. Quand le dernier bloc de la phase est miné, le bloc magique se scelle et le boss apparaît dessus. La phase ne change pas tant que le boss n'est pas mort. Une phase sans section `finale:` se termine comme elle l'a toujours fait.
+Une phase dotée d'une section `finale:` se termine par un combat de boss. Quand le dernier bloc de la phase est miné, le bloc magique se scelle et le boss apparaît dessus. La phase ne change pas tant que le boss n'est pas mort. Une phase sans section `finale:` avance directement vers la phase suivante.
 
 ```yaml
   finale:
@@ -369,17 +367,17 @@ Les finales sont ignorées en difficulté Paisible, car le boss ne pourrait pas 
 | Option | Effet | Par défaut |
 |---|---|---|
 | `boss` | `EntityType` du boss. `GIANT` n'a pas d'IA dans le jeu vanilla ; AOneBlock lui en donne une, ce qui nécessite Paper. Avec `mythic-boss`, c'est la solution de repli facultative | Obligatoire, sauf si `mythic-boss` est défini |
-| `mythic-boss` | Un type de mob [MythicMobs](#mythicmobs-bosses-and-minions) à utiliser comme boss à la place (1.30.0+) | Aucun |
-| `mythic-level` | Niveau du boss MythicMobs et des `mythic-minions` (1.30.0+) | `1` |
+| `mythic-boss` | Un type de mob [MythicMobs](#mythicmobs-bosses-and-minions) à utiliser comme boss à la place | Aucun |
+| `mythic-level` | Niveau du boss MythicMobs et des `mythic-minions` | `1` |
 | `name` | Nom d'affichage. MiniMessage ou anciens codes `&`. Définissez-le aussi pour un `mythic-boss`, sinon la barre de boss affiche son identifiant de type | Le nom du mob |
-| `health` | Vie maximale de base. `0` conserve la vie propre au mob (1.30.0+). La limite du serveur est de 1024, sauf si vous augmentez `settings.attribute.maxHealth` dans `spigot.yml` | `100`, ou `0` pour un `mythic-boss` |
+| `health` | Vie maximale de base. `0` conserve la vie propre au mob. La limite du serveur est de 1024, sauf si vous augmentez `settings.attribute.maxHealth` dans `spigot.yml` | `100`, ou `0` pour un `mythic-boss` |
 | `scale` | Multiplicateur de taille. `1` est la taille normale | `1`, ou la taille propre au mob pour un `mythic-boss` |
 | `damage` | Dégâts d'attaque. Omettez-le ou utilisez `0` pour garder ceux du mob | Ceux du mob |
 | `speed` | Vitesse de déplacement. Omettez-le ou utilisez `0` pour garder celle du mob | Celle du mob |
 | `void-respawn` | `true` : un boss projeté dans le vide revient au bloc magique. `false` : le vide le tue, et cela compte comme une victoire | `true` |
 | `warning` | Nombre de blocs avant la fin auquel l'avertissement commence. `0` pour aucun avertissement | `20` |
 | `minions` | Mobs qui apparaissent avec le boss, sous la forme `TYPE: count` | Aucun |
-| `mythic-minions` | Mobs MythicMobs qui apparaissent avec le boss, sous la forme `type: count`. Ils utilisent `mythic-level` (1.30.0+) | Aucun |
+| `mythic-minions` | Mobs MythicMobs qui apparaissent avec le boss, sous la forme `type: count`. Ils utilisent `mythic-level` | Aucun |
 | `drops` | Objets lâchés à la mort du boss, sous la forme `MATERIAL: amount` | Aucun |
 | `commands` | Commandes exécutées chaque fois que le boss est vaincu. Mêmes préfixes et placeholders que [`end-commands`](#commands-on-phase-change) | Aucun |
 | `first-time-commands` | Commandes exécutées seulement la première fois que l'île vainc le boss | Aucun |
@@ -387,8 +385,6 @@ Les finales sont ignorées en difficulté Paisible, car le boss ne pourrait pas 
 Le fichier [`0_plains.yml`](https://github.com/BentoBoxWorld/AOneBlock/blob/master/src/main/resources/phases/0_plains.yml) fourni documente chaque option dans ses commentaires. La copie de votre serveur conserve les commentaires avec lesquels elle a été créée : consultez donc le fichier fourni pour les options ajoutées dans les versions ultérieures.
 
 ### Boss et acolytes MythicMobs { #mythicmobs-bosses-and-minions }
-
-*Ajouté dans AOneBlock 1.30.0.*
 
 Si le plugin MythicMobs est installé, une finale peut utiliser l'un de vos mobs MythicMobs comme boss, et des mobs MythicMobs comme acolytes. BentoBox se connecte automatiquement à MythicMobs ; il n'y a rien à activer.
 
@@ -517,7 +513,7 @@ custom-blocks:
 | `mythic-mob` | Génère un MythicMob via le hook de BentoBox. | Plugin MythicMobs |
 | `itemsadder` | Bloc de [ItemsAdder](https://itemsadder.devs.beer/). | Plugin ItemsAdder |
 | `nexo` | Bloc de [Nexo](https://polymart.org/resource/nexo.6901). | Plugin Nexo |
-| `craftengine` | Bloc de [CraftEngine](https://github.com/Xiao-MoMi/craft-core). | Plugin CraftEngine, BentoBox 3.15.0+ |
+| `craftengine` | Bloc de [CraftEngine](https://github.com/Xiao-MoMi/craft-core). | Plugin CraftEngine |
 
 Les blocs personnalisés peuvent aussi être utilisés dans `fixedBlocks`, en tant qu'objet au lieu d'un nom de matériau :
 

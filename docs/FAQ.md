@@ -113,13 +113,13 @@ Si vous utilisez d'autres bases de données comme MySQL, alors les étapes sont 
 
 ### Comment activer la liaison entre les portails du Nether ?
 
-Dans BentoBox 1.16, nous avons implémenté une option pour lier correctement les portails entre eux. Cependant, cette option ne fonctionne que si `allow-nether` est activé dans server.properties et `allow-end` dans bukkit.yml.
+BentoBox peut lier les portails du Nether correctement. Cela ne fonctionne que si `allow-nether` est activé dans server.properties et `allow-end` dans bukkit.yml.
 
 Pour activer la liaison des portails du Nether, vous devez trouver l'option dans la config du mode de jeu : `create-and-link-portals` et la définir sur `true`.
 
 Pour activer la création d'une plateforme d'obsidienne d'End correcte (comme dans le End vanilla), vous devez trouver l'option `create-obsidian-platform` et la définir sur `true`.
 
-Si `create-obsidian-platform` est à `false`, BentoBox (3.23.4 et versions ultérieures) vérifie l'endroit où un joueur arrive dans l'End. S'il n'y a pas de sol, il l'envoie vers l'emplacement sûr le plus proche, puis vers le bloc le plus haut, et construit une petite capsule s'il n'y a ni l'un ni l'autre, afin que les joueurs ne puissent pas tomber dans le vide.
+Si `create-obsidian-platform` est à `false`, BentoBox vérifie l'endroit où un joueur arrive dans l'End. S'il n'y a pas de sol, il l'envoie vers l'emplacement sûr le plus proche, puis vers le bloc le plus haut, et construit une petite capsule s'il n'y a ni l'un ni l'autre, afin que les joueurs ne puissent pas tomber dans le vide.
 
 Soyez conscient que l'activation de ces options ouvre les mêmes exploits avec une génération illimitée d'obsidienne que ceux du Minecraft original.
 
@@ -206,7 +206,7 @@ La bordure visuelle se trouve à la portée de protection. Si un joueur s'est vu
 
 ### J'ai supprimé une île mais les blocs sont toujours là — « This island is marked for deletion and is awaiting region cleanup »
 
-C'est le comportement attendu, pas un bug. À partir de **BentoBox 3.16.1**, `/[admin_command] delete <player>` (et `/island reset`) supprime l'île de la base de données immédiatement — le joueur peut créer une nouvelle île tout de suite — mais les **blocs sont récupérés lors du prochain balayage d'entretien** (par défaut : toutes les 24 h) plutôt qu'instantanément. Jusqu'à là, la zone est marquée comme « supprimée » et vous verrez le message *awaiting region cleanup*.
+C'est le comportement attendu, pas un bug. `/[admin_command] delete <player>` (et `/island reset`) supprime l'île de la base de données immédiatement — le joueur peut créer une nouvelle île tout de suite — mais les **blocs sont récupérés lors du prochain balayage d'entretien** (par défaut : toutes les 24 h) plutôt qu'instantanément. Jusqu'à là, la zone est marquée comme « supprimée » et vous verrez le message *awaiting region cleanup*.
 
 La récupération est retardée parce que BentoBox supprime les fichiers de région sous-jacents, et un fichier de région peut contenir **plusieurs îles** empaquetées ensemble. BentoBox ne supprimera un fichier de région que lorsqu'**aucune île active** n'est plus présente, donc une île supprimée dont la région accueille toujours des voisins actifs reste sur la carte jusqu'à ce que ces voisins soient également supprimés.
 
@@ -310,7 +310,7 @@ Versions minimales requises :
 
 ### Que puis-je faire quand mon monde devient trop grand ?
 
-Si le dossier de votre monde BentoBox est devenu énorme et que vous voulez le réduire, lancez une **purge**. Depuis BentoBox 3.15.0, c'est intégré — BentoBox supprime directement les fichiers de région (`.mca`) sous-jacents, vous n'avez donc plus besoin d'un outil tiers comme Regionerator.
+Si le dossier de votre monde BentoBox est devenu énorme et que vous voulez le réduire, lancez une **purge**. BentoBox supprime directement les fichiers de région (`.mca`) sous-jacents, vous n'avez donc plus besoin d'un outil tiers.
 
 Les deux gros dévoreurs d'espace sont (1) les anciennes régions d'île laissées après les réinitialisations, et (2) les chunks générés par des joueurs qui ne sont jamais revenus. Il y a deux façons de récupérer cet espace :
 
@@ -537,7 +537,6 @@ paste-speed: 64
 # Millisecondes par tick que le collage et la copie de blueprints peuvent utiliser. Les blocs sont collés par lots de
 # paste-speed jusqu'à épuisement de ce temps, si bien que les grandes îles se collent beaucoup plus vite quand le serveur a du temps disponible.
 # Un tick dure 50 ms. Baissez cette valeur si la création d'îles cause du lag. 0 colle un seul lot par tick (l'ancien comportement).
-# Ajouté dans la 3.24.0.
 paste-time-budget: 10
 ```
 

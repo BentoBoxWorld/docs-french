@@ -66,11 +66,11 @@ Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/
 
 ### Interfaces graphiques personnalisables
 
-BentoBox 1.17 API a introduit une fonction qui permet de mettre en œuvre des interfaces graphiques personnalisables. Cet addon est l'un des premiers à utiliser cette fonctionnalité. Nous avons essayé d'être aussi simples que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
+Cet addon utilise les modèles d'interfaces graphiques personnalisables de BentoBox. Nous avons essayé d'être aussi simples que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
 Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Interfaces graphiques personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "Comment puis-je personnaliser les interfaces graphiques"
-    Pour personnaliser les interfaces graphiques d'addon, vous devez avoir la version 1.12. C'est la première version qui les a implémentées. L'addon créera un nouveau répertoire sous `/plugins/BentoBox/addons/Warps` portant le nom `panels`
+    L'addon crée un nouveau répertoire sous `/plugins/BentoBox/addons/Warps` portant le nom `panels`
 
 ??? question "Que fait le type de bouton `PREVIOUS`|`NEXT`?"
     Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, lorsque vous avez plus d'îles que d'espace dans l'interface graphique.
@@ -216,7 +216,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ### Événements
 
-Depuis que BentoBox 1.17 API a implémenté une fonctionnalité qui a résolu un problème avec les classloaders. Les plugins qui souhaitent utiliser les événements directement peuvent maintenant le faire.
+Les plugins peuvent utiliser directement les événements de cet addon.
 
 Vous avez juste besoin d'ajouter Warps à votre projet en tant que dépendance. Vous pouvez utiliser Maven pour cela :
 

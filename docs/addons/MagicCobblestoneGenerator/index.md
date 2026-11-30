@@ -137,7 +137,7 @@ Le type est défini par niveau de générateur, soit dans l'interface graphique 
 
 ### Épuisement du générateur (limitation du débit)
 
-Depuis **2.8.0** les générateurs peuvent être plafonnés pour ne produire qu'un nombre défini de blocs dans une période donnée avant de passer en cooldown — utile pour décourager les fermes AFK entièrement automatisées. La fonctionnalité est **opt-in et désactivée par défaut** (une limite de `0`), donc les configurations existantes ne sont pas affectées jusqu'à ce que vous l'activiez. Quand un générateur est temporairement en cooldown, les joueurs reçoivent un message `generator-exhausted`.
+Les générateurs peuvent être plafonnés pour ne produire qu'un nombre défini de blocs dans une période donnée avant de passer en cooldown — utile pour décourager les fermes AFK entièrement automatisées. La fonctionnalité est **opt-in et désactivée par défaut** (une limite de `0`). Quand un générateur est temporairement en cooldown, les joueurs reçoivent un message `generator-exhausted`.
 
 #### Où se trouvent les paramètres
 
@@ -204,9 +204,6 @@ Chaque île compte les blocs séparément pour chaque niveau de générateur qu'
 4. Pendant qu'un niveau est en cooldown, il ne remplace aucun bloc : la lave et l'eau créent du pavé, de la pierre ou du basalte vanilla simple.
 5. Quand le cooldown est terminé, une nouvelle période démarre et le comptage revient à 0. Si la période se termine sans que la limite soit atteinte, le comptage revient aussi à 0.
 
-!!! note "Avant 2.10.1"
-    Dans les versions antérieures à **2.10.1**, le comptage se réinitialisait uniquement quand la période se terminait, donc un cooldown plus court que la période n'avait aucun effet : le générateur restait arrêté jusqu'à la fin de la période.
-
 !!! example
     Avec `limit: 10`, `period: 60`, `cooldown: 1440` : si une île crée 10 blocs en une heure, le générateur s'arrête ensuite pendant 24 heures. Pour laisser les joueurs créer 10 blocs par heure puis attendre simplement la fin de l'heure, réglez `cooldown: 0`. Pour une pause courte, réglez quelque chose comme `cooldown: 30`.
 
@@ -230,11 +227,11 @@ Seule la limite peut être définie par niveau. Chaque niveau utilise la même p
 
 ### Plages de hauteur par bloc
 
-Également depuis **2.8.0**, les générateurs — et les blocs individuels au sein d'un générateur — peuvent être limités à un niveau Y minimum et maximum, de sorte que différents matériaux sont produits à différentes hauteurs. De nouveaux boutons de l'interface graphique permettent aux admins de définir et d'effacer la plage, et la lore du générateur montre aux joueurs où chaque générateur opère. Les modèles hérités sans plage de hauteur restent pleinement compatibles.
+Les générateurs — et les blocs individuels au sein d'un générateur — peuvent être limités à un niveau Y minimum et maximum, de sorte que différents matériaux sont produits à différentes hauteurs. Des boutons de l'interface graphique permettent aux admins de définir et d'effacer la plage, et la lore du générateur montre aux joueurs où chaque générateur opère. Les modèles hérités sans plage de hauteur restent pleinement compatibles.
 
 ### Progression du déverrouillage et exigences
 
-Depuis **2.9.0**, les générateurs peuvent être verrouillés derrière des exigences plus riches pour que vous puissiez concevoir des arborescences de déverrouillage appropriées au lieu d'une liste plate de niveaux. Tous ces éléments sont configurés à partir du panneau d'édition des générateurs dans l'interface graphique Admin :
+Les générateurs peuvent être verrouillés derrière des exigences plus riches pour que vous puissiez concevoir des arborescences de déverrouillage appropriées au lieu d'une liste plate de niveaux. Tous ces éléments sont configurés à partir du panneau d'édition des générateurs dans l'interface graphique Admin :
 
 - **Générateurs préalables** — exiger que un ou plusieurs autres générateurs soient d'abord déverrouillés, en construisant des progressions multi-étapes.
 - **Exigence de phase AOneBlock** — sur les modes de jeu AOneBlock, verrou un générateur derrière une phase d'île spécifique, de sorte que les niveaux se déverrouillent au fur et à mesure que l'île avance.
@@ -244,26 +241,26 @@ Depuis **2.9.0**, les générateurs peuvent être verrouillés derrière des exi
 
 === "lose-tiers-on-level-loss"
     !!! summary "Description"
-        *Ajouté dans 2.9.0.* Restaure le comportement antérieur à 2.0.0 où un générateur déverrouillé par niveau d'île est re-verrouillé si le niveau d'île chute ultérieurement en dessous de son exigence. Les niveaux achetés sont toujours conservés — seuls les niveaux gratuits, déverrouillés par niveau, sont re-verrouillés. Écrit automatiquement dans `config.yml` à la première charge après la mise à niveau.
+        Lorsque `true`, un générateur déverrouillé par niveau d'île est re-verrouillé si le niveau d'île chute ultérieurement en dessous de son exigence. Les niveaux achetés sont toujours conservés — seuls les niveaux gratuits, déverrouillés par niveau, sont re-verrouillés.
 
         Défaut : `false`
 
-!!! warning "Les générateurs verrouillés par permission sont maintenant révoqués"
-    Depuis **2.9.0**, un générateur déverrouillé via permission est re-vérifié et **révoqué** des listes déverrouillées et actives de l'île lorsque le propriétaire actuel (en ligne) n'a plus la permission requise — par exemple après un transfert de propriété. Les niveaux achetés sont conservés, donc l'accès revient si la permission est retrouvée ; les propriétaires hors ligne sont laissés intacts. Auparavant, une telle concession était permanente.
+!!! warning "Les générateurs verrouillés par permission peuvent être révoqués"
+    Un générateur déverrouillé via permission est re-vérifié et **révoqué** des listes déverrouillées et actives de l'île lorsque le propriétaire actuel (en ligne) n'a plus la permission requise — par exemple après un transfert de propriété. Les niveaux achetés sont conservés, donc l'accès revient si la permission est retrouvée ; les propriétaires hors ligne sont laissés intacts.
 
 ### Sorties en blocs personnalisés (ItemsAdder, CraftEngine, Oraxen, Nexo)
 
-Depuis **2.10.0**, un niveau de générateur peut produire des **blocs personnalisés** d'ItemsAdder, CraftEngine, Oraxen et Nexo, et pas seulement des matériaux vanilla — par exemple un minerai ItemsAdder incrusté de diamants entre dans le mélange aléatoire pondéré aux côtés de tout le reste. Tous les accès à ces plugins passent par les hooks du cœur de BentoBox, de sorte que le complément n'en dépend jamais directement.
+Un niveau de générateur peut produire des **blocs personnalisés** d'ItemsAdder, CraftEngine, Oraxen et Nexo, et pas seulement des matériaux vanilla — par exemple un minerai ItemsAdder incrusté de diamants entre dans le mélange aléatoire pondéré aux côtés de tout le reste. Tous les accès à ces plugins passent par les hooks du cœur de BentoBox, de sorte que le complément n'en dépend jamais directement.
 
 - Les blocs sont stockés sous forme d'identifiants texte : des noms vanilla comme `COBBLESTONE`, ou des identifiants préfixés par fournisseur `itemsadder:namespace:id`, `craftengine:namespace:id`, `oraxen:id`, `nexo:id`. **Les bases de données et modèles existants se chargent sans modification.**
-- Le panneau d'édition admin gagne un bouton **Ajouter un bloc personnalisé** — saisissez l'identifiant dans le chat et il est validé par rapport au registre des hooks. Les panneaux affichent les blocs personnalisés avec la texture et le nom d'affichage propres au fournisseur.
+- Le panneau d'édition admin a un bouton **Ajouter un bloc personnalisé** — saisissez l'identifiant dans le chat et il est validé par rapport au registre des hooks. Les panneaux affichent les blocs personnalisés avec la texture et le nom d'affichage propres au fournisseur.
 - Si un bloc personnalisé sélectionné est indisponible au moment de la génération (le fournisseur ou le bloc est absent), le générateur se rabat sur le bloc vanilla et explique pourquoi via `/[admin_command] generator why`, plutôt que d'échouer silencieusement. Les blocs personnalisés non enregistrés dans un modèle sont importés avec un avertissement, afin que les modèles restent portables entre serveurs.
 
 !!! note "Disponibilité des fournisseurs"
-    ItemsAdder et CraftEngine génèrent des blocs dès aujourd'hui. Oraxen et Nexo sont câblés et généreront une fois que les hooks correspondants du cœur de BentoBox seront livrés (BentoBox 3.20.0 ajoute le hook Nexo et `OraxenHook.placeBlock`).
+    Les blocs ItemsAdder et CraftEngine se génèrent. Les identifiants Oraxen et Nexo sont acceptés, mais l'addon ne les place pas encore, donc ces choix retombent sur le bloc vanilla (`/[admin_command] generator why` le rapporte).
 
 !!! warning "Nécessite BentoBox 3.19.1 ou plus récent"
-    2.10.0 dépend de l'API de hook de blocs personnalisés ajoutée dans BentoBox 3.19.1 et **ne se chargera pas sur un cœur plus ancien**. Mettez à jour BentoBox avant d'installer ce jar.
+    MagicCobblestoneGenerator dépend de l'API de hook de blocs personnalisés ajoutée dans BentoBox 3.19.1 et **ne se chargera pas sur un cœur plus ancien**. Mettez à jour BentoBox avant d'installer ce jar.
 
 ## Commandes
 
@@ -285,7 +282,7 @@ Depuis **2.10.0**, un niveau de générateur peut produire des **blocs personnal
     - `/[admin_command] generator database import <file>`: Permet d'importer la base de données exportée <file>.
     - `/[admin_command] generator database export <file>`: Permet d'exporter la base de données dans <file> sauvegardé dans le dossier `/plugins/BentoBox/addons/MagicCobblestoneGenerator/`.
     - `/[admin_command] generator why <player>`: Une commande de débogage qui permet de trouver les problèmes avec les générateurs pour chaque joueur.
-    - `/[admin_command] generator reset <player>`: Réinitialise les données du générateur de l'île d'un joueur — générateurs déverrouillés, achetés et actifs — après une invite de confirmation. *(Ajouté dans 2.9.0.)*
+    - `/[admin_command] generator reset <player>`: Réinitialise les données du générateur de l'île d'un joueur — générateurs déverrouillés, achetés et actifs — après une invite de confirmation.
 
 ## Permissions
 
@@ -482,7 +479,7 @@ Depuis **2.10.0**, un niveau de générateur peut produire des **blocs personnal
 
 ## API
 
-Depuis MagicCobblestoneGenerator 2.4.0 et BentoBox 1.17, d'autres plugins peuvent accéder directement aux données du addon MagicCobblestoneData. Cependant, les demandes d'addon restent toujours une bonne solution pour les plugins qui ne veulent pas utiliser trop de dépendances.
+D'autres plugins peuvent accéder directement aux données du addon MagicCobblestoneData. Cependant, les demandes d'addon restent toujours une bonne solution pour les plugins qui ne veulent pas utiliser trop de dépendances.
 
 ### Dépendance Maven
 MagicCobblestoneGenerator fournit une API pour les autres plugins. Cela couvre la version 2.5.0 et ultérieures.
@@ -598,8 +595,6 @@ La JavaDoc pour MagicCobblestoneGenerator peut être trouvée [ici](https://ci.c
         Événement qui est déclenché **avant** qu'un générateur soit acheté, permettant à l'achat d'être annulé ou inspecté. Étend la base partagée `GeneratorEvent`.
         Cet événement est annulable.
 
-        Depuis la version 2.9.0.
-
         Lien vers la classe: [GeneratorPreBuyEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorPreBuyEvent.java)
 
     !!! question "Variables"
@@ -629,8 +624,6 @@ La JavaDoc pour MagicCobblestoneGenerator peut être trouvée [ici](https://ci.c
         Événement qui est déclenché quand un trésor est sur le point de tomber d'un générateur, permettant à la chute d'être annulée ou modifiée. Étend la base partagée `GeneratorEvent`.
         Cet événement est annulable.
 
-        Depuis la version 2.9.0.
-
         Lien vers la classe: [GeneratorTreasureDropEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorTreasureDropEvent.java)
 
     !!! question "Variables"
@@ -656,17 +649,13 @@ La JavaDoc pour MagicCobblestoneGenerator peut être trouvée [ici](https://ci.c
 
 ### Gestionnaires de demandes d'addon
 
-Jusqu'à BentoBox 1.17, nous avions un problème d'accès aux données en dehors de l'environnement BentoBox en raison du chargeur de classe que nous utilisions pour charger les addons.
-Cela signifiait que les données n'étaient accessibles que depuis d'autres addons. Mais BentoBox a mis en place la fonctionnalité PlAddon, ce qui signifie que les gestionnaires de demandes
-ne sont plus nécessaires.
+Les addons sont chargés en tant que Pladdons : les plugins peuvent donc utiliser directement l'API de l'addon, et les gestionnaires de requêtes sont facultatifs. Ils restent disponibles pour les plugins qui préfèrent ne pas ajouter de dépendance.
 
 Plus d'informations sur les gestionnaires de demandes d'addon peuvent être trouvées [ici](/en/latest/BentoBox/Request-Handler-API---How-plugins-can-get-data-from-addons/)
 
 === "active-generator-names"
     !!! summary "Description"
         Retourne les noms des générateurs actifs pour le joueur.
-
-        Depuis la version 2.4.0.
 
     !!! question "Entrée"
         - `world-name`: String - le nom du monde.
@@ -694,8 +683,6 @@ Plus d'informations sur les gestionnaires de demandes d'addon peuvent être trou
 === "generator-data"
     !!! summary "Description"
         Retourne les données brutes stockées pour l'objet de générateur demandé. 
-
-        Depuis la version 2.4.0.
 
     !!! question "Entrée"
         - `generator`: String - l'UUID du générateur.

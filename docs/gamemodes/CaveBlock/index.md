@@ -29,8 +29,10 @@ Après que l'addon soit installé avec succès, il créera un fichier config.yml
 
 Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/CaveBlock/blob/develop/src/main/resources/config.yml)
 
-!!! info "Génération du monde remaniée dans 1.21.0"
-    Depuis la version **1.21.0**, l'Overworld est taillé par le propre générateur de bruit vanilla 1.18+ de Minecraft, donc les îles traversent de véritables cavernes fromage, spaghetti, luxuriantes, pierre à stalactite et ombre profonde — complètes avec des minerais vanilla, des décorations, des structures et des biomes souterrains. Chaque colonne est ensuite plafonnée pour que le monde reste du roc solide sans ciel ouvert. Parce que le serveur gère désormais la taille, les minerais et les biomes, les anciennes options de génération de remplacement de blocs (`generation-tries`, `use-new-material-generator`, les listes `blocks` par dimension et les bascules `natural-*`) ont été supprimées. Le Nether et l'End conservent une approche de remplissage-et-décoration avec un nouveau générateur de veines de minerai. Consulter le journal des modifications au bas de cette page avant de mettre à jour.
+!!! info "Comment le monde est généré"
+    L'Overworld est taillé par le propre générateur de bruit vanilla 1.18+ de Minecraft, donc les îles traversent de véritables cavernes fromage, spaghetti, luxuriantes, pierre à stalactite et ombre profonde — complètes avec des minerais vanilla, des décorations, des structures et des biomes souterrains. Chaque colonne est ensuite plafonnée pour que le monde reste du roc solide sans ciel ouvert. Le Nether et l'End utilisent une approche de remplissage-et-décoration avec un générateur de veines de minerai.
+
+    Mise à niveau depuis avant 1.21.0 ? Les anciennes options de génération de remplacement de blocs (`generation-tries`, `use-new-material-generator`, les listes `blocks` par dimension et les bascules `natural-*`) ont été supprimées. Consulter le journal des modifications au bas de cette page.
 
 === "world.world-depth"
     !!! summary "Description"
@@ -40,7 +42,7 @@ Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/
 
 === "world.structures"
     !!! summary "Description"
-        *Ajoutée dans la v1.23.0.* Une carte des structures vanilla qui peuvent générer dans le monde souterrain de l'**Overworld**. Définissez une structure sur `false` pour arrêter sa génération ; les structures non listées ici se génèrent normalement. Utilisez la clé de structure vanilla, par exemple `ancient_city`, `trial_chambers`, `mineshaft`, `mineshaft_mesa`, `stronghold`, `mansion`, `monument`, `pillager_outpost`, `ruined_portal`, `trail_ruins`, `village_plains`, `desert_pyramid`, `jungle_pyramid`, `igloo`, `swamp_hut`.
+        Une carte des structures vanilla qui peuvent générer dans le monde souterrain de l'**Overworld**. Définissez une structure sur `false` pour arrêter sa génération ; les structures non listées ici se génèrent normalement. Utilisez la clé de structure vanilla, par exemple `ancient_city`, `trial_chambers`, `mineshaft`, `mineshaft_mesa`, `stronghold`, `mansion`, `monument`, `pillager_outpost`, `ruined_portal`, `trail_ruins`, `village_plains`, `desert_pyramid`, `jungle_pyramid`, `igloo`, `swamp_hut`.
 
         Les grandes structures comme les Villes Antiques et les Salles d'Épreuve peuvent remplir ou déséquilibrer un monde souterrain solide, c'est pourquoi elles sont **désactivées par défaut**. N'affecte que les chunks de l'Overworld nouvellement générés.
 
@@ -56,7 +58,7 @@ Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/
 
 === "world.overworld-cave-fill"
     !!! summary "Description"
-        *Ajoutée dans la v1.23.0.* Densité des cavernes de l'Overworld. Vanilla génère un réseau de cavernes dense 1.18+ (cavernes fromage et spaghetti) qui, dans un monde souterrain solide, peut sembler « rien que des passages ». Ceci re-solidifie une fraction de cet air de caverne après la génération en utilisant un champ de bruit à basse fréquence, de sorte que des régions entières se ferment en chambres séparées plutôt que de créer des trous uniques aléatoires.
+        Densité des cavernes de l'Overworld. Vanilla génère un réseau de cavernes dense 1.18+ (cavernes fromage et spaghetti) qui, dans un monde souterrain solide, peut sembler « rien que des passages ». Ceci re-solidifie une fraction de cet air de caverne après la génération en utilisant un champ de bruit à basse fréquence, de sorte que des régions entières se ferment en chambres séparées plutôt que de créer des trous uniques aléatoires.
 
         - `0.0` conserve chaque caverne vanilla (la plus dense, le comportement original).
         - `1.0` remplit presque toutes les cavernes (presque solide).
@@ -68,7 +70,7 @@ Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/
 
 === "world.overworld-carvers"
     !!! summary "Description"
-        *Ajoutée dans la v1.23.0.* Générer les cavernes de carver vanilla (grandes ravines et longs tunnels ronds) dans l'Overworld. Celles-ci se superposent aux cavernes de bruit. Définissez sur `false` pour supprimer les ravines et tunnels larges tout en conservant les cavernes de bruit.
+        Générer les cavernes de carver vanilla (grandes ravines et longs tunnels ronds) dans l'Overworld. Celles-ci se superposent aux cavernes de bruit. Définissez sur `false` pour supprimer les ravines et tunnels larges tout en conservant les cavernes de bruit.
 
         !!! warning
             BentoBox ne supporte pas de changer cette valeur en milieu de partie. Si vous avez besoin de le changer, effectuez une réinitialisation complète de vos mondes et bases de données.

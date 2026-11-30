@@ -171,7 +171,7 @@ island:
 
 Le refroidissement d'invitation empêche les joueurs de rejoindre, terminer les défis, partir et de rejoindre à plusieurs reprises.
 
-`invite-expiry-hours` a été ajouté dans BentoBox 3.24.0 ; avant cela, les invitations n'expiraient pas. Les invitations ouvertes au moment de la mise à niveau disposent d'une période d'expiration complète à compter de leur première vérification. Réglez-le sur `0` pour que les invitations restent ouvertes, comme avant.
+Réglez `invite-expiry-hours` sur `0` pour que les invitations restent ouvertes jusqu'à ce qu'elles soient acceptées, rejetées ou retirées.
 
 ### Désactiver les équipes { #turning-teams-off }
 

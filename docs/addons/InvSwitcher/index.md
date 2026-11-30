@@ -14,7 +14,7 @@ Ce qui suit est commuté par monde :
 * Expérience
 * Santé
 * Mode de jeu (créatif, survie, etc.)
-* Argent (économie par monde, ajouté dans 1.18.0 — **désactivé par défaut depuis 1.19.3**, activer avec `options.money: true`)
+* Argent (économie par monde, **désactivé par défaut**, activer avec `options.money: true`)
 
 ## Comment l'utiliser
 
@@ -78,10 +78,10 @@ worlds:
 - caveblock-world
 - poseidon_world
 - stranger_world
-- skygrid-world     # ajouté à la config par défaut dans 1.19.2
-- raft_world        # ajouté dans 1.19.2
-- brix_world        # ajouté dans 1.19.2
-- parkour_world     # ajouté dans 1.19.2
+- skygrid-world
+- raft_world
+- brix_world
+- parkour_world
 - tradewinds_world
 ```
 
@@ -102,8 +102,8 @@ options:
   experience: true
   ender-chest: true
   statistics: true
-  money: false         # Argent par monde (ajouté dans 1.18.0). Désactivé par défaut depuis 1.19.3. Nécessite Vault.
-  # Commutation d'inventaire par île (ajoutée dans 1.17.0)
+  money: false         # Argent par monde. Nécessite Vault.
+  # Commutation d'inventaire par île
   # L'option au niveau du monde doit aussi être true pour que l'option île prenne effet.
   islands:
     active: true       # Activer la commutation par île globalement
@@ -115,14 +115,14 @@ options:
     experience: false
     ender-chest: true
     statistics: false
-    money: false       # Portefeuilles par île (ajouté dans 1.18.0). False = argent par monde uniquement.
+    money: false       # Portefeuilles par île. False = argent par monde uniquement.
 ```
 
 Définissez `islands.active: true` pour permettre aux joueurs qui possèdent plus d'une île d'avoir des inventaires séparés (et autres aspects) par île, pas seulement par monde de mode de jeu.
 
 ### Économie
 
-Ajouté dans 1.18.0. **Désactivé par défaut depuis 1.19.3** — InvSwitcher ne s'enregistre plus en tant qu'économie Vault sauf si vous optez pour `options.money: true`. Une fois activé, InvSwitcher s'enregistre comme fournisseur d'économie Vault et garde un **solde distinct pour chaque monde commuté**. Les transactions (ventes en boutique, `/pay`, jobs, etc.) sont dirigées vers le solde du monde auquel elles appartiennent — même quand le joueur ciblé est hors ligne ou dans un autre monde. Les mondes qu'InvSwitcher ne gère pas sont transmis à votre plugin d'économie existant (par ex. EssentialsX) ; si aucune autre économie n'est présente, InvSwitcher gère tous les mondes lui-même.
+**Désactivé par défaut** — InvSwitcher s'enregistre uniquement en tant qu'économie Vault si vous optez pour `options.money: true`. Une fois activé, InvSwitcher s'enregistre comme fournisseur d'économie Vault et garde un **solde distinct pour chaque monde commuté**. Les transactions (ventes en boutique, `/pay`, jobs, etc.) sont dirigées vers le solde du monde auquel elles appartiennent — même quand le joueur ciblé est hors ligne ou dans un autre monde. Les mondes qu'InvSwitcher ne gère pas sont transmis à votre plugin d'économie existant (par ex. EssentialsX) ; si aucune autre économie n'est présente, InvSwitcher gère tous les mondes lui-même.
 
 !!! warning "Nécessite Vault"
     L'argent par monde nécessite le plugin [Vault](https://www.spigotmc.org/resources/vault.34315/). Un plugin d'économie séparé est optionnel — InvSwitcher peut être la seule économie. Si vous utilisez l'addon **Bank**, les portefeuilles d'île deviennent eux aussi par monde.
@@ -142,7 +142,7 @@ economy:
 
 ## Commandes
 
-Ajouté dans 1.18.0. Chaque mode de jeu géré obtient ses propres commandes d'économie, limitées au monde de ce mode de jeu, donc `/bsb balance` affiche votre solde BSkyBlock et `/ai balance` votre solde AcidIsland, où que vous vous trouviez.
+Lorsque l'économie par monde est activée, chaque mode de jeu géré obtient ses propres commandes d'économie, limitées au monde de ce mode de jeu, donc `/bsb balance` affiche votre solde BSkyBlock et `/ai balance` votre solde AcidIsland, où que vous vous trouviez.
 
 !!! tip
     `[player_command]` et `[admin_command]` sont les commandes qui diffèrent selon le mode de jeu que vous utilisez.
@@ -168,7 +168,7 @@ Ajouté dans 1.18.0. Chaque mode de jeu géré obtient ses propres commandes d'�
 !!! tip
     `[gamemode]` est un préfixe qui diffère selon le mode de jeu que vous exécutez — par exemple `bskyblock.invswitcher.balance`.
 
-Les commandes d'économie ne sont enregistrées que lorsque `options.money` est activé et que Vault est installé, donc ces permissions n'ont d'importance que sur les serveurs exécutant l'économie par monde. *(Déclarées dans `addon.yml` depuis 1.19.2 — avant cela, les nœuds n'étaient pas enregistrés, donc les commandes étaient refusées à tous sauf aux ops.)*
+Les commandes d'économie ne sont enregistrées que lorsque `options.money` est activé et que Vault est installé, donc ces permissions n'ont d'importance que sur les serveurs exécutant l'économie par monde.
 
 === "Permissions joueur"
     - `[gamemode].invswitcher.balance` - (par défaut : `true`) - Le joueur peut utiliser la commande `balance`.
