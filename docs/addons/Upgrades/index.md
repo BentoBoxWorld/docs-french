@@ -34,7 +34,7 @@ Trois sections sont toujours lues — `block-limits-upgrade`, `entity-limits-upg
 Chaque amélioration est composée d'un ou plusieurs **paliers**. Un palier couvre une plage de niveaux — par exemple, un palier peut couvrir les niveaux 0 à 4, ce qui signifie que tout joueur dont le niveau d'amélioration se situe dans cette plage bénéficie des récompenses de ce palier.
 
 - Chaque fois qu'un joueur achète une amélioration, son niveau augmente de 1.
-- Le panneau d'achat affiche la progression de chaque amélioration dans l'étiquette de l'objet, par ex. `Niveau : 2 / 5` — le niveau actuel de l'île et le niveau le plus élevé que ses paliers permettent. La ligne est stylisée par la clé de locale `upgrades.ui.upgradepanel.currentlevel` ; videz la clé pour la masquer. *(Depuis 1.0.5.)*
+- Le panneau d'achat affiche la progression de chaque amélioration dans l'étiquette de l'objet, par ex. `Niveau : 2 / 5` — le niveau actuel de l'île et le niveau le plus élevé que ses paliers permettent. La ligne est stylisée par la clé de locale `upgrades.ui.upgradepanel.currentlevel` ; videz la clé pour la masquer.
 - Les récompenses appliquées sont toujours celles du palier dont la plage contient le niveau actuel du joueur. Entrer dans la plage d'un nouveau palier bascule immédiatement vers les récompenses de ce palier.
 - Un palier peut exiger **plusieurs prix** (tous doivent être payés) et accorder **plusieurs récompenses** (toutes sont appliquées).
 - Les formules de prix et de récompenses peuvent utiliser des variables (voir [Variables de formule](#variables-de-formule)) pour s'adapter automatiquement au niveau, au niveau d'île ou à la taille de l'équipe.

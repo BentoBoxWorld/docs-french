@@ -306,7 +306,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ## API
 
-Depuis Biomes 2.0 et BentoBox 1.17, d'autres plugins peuvent accéder directement aux données du addon Biomes. Cependant, les demandes de addon sont toujours une bonne solution pour les plugins qui ne veulent pas utiliser trop de dépendances.
+D'autres plugins peuvent accéder directement aux données de l'addon Biomes. Cependant, les demandes de addon sont toujours une bonne solution pour les plugins qui ne veulent pas utiliser trop de dépendances.
 
 ### Dépendance Maven
 
@@ -347,9 +347,6 @@ Les JavaDocs pour Biomes peuvent être trouvés [ici](https://ci.codemc.io/job/B
 
         Lien vers la classe : [BiomeUnlockedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomeUnlockedEvent.java)
 
-    !!! summary "Depuis"
-        L'événement est ajouté dans la version Biomes 2.0.
-
     !!! question "Variables"
         - `@NotNull BiomesObject biomesObject` - l'objet biomesObject qui est déverrouillé.
         - `@Nullable User user` - l'utilisateur qui déverrouille le biomesObject.
@@ -381,9 +378,6 @@ Les JavaDocs pour Biomes peuvent être trouvés [ici](https://ci.codemc.io/job/B
 
         Lien vers la classe : [BiomePurchasedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomePurchasedEvent.java)
 
-    !!! summary "Depuis"
-        L'événement est ajouté dans la version Biomes 2.0.
-
     !!! question "Variables"
         - `@NotNull BiomesObject biomesObject` - l'objet biomesObject qui est acheté.
         - `@NotNull User user` - l'utilisateur qui achète le biomesObject.
@@ -412,9 +406,6 @@ Les JavaDocs pour Biomes peuvent être trouvés [ici](https://ci.codemc.io/job/B
         L'événement est uniquement informatif. Impossible à annuler.
 
         Lien vers la classe : [BiomePreChangeEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomePreChangeEvent.java)
-
-    !!! summary "Depuis"
-        L'événement est ajouté dans la version Biomes 2.0.
 
     !!! question "Variables"
         - `@NotNull BiomesObject biomesObject` - l'objet biomesObject qui est utilisé.
@@ -458,9 +449,6 @@ Les JavaDocs pour Biomes peuvent être trouvés [ici](https://ci.codemc.io/job/B
         L'événement est uniquement informatif. Impossible à annuler.
 
         Lien vers la classe : [BiomeChangedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomeChangedEvent.java)
-
-    !!! summary "Depuis"
-        L'événement est ajouté dans la version Biomes 2.0.
 
     !!! question "Variables"
         - `@NotNull BiomesObject biomesObject` - l'objet biomesObject qui a été utilisé.
@@ -506,8 +494,7 @@ Les JavaDocs pour Biomes peuvent être trouvés [ici](https://ci.codemc.io/job/B
 
 ### Gestionnaires de demandes d'addon
 
-Jusqu'à BentoBox 1.17, nous avions un problème pour accéder aux données en dehors de l'environnement BentoBox en raison du chargeur de classe que nous utilisions pour charger les addons.
-Cela signifiait que les données n'étaient accessibles que d'autres addons. Mais BentoBox a implémenté la fonctionnalité PlAddon, ce qui signifie que les gestionnaires de demandes ne sont plus nécessaires.
+Les addons sont chargés en tant que Pladdons : les plugins peuvent donc utiliser directement l'API de l'addon, et les gestionnaires de requêtes sont facultatifs. Ils restent disponibles pour les plugins qui préfèrent ne pas ajouter de dépendance.
 
 
 === "biome-data"

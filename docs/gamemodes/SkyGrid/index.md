@@ -27,7 +27,7 @@ Le `config.yml` de SkyGrid liste les blocs qui composent la grille dans chaque m
 
 ### Mobs des générateurs { #spawner-mobs }
 
-Depuis SkyGrid 2.3.0, vous choisissez les mobs qui sortent des générateurs de la grille. Chaque monde a sa propre liste, au format `EntityType: weight` :
+Vous choisissez les mobs qui sortent des générateurs de la grille. Chaque monde a sa propre liste, au format `EntityType: weight` :
 
 | Monde | Liste |
 |---|---|
@@ -54,7 +54,7 @@ Les modifications n'affectent que les chunks générés par la suite.
 
 ### Hauteur et alignement de la grille { #grid-height-and-alignment }
 
-Les blocs de grille sont placés tous les 4 blocs. Depuis la 2.3.0, `world.skygrid-height` est arrondi au multiple de 4 le plus proche (maximum 252), de sorte que le centre de la zone de chaque joueur se trouve sur une couche de la grille.
+Les blocs de grille sont placés tous les 4 blocs. `world.skygrid-height` est arrondi au multiple de 4 le plus proche (maximum 252), de sorte que le centre de la zone de chaque joueur se trouve sur une couche de la grille.
 
 `world.start-x`, `world.start-z` et `world.space-around-players` devraient également être des multiples de 4. SkyGrid consigne un avertissement dans le journal s'ils ne le sont pas, mais ne les modifie pas, car cela déplacerait toutes les zones d'un monde existant.
 

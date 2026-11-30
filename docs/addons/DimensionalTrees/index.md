@@ -10,7 +10,7 @@ Créé par [Awakened-Redstone](https://github.com/Awakened-Redstone) et maintenu
 
 Le `config.yml` le plus récent est disponible [ici](https://github.com/BentoBoxWorld/DimensionalTrees/blob/develop/src/main/resources/config.yml).
 
-Chaque emplacement de matériau (`logs` / `leaves`) accepte maintenant une **carte pondérée `material: weight`** au lieu d'une simple chaîne. Lorsque la somme des poids vaut exactement 100, les probabilités s'appliquent telles quelles ; au-delà de 100, elles sont mises à l'échelle proportionnellement ; en dessous de 100, le reste est laissé en AIR. Dans les deux cas, un avertissement est consigné dans les logs au démarrage.
+Chaque emplacement de matériau (`logs` / `leaves`) accepte une **carte pondérée `material: weight`**. Lorsque la somme des poids vaut exactement 100, les probabilités s'appliquent telles quelles ; au-delà de 100, elles sont mises à l'échelle proportionnellement ; en dessous de 100, le reste est laissé en AIR. Dans les deux cas, un avertissement est consigné dans les logs au démarrage.
 
 ```yaml
 nether:

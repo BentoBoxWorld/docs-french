@@ -216,7 +216,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ### Événements
 
-Depuis que BentoBox 1.17 API a implémenté une fonctionnalité qui a résolu un problème avec les classloaders. Les plugins qui souhaitent utiliser les événements directement peuvent maintenant le faire.
+Les plugins peuvent utiliser directement les événements de cet addon.
 
 Vous avez juste besoin d'ajouter Warps à votre projet en tant que dépendance. Vous pouvez utiliser Maven pour cela :
 

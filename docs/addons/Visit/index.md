@@ -258,7 +258,7 @@ L'addon introduit 2 drapeaux de protection BentoBox :
 
 ## API
 
-Depuis Visit 1.4.0 et BentoBox 1.17, d'autres plugins peuvent accéder directement aux données du addon Visit.
+D'autres plugins peuvent accéder directement aux données de l'addon Visit.
 
 ### Dépendance Maven
 

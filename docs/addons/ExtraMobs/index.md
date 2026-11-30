@@ -63,7 +63,7 @@ Le dernier `config.yml` est disponible [ici](https://github.com/BentoBoxWorld/Ex
     Par défaut : `0.1`
 
 ??? note "gamemode-settings"
-    Règles de remplacement par mode de jeu, qui surchargent les chances globales ci-dessus. Ajouté en 1.15.0.
+    Règles de remplacement par mode de jeu, qui surchargent les chances globales ci-dessus.
 
     Chaque clé est le nom exact de l'addon de mode de jeu (sensible à la casse), et chaque mode de jeu peut définir jusqu'à trois sections d'environnement — `world:` pour l'Overworld, `nether:` et `end:`. Chaque section est une liste de règles avec `old` (l'`EntityType` à remplacer), `new` (l'`EntityType` de remplacement) et `chance` (0.0–1.0).
 

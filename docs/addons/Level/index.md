@@ -245,7 +245,7 @@ Cette section définit les valeurs des blocs et les limites pour ceux-ci.
 
 ### Interfaces graphiques personnalisables
 
-L'API BentoBox 1.17 a introduit une fonction qui permet d'implémenter des interfaces graphiques personnalisables. Nous avons essayé d'être aussi simple que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
+Cet addon utilise les modèles de GUI personnalisables de BentoBox. Nous avons essayé d'être aussi simple que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
 Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "Comment puis-je personnaliser les interfaces graphiques ?"
@@ -630,7 +630,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ## API
 
-Depuis Level 2.7.2 et BentoBox 1.17, d'autres plugins peuvent accéder directement aux données du module Level. Cependant, les demandes d'addon sont toujours une bonne solution pour les plugins qui ne veulent pas utiliser trop de dépendances.
+D'autres plugins peuvent accéder directement aux données du module Level. Cependant, les demandes d'addon sont toujours une bonne solution pour les plugins qui ne veulent pas utiliser trop de dépendances.
 
 ### Maven Dependency
 Le module Level fournit une API pour d'autres plugins. Cela couvre Level 2.8.1 et ultérieure.

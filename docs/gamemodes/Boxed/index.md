@@ -42,10 +42,10 @@ Préférez construire le vôtre ? Consultez la [vidéo de tutoriel](https://yout
 
 ## Réduire la taille du monde
 
-!!! warning "Regionerator n'est plus nécessaire"
-    Les anciennes versions de ce guide recommandaient le plugin tiers [Regionerator](https://github.com/Jikoo/Regionerator) pour élaguer les chunks inutilisés. **Depuis BentoBox 3.15.0, cette fonctionnalité est intégrée** — BentoBox supprime désormais directement les fichiers de région (`.mca`), donc Regionerator n'est plus requis et n'est plus recommandé pour Boxed. Si vous l'utilisez encore, vous pouvez le retirer : il est redondant et, à moins que ses exemptions de mondes de graines ne soient correctement configurées, il peut supprimer les mondes de graines de Boxed et rendre le démarrage du serveur très lent.
+!!! warning "N'utilisez pas Regionerator"
+    BentoBox élimine lui-même les chunks inutilisés en supprimant directement les fichiers de région (`.mca`), donc le plugin tiers [Regionerator](https://github.com/Jikoo/Regionerator) n'est pas nécessaire ni recommandé pour Boxed. Si vous l'utilisez, retirez-le : il est redondant et, à moins que ses exemptions de mondes de graines ne soient correctement configurées, il peut supprimer les mondes de graines de Boxed et rendre le démarrage du serveur très lent.
 
-Les mondes Boxed grandissent à mesure que les joueurs agrandissent et réinitialisent leurs boîtes, et cet espace disque est maintenant récupéré par BentoBox lui-même de deux façons.
+Les mondes Boxed grandissent à mesure que les joueurs agrandissent et réinitialisent leurs boîtes, et BentoBox récupère cet espace disque de deux façons.
 
 **Entretien automatique (activé par défaut).** Lorsqu'une boîte est réinitialisée, elle est *supprimée en douceur* (marquée pour suppression plutôt qu'effacée bloc par bloc), et un balayage planifié récupère ses fichiers de région en arrière-plan. Le balayage « deleted » s'exécute toutes les 24 heures par défaut. La section concernée du `config.yml` de BentoBox est :
 
@@ -76,7 +76,7 @@ island:
 !!! note "Redémarrez après une grosse purge"
     Les fichiers de région sont supprimés du disque immédiatement, mais Paper conserve les chunks récemment chargés dans un cache en mémoire. **Redémarrez le serveur après une grosse purge** afin que ce cache soit vidé et que l'espace libéré soit pleinement restitué. Les boîtes protégées de la purge, les îles de spawn et (si l'addon Level est installé) les boîtes au-dessus du niveau de purge configuré sont toujours ignorées. Comme toujours, **sauvegardez votre dossier de monde avant de purger.**
 
-L'ancien paramètre `keep-previous-island-on-reset` n'existe plus — les boîtes sont toujours supprimées en douceur lors d'une réinitialisation puis nettoyées par l'entretien automatique, il n'y a donc rien à configurer pour que Regionerator « prenne le relais ».
+Les boîtes sont toujours supprimées en douceur lors d'une réinitialisation et nettoyées par l'entretien automatique, il n'y a donc rien à configurer. Si votre `config.yml` contient toujours une ligne `keep-previous-island-on-reset`, elle ne fait rien et peut être supprimée.
 
 
 ## Configuration avancée
@@ -89,7 +89,7 @@ Chaque joueur aura sa propre terre à explorer jusqu'à la limite de la valeur d
 *Graine du monde*
 La graine du monde est ce qui est utilisé pour générer les terres. Je recommande de conserver cette valeur. Si vous la changez, la terre peut être très différente.
 
-Options ajoutées dans Boxed 3.5.0 :
+Autres options :
 
 ??? note "boxed.structure-time-budget"
     Millisecondes par tick que le placement des structures vanilla (villages, épaves, etc.) dans les boîtes peut utiliser. Les structures sont placées une par une jusqu'à épuisement de ce temps, si bien qu'une nouvelle boîte reçoit ses structures en quelques secondes quand le serveur a du temps disponible. Un tick dure 50 ms. Baissez cette valeur si le placement des structures cause du lag. `0` place une structure par tick.
@@ -115,7 +115,7 @@ Options ajoutées dans Boxed 3.5.0 :
     Par défaut : `false`
 
 !!! tip "Si la création d'une boîte cause du lag"
-    Essayez la prégénération de chunks de BentoBox : `island.pregeneration.enabled: true` dans le `config.yml` de BentoBox (BentoBox 3.14.0 et versions ultérieures). Elle génère en arrière-plan les chunks des prochaines boîtes, avant que quiconque en ait besoin.
+    Essayez la prégénération de chunks de BentoBox : `island.pregeneration.enabled: true` dans le `config.yml` de BentoBox. Elle génère en arrière-plan les chunks des prochaines boîtes, avant que quiconque en ait besoin.
 
 ### Blueprint
 

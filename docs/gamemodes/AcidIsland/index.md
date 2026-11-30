@@ -27,8 +27,7 @@ Le `config.yml` le plus récent est disponible [ici](https://github.com/BentoBox
 
 ### Eau purifiée
 
-!!! new "Ajouté dans AcidIsland 1.22.0"
-    L'océan reste acide et dangereux, mais il est désormais possible de **purifier** l'eau. Boire une bouteille d'eau acide applique l'effet Poison de vanilla ; boire une bouteille d'eau purifiée soigne le joueur. Chaque objet d'eau porte une description colorée pour qu'on sache d'un coup d'œil ce qu'on a en main. Quatre méthodes permettent de purifier l'eau : cuire une bouteille ou un seau d'eau au four, brasser des bouteilles d'eau avec du charbon, ou récupérer les gouttes d'un stalactite de pointerocher dans un chaudron — à vous de choisir celle qui vous inspire.
+L'océan reste acide et dangereux, mais il est désormais possible de **purifier** l'eau. Boire une bouteille d'eau acide applique l'effet Poison de vanilla ; boire une bouteille d'eau purifiée soigne le joueur. Chaque objet d'eau porte une description colorée pour qu'on sache d'un coup d'œil ce qu'on a en main. Quatre méthodes permettent de purifier l'eau : cuire une bouteille ou un seau d'eau au four, brasser des bouteilles d'eau avec du charbon, ou récupérer les gouttes d'un stalactite de pointerocher dans un chaudron — à vous de choisir celle qui vous inspire.
 
 ??? note "acid.purified-water.enabled"
     Interrupteur maître de la fonctionnalité d'eau purifiée. Mis à `false`, tout s'arrête : le marquage des objets, l'interception des fours/alambics et le suivi des chaudrons.
@@ -57,37 +56,35 @@ Le `config.yml` le plus récent est disponible [ici](https://github.com/BentoBox
 
 ### Océan de soufre
 
-!!! new "Ajouté dans AcidIsland 2.0.0"
-    À partir de Minecraft 26.2, la mer acide est une eau soufrée vert acide, parsemée de cheminées de soufre bouillonnantes qui gazent la surface avec de la nausée et entrent périodiquement en éruption sous forme de geysers. Le fond de l'océan est un mélange pondéré de sable, de gravier, de grès et de tuf avec des blocs de magma bouillonnants, ainsi que des dépôts de soufre et de cinabre en 26.2+. Le même jar fonctionne toujours sur les serveurs Minecraft 1.21.x, où les fonctionnalités 26.2 se désactivent d'elles-mêmes et où l'eau retombe sur l'océan chaud classique.
+À partir de Minecraft 26.2, la mer acide est une eau soufrée vert acide, parsemée de cheminées de soufre bouillonnantes qui gazent la surface avec de la nausée et entrent périodiquement en éruption sous forme de geysers. Le fond de l'océan est un mélange pondéré de sable, de gravier, de grès et de tuf avec des blocs de magma bouillonnants, ainsi que des dépôts de soufre et de cinabre en 26.2+. Sur les serveurs Minecraft 1.21.x, les fonctionnalités 26.2 se désactivent d'elles-mêmes et l'eau retombe sur l'océan chaud classique.
 
 !!! warning "`default-biome` et `make-structures` sont des paramètres de génération de monde"
-    Ces deux options sont figées au moment où un chunk est généré. BentoBox ne prend pas en charge leur modification en cours de partie — les chunks existants conservent leur apparence actuelle, attendez-vous donc à une jointure visible aux frontières des anciens chunks, sauf si vous démarrez un monde neuf. `sulfur-vent-chance` fait exception : depuis la 2.1.0, elle peut être modifiée sur un serveur en fonctionnement, elle n'affecte simplement que les chunks générés à partir de ce moment-là.
+    Ces deux options sont figées au moment où un chunk est généré. BentoBox ne prend pas en charge leur modification en cours de partie — les chunks existants conservent leur apparence actuelle, attendez-vous donc à une jointure visible aux frontières des anciens chunks, sauf si vous démarrez un monde neuf. `sulfur-vent-chance` fait exception : elle peut être modifiée sur un serveur en fonctionnement, et n'affecte que les chunks générés à partir de ce moment-là.
 
 ??? note "world.default-biome"
     Le biome par défaut de l'Overworld. `SULFUR_CAVES` (Minecraft 26.2+) donne une eau vert acide avec un brouillard vert correspondant. Sur les serveurs plus anciens, ce biome n'existe pas et `WARM_OCEAN` est utilisé à la place.
 
-    Par défaut : `SULFUR_CAVES` (était `WARM_OCEAN` avant la 2.0.0)
+    Par défaut : `SULFUR_CAVES`
 
 ??? note "world.sulfur-vent-chance"
     Chance (0–100) par chunk qu'une cheminée de soufre se génère juste sous la surface de la mer. Les cheminées sont constituées de soufre puissant au-dessus d'un bloc de magma et bouillonnent, gazent et entrent en éruption sous forme de geysers. Elles se déclinent en quatre formes naturelles — cheminée, monticule, jumelle et éperon hérissé — avec des variations aléatoires. Nécessite Minecraft 26.2 ou une version ultérieure ; ignoré sur les serveurs plus anciens.
 
-    Depuis la 2.1.0, cette option peut être modifiée sans réinitialiser le monde — la nouvelle valeur ne s'applique qu'aux chunks générés à partir de ce moment-là.
+    Cette option peut être modifiée sans réinitialiser le monde — la nouvelle valeur ne s'applique qu'aux chunks générés à partir de ce moment-là.
 
     Par défaut : `10`
 
 ??? note "world.make-structures"
     Génère les structures vanilla dans les mondes. Les chambres d'épreuves et autres structures souterraines se génèrent enfouies sous le fond de l'océan, donnant aux joueurs une raison de creuser vers le bas, et rendant la clé d'épreuve du kit de départ gagnable.
 
-    Par défaut : `true` (était `false` avant la 2.0.0)
+    Par défaut : `true`
 
 ### Offrandes aux geysers
 
-!!! new "Ajouté dans AcidIsland 2.1.0, complété en 2.1.1"
-    Jetez des objets dans l'eau autour d'une cheminée de soufre et le geyser les engloutit en guise d'offrandes. Lors de sa prochaine éruption, la cheminée recrache des récompenses hors du panache — transmutées, et non restituées. Ce que vous lui donnez détermine ce qui en ressort : sacrifiez des minerais et elle penchera vers les gemmes, sacrifiez du bois et elle penchera vers les êtres vivants. Ce mécanisme nécessite Minecraft 26.2 ou une version ultérieure (là où les cheminées de soufre existent) et se désactive discrètement sur les serveurs plus anciens.
+Jetez des objets dans l'eau autour d'une cheminée de soufre et le geyser les engloutit en guise d'offrandes. Lors de sa prochaine éruption, la cheminée recrache des récompenses hors du panache — transmutées, et non restituées. Ce que vous lui donnez détermine ce qui en ressort : sacrifiez des minerais et elle penchera vers les gemmes, sacrifiez du bois et elle penchera vers les êtres vivants. Ce mécanisme nécessite Minecraft 26.2 ou une version ultérieure (là où les cheminées de soufre existent) et se désactive discrètement sur les serveurs plus anciens.
 
-    Depuis la 2.1.1, une cheminée **commerce au lieu de jouer aux dés** : elle calcule ce que valait votre offrande et rend des récompenses d'une valeur à peu près équivalente, si bien qu'un diamant revient en gemmes et qu'une pile de pierre taillée revient en babioles de la même trempe. Les objets qui flottent près d'une cheminée dérivent vers son bassin, une offrande n'a donc pas besoin d'être précise, et une cheminée nourrie est provoquée pour entrer en éruption quelques secondes plus tard, afin que la récompense arrive pendant que le joueur regarde encore.
+Une cheminée **commerce au lieu de jouer aux dés** : elle calcule ce que valait votre offrande et rend des récompenses d'une valeur à peu près équivalente, si bien qu'un diamant revient en gemmes et qu'une pile de pierre taillée revient en babioles de la même trempe. Les objets qui flottent près d'une cheminée dérivent vers son bassin, une offrande n'a donc pas besoin d'être précise, et une cheminée nourrie est provoquée pour entrer en éruption quelques secondes plus tard, afin que la récompense arrive pendant que le joueur regarde encore.
 
-    Seuls les objets lancés par un joueur comptent — les objets tombés à la mort, ceux issus de blocs et ceux lâchés par les monstres qui dérivent dans un bassin sont ignorés. Les objets que l'acide dissout à l'intérieur du bassin d'une cheminée comptent comme des offrandes au lieu d'être perdus, et les récompenses recrachées sont marquées afin de ne jamais pouvoir être recyclées en nouvelles offrandes. Une cheminée minée fait perdre les offrandes qu'elle avait en attente.
+Seuls les objets lancés par un joueur comptent — les objets tombés à la mort, ceux issus de blocs et ceux lâchés par les monstres qui dérivent dans un bassin sont ignorés. Les objets que l'acide dissout à l'intérieur du bassin d'une cheminée comptent comme des offrandes au lieu d'être perdus, et les récompenses recrachées sont marquées afin de ne jamais pouvoir être recyclées en nouvelles offrandes. Une cheminée minée fait perdre les offrandes qu'elle avait en attente.
 
 ??? note "world.geyser-offerings.enabled"
     Interrupteur principal du mécanisme d'offrandes aux geysers.
@@ -100,24 +97,24 @@ Le `config.yml` le plus récent est disponible [ici](https://github.com/BentoBox
     Par défaut : `12`
 
 ??? note "world.geyser-offerings.match-value"
-    Répond à une offrande par des récompenses de valeur à peu près équivalente, au lieu d'une récompense aléatoire par objet. Une cheminée transmute plutôt qu'elle ne détruit : donnez-lui un diamant et elle vous doit la valeur d'un diamant, donnez-lui de la pierre taillée et elle vous doit de la pierre taillée. La valeur provient de `geyser-values.yml`, qui peut se rabattre sur les valeurs de blocs de l'addon Level. Désactivez cette option pour retrouver le paiement d'un tirage par objet de la 2.1.0.
+    Répond à une offrande par des récompenses de valeur à peu près équivalente, au lieu d'une récompense aléatoire par objet. Une cheminée transmute plutôt qu'elle ne détruit : donnez-lui un diamant et elle vous doit la valeur d'un diamant, donnez-lui de la pierre taillée et elle vous doit de la pierre taillée. La valeur provient de `geyser-values.yml`, qui peut se rabattre sur les valeurs de blocs de l'addon Level. Désactivez cette option pour retrouver le paiement aléatoire par objet.
 
-    Par défaut : `true` (ajouté en 2.1.1)
+    Par défaut : `true`
 
 ??? note "world.geyser-offerings.exchange-rate"
     Fraction de la valeur offerte qu'une cheminée rembourse lorsqu'elle aligne les valeurs. `1.0` correspond à un échange équitable, en dessous de `1.0` la cheminée prend une commission, au-dessus de `1.0` faire une offrande devient rentable en soi — ce que les joueurs ne manqueront pas d'exploiter, augmentez donc cette valeur avec prudence.
 
-    Par défaut : `1.0` (ajouté en 2.1.1)
+    Par défaut : `1.0`
 
 ??? note "world.geyser-offerings.reward-ceiling"
     Valeur maximale d'une seule récompense, exprimée en multiple de la valeur de l'objet le plus précieux offert. Une pile de pierre taillée vaut une émeraude et un générateur de pierre est infini : sans ce plafond, une cheminée devient une imprimante à gemmes. Les récompenses nommées dans une liste `from:` de `geyser-loot.yml` ignorent ce plafond — une transmutation que l'administrateur a lui-même écrite est toujours autorisée. Mettez `0` pour ne pas fixer de limite.
 
-    Par défaut : `8.0` (ajouté en 2.1.1)
+    Par défaut : `8.0`
 
 ??? note "world.geyser-offerings.erupt-on-offering"
     Provoque une cheminée nourrie pour qu'elle entre en éruption quelques secondes après avoir été alimentée, au lieu d'attendre le cycle d'éruption vanilla, afin que la récompense suive l'offrande pendant que le joueur est encore là pour la voir. Désactivez cette option pour laisser entièrement le rythme des éruptions à vanilla — les offrandes sont alors conservées jusqu'à ce que la cheminée entre en éruption.
 
-    Par défaut : `true` (ajouté en 2.1.1)
+    Par défaut : `true`
 
 #### geyser-loot.yml
 
@@ -171,7 +168,7 @@ Les placeholders peuvent être trouvés [ici](Placeholders).
 
 ## API
 
-Les autres addons peuvent se greffer sur le mécanisme d'offrandes aux geysers grâce à deux évènements, tous deux ajoutés en 2.1.0 :
+Les autres addons peuvent se greffer sur le mécanisme d'offrandes aux geysers grâce à deux évènements :
 
 - `GeyserSacrificeEvent` — déclenché lorsqu'une cheminée engloutit une offrande. Annulable.
 - `GeyserTransmuteEvent` — déclenché lorsqu'une cheminée recrache une récompense.

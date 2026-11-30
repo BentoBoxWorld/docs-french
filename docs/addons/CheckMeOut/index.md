@@ -177,7 +177,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ### Événements
 
-Depuis que BentoBox 1.17 API a implémenté une fonctionnalité qui a résolu un problème avec les chargeurs de classes. Les plugins qui veulent utiliser les événements directement, maintenant ils peuvent le faire.
+Les plugins peuvent utiliser directement les événements de cet addon.
 
 Vous devez juste ajouter CheckMeOut à votre projet en tant que dépendance. Vous pouvez utiliser Maven pour cela :
 

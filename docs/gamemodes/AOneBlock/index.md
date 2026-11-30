@@ -303,7 +303,7 @@ Le premier nombre de tout fichier est le nombre de blocs qui doivent être miné
 
 === "Custom Blocks"
     !!! summary "Description"
-        Depuis la version 1.11, vous pouvez maintenant spécifier des blocs personnalisés (grâce à [@HSGamer](https://github.com/HSGamer)).
+        Vous pouvez spécifier des blocs personnalisés (grâce à [@HSGamer](https://github.com/HSGamer)).
         Vous pouvez le faire dans les deux endroits : blocs et blocs fixes.
 
         Pour définir des blocs personnalisés dans la section `blocks`, vous devez ajouter un `-` avant chaque élément.
@@ -370,7 +370,7 @@ Dans le fichier de coffres, il y a simplement le numéro de phase et une section
 
 ### Interfaces utilisateur personnalisables
 
-BentoBox 1.17 API a introduit une fonction qui permet d'implémenter des interfaces utilisateur personnalisables. Cet addon est l'un des premiers qui utilise cette fonctionnalité. Nous avons essayé d'être aussi simple que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
+AOneBlock utilise les modèles de GUI personnalisables de BentoBox. Nous avons essayé d'être aussi simple que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
 Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces utilisateur personnalisées BentoBox ici : [Interfaces utilisateur personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "Comment puis-je personnaliser les interfaces utilisateur"
@@ -629,7 +629,7 @@ Par défaut, les addons du mode de jeu BentoBox sont livrés avec [l'ensemble de
 
 ## Api
 
-Depuis que BentoBox 1.17 API a implémenté une fonctionnalité qui a résolu un problème avec les classloaders. Les plugins qui souhaitent accéder au code directement peuvent maintenant le faire.
+Les plugins peuvent utiliser directement l'API d'AOneBlock.
 
 Vous avez juste besoin d'ajouter AOneBlock à votre projet en tant que dépendance. Vous pouvez utiliser Maven pour cela :
 

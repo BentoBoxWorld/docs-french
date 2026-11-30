@@ -407,7 +407,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ## API
 
-Depuis Challenges 1.0 et BentoBox 1.17, d'autres plugins peuvent accéder directement aux données du module Challenges. Cependant, les demandes d'addon sont toujours une bonne solution pour les plugins qui ne veulent pas utiliser trop de dépendances.
+D'autres plugins peuvent accéder directement aux données du module Challenges. Cependant, les demandes d'addon sont toujours une bonne solution pour les plugins qui ne veulent pas utiliser trop de dépendances.
 
 ### Maven Dependency
 
@@ -440,7 +440,7 @@ Les JavaDocs pour Challenges peuvent être trouvés [ici](https://ci.codemc.io/j
 
 ### Events
 
-Depuis l'API BentoBox 1.17 a implémenté une fonctionnalité qui a résolu un problème avec les class loaders. Les plugins qui veulent utiliser les événements directement peuvent maintenant le faire.
+Les plugins peuvent utiliser directement les événements de cet addon.
 
 === "ChallengeCompletedEvent"
     !!! summary "Description"
@@ -551,9 +551,7 @@ Depuis l'API BentoBox 1.17 a implémenté une fonctionnalité qui a résolu un p
 
 ### Addon Request Handlers
 
-Jusqu'à BentoBox 1.17, nous avions un problème avec l'accès aux données en dehors de l'environnement BentoBox en raison du class loader que nous utilisions pour charger les addons.
-Cela signifiait que les données n'étaient accessibles que depuis d'autres addons. Mais BentoBox a implémenté la fonctionnalité PlAddon, ce qui signifie que les handlers de demande
-ne sont plus nécessaires.
+Les addons sont chargés en tant que Pladdons : les plugins peuvent donc utiliser directement l'API de l'addon, et les gestionnaires de requêtes sont facultatifs. Ils restent disponibles pour les plugins qui préfèrent ne pas ajouter de dépendance.
 
 Plus d'informations sur les handlers de demande d'addon peuvent être trouvées [ici](/en/latest/BentoBox/Request-Handler-API---How-plugins-can-get-data-from-addons/)
 

@@ -58,7 +58,7 @@ Cet exemple s'applique quand vous êtes dans le monde BSkyBlock. Pour AcidIsland
 
 Cette version de Greenhouses est un addon pour BentoBox et ne fonctionne pas de manière autonome!
 
-1. BentoBox - assurez-vous d'utiliser la dernière version ! Greenhouses 1.11.0 nécessite BentoBox 3.24.0 ou une version ultérieure, Paper 1.21.11 à 26.3 et Java 25.
+1. BentoBox - assurez-vous d'utiliser la dernière version ! Greenhouses nécessite BentoBox 3.24.0 ou une version ultérieure, Paper 1.21.11 à 26.3 et Java 25.
 
 ## Installation et configuration
 
@@ -72,10 +72,10 @@ Cette version de Greenhouses est un addon pour BentoBox et ne fonctionne pas de 
 8. Tapez **/bsbadmin greenhouses reload** dans le jeu pour recharger la configuration ou redémarrez le serveur.
 9. Fait!
 
-Une option de `config.yml` a été ajoutée dans Greenhouses 1.11.0 :
+Une option notable de `config.yml` :
 
 ??? note "sample-ticks"
-    Ajoutée dans Greenhouses 1.11.0. Fréquence, en ticks serveur (20 = 1 seconde), à laquelle des emplacements aléatoires de chaque serre sont choisis pour l'apparition des mobs et la conversion des blocs. Des valeurs plus basses répartissent la charge plus uniformément. Cela ne change pas les taux globaux, définis par `mobtick` et `blocktick` : en moyenne, chaque emplacement a toujours une chance par `mobtick` ou `blocktick`, si bien que les mobs arrivent progressivement plutôt que tous en même temps.
+    Fréquence, en ticks serveur (20 = 1 seconde), à laquelle des emplacements aléatoires de chaque serre sont choisis pour l'apparition des mobs et la conversion des blocs. Des valeurs plus basses répartissent la charge plus uniformément. Cela ne change pas les taux globaux, définis par `mobtick` et `blocktick` : en moyenne, chaque emplacement a toujours une chance par `mobtick` ou `blocktick`, si bien que les mobs arrivent progressivement plutôt que tous en même temps.
 
     Par défaut : `20`
 
@@ -94,13 +94,7 @@ Ajoutez ces commandes à /island, /ai. Le libellé de la commande est `greenhous
 * **greenhouses make [recipe]**: Essaie de créer une serre, en trouvant la première recette valide ou en utilisant celle qui est nommée
 * **greenhouses remove**: Supprime une serre dans laquelle vous vous tenez si vous êtes le propriétaire
 
-!!! warning "`list` et `recipe` ont été supprimées en 1.10.0"
-    Ces deux commandes du joueur étaient documentées mais n'ont jamais été réellement enregistrées — c'étaient des ébauches inaccessibles, et les appeler n'a jamais produit qu'une erreur de commande inconnue. Elles ont été supprimées en 1.10.0. `/is greenhouses` sans argument ouvre l'interface graphique des recettes, ce qui est ce qu'elles étaient censées faire.
-
 ## Commandes Admin
-
-!!! new "Ajouté dans Greenhouses 1.10.0"
-    Avant la 1.10.0, l'addon n'avait aucune arborescence de commandes admin. Si l'enregistrement d'une serre devenait invalide, la seule option était d'arrêter le serveur et de modifier la base de données à la main.
 
 Enregistrées sous la commande admin de votre mode de jeu, par exemple `/bsbadmin greenhouses` ou `/acid greenhouses`. Le libellé est `greenhouses`, avec les alias `greenhouse` et `gh`.
 
@@ -112,8 +106,8 @@ Enregistrées sous la commande admin de votre mode de jeu, par exemple `/bsbadmi
 | `tp <id>` | Vous téléporte au milieu du sol de la serre. Alias : `teleport`. |
 | `verify [id]` | Revérifie une serre ou toutes les serres par rapport à leur recette et signale ce qui manque. Alias : `check`. |
 | `reload` | Relit `biomes.yml`, puis recharge les serres depuis la base de données. |
-| `edit [recipe]` | Ouvre l'[éditeur de recette](#in-game-recipe-editor), ou l'éditeur d'une recette. Depuis la 1.11.0. |
-| `build <recipe> [x y z] [WxDxH] [keep\|clear]` | Construit une [serre de test](#test-greenhouse-builder) pour une recette, autour de vous ou centrée sur le point du sol indiqué. Depuis la 1.11.0. |
+| `edit [recipe]` | Ouvre l'[éditeur de recette](#in-game-recipe-editor), ou l'éditeur d'une recette. |
+| `build <recipe> [x y z] [WxDxH] [keep\|clear]` | Construit une [serre de test](#test-greenhouse-builder) pour une recette, autour de vous ou centrée sur le point du sol indiqué. |
 
 - Les identifiants proviennent de `list` et peuvent être abrégés en n'importe quel préfixe ne correspondant qu'à **une seule** serre. Un préfixe ambigu est traité comme une absence de correspondance plutôt que comme une supposition, car la suppression d'une mauvaise serre est irréversible.
 - Tout fonctionne depuis la console du serveur, sauf `tp`, `edit` et `build`.
@@ -124,8 +118,6 @@ Enregistrées sous la commande admin de votre mode de jeu, par exemple `/bsbadmi
     Si deux serres enregistrées se chevauchent, l'une est ignorée au démarrage et nommée dans le journal, avec l'enregistrement qu'elle chevauche. Utilisez `/bsbadmin greenhouses list` pour voir les enregistrements ignorés et pourquoi, puis `/bsbadmin greenhouses delete <id>` pour retirer celui que vous ne voulez pas. Aucune modification de base de données et aucun redémarrage nécessaires.
 
 ### Hub d'administration { #admin-hub }
-
-*Ajouté dans Greenhouses 1.11.0.*
 
 Exécuter `/bsbadmin greenhouses` sans argument ouvre une interface graphique qui donne accès à tous les outils d'administration. Depuis la console, la commande affiche toujours l'aide. Le hub comporte ces boutons :
 
@@ -148,8 +140,6 @@ Le navigateur liste toutes les serres, y compris celles qui n'ont pas pu être c
 
 ### Éditeur de recettes en jeu { #in-game-recipe-editor }
 
-*Ajouté dans Greenhouses 1.11.0.*
-
 `/bsbadmin greenhouses edit [recipe]` (permission `[gamemode].greenhouses.admin.edit`) crée, modifie, duplique et supprime des recettes de biome sans toucher à `biomes.yml` ni redémarrer. Vous pouvez modifier chaque partie d'une recette :
 
 - icône, nom et description ;
@@ -170,8 +160,6 @@ Quand vous enregistrez :
 Les modifications non enregistrées de chaque admin sont conservées jusqu'à ce qu'il les enregistre ou les abandonne. Si un autre admin enregistre la même recette pendant que vous la modifiez, vous pouvez écraser sa version ou repartir de celle-ci. Supprimer une recette ne supprime jamais de serres : les serres qui l'utilisaient apparaissent alors comme non chargées.
 
 ### Constructeur de serre de test { #test-greenhouse-builder }
-
-*Ajouté dans Greenhouses 1.11.0.*
 
 `/bsbadmin greenhouses build <recipe> [x y z] [WxDxH] [keep|clear]` (permission `[gamemode].greenhouses.admin.build`) construit une serre fonctionnelle pour une recette et l'enregistre :
 
@@ -209,15 +197,13 @@ Appliquez le changement avec **/bsbadmin greenhouses reload** (ou l'équivalent 
 
 Choses à garder à l'esprit :
 
-* **Toutes les chances dans une recette doivent ajouter jusqu'à 100 ou moins.** Si une nouvelle entrée pousse le total au-delà de 100, ce mob est ignoré et une erreur est enregistrée au chargement (`Mob chances add up to > 100% in NETHER biome recipe! Skipping ...`). Avant la 1.11.0, une erreur d'arrondi pouvait faire rejeter des chances totalisant exactement 100.
+* **Toutes les chances dans une recette doivent ajouter jusqu'à 100 ou moins.** Si une nouvelle entrée pousse le total au-delà de 100, ce mob est ignoré et une erreur est enregistrée au chargement (`Mob chances add up to > 100% in NETHER biome recipe! Skipping ...`).
 * La génération est également limitée par les valeurs `moblimit` et `maxmobs` de la recette, et par l'intervalle de tick de mob dans `config.yml` — donc un pourcentage bas peut sembler rare en pratique.
 * Le `ENTITY_TYPE` doit être un nom [Bukkit EntityType](https://jd.papermc.io/paper/1.21.5/org/bukkit/entity/EntityType.html) valide ; les noms inconnus sont ignorés avec un avertissement.
 * Sur Minecraft 26.x, le mooshroom est `MOOSHROOM`, pas `MUSHROOM_COW`. Renommez toutes les entrées `MUSHROOM_COW` dans votre `biomes.yml`.
-* Depuis la 1.11.0, les mêmes changements peuvent être effectués en jeu avec l'[éditeur de recettes](#in-game-recipe-editor).
+* Les mêmes changements peuvent être effectués en jeu avec l'[éditeur de recettes](#in-game-recipe-editor).
 
 ### Limites de mobs par habitat { #mob-limits-per-habitat }
-
-*Ajouté dans Greenhouses 1.11.0.*
 
 `moblimit` est le nombre de blocs de sol dont chaque mob a besoin, ce qui n'est pas la bonne mesure pour un océan profond, un lac de lave ou des mobs volants. Une recette peut définir trois clés facultatives supplémentaires dans `biomes.yml`. Chacune compte ses propres mobs, et chaque valeur est le nombre de blocs par mob :
 
@@ -261,7 +247,7 @@ La permission peut être n'importe quoi que vous aimez, par exemple, une permiss
      description: Donne accès aux commandes admin
      default: op
 
-Depuis la 1.10.0, chaque sous-commande admin possède également son propre nœud — `greenhouses.admin.list`, `.info`, `.delete`, `.tp`, `.verify` et `.reload` — tous avec `op` par défaut. La 1.11.0 ajoute `.edit` et `.build`. Les opérateurs n'ont rien à faire, mais si vous accordez l'accès admin via un plugin de permissions, vous voudrez les ajouter. Ils étaient totalement absents de `addon.yml` avant cette version, ce qui explique pourquoi seul l'accès op fonctionnait.
+Chaque sous-commande admin possède également son propre nœud — `greenhouses.admin.list`, `.info`, `.delete`, `.tp`, `.verify`, `.reload`, `.edit` et `.build` — tous avec `op` par défaut. Les opérateurs n'ont rien à faire, mais si vous accordez l'accès admin via un plugin de permissions, accordez aussi ces nœuds.
 
 ## Traductions
 

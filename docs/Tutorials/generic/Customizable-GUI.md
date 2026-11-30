@@ -159,7 +159,7 @@ island_creation_panel:          # doit correspondre au nom du fichier
 | `description` | Les lignes sous le nom : texte ou une clé de locale |
 | `data` | **Ce qu'est le bouton.** `type` choisit le type de bouton (voir ci-dessous). Certains types prennent des paramètres supplémentaires, par exemple `tab` sur un bouton d'onglet de paramètres |
 | `actions` | Ce que chaque clic fait et la ligne d'infobulle ajoutée pour lui |
-| `fallback` | Un autre bouton à afficher quand celui-ci ne peut pas être affiché, par exemple quand il n'y a rien pour remplir un emplacement sur la dernière page. Il peut être un bouton complet ou le nom d'un bouton `reusable`. Nécessite BentoBox 3.23.0 ou ultérieur |
+| `fallback` | Un autre bouton à afficher quand celui-ci ne peut pas être affiché, par exemple quand il n'y a rien pour remplir un emplacement sur la dernière page. Il peut être un bouton complet ou le nom d'un bouton `reusable`. |
 
 ### Boutons répétables (`reusable`) { #repeating-buttons-reusable }
 
@@ -185,7 +185,7 @@ Chaque action a un nom, un type de clic et une infobulle :
 
 ### Boutons COMMAND et CLOSE { #command-and-close-buttons }
 
-Deux types de boutons fonctionnent dans **tous** les menus dotés d'un modèle, dans BentoBox comme dans les addons. Ils nécessitent BentoBox 3.24.0 ou une version ultérieure.
+Deux types de boutons fonctionnent dans **tous** les menus dotés d'un modèle, dans BentoBox comme dans les addons.
 
 | Type | Ce qu'il fait |
 |---|---|

@@ -206,7 +206,7 @@ La bordure visuelle se trouve à la portée de protection. Si un joueur s'est vu
 
 ### J'ai supprimé une île mais les blocs sont toujours là — « This island is marked for deletion and is awaiting region cleanup »
 
-C'est le comportement attendu, pas un bug. À partir de **BentoBox 3.16.1**, `/[admin_command] delete <player>` (et `/island reset`) supprime l'île de la base de données immédiatement — le joueur peut créer une nouvelle île tout de suite — mais les **blocs sont récupérés lors du prochain balayage d'entretien** (par défaut : toutes les 24 h) plutôt qu'instantanément. Jusqu'à là, la zone est marquée comme « supprimée » et vous verrez le message *awaiting region cleanup*.
+C'est le comportement attendu, pas un bug. `/[admin_command] delete <player>` (et `/island reset`) supprime l'île de la base de données immédiatement — le joueur peut créer une nouvelle île tout de suite — mais les **blocs sont récupérés lors du prochain balayage d'entretien** (par défaut : toutes les 24 h) plutôt qu'instantanément. Jusqu'à là, la zone est marquée comme « supprimée » et vous verrez le message *awaiting region cleanup*.
 
 La récupération est retardée parce que BentoBox supprime les fichiers de région sous-jacents, et un fichier de région peut contenir **plusieurs îles** empaquetées ensemble. BentoBox ne supprimera un fichier de région que lorsqu'**aucune île active** n'est plus présente, donc une île supprimée dont la région accueille toujours des voisins actifs reste sur la carte jusqu'à ce que ces voisins soient également supprimés.
 
