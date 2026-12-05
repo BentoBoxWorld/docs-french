@@ -3,11 +3,11 @@
 Chaque mode de jeu BentoBox est construit sur les **îles** : une zone protégée du monde qui appartient à un joueur ou à une équipe. (Dans des modes de jeu comme CaveBlock ou Boxed, l'« île » est une grotte ou une boîte, mais cela fonctionne de la même manière.) Cette page couvre comment les îles sont créées, dimensionnées, réinitialisées et supprimées, comment les foyers fonctionnent, et comment nettoyer les anciennes îles.
 
 !!! info "Commandes sur cette page"
-    Les commandes sont affichées pour BSkyBlock (`/island`, `/bsbadmin`). Les autres modes de jeu utilisent leurs propres noms de commandes, par exemple `/ob` dans AOneBlock. Les autorisations commencent par le préfixe du mode de jeu, par exemple `bskyblock.` ou `aoneblock.`. Pour ce que voient les joueurs, envoyez-les au [Guide du Joueur](../Player-Guide.md).
+    Les commandes sont affichées pour BSkyBlock (`/island`, `/bsbadmin`). Les autres modes de jeu utilisent leurs propres noms de commandes, par exemple `/ob` dans AOneBlock. Les autorisations commencent par le préfixe du mode de jeu, par exemple `bskyblock.` ou `aoneblock.`. Pour ce que voient les joueurs, envoie-les au [Guide du Joueur](../Player-Guide.md).
 
-## Avant d'ouvrir : planifiez le monde { #before-you-open-plan-the-world }
+## Avant d'ouvrir : planifier le monde { #before-you-open-plan-the-world }
 
-Deux paramètres du `config.yml` du mode de jeu **ne peuvent pas être modifiés après que les îles existent**. Les modifier ultérieurement signifie effacer le monde et la base de données, donc décidez avant que les joueurs ne rejoignent :
+Deux paramètres du `config.yml` du mode de jeu **ne peuvent pas être modifiés après que les îles existent**. Les modifier ultérieurement signifie effacer le monde et la base de données, donc décide avant que les joueurs ne rejoignent :
 
 ```yaml
 world:
@@ -19,10 +19,10 @@ world:
   protection-range: 50
 ```
 
-- `distance-between-islands` est le **maximum** qu'une île puisse jamais grandir. Définissez-le sur la plus grande taille que vous pourriez donner aux VIP ou vendre comme améliorations.
+- `distance-between-islands` est le **maximum** qu'une île puisse jamais grandir. Définis-le sur la plus grande taille que tu pourrais donner aux VIP ou vendre comme améliorations.
 - `protection-range` est où les îles **commencent**. C'est la zone que les joueurs peuvent construire et protéger.
 
-D'autres paramètres que vous voudrez peut-être regarder : `island-height` (niveau Y de l'île de démarrage), `max-islands` (limite le nombre d'îles du monde, `0` = pas de limite) et `start-x`/`start-z` (qui aussi ne peuvent pas changer plus tard).
+D'autres paramètres que tu voudras peut-être regarder : `island-height` (niveau Y de l'île de démarrage), `max-islands` (limite le nombre d'îles du monde, `0` = pas de limite) et `start-x`/`start-z` (qui aussi ne peuvent pas changer plus tard).
 
 ## Créer des îles { #creating-islands }
 
@@ -31,7 +31,7 @@ Les nouveaux joueurs tapent `/island`. BentoBox :
 1. Affiche le menu **Créer une Île** s'il y a plus d'une île de démarrage à choisir (sinon il saute cela).
 2. Trouve le prochain endroit libre, colle l'île de démarrage et téléporte le joueur là-bas.
 
-Vous pouvez changer ce qui se passe :
+Tu peux changer ce qui se passe :
 
 | Paramètre (game mode `config.yml`) | Défaut | Ce qu'il fait |
 |---|---|---|
@@ -40,7 +40,7 @@ Vous pouvez changer ce qui se passe :
 | `create-island-on-first-login.enable` | `false` | Créer une île automatiquement quand un nouveau joueur rejoint |
 | `teleport-player-to-island-when-created` | `true` | Téléporter le joueur quand son île est prête |
 
-**Choix d'îles de démarrage.** Chaque choix du menu Créer une Île est un bundle de blueprint. Pour le rendre disponible uniquement pour certains joueurs (par exemple une île VIP), définissez-le pour exiger une autorisation dans `/bsbadmin blueprint`, puis donnez `bskyblock.island.create.<bundle-name>`. Voir [Îles de Démarrage (Blueprints)](../Blueprints.md).
+**Choix d'îles de démarrage.** Chaque choix du menu Créer une Île est un bundle de blueprint. Pour le rendre disponible uniquement pour certains joueurs (par exemple une île VIP), définis-le pour exiger une autorisation dans `/bsbadmin blueprint`, puis donne `bskyblock.island.create.<bundle-name>`. Voir [Îles de Démarrage (Blueprints)](../Blueprints.md).
 
 ## Taille de l'île (étendue de protection) { #island-size-protection-range }
 
@@ -50,7 +50,7 @@ Pour donner à certains joueurs des îles plus grandes :
 
 | Comment | Commande ou autorisation |
 |---|---|
-| Par rang ou VIP, automatiquement | Donnez au propriétaire `bskyblock.island.range.<number>`. Vérifié quand l'île est créée et quand le propriétaire se connecte |
+| Par rang ou VIP, automatiquement | Donne au propriétaire `bskyblock.island.range.<number>`. Vérifié quand l'île est créée et quand le propriétaire se connecte |
 | Une île, à la main | `/bsbadmin range set <player> <range>`, ou `range add` / `range remove` pour le changer d'un montant |
 | Revenir à la valeur par défaut | `/bsbadmin range reset <player>` |
 
@@ -83,7 +83,7 @@ ou donnez au propriétaire `bskyblock.island.maxhomes.<number>`. Les joueurs uti
 
 Les joueurs nomment leur île avec `/island setname <name>` et la supprime avec `/island resetname`. Les noms s'affichent dans les classements, les warps et les placeholders.
 
-Définissez les règles dans le `config.yml` **de BentoBox** :
+Définis les règles dans le `config.yml` **de BentoBox** :
 
 ```yaml
 island:
@@ -99,7 +99,7 @@ Les joueurs ont besoin de `bskyblock.island.name.format` pour utiliser des coule
 
 `/island reset` donne au joueur une île fraîche. **L'ancienne île est supprimée.** Seul le propriétaire peut réinitialiser ; tous les membres d'équipe sont supprimés de l'île.
 
-Contrôlez-le dans le `config.yml` du mode de jeu :
+Contrôle-le dans le `config.yml` du mode de jeu :
 
 ```yaml
 island:
@@ -121,16 +121,16 @@ island:
 
 Ce qui est effacé du joueur (inventaire, coffre de l'Ender, argent, XP) sur une nouvelle île est défini par les options `on-join` décrites dans [Équipes et Rangs](Teams.md#what-happens-to-items-and-money-when-players-join-or-leave).
 
-Pour donner à un joueur plus de réinitialisations, changez son nombre de réinitialisations :
+Pour donner à un joueur plus de réinitialisations, change son nombre de réinitialisations :
 
 | Commande | Effet |
 |---|---|
 | `/bsbadmin resets reset <player>` | Revenir à 0 réinitialisations utilisées |
 | `/bsbadmin resets set <player> <number>` | Définir combien de réinitialisations ils ont utilisées |
 | `/bsbadmin resets add <player> <number>` | Compter plus de réinitialisations comme utilisées |
-| `/bsbadmin resets remove <player> <number>` | Redonnez des réinitialisations |
+| `/bsbadmin resets remove <player> <number>` | Redonne des réinitialisations |
 
-Il n'y a pas de permission pour des réinitialisations supplémentaires ; utilisez ces commandes, par exemple à partir d'un plugin de classement ou de magasin.
+Il n'y a pas de permission pour des réinitialisations supplémentaires ; utilise ces commandes, par exemple à partir d'un plugin de classement ou de magasin.
 
 ## Supprimer des îles { #deleting-islands }
 
@@ -138,8 +138,8 @@ Il n'y a pas de permission pour des réinitialisations supplémentaires ; utilis
 |---|---|
 | Supprimer l'île d'un joueur | `/bsbadmin delete <player>` |
 | Supprimer l'île sur laquelle je me tiens | `/bsbadmin delete` (refusé tant qu'elle a une équipe) |
-| Annuler une suppression avant le nettoyage | Tenez-vous dessus et exécutez `/bsbadmin undelete` |
-| Donner une île supprimée ou sans propriétaire à un joueur | Tenez-vous dessus et exécutez `/bsbadmin register <player>` |
+| Annuler une suppression avant le nettoyage | Tiens-toi dessus et exécute `/bsbadmin undelete` |
+| Donner une île supprimée ou sans propriétaire à un joueur | Tiens-toi dessus et exécute `/bsbadmin register <player>` |
 | Supprimer un propriétaire mais garder les blocs | `/bsbadmin unregister <owner>` |
 
 Supprimer une île supprime le propriétaire immédiatement, ainsi le joueur peut en créer une nouvelle. Les **blocs** sont supprimés plus tard, quand les fichiers de région sont nettoyés (voir ci-dessous). Jusque-là, `undelete` ou `register` peuvent ramener l'île.
@@ -173,16 +173,16 @@ Le balayage des îles supprimées est sûr et activé par défaut. Le balayage d
 | `/bsbadmin purge <days>` | Supprime les îles dans les fichiers de région que personne n'a touchées depuis ce nombre de jours |
 | `/bsbadmin purge deleted` | Nettoie les îles supprimées maintenant au lieu d'attendre le balayage |
 | `/bsbadmin purge unowned` | Marque les îles sans propriétaire comme supprimables |
-| `/bsbadmin purge protect` | Tenez-vous sur une île et exécutez ceci pour la protéger contre tous les purgages |
+| `/bsbadmin purge protect` | Tiens-toi sur une île et exécute ceci pour la protéger contre tous les purgages |
 
 Les purgages ignorent les îles avec des joueurs en ligne, les îles de spawn, les îles protégées et les îles au-dessus de `purge-level`.
 
 !!! warning "Faites une sauvegarde en premier"
-    La purge supprime les fichiers de région du disque et ne peut pas être annulée. Sauvegardez le dossier du monde avant votre premier purge. Les îles qui partagent un fichier de région avec une île active restent jusqu'à ce que la région soit claire.
+    La purge supprime les fichiers de région du disque et ne peut pas être annulée. Sauvegarde le dossier du monde avant ton premier purge. Les îles qui partagent un fichier de région avec une île active restent jusqu'à ce que la région soit claire.
 
 ## Îles multiples par joueur { #multiple-islands-per-player }
 
-Les joueurs peuvent posséder plus d'une île dans un mode de jeu si vous le permettez :
+Les joueurs peuvent posséder plus d'une île dans un mode de jeu si tu le permets :
 
 ```yaml
 island:
@@ -199,8 +199,8 @@ Ou donnez aux joueurs `bskyblock.island.number.<number>`. Voir [Îles Multiples]
 
 | Commande | Affiche |
 |---|---|
-| `/island info` | Propriétaire, équipe, taille et emplacement de l'île sur laquelle vous vous tenez |
-| `/bsbadmin info [player]` | Détails complets : propriétaire, membres, portée, foyers, réinitialisations, morts et plus. Sans nom, l'île sur laquelle vous vous tenez |
+| `/island info` | Propriétaire, équipe, taille et emplacement de l'île sur laquelle tu te tiens |
+| `/bsbadmin info [player]` | Détails complets : propriétaire, membres, portée, foyers, réinitialisations, morts et plus. Sans nom, l'île sur laquelle tu te tiens |
 | `/bsbadmin why <player>` | Enregistre pourquoi un joueur peut ou ne peut pas faire quelque chose. Voir [Outils d'Administration](AdminTools.md) |
 
 ## Dépannage { #troubleshooting }
@@ -209,7 +209,7 @@ Ou donnez aux joueurs `bskyblock.island.number.<number>`. Voir [Îles Multiples]
 Il ne peut pas changer une fois que les îles existent. Remettez l'ancienne valeur.
 
 **L'autorisation d'un VIP pour une plus grande île ou plus de foyers ne s'est pas appliquée.**
-Les autorisations sont vérifiées pour le **propriétaire** de l'île, quand il se connecte (et à la création de l'île pour la portée). Faites que le propriétaire se déconnecte et se reconnecte.
+Les autorisations sont vérifiées pour le **propriétaire** de l'île, quand il se connecte (et à la création de l'île pour la portée). Fais que le propriétaire se déconnecte et se reconnecte.
 
 **Un joueur n'a pas de réinitialisations restantes.**
 `/bsbadmin resets reset <player>`.
@@ -218,11 +218,11 @@ Les autorisations sont vérifiées pour le **propriétaire** de l'île, quand il
 Ses blocs s'en vont quand le fichier de région est nettoyé, au prochain balayage d'île supprimée (24 heures par défaut), ou exécutez `/bsbadmin purge deleted`. Si une autre île active partage le fichier de région, les blocs restent.
 
 **L'utilisation du disque continue de croître.**
-Assurez-vous que `deleted-sweep` est activé, et envisagez `/bsbadmin purge <days>` ou le balayage de l'âge pour les îles abandonnées.
+Assure-toi que `deleted-sweep` est activé, et envisage `/bsbadmin purge <days>` ou le balayage de l'âge pour les îles abandonnées.
 
 ## Voir aussi { #see-also }
 
-- [Guide du Joueur](../Player-Guide.md) : les commandes que vos joueurs utilisent
+- [Guide du Joueur](../Player-Guide.md) : les commandes que tes joueurs utilisent
 - [Équipes et Rangs](Teams.md)
 - [Protection, Drapeaux et Rangs](../Island-Protection,-Flags-&-Ranks.md)
 - [Îles de Démarrage (Blueprints)](../Blueprints.md)

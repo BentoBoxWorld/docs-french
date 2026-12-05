@@ -9,24 +9,24 @@ Bienvenue dans un monde où l'océan est à la fois ton sanctuaire et ta plus gr
 ## 🐚 Fonctionnalités
 
 - 🧭 **Survie réimaginée** : Continue à te déplacer pour rester en vie. L'immobilité invite le danger.
-- 🏰 **Construction du royaume sous-marin** : Construisez des châteaux couverts de corail et des villes aquatiques dans les profondeurs.
+- 🏰 **Construction du royaume sous-marin** : Construis des châteaux couverts de corail et des villes aquatiques dans les profondeurs.
 - ⚔️ **Rencontres défiant** : Affrontez les noyés impitoyables, les monstres marins et les secrets enfouis.
 - 🌋 **Le Nether rempli d'eau** : Découvrez une version immergée de l'enfer.
 - 📖 **Défis inspirés par une histoire** : Complétez des quêtes multi-niveaux et débloquez des livres mystérieux qui élargissent l'univers de Poseidon.
-- 🏝️ **Royaumes de démarrage personnalisés** : Choisissez votre début — épave simple, petit monument, ou un grand domaine couvert de corail.
+- 🏝️ **Royaumes de démarrage personnalisés** : Choisis ton début — épave simple, petit monument, ou un grand domaine couvert de corail.
 
 ## 🔧 Instructions de configuration
 
 > Recommandé : Installer aux côtés de l'[addon BentoBox Challenges](https://github.com/BentoBoxWorld/Challenges) pour la pleine fonctionnalité de Poseidon.
 
-1. **Téléchargez et installez l'addon Poseidon.**
+1. **Télécharge et installe l'addon Poseidon.**
 2. **Place-le dans ton dossier `/plugins/BentoBox/addons/`.**
-3. **Démarrez votre serveur** – les nouveaux mondes pour Poseidon seront générés automatiquement.
+3. **Démarre ton serveur** – les nouveaux mondes pour Poseidon seront générés automatiquement.
 4. **Laissez la pré-génération s'exécuter.** Elle ne fonctionne que lorsqu'aucun joueur n'est en ligne. Plus de chunks sont pré-générés, meilleure est la performance.
-5. **Connectez-vous et configurez les défis** :
-    - Utilisez `/padmin challenges`
-    - Cliquez sur l'icône 🕸️ web pour télécharger les **Défis Poseidon**
-6. **Choisissez un royaume de démarrage** :
+5. **Connecte-toi et configure les défis** :
+    - Utilise `/padmin challenges`
+    - Clique sur l'icône 🕸️ web pour télécharger les **Défis Poseidon**
+6. **Choisis un royaume de démarrage** :
     - Épave avec corail
     - Épave avec un petit monument
     - Épave avec les petits et grands monuments
@@ -37,7 +37,7 @@ Bienvenue dans un monde où l'océan est à la fois ton sanctuaire et ta plus gr
 ## ⚠️ Notes
 
 - Le monde du End est actuellement **sous-développé**.
-- Des ralentissements peuvent survenir si les royaumes ne sont pas pré-générés. Attendez la fin de la pré-génération avant d'inviter des joueurs.
+- Des ralentissements peuvent survenir si les royaumes ne sont pas pré-générés. Attends la fin de la pré-génération avant d'inviter des joueurs.
 
 ## ✅ Compatibilité
 

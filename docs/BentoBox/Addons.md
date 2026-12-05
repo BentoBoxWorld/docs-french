@@ -9,15 +9,15 @@ Ceux-ci incluent certains Gamemodes populaires :
 * [**SkyGrid**](https://github.com/BentoBoxWorld/SkyGrid) : survivre dans un monde composé de blocs éparpillés - quelle aventure !
 
 Et ceux-ci incluent certains Compléments officiels qui apportent des fonctionnalités incroyables, telles que :
-* [**Level**](https://github.com/BentoBoxWorld/Level) : calculez votre niveau d'île et montrez un top dix.
-* [**Challenges**](https://github.com/BentoBoxWorld/Challenges) : donne à vos joueurs des défis à accomplir.
+* [**Level**](https://github.com/BentoBoxWorld/Level) : calcule ton niveau d'île et montre un top dix.
+* [**Challenges**](https://github.com/BentoBoxWorld/Challenges) : donne à tes joueurs des défis à accomplir.
 * [**WarpSigns**](https://github.com/BentoBoxWorld/addon-welcomewarpsigns) : permet aux joueurs de planter un panneau warp et de visiter les îles d'autres joueurs.
 * [**Biomes**](https://github.com/BentoBoxWorld/Biomes) : permet aux joueurs de changer les biomes sur les îles.
 * [**invSwitcher**](https://github.com/BentoBoxWorld/addon-invSwitcher) : te permet de diviser les inventaires entre les différents mondes du mode de jeu.
 * [**VoidPortals**](https://github.com/BentoBoxWorld/VoidPortals) : se téléporte aux dimensions en tombant dans le Vide :
 * [**MagicCobblestoneGenerator**](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator) : génère n'importe quel bloc dans les générateurs de pierre de taille.
-* [**IslandFly**](https://github.com/BentoBoxWorld/IslandFly) : permet à vos joueurs de voler sur leurs îles.
-* [**Limits**](https://github.com/BentoBoxWorld/addon-limits) : limite les blocs et les entités que vos joueurs peuvent placer sur leurs îles.
+* [**IslandFly**](https://github.com/BentoBoxWorld/IslandFly) : permet à tes joueurs de voler sur leurs îles.
+* [**Limits**](https://github.com/BentoBoxWorld/addon-limits) : limite les blocs et les entités que tes joueurs peuvent placer sur leurs îles.
 * [**Greenhouses**](https://github.com/BentoBoxWorld/greenhouses) : permet aux joueurs de faire de petites maisons biome en verre sur leur île.
 
 Et il y a beaucoup d'autres Compléments officiels ou créés par la communauté que tu peux essayer et utiliser pour ton serveur !

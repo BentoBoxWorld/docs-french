@@ -42,39 +42,39 @@ La commande `/bentobox` (alias `/bbox`) gère BentoBox lui-même.
 
 | Commande | Description | Permission |
 |---|---|---|
-| `/[player_command] ban <player>` | Bannir un joueur de votre île | `[gamemode].island.ban` |
+| `/[player_command] ban <player>` | Bannir un joueur de ton île | `[gamemode].island.ban` |
 | `/[player_command] banlist` | Énumérer les joueurs bannis | `[gamemode].island.ban` |
 | `/[player_command] create <blueprint>` | Créer une île, en utilisant un modèle optionnel (nécessite la permission) | `[gamemode].island.create` |
 | `/[player_command] deletehome [home name]` | Supprimer un emplacement de maison | `[gamemode].island.deletehome` |
-| `/[player_command] expel <player>` | Expulser un joueur de votre île | `[gamemode].island.expel` |
-| `/[player_command] go [home name]` | Vous téléporter à votre île | `[gamemode].island.home` |
-| `/[player_command] homes` | Énumérer vos maisons | `[gamemode].island.homes` |
-| `/[player_command] info <player>` | Afficher les informations sur votre île ou l'île du joueur | `[gamemode].island.info` |
+| `/[player_command] expel <player>` | Expulser un joueur de ton île | `[gamemode].island.expel` |
+| `/[player_command] go [home name]` | Te téléporter à ton île | `[gamemode].island.home` |
+| `/[player_command] homes` | Énumérer tes maisons | `[gamemode].island.homes` |
+| `/[player_command] info <player>` | Afficher les informations sur ton île ou l'île du joueur | `[gamemode].island.info` |
 | `/[player_command] language [language]` | Sélectionner la langue | `[gamemode].island.language` |
-| `/[player_command] lock` | Verrouiller ou déverrouiller votre île | `[gamemode].island.lock` |
-| `/[player_command] near` | Afficher le nom des îles voisines autour de vous | `[gamemode].island.near` |
+| `/[player_command] lock` | Verrouiller ou déverrouiller ton île | `[gamemode].island.lock` |
+| `/[player_command] near` | Afficher le nom des îles voisines autour de toi | `[gamemode].island.near` |
 | `/[player_command] renamehome [home name]` | Renommer un emplacement de maison | `[gamemode].island.renamehome` |
-| `/[player_command] reset <blueprint>` | Redémarrer votre île et supprimer l'ancienne | `[gamemode].island.reset` |
-| `/[player_command] resetname` | Réinitialiser le nom de votre île | `[gamemode].island.name` |
-| `/[player_command] sethome` | Définir votre point de téléportation à la maison | `[gamemode].island.sethome` |
-| `/[player_command] setname <name>` | Définir un nom pour votre île | `[gamemode].island.name` |
+| `/[player_command] reset <blueprint>` | Redémarrer ton île et supprimer l'ancienne | `[gamemode].island.reset` |
+| `/[player_command] resetname` | Réinitialiser le nom de ton île | `[gamemode].island.name` |
+| `/[player_command] sethome` | Définir ton point de téléportation à la maison | `[gamemode].island.sethome` |
+| `/[player_command] setname <name>` | Définir un nom pour ton île | `[gamemode].island.name` |
 | `/[player_command] settings` | Afficher les paramètres de l'île | `[gamemode].island.settings` |
-| `/[player_command] spawn` | Vous téléporter au spawn | `[gamemode].island.spawn` |
-| `/[player_command] team` | Gérer votre équipe | `[gamemode].island.team` |
+| `/[player_command] spawn` | Te téléporter au spawn | `[gamemode].island.spawn` |
+| `/[player_command] team` | Gérer ton équipe | `[gamemode].island.team` |
 | `/[player_command] team accept` | Accepter une invitation | `[gamemode].island.team.accept` |
-| `/[player_command] team coop <player>` | Faire d'un joueur un rang coop sur votre île | `[gamemode].island.team.coop` |
+| `/[player_command] team coop <player>` | Faire d'un joueur un rang coop sur ton île | `[gamemode].island.team.coop` |
 | `/[player_command] team demote <player>` | Rétrograder un joueur d'un rang (jamais en dessous de Membre) | `[gamemode].island.team.promote` |
-| `/[player_command] team invite <player>` | Inviter un joueur à rejoindre votre île | `[gamemode].island.team.invite` |
-| `/[player_command] team kick <player>` | Supprimer un membre de votre île | `[gamemode].island.team.kick` |
-| `/[player_command] team leave` | Quitter votre île | `[gamemode].island.team.leave` |
-| `/[player_command] team promote <player>` | Promouvoir un joueur d'un rang sur votre île | `[gamemode].island.team.promote` |
+| `/[player_command] team invite <player>` | Inviter un joueur à rejoindre ton île | `[gamemode].island.team.invite` |
+| `/[player_command] team kick <player>` | Supprimer un membre de ton île | `[gamemode].island.team.kick` |
+| `/[player_command] team leave` | Quitter ton île | `[gamemode].island.team.leave` |
+| `/[player_command] team promote <player>` | Promouvoir un joueur d'un rang sur ton île | `[gamemode].island.team.promote` |
 | `/[player_command] team reject` | Rejeter une invitation | `[gamemode].island.team.reject` |
-| `/[player_command] team setowner <player>` | Transférer la propriété de votre île à un membre | `[gamemode].island.team.setowner` |
-| `/[player_command] team trust <player>` | Donner un rang de confiance à un joueur sur votre île | `[gamemode].island.team.trust` |
+| `/[player_command] team setowner <player>` | Transférer la propriété de ton île à un membre | `[gamemode].island.team.setowner` |
+| `/[player_command] team trust <player>` | Donner un rang de confiance à un joueur sur ton île | `[gamemode].island.team.trust` |
 | `/[player_command] team uncoop <player>` | Supprimer un rang coop d'un joueur | `[gamemode].island.team.coop` |
 | `/[player_command] team uninvite <player>` | Retirer une invitation d'équipe, de confiance ou de coopération en attente | `[gamemode].island.team.invite` |
 | `/[player_command] team untrust <player>` | Supprimer le rang de confiance d'un joueur | `[gamemode].island.team.trust` |
-| `/[player_command] unban <player>` | Débannir un joueur de votre île | `[gamemode].island.ban` |
+| `/[player_command] unban <player>` | Débannir un joueur de ton île | `[gamemode].island.ban` |
 
 ## Commandes d'Administration { #admin-commands }
 
@@ -87,8 +87,8 @@ Les commandes d'administration sont des opérateurs par défaut. Les commandes a
 | `/[admin_command] blueprint delete <name>` | Supprimer le modèle | `[gamemode].admin.blueprint.delete` |
 | `/[admin_command] blueprint list` | Énumérer les modèles disponibles | `[gamemode].admin.blueprint.list` |
 | `/[admin_command] blueprint load <name>` | Charger le modèle dans le presse-papiers | `[gamemode].admin.blueprint.load` |
-| `/[admin_command] blueprint origin` | Définir l'origine du modèle à votre position | `[gamemode].admin.blueprint.origin` |
-| `/[admin_command] blueprint paste` | Coller le presse-papiers à votre emplacement | `[gamemode].admin.blueprint.paste` |
+| `/[admin_command] blueprint origin` | Définir l'origine du modèle à ta position | `[gamemode].admin.blueprint.origin` |
+| `/[admin_command] blueprint paste` | Coller le presse-papiers à ton emplacement | `[gamemode].admin.blueprint.paste` |
 | `/[admin_command] blueprint pos1` | Définir le 1er coin du presse-papiers cubique | `[gamemode].admin.blueprint.pos1` |
 | `/[admin_command] blueprint pos2` | Définir le 2e coin du presse-papiers cubique | `[gamemode].admin.blueprint.pos2` |
 | `/[admin_command] blueprint rename <blueprint name> <new name>` | Renommer un modèle | `[gamemode].admin.blueprint.rename` |
@@ -99,10 +99,10 @@ Les commandes d'administration sont des opérateurs par défaut. Les commandes a
 | `/[admin_command] deaths remove <player> <deaths>` | Supprimer des décès du joueur | `[gamemode].admin.deaths.remove` |
 | `/[admin_command] deaths reset <player>` | Réinitialiser les décès du joueur | `[gamemode].admin.deaths.reset` |
 | `/[admin_command] deaths set <player> <deaths>` | Définir les décès du joueur | `[gamemode].admin.deaths.set` |
-| `/[admin_command] delete [player]` | Supprimer l'île d'un joueur, ou l'île sur laquelle vous vous tenez si aucun joueur n'est donné | `[gamemode].admin.delete` |
+| `/[admin_command] delete [player]` | Supprimer l'île d'un joueur, ou l'île sur laquelle tu te tiens si aucun joueur n'est donné | `[gamemode].admin.delete` |
 | `/[admin_command] deletehomes <player>` | Supprimer toutes les maisons nommées d'une île | `[gamemode].mod.deletehomes` |
 | `/[admin_command] getrank <player> [island owner]` | Obtenir le rang d'un joueur sur son île ou l'île du propriétaire | `[gamemode].admin.getrank` |
-| `/[admin_command] info <player> [island name]` | Obtenir des informations sur l'endroit où vous êtes ou l'île d'un joueur | `[gamemode].mod.info` |
+| `/[admin_command] info <player> [island name]` | Obtenir des informations sur l'endroit où tu es ou l'île d'un joueur | `[gamemode].mod.info` |
 | `/[admin_command] maxhomes <number / player> <number> [island name]` | Changer le nombre de maisons autorisées sur cette île ou l'île d'un joueur | `[gamemode].mod.maxhomes` |
 | `/[admin_command] purge [days]` | Supprimer les fichiers de région pour les îles intactes pendant plus de [days] jours (libère de l'espace disque) | `[gamemode].admin.purge` |
 | `/[admin_command] purge age-regions [days]` | Débogage/test : réécrire les timestamps des fichiers de région pour les rendre purgables | `[gamemode].admin.purge.age-regions` |
@@ -117,7 +117,7 @@ Les commandes d'administration sont des opérateurs par défaut. Les commandes a
 | `/[admin_command] range removebonus <player> [id]` | Supprimer les plages bonus de l'île (toutes, ou une par id) | `[gamemode].admin.range.removebonus` |
 | `/[admin_command] range reset <player>` | Réinitialiser la plage de protection de l'île à la valeur par défaut du monde | `[gamemode].admin.range.reset` |
 | `/[admin_command] range set <player> <range> [island location]` | Définir la plage de protection de l'île | `[gamemode].admin.range.set` |
-| `/[admin_command] register <player>` | Enregistrer le joueur à l'île non possédée sur laquelle vous êtes | `[gamemode].admin.register` |
+| `/[admin_command] register <player>` | Enregistrer le joueur à l'île non possédée sur laquelle tu es | `[gamemode].admin.register` |
 | `/[admin_command] reload` | Recharger | `[gamemode].admin.reload` |
 | `/[admin_command] resetflags [flag]` | Réinitialiser toutes les îles aux paramètres de drapeau par défaut dans config.yml | `[gamemode].admin.resetflags` |
 | `/[admin_command] resethome <player> [island name]` | Réinitialiser la maison du joueur à la valeur par défaut | `[gamemode].mod.resethome` |
@@ -146,7 +146,7 @@ Les commandes d'administration sont des opérateurs par défaut. Les commandes a
 | `/[admin_command] tpuser <teleporting player> <island's player> [player's island]` | Téléporter un joueur à l'île d'un autre joueur | `[gamemode].admin.tpuser` |
 | `/[admin_command] tpuserend <teleporting player> <island's player> [player's island]` | Téléporter un joueur à l'île d'un autre joueur dans l'End | `[gamemode].admin.tpuser` |
 | `/[admin_command] tpusernether <teleporting player> <island's player> [player's island]` | Téléporter un joueur à l'île d'un autre joueur dans le Nether | `[gamemode].admin.tpuser` |
-| `/[admin_command] undelete` | Supprimer le statut de suppression en attente de l'île non possédée sur laquelle vous êtes | `[gamemode].admin.undelete` |
+| `/[admin_command] undelete` | Supprimer le statut de suppression en attente de l'île non possédée sur laquelle tu es | `[gamemode].admin.undelete` |
 | `/[admin_command] unregister <owner> [x,y,z]` | Annuler l'enregistrement du propriétaire de l'île, mais garder les blocs de l'île | `[gamemode].admin.unregister` |
 | `/[admin_command] version` | Afficher les versions BentoBox et les addons | `[gamemode].admin.version` |
 | `/[admin_command] why <player>` | Basculer le rapport de débogage de protection de la console | `[gamemode].admin.why` |

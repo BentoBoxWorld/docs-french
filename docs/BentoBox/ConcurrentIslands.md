@@ -4,7 +4,7 @@ BentoBox permet aux administrateurs d'autoriser les joueurs à avoir plus d'une 
 
 ## Comment Activer
 
-Par défaut, les joueurs ont une île. Augmentez le nombre pour tous les modes de jeu avec `island.concurrent-islands` dans le `config.yml` de BentoBox, ou pour un mode de jeu avec `world.concurrent-islands` dans son propre `config.yml` (`0` utilise la valeur de BentoBox). Donnez aux joueurs individuels une limite différente avec la permission `[gamemode].island.number.<n>`.
+Par défaut, les joueurs ont une île. Augmente le nombre pour tous les modes de jeu avec `island.concurrent-islands` dans le `config.yml` de BentoBox, ou pour un mode de jeu avec `world.concurrent-islands` dans son propre `config.yml` (`0` utilise la valeur de BentoBox). Donne aux joueurs individuels une limite différente avec la permission `[gamemode].island.number.<n>`.
 
 ## Comment Utiliser
 
@@ -32,7 +32,7 @@ Les joueurs peuvent définir l'emplacement par défaut de leur île en exécutan
 
 La propriété de l'île peut être transférée à d'autres joueurs dans l'équipe en utilisant la commande `setowner`. La propriété ne peut pas être transférée si le destinataire a déjà atteint son nombre maximum d'îles concurrentes.
 
-Le plafond s'applique à la fois à `/island team setowner` et `/[admin] team setowner`. Pour autoriser davantage d'îles au destinataire, augmentez d'abord sa permission `[gamemode].island.number.<n>`.
+Le plafond s'applique à la fois à `/island team setowner` et `/[admin] team setowner`. Pour autoriser davantage d'îles au destinataire, augmente d'abord sa permission `[gamemode].island.number.<n>`.
 
 Après `/island team setowner`, le propriétaire précédent reste sur l'île en tant que Sous-Propriétaire. Après la commande d'admin, il reste en tant que Membre.
 
@@ -40,7 +40,7 @@ Après `/island team setowner`, le propriétaire précédent reste sur l'île en
 
 Exécutée en jeu, `/[gamemode] admin team setowner <player>` transfère l'île sur laquelle l'admin se **tient** et demande une confirmation.
 
-Vous pouvez aussi nommer le propriétaire actuel de l'île :
+Tu peux aussi nommer le propriétaire actuel de l'île :
 
 `/[gamemode] admin team setowner <newOwner> <islandOwner>`
 
@@ -49,12 +49,12 @@ Nommer l'île de cette manière signifie que l'admin n'a plus besoin de se tenir
 - `<newOwner>` — le joueur qui devient le propriétaire. Il n'a **pas** besoin d'être en ligne ni de se tenir où que ce soit ; n'importe quel joueur que BentoBox connaît déjà (ou un UUID brut) fonctionne.
 - `<islandOwner>` — le propriétaire actuel, utilisé uniquement pour identifier **quelle** île transférer. La commande transfère l'île que ce joueur possède réellement ; si son île active est une île d'équipe appartenant à quelqu'un d'autre, le transfert est refusé. S'il possède plus d'une île, son île **principale/active** est utilisée.
 
-Le plafond d'îles concurrentes s'applique toujours : si `<newOwner>` a déjà atteint son nombre maximum d'îles, le transfert est refusé, et vous devez d'abord augmenter sa permission `[gamemode].island.number.<n>` (ou le paramètre `concurrent-islands` du monde). Comme pour la forme en jeu, le propriétaire précédent est rétrogradé au rang de Membre de l'île plutôt que retiré.
+Le plafond d'îles concurrentes s'applique toujours : si `<newOwner>` a déjà atteint son nombre maximum d'îles, le transfert est refusé, et tu dois d'abord augmenter sa permission `[gamemode].island.number.<n>` (ou le paramètre `concurrent-islands` du monde). Comme pour la forme en jeu, le propriétaire précédent est rétrogradé au rang de Membre de l'île plutôt que retiré.
 
 ### Équipes
 
 - Les équipes appartiennent à une île et ne s'étendent pas entre les îles.
-- Par défaut, un joueur dans une équipe ne peut pas posséder une autre île. Définez `world.disallow-team-member-islands: false` dans le `config.yml` du mode de jeu pour permettre aux membres de l'équipe d'avoir leurs propres îles, auquel cas les joueurs peuvent être membres de plusieurs équipes sur différentes îles.
+- Par défaut, un joueur dans une équipe ne peut pas posséder une autre île. Définis `world.disallow-team-member-islands: false` dans le `config.yml` du mode de jeu pour permettre aux membres de l'équipe d'avoir leurs propres îles, auquel cas les joueurs peuvent être membres de plusieurs équipes sur différentes îles.
 
 ## Support du Mode de Jeu
 
@@ -74,7 +74,7 @@ Quand un complément a besoin de « l'île du joueur » (pour une commande, un p
 | CheckMeOut | Un joueur a une soumission par monde, pas une par île. |
 | DeathChest | Les coffres sont liés à l'île sur laquelle ils ont été placés et sont supprimés quand cette île est supprimée. |
 | Greenhouses | Les serres appartiennent à l'île sur laquelle elles sont construites. |
-| InvSwitcher | Les inventaires passent par monde. Avec `options.islands.active: true` (par défaut), un joueur qui possède plusieurs îles obtient également des objets séparés sur chaque île. Choisissez ce qui est conservé séparé sous `options.islands`. |
+| InvSwitcher | Les inventaires passent par monde. Avec `options.islands.active: true` (par défaut), un joueur qui possède plusieurs îles obtient également des objets séparés sur chaque île. Choisis ce qui est conservé séparé sous `options.islands`. |
 | IslandFly | Le vol fonctionne sur n'importe quelle île sur laquelle le joueur se trouve, si son rang là-bas le permet. |
 | IslandStats | Les statistiques sont conservées par île. |
 | Level | Chaque île a son propre niveau. Le Top Ten liste les îles, donc un joueur avec plusieurs îles peut apparaître plusieurs fois. |

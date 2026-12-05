@@ -9,13 +9,13 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
-0. Installez BentoBox et exécutez-le sur le serveur au moins une fois pour créer ses dossiers de données.
-1. Placez ce fichier jar dans le dossier des addons du plugin BentoBox.
-2. Redémarrez le serveur.
+0. Installe BentoBox et lance-le sur le serveur au moins une fois pour créer ses dossiers de données.
+1. Place ce fichier jar dans le dossier des addons du plugin BentoBox.
+2. Redémarre le serveur.
 3. L'addon créera un dossier de données et à l'intérieur du dossier se trouvera un config.yml.
-4. Arrêtez le serveur.
+4. Arrête le serveur.
 5. Modifie config.yml comme tu le souhaites.
-7. Redémarrez le serveur.
+7. Redémarre le serveur.
 
 ## Configuration
 
@@ -64,8 +64,8 @@ Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de Bento
 ??? question "Qu'est-ce que le type de bouton `RANDOM`?"
     Ce bouton permet aux joueurs de se téléporter à une soumission aléatoire.
 
-    - l'action warp n'est disponible que si vous avez installé le addon Warps et que le joueur a un panneau de téléportation existant.
-    - l'action visit n'est disponible que si vous avez installé le addon Visits.
+    - l'action warp n'est disponible que si tu as installé le addon Warps et que le joueur a un panneau de téléportation existant.
+    - l'action visit n'est disponible que si tu as installé le addon Visits.
     - l'action check est le mécanisme de téléportation de l'addon par défaut.
 
     Exemple :
@@ -97,8 +97,8 @@ Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de Bento
     Spécifier le titre, la description et l'icône remplacera la génération dynamique basée sur les données de la base de données. Par défaut, ces valeurs seront générées à partir des entrées de la base de données.
     Ce bouton supporte 3 types d'actions différentes :
 
-    - l'action warp n'est disponible que si vous avez installé le addon Warps et que le joueur a un panneau de téléportation existant.
-    - l'action visit n'est disponible que si vous avez installé le addon Visits.
+    - l'action warp n'est disponible que si tu as installé le addon Warps et que le joueur a un panneau de téléportation existant.
+    - l'action visit n'est disponible que si tu as installé le addon Visits.
     - l'action check est le mécanisme de téléportation de l'addon par défaut.
 
     Exemple :

@@ -1,6 +1,6 @@
 # Level
 
-**Level** permet à vos joueurs de rivaliser pour avoir l'île la meilleure ! Placez des blocs et augmentez le niveau de l'île !
+**Level** permet à tes joueurs de rivaliser pour avoir l'île la meilleure ! Place des blocs et augmente le niveau de l'île !
 
 Créé et maintenu par [tastybento](https://github.com/tastybento).
 
@@ -8,11 +8,11 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
-1. Placez le fichier jar du module level dans le dossier addons du plugin BentoBox
-2. Redémarrez le serveur
+1. Place le fichier jar du module level dans le dossier addons du plugin BentoBox
+2. Redémarre le serveur
 3. Le module créera un dossier de données et dans ce dossier se trouvera un config.yml
-4. Modifiez le config.yml comme vous le souhaitez. La configuration spécifie combien les blocs valent (voir ci-dessous)
-5. Redémarrez le serveur si vous apportez une modification
+4. Modifie le config.yml comme tu le souhaites. La configuration spécifie combien les blocs valent (voir ci-dessous)
+5. Redémarre le serveur si tu apportes une modification
 
 ## Configuration
 
@@ -45,7 +45,7 @@ Cette section définit un certain nombre de paramètres généraux pour le modul
 ??? note "concurrent-island-calcs"
     Permet de spécifier combien de calculs de niveau d'île peuvent se produire à la fois.
 
-    Si votre CPU peut le gérer, vous pouvez exécuter des calculs parallèles d'îles s'il y en a plus d'un dans la file d'attente.
+    Si ton CPU peut le gérer, tu peux exécuter des calculs parallèles d'îles s'il y en a plus d'un dans la file d'attente.
 
     Par défaut : `1`
 
@@ -69,7 +69,7 @@ Cette section définit un certain nombre de paramètres généraux pour le modul
 ??? note "zero-disabled-game-modes"
     Une liste de modes de jeu dans lesquels les niveaux des îles ne sont pas mis à zéro.
 
-    La mise à zéro convient aux mondes vides (void), où les seuls blocs au départ sont ceux de l'île de départ. Dans les mondes à terrain généré, comme CaveBlock, donnez une valeur de 0 aux blocs naturels de ce monde dans [`blockconfig.yml`](#blockconfigyml) et ajoutez le mode de jeu à cette liste.
+    La mise à zéro convient aux mondes vides (void), où les seuls blocs au départ sont ceux de l'île de départ. Dans les mondes à terrain généré, comme CaveBlock, donne une valeur de 0 aux blocs naturels de ce monde dans [`blockconfig.yml`](#blockconfigyml) et ajoute le mode de jeu à cette liste.
 
     Les îles d'un mode de jeu listé ne sont pas mises à zéro lors de leur création ou de leur réinitialisation, et tout décompte initial déjà enregistré pour elles est ignoré (il n'est pas supprimé). La commande d'admin qui définit le niveau initial d'une île n'est pas enregistrée pour ces modes de jeu. Sans effet si `zero-new-island-levels` vaut `false`.
 
@@ -158,7 +158,7 @@ Cette section définit un certain nombre de paramètres généraux pour le modul
     Combien de valeurs de blocs l'île perdra par mort.
     La valeur par défaut de 100 signifie que pour chaque mort, l'île perdra 1 niveau (si levelcost est 100).
 
-    Les morts sont suivies **par île** par Level lui-même : seules les morts qui se produisent dans l'espace propre de l'île, par l'un de ses membres, comptent contre elle, et elles restent avec l'île même si ce membre la quitte plus tard. Consultez [Comment fonctionne la pénalité de mort ?](#faq) pour les règles complètes et comment cela interagit avec les paramètres `deaths` du mode de jeu.
+    Les morts sont suivies **par île** par Level lui-même : seules les morts qui se produisent dans l'espace propre de l'île, par l'un de ses membres, comptent contre elle, et elles restent avec l'île même si ce membre la quitte plus tard. Consulte [Comment fonctionne la pénalité de mort ?](#faq) pour les règles complètes et comment cela interagit avec les paramètres `deaths` du mode de jeu.
 
     Définir à zéro pour ne pas utiliser cette fonctionnalité.
 
@@ -167,7 +167,7 @@ Cette section définit un certain nombre de paramètres généraux pour le modul
 ??? note "sumteamdeaths"
     Level compte maintenant toutes les morts qui se sont produites sur l'île, indépendamment du membre qui a décédé.
 
-    Ce paramètre est lu exactement une fois par île, lorsque Level migre les anciens comptages de morts. Si `true`, le comptage migré est la somme de toutes les anciennes morts des membres ; si `false`, seul celui du propriétaire. Laissez-le à la valeur que vous aviez lors de la mise à niveau pour que les niveaux migrés correspondent, puis ignorez-le.
+    Ce paramètre est lu exactement une fois par île, lorsque Level migre les anciens comptages de morts. Si `true`, le comptage migré est la somme de toutes les anciennes morts des membres ; si `false`, seul celui du propriétaire. Laisse-le à la valeur que tu avais lors de la mise à niveau pour que les niveaux migrés correspondent, puis ignore-le.
 
     Par défaut : `false`
 
@@ -203,18 +203,18 @@ Cette section définit les valeurs des blocs et les limites pour ceux-ci.
 
     Depuis Level 2.28.0, ces limites s'appliquent également aux blocs **donnés**, afin qu'un joueur ne puisse pas gagner de points au-delà du plafond d'un bloc en le donnant plutôt qu'en le posant :
 
-    - Le calcul du niveau plafonne chaque type de bloc donné à sa limite actuelle. Si vous abaissez une limite après que des joueurs ont donné, seule la part inférieure à la nouvelle limite est comptabilisée.
+    - Le calcul du niveau plafonne chaque type de bloc donné à sa limite actuelle. Si tu abaisses une limite après que des joueurs ont donné, seule la part inférieure à la nouvelle limite est comptabilisée.
     - `/[player_command] donate hand`, `/[player_command] donate inv` et le panneau de don vérifient tous la limite en amont : ils réduisent l'invite de confirmation au montant réellement comptabilisé (avec une ligne d'avertissement en cas de réduction) et refusent purement et simplement lorsque tout ce qui est proposé atteint déjà sa limite.
     - La recherche des limites ignore la casse, si bien que les identifiants de blocs personnalisés à casse mixte (par exemple des objets Oraxen) se résolvent partout vers la même limite.
 
 ??? note "blocks"
     Cette section répertorie la valeur d'un bloc dans tous les gamemodes (mondes).
-    Pour spécifier des valeurs spécifiques au monde, utilisez la section suivante.
+    Pour spécifier des valeurs spécifiques au monde, utilise la section suivante.
     Tous les blocs non répertoriés auront une valeur de 0. L'AIR a toujours une valeur de zéro.
 
     Format : `MATERIAL: NUMBER`
 
-    Les blocs personnalisés d'Oraxen, Nexo, ItemsAdder et CraftEngine sont également pris en charge. Utilisez leur ID namespacé comme clé :
+    Les blocs personnalisés d'Oraxen, Nexo, ItemsAdder et CraftEngine sont également pris en charge. Utilise leur ID namespacé comme clé :
 
     ```yaml
     blocks:
@@ -225,9 +225,9 @@ Cette section définit les valeurs des blocs et les limites pour ceux-ci.
     Depuis Level 2.27.0, les blocs personnalisés ne sont plus filtrés de `/level value`, sont rendus avec leur texture/données de modèle et leur nom d'affichage réels dans `/level detail` et le panneau de valeur, et peuvent être donnés via `/island donate hand`, `/island donate inv` et le panneau de don. Les objets CraftEngine sont résolus via les utilitaires `CraftEngineHook.getItemId` / `getItemStack` de BentoBox 3.16.0 — les versions antérieures de BentoBox refuseront de charger Level 2.27.0+.
 
 ??? note "worlds"
-    Répertoriez les blocs qui ont une valeur différente dans un monde spécifique.
+    Répertorie les blocs qui ont une valeur différente dans un monde spécifique.
     Si un bloc n'est pas répertorié, la valeur par défaut sera utilisée à partir de la section des blocs.
-    Préfixez avec le nom du monde. Les valeurs s'appliqueront au nether associé et à la fin s'ils existent.
+    Préfixe avec le nom du monde. Les valeurs s'appliqueront au nether associé et à la fin s'ils existent.
 
     Exemple:
 
@@ -246,12 +246,12 @@ Cette section définit les valeurs des blocs et les limites pour ceux-ci.
 ### Interfaces graphiques personnalisables
 
 Cet addon utilise les modèles de GUI personnalisables de BentoBox. Nous avons essayé d'être aussi simple que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
-Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
+Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "Comment puis-je personnaliser les interfaces graphiques ?"
-    Pour personnaliser les interfaces graphiques du module Level, vous devez avoir la version 2.10.0. C'est la première version qui les a implémentées. Le module créera un nouveau répertoire sous `/plugins/bentobox/addons/level` nommé `panels`
+    Pour personnaliser les interfaces graphiques du module Level, tu dois avoir la version 2.10.0. C'est la première version qui les a implémentées. Le module créera un nouveau répertoire sous `/plugins/bentobox/addons/level` nommé `panels`
 
-    Actuellement, vous pouvez personnaliser 3 interfaces graphiques :
+    Actuellement, tu peux personnaliser 3 interfaces graphiques :
 
     - Top panel: `top_panel` - permet de voir les 10 meilleures îles.
     - The detail block panel: `detail_panel` - permet de voir une liste détaillée des valeurs de blocs en jeu.
@@ -261,7 +261,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ??? question "Que fait le type de bouton `PREVIOUS`|`NEXT` ?"
     Ce bouton est disponible dans detail_panel et value_panel.
-    Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, quand vous avez plus de blocs que d'espaces dans l'interface graphique.
+    Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, quand tu as plus de blocs que d'espaces dans l'interface graphique.
     Ces types ont des paramètres supplémentaires sous data:
 
     - `indexing` - indique si le bouton affichera le numéro de page.
@@ -348,15 +348,15 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 ## Commandes
 
 !!! tip
-    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le gamemode que vous exécutez.
-    Le fichier `config.yml` des Gamemodes contient des options qui vous permettent de modifier ces valeurs.
+    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le gamemode que tu exécutes.
+    Le fichier `config.yml` des Gamemodes contient des options qui te permettent de modifier ces valeurs.
     Par exemple, sur BSkyBlock, la `[player_command]` par défaut est `island`, et la `[admin_command]` par défaut est `bsbadmin`.
 
 === "Commandes joueur"
     - `/[player_command] top`: accédez au panel top. Nécessite la permission `[gamemode].island.top`.
     - `/[player_command] level`: déclenche le calcul du niveau pour le joueur. Nécessite la permission `[gamemode].island.level`.
     - `/[player_command] value [material]`: permet de vérifier la valeur du bloc. Nécessite la permission `[gamemode].island.value`.
-    - `/[player_command] donate`: ouvre une interface de style coffre pour donner des blocs directement au niveau de votre île. Les points donnés survivent aux futurs recalculs de niveau. Nécessite la permission `[gamemode].island.level.donate`.
+    - `/[player_command] donate`: ouvre une interface de style coffre pour donner des blocs directement au niveau de ton île. Les points donnés survivent aux futurs recalculs de niveau. Nécessite la permission `[gamemode].island.level.donate`.
     - `/[player_command] donate hand [amount]`: donne l'objet actuellement tenu dans la main du joueur (ou le montant spécifié) directement au niveau de l'île sans ouvrir l'interface. Nécessite la permission `[gamemode].island.level.donate`.
     - `/[player_command] donate inv`: répertorie chaque bloc donnable dans l'inventaire du joueur avec les valeurs par matériau et un total, puis sur confirmation donne tout et exécute un recalcul de niveau. Les objets sans valeur configurée et non-blocs restent dans l'inventaire. Nécessite la permission `[gamemode].island.level.donate`.
 
@@ -375,9 +375,9 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 ## Permissions
 
 !!! tip
-    `[gamemode]` est un préfixe qui diffère selon le gamemode que vous exécutez.
-    Le préfixe est le nom en minuscules du gamemode, c.-à-d. si vous utilisez BSkyBlock, le préfixe est `bskyblock`.
-    De même, si vous utilisez AcidIsland, le préfixe est `acidisland`.
+    `[gamemode]` est un préfixe qui diffère selon le gamemode que tu exécutes.
+    Le préfixe est le nom en minuscules du gamemode, c.-à-d. si tu utilises BSkyBlock, le préfixe est `bskyblock`.
+    De même, si tu utilises AcidIsland, le préfixe est `acidisland`.
 
 === "Permissions joueur"
     - `[gamemode].intopten` - (défaut : `true`) - Permet au joueur d'être dans le panel top 10.
@@ -398,8 +398,8 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     - `[gamemode].admin.top.remove` - (défaut : `op`) - Permet l'accès à la commande `/[admin_command] top remove <player>`.
 
 ??? question "Quelque chose manque-t-il ?"
-    Vous pouvez trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Level/blob/develop/src/main/resources/addon.yml) de ce module.
-    Si quelque chose manque effectivement de la liste ci-dessous, veuillez nous le faire savoir !
+    Tu peux trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Level/blob/develop/src/main/resources/addon.yml) de ce module.
+    Si quelque chose manque effectivement de la liste ci-dessous, dis-nous !
 
 
 ## Placeholders
@@ -408,8 +408,8 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ## FAQ
 
-??? question "Pouvez-vous ajouter la fonctionnalité X ?"
-    Veuillez l'ajouter à la liste [ici](https://github.com/BentoBoxWorld/Level/issues).
+??? question "Tu peux ajouter la fonctionnalité X ?"
+    Ajoute-le à la liste [ici](https://github.com/BentoBoxWorld/Level/issues).
 
 ??? question "Comment fonctionne la pénalité de mort ?"
     Depuis la v2.29.0, Level maintient son propre registre de morts pour chaque île, séparé du compteur de morts par joueur de BentoBox. Les règles sont :
@@ -434,7 +434,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
     - **add** ajoute au compteur du joueur sur l'île, jusqu'à `deaths.max`.
     - **remove** retire d'abord du compteur propre du joueur, puis des morts anonymes de l'île (anciens membres ou migrées). Le total ne descend jamais sous 0.
-    - **set** et **reset** définissent le compteur du joueur et **effacent aussi les morts anonymes de l'île**. Les compteurs des autres membres actuels ne sont pas modifiés. Utilisez `add` ou `remove` pour ne modifier que le compteur d'un seul joueur.
+    - **set** et **reset** définissent le compteur du joueur et **effacent aussi les morts anonymes de l'île**. Les compteurs des autres membres actuels ne sont pas modifiés. Utilise `add` ou `remove` pour ne modifier que le compteur d'un seul joueur.
 
     Avec la v2.29.0, ou avec un BentoBox antérieur à 3.23.3, ces commandes ne modifient que le compteur propre de BentoBox et n'affectent pas les niveaux.
 
@@ -454,16 +454,16 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     ![template](https://user-images.githubusercontent.com/4407265/212771452-edc943fe-c861-4ba1-b581-8ec987e52f94.png){: loading=lazy }
 
     !!! warning
-        Cette formule commence à atteindre une asymptote autour du niveau 25 — atteindre le niveau 26 ou 27 nécessite un nombre extrêmement élevé de blocs, ce qui peut amener la plupart des joueurs à converger vers le même niveau maximum au fil du temps. Tenez-en compte lors du choix de votre courbe de progression.
+        Cette formule commence à atteindre une asymptote autour du niveau 25 — atteindre le niveau 26 ou 27 nécessite un nombre extrêmement élevé de blocs, ce qui peut amener la plupart des joueurs à converger vers le même niveau maximum au fil du temps. Tiens-en compte lors du choix de ta courbe de progression.
 
     **Dériver une formule personnalisée**
 
     Pour construire une formule adaptée à une courbe de progression spécifique :
 
-    1. Créez un tableau des niveaux cibles et de leurs coûts en blocs correspondants dans un tableur (par ex. Excel ou Google Sheets).
-    2. Tracez un graphique X/Y du tableau.
-    3. Faites un clic droit sur le graphique et ajoutez une courbe de tendance. Choisissez le type d'approximation (linéaire, logarithmique, exponentielle, etc.) qui correspond le mieux à la courbe, puis activez « Afficher l'équation sur le graphique ».
-    4. Dans l'équation obtenue, remplacez `blocks` par `x` et utilisez-la comme valeur de `level-calc`.
+    1. Crée un tableau des niveaux cibles et de leurs coûts en blocs correspondants dans un tableur (par ex. Excel ou Google Sheets).
+    2. Trace un graphique X/Y du tableau.
+    3. Fais un clic droit sur le graphique et ajoute une courbe de tendance. Choisis le type d'approximation (linéaire, logarithmique, exponentielle, etc.) qui correspond le mieux à la courbe, puis active « Afficher l'équation sur le graphique ».
+    4. Dans l'équation obtenue, remplace `blocks` par `x` et utilise-la comme valeur de `level-calc`.
 
     Par exemple, la progression de 50 % ci-dessus a été dérivée de cette manière et donne :
 
@@ -479,7 +479,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 ??? note "Nouveautés dans v2.23.0"
     **Publié :** 21 février 2026
 
-    - **Support des meubles/blocs personnalisés Oraxen et Nexo.** Level peut maintenant compter les mécaniques de meubles Oraxen et les blocs/meubles personnalisés Nexo dans le niveau de l'île. Ces intégrations sont en bêta — activez-les si vous avez l'un de ces plugins installé.
+    - **Support des meubles/blocs personnalisés Oraxen et Nexo.** Level peut maintenant compter les mécaniques de meubles Oraxen et les blocs/meubles personnalisés Nexo dans le niveau de l'île. Ces intégrations sont en bêta — active-les si tu as l'un de ces plugins installé.
     - Nouveaux placeholders par bloc : `[gamemode]_island_count_<block>` (nombre d'un bloc spécifique sur l'île), `[gamemode]_island_value_<block>` (valeur d'un type de bloc), et `[gamemode]_island_limit_<block>` (limite de bloc configurée). Les clés de bloc utilisent des underscores, ex. `_island_count_minecraft_stone`.
 
     [Release v2.23.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.23.0)
@@ -497,16 +497,16 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     - Correction du classement top dix sous les écritures concurrentes.
     - Les icônes de blocs pour les panneaux suspendus, les vignes et les vignes de grotte s'affichent maintenant correctement.
 
-    🔺 **Supprimez `plugins/BentoBox/addons/Level/panels/detail_panel.yml`** avant de redémarrer pour que le nouveau template d'onglet DONATED soit généré. Le fichier n'est pas écrasé lors de la mise à jour.
+    🔺 **Supprime `plugins/BentoBox/addons/Level/panels/detail_panel.yml`** avant de redémarrer pour que le nouveau template d'onglet DONATED soit généré. Le fichier n'est pas écrasé lors de la mise à jour.
 
-    🔡 **Régénérez les fichiers de locale** si vous avez des personnalisations — les anciens codes couleur `&` ne sont plus valides.
+    🔡 **Régénère les fichiers de locale** si tu as des personnalisations — les anciens codes couleur `&` ne sont plus valides.
 
     [Release v2.24.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.24.0)
 
 ??? note "Nouveautés dans v2.25.0"
     **Publié le :** 2026-04-26
 
-    - **Support des blocs personnalisés CraftEngine.** Les blocs CraftEngine sont désormais comptés dans le calcul du niveau d'île. Ajoutez-les dans `blockconfig.yml` avec leurs IDs namespacés (ex. `mynamespace:my_block: 50`). Requiert BentoBox 3.15.0+. CraftEngine peut être désactivé avec `disabled-plugin-hooks: [CraftEngine]` dans `config.yml`.
+    - **Support des blocs personnalisés CraftEngine.** Les blocs CraftEngine sont désormais comptés dans le calcul du niveau d'île. Ajoute-les dans `blockconfig.yml` avec leurs IDs namespacés (ex. `mynamespace:my_block: 50`). Requiert BentoBox 3.15.0+. CraftEngine peut être désactivé avec `disabled-plugin-hooks: [CraftEngine]` dans `config.yml`.
     - **Mot-clé `hand` localisable.** L'argument `hand` dans `/island donate` et `/island value` est désormais traduisible via la nouvelle clé de locale `island.donate.hand.keyword`. L'anglais `hand` est toujours accepté comme solution de repli.
     - 🔡 Les 16 fichiers de locale non-anglais mis à jour pour inclure les clés manquantes.
     - 🔡 La locale ukrainienne est désormais entièrement traduite.
@@ -538,7 +538,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     - 🐛 **Correction de la progression négative.** Les formules non-linéaires de `level-calc` (par ex. `3 * sqrt(blocks / level_cost)`) ne descendent plus en dessous de zéro entre les niveaux. Merci @msmith-codes!
     - ⚡ **Performance.** `tidyUp()` ne marche plus jusqu'à 10M de points linéairement sur le thread principal lors du calcul des limites de points — les analyses avant et arrière utilisent maintenant la recherche binaire (~23 itérations au lieu de millions).
 
-    🔡 **Locales mises à jour.** Les 18 locales expédiées ont gagné de nouvelles clés `island.donate.inv.*` (`keyword`, `confirm-header`, `confirm-line`, `confirm-total`). Si vous avez des fichiers de locale personnalisés dans `plugins/BentoBox/addons/Level/locales/`, copiez le nouveau bloc `donate.inv` dedans ou le nouveau flux `/island donate inv` montrera des clés brutes.
+    🔡 **Locales mises à jour.** Les 18 locales expédiées ont gagné de nouvelles clés `island.donate.inv.*` (`keyword`, `confirm-header`, `confirm-line`, `confirm-total`). Si tu as des fichiers de locale personnalisés dans `plugins/BentoBox/addons/Level/locales/`, copie le nouveau bloc `donate.inv` dedans ou le nouveau flux `/island donate inv` montrera des clés brutes.
 
     [Release v2.27.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.27.0)
 
@@ -552,9 +552,9 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     - La recherche des limites ignore la casse, si bien que les identifiants de blocs personnalisés à casse mixte (par exemple des objets Oraxen) se résolvent partout vers la même limite.
     - Les versions sont désormais publiées automatiquement sur CurseForge et Hangar en plus de Modrinth, et Minecraft 26.1.2 a été ajouté aux versions prises en charge.
 
-    🔺 **Les niveaux d'île peuvent baisser après la mise à jour** sur les serveurs où des joueurs avaient donné au-delà de la limite d'un bloc : ces blocs sont maintenant exclus du calcul du niveau. C'est le comportement voulu, mais préparez-vous aux questions.
+    🔺 **Les niveaux d'île peuvent baisser après la mise à jour** sur les serveurs où des joueurs avaient donné au-delà de la limite d'un bloc : ces blocs sont maintenant exclus du calcul du niveau. C'est le comportement voulu, mais prépare-toi aux questions.
 
-    🔡 **Traductions mises à jour.** Les 17 fichiers de langue fournis ont reçu trois nouvelles clés sous `island.donate` (`limit-reached`, `limit-notice`, `limit-reached-all`). Si vous avez personnalisé des fichiers de langue dans `plugins/BentoBox/addons/Level/locales/`, ajoutez-y ces clés, sinon les avertissements de limite afficheront les clés brutes.
+    🔡 **Traductions mises à jour.** Les 17 fichiers de langue fournis ont reçu trois nouvelles clés sous `island.donate` (`limit-reached`, `limit-notice`, `limit-reached-all`). Si tu as personnalisé des fichiers de langue dans `plugins/BentoBox/addons/Level/locales/`, ajoute-y ces clés, sinon les avertissements de limite afficheront les clés brutes.
 
     !!! note "Pour les utilisateurs de builds de développement"
         Le moteur expérimental de remise à zéro par chunk apparu dans les snapshots de ce cycle a été retiré avant la sortie et ne fait **pas** partie de la 2.28.0. Les utilisateurs de la version stable ne sont pas concernés.
@@ -566,7 +566,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
     Compatibilité : BentoBox API 3.16.0, Minecraft 1.21.x et 26.1.x, Java 21.
 
-    - 🔺 **Les morts sont maintenant suivies par île.** Level ne lit plus le compteur de morts par joueur et par monde de BentoBox lors du calcul. Une mort ne compte que si elle se produit dans l'espace propre de l'île et que le joueur en est membre ; rejoindre une équipe n'apporte rien ; les morts des membres qui quittent plus tard restent avec l'île ; la réinitialisation de l'île efface le registre. Cela corrige l'effondrement des niveaux d'équipe lorsqu'un joueur ayant un long historique de décès était invité, et l'avance lorsqu'il était expulsé. Consultez [Comment fonctionne la pénalité de mort ?](#faq).
+    - 🔺 **Les morts sont maintenant suivies par île.** Level ne lit plus le compteur de morts par joueur et par monde de BentoBox lors du calcul. Une mort ne compte que si elle se produit dans l'espace propre de l'île et que le joueur en est membre ; rejoindre une équipe n'apporte rien ; les morts des membres qui quittent plus tard restent avec l'île ; la réinitialisation de l'île efface le registre. Cela corrige l'effondrement des niveaux d'équipe lorsqu'un joueur ayant un long historique de décès était invité, et l'avance lorsqu'il était expulsé. Consulte [Comment fonctionne la pénalité de mort ?](#faq).
     - ⚙️ **`sumteamdeaths` est dépréciée.** Elle est lue une fois par île pour migrer l'ancien comptage et autrement ignorée. Les niveaux existants ne changent pas lors de la mise à niveau.
     - 🔺 Les paramètres `team-join-reset` et `reset-on-new-island` du mode de jeu, et les commandes `/[admin_command] deaths`, n'influencent plus les niveaux. `counted` et `max` le font toujours.
     - Le rapport de niveau admin liste les morts par membre nommé, plus une ligne pour les morts des anciens membres et migrées.
@@ -581,7 +581,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
     Compatibilité : BentoBox API 3.16.0 (3.23.3+ requis pour les commandes de morts), Minecraft 1.21.x et 26.1.x – 26.3, Java 21.
 
-    - 🔺 **Les commandes `/[admin_command] deaths` agissent de nouveau sur les niveaux d'île.** En 2.29.0, elles ne modifiaient que le compteur de BentoBox : un administrateur pouvait remettre un joueur à 0 mort et `/[player_command] level` affichait toujours l'ancien nombre. `set`, `add`, `remove` et `reset` s'appliquent désormais à chaque île dont le joueur est membre. Consultez [Comment fonctionne la pénalité de mort ?](#faq).
+    - 🔺 **Les commandes `/[admin_command] deaths` agissent de nouveau sur les niveaux d'île.** En 2.29.0, elles ne modifiaient que le compteur de BentoBox : un administrateur pouvait remettre un joueur à 0 mort et `/[player_command] level` affichait toujours l'ancien nombre. `set`, `add`, `remove` et `reset` s'appliquent désormais à chaque île dont le joueur est membre. Consulte [Comment fonctionne la pénalité de mort ?](#faq).
     - 🔺 **`set` et `reset` effacent les morts des anciens membres.** Exécuter l'une ou l'autre sur n'importe quel membre d'une île d'équipe efface aussi les morts laissées par d'anciens membres et les morts migrées d'avant la 2.29.0.
     - 🔺 **Nécessite BentoBox 3.23.3 ou ultérieur.** Avec un BentoBox plus ancien, Level affiche une note au démarrage et se comporte comme en 2.29.0.
     - ⚙️ Le commentaire de `deathpenalty` dans `config.yml` décrit ce fonctionnement. Le paramètre lui-même n'a pas changé.
@@ -596,14 +596,14 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
     - ⚡ **Les analyses de Level ne génèrent plus de chunks.** Une analyse ignore tout chunk qui n'a jamais été généré. Auparavant, la première analyse d'une nouvelle île CaveBlock tentait de générer toute sa zone de 2000 × 2000 blocs, dépassait le `calculation-timeout` de 5 minutes et bloquait l'analyse de toutes les autres îles. [#464](https://github.com/BentoBoxWorld/Level/pull/464)
     - ⚡ **Les chunks sont chargés en parallèle,** 100 à la fois. Sur un serveur de test, l'analyse de 2 927 chunks générés est passée de plus d'une minute à environ 10 secondes. [#465](https://github.com/BentoBoxWorld/Level/pull/465)
-    - ⚙️ **Nouveau paramètre `zero-disabled-game-modes`** (vide par défaut) désactive la mise à zéro pour les modes de jeu que vous listez. Voir [config.yml](#configyml).
+    - ⚙️ **Nouveau paramètre `zero-disabled-game-modes`** (vide par défaut) désactive la mise à zéro pour les modes de jeu que tu listes. Voir [config.yml](#configyml).
     - 🔺 **Nouvelles valeurs de blocs par défaut.** Dans `caveblock-world`, le terrain naturel, tous les minerais, les décorations de grottes, les colonnes de bulles, les générateurs apparus naturellement et l'obsidienne valent 0. Dans `acidisland_world`, l'obsidienne vaut 0. Les blocs issus de structures générées, comme les puits de mine, conservent leur valeur. Ces valeurs ne sont écrites que dans un **nouveau** `blockconfig.yml`.
     - 🐛 Un joueur qui demande son propre niveau pendant le délai d'attente est refusé avant l'exécution de la commande : la demande n'est donc plus comptabilisée comme une erreur d'arguments incorrects.
 
-    🔺 **Si vous utilisez CaveBlock, modifiez `plugins/BentoBox/addons/Level/blockconfig.yml` avant que les joueurs n'exécutent `/cb level` :**
+    🔺 **Si tu utilises CaveBlock, modifie `plugins/BentoBox/addons/Level/blockconfig.yml` avant que les joueurs n'exécutent `/cb level` :**
 
-    1. Remplacez la section `caveblock-world` sous `worlds:` par celle du [blockconfig.yml par défaut](https://github.com/BentoBoxWorld/Level/blob/master/src/main/resources/blockconfig.yml). Avec la plage de protection par défaut de 1000, les analyses ne pouvaient pas se terminer avant cette version : les îles affichent donc le niveau 0. Elles se terminent désormais et, avec les anciennes valeurs, elles comptent tout le terrain naturel de la grotte.
-    2. Ajoutez `CaveBlock` à `zero-disabled-game-modes` dans `config.yml`. Les îles mises à zéro avec les anciennes valeurs ont un décompte initial qui inclut le terrain naturel, ce qui tirerait les niveaux vers le bas une fois que ce terrain vaudra 0.
+    1. Remplace la section `caveblock-world` sous `worlds:` par celle du [blockconfig.yml par défaut](https://github.com/BentoBoxWorld/Level/blob/master/src/main/resources/blockconfig.yml). Avec la plage de protection par défaut de 1000, les analyses ne pouvaient pas se terminer avant cette version : les îles affichent donc le niveau 0. Elles se terminent désormais et, avec les anciennes valeurs, elles comptent tout le terrain naturel de la grotte.
+    2. Ajoute `CaveBlock` à `zero-disabled-game-modes` dans `config.yml`. Les îles mises à zéro avec les anciennes valeurs ont un décompte initial qui inclut le terrain naturel, ce qui tirerait les niveaux vers le bas une fois que ce terrain vaudra 0.
 
     Les niveaux CaveBlock et le top dix changeront dans tous les cas. L'ardoise des abîmes, les minerais, l'obsidienne et les autres blocs listés ne rapportent rien dans CaveBlock, y compris ceux posés par un joueur. Avec la mise à zéro désactivée, les blocs des structures générées déjà dans une grotte (rails, planches, barrières, coffres) commencent à compter.
 
@@ -636,7 +636,7 @@ D'autres plugins peuvent accéder directement aux données du module Level. Cepe
 Le module Level fournit une API pour d'autres plugins. Cela couvre Level 2.8.1 et ultérieure.
 
 !!! note
-    Ajoutez la dépendance Level à votre POM.xml Maven :
+    Ajoute la dépendance Level à ton POM.xml Maven :
 
     ```xml
         <repositories>
@@ -655,9 +655,9 @@ Le module Level fournit une API pour d'autres plugins. Cela couvre Level 2.8.1 e
             </dependency>
         </dependencies>
     ```
-Utilisez la dernière version du module Level.
+Utilise la dernière version du module Level.
 
-Ensuite, vous pouvez obtenir le niveau pour un joueur en demandant au module Level une fois que vous avez le monde dans lequel l'île se trouve et en confirmant que le joueur est le propriétaire d'une île dans ce monde.
+Ensuite, tu peux obtenir le niveau pour un joueur en demandant au module Level une fois que tu as le monde dans lequel l'île se trouve et en confirmant que le joueur est le propriétaire d'une île dans ce monde.
 
 Les JavaDocs pour Level peuvent être trouvés [ici](https://ci.codemc.io/job/BentoBoxWorld/job/Level/ws/target/apidocs/index.html).
 
@@ -723,7 +723,7 @@ Les JavaDocs pour Level peuvent être trouvés [ici](https://ci.codemc.io/job/Be
 
 ### Addon Request Handlers
 
-***Cette API n'est plus nécessaire*** car le module Level est maintenant chargé en tant que plugin Bukkit, donc ses méthodes peuvent être accédées directement. Les JavaDocs pour Level peuvent être trouvés [ici](https://ci.codemc.io/job/BentoBoxWorld/job/Level/ws/target/apidocs/index.html). Si vous voulez le niveau d'un joueur par exemple, vous pouvez l'obtenir directement à partir des méthodes de la classe LevelsManager. Cependant, cette documentation est conservée pour des raisons de compatibilité descendante.
+***Cette API n'est plus nécessaire*** car le module Level est maintenant chargé en tant que plugin Bukkit, donc ses méthodes peuvent être accédées directement. Les JavaDocs pour Level peuvent être trouvés [ici](https://ci.codemc.io/job/BentoBoxWorld/job/Level/ws/target/apidocs/index.html). Si tu veux le niveau d'un joueur par exemple, tu peux l'obtenir directement à partir des méthodes de la classe LevelsManager. Cependant, cette documentation est conservée pour des raisons de compatibilité descendante.
 
 Plus d'informations sur les handlers de demande d'addon peuvent être trouvées [ici](/en/latest/BentoBox/Request-Handler-API---How-plugins-can-get-data-from-addons/)
 

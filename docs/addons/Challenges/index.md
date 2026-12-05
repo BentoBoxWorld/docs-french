@@ -88,10 +88,10 @@ Le fichier template d'exemple : [template.yml](https://github.com/BentoBoxWorld/
     Oui, pour les défis d'île. Depuis la **1.8.0**, les défis d'île disposent d'une option **Biomes requis** : le joueur doit se tenir dans l'un des biomes choisis pour terminer le défi. Les biomes se choisissent dans un sélecteur de biomes paginé de l'interface graphique admin — clic gauche pour ajouter, clic droit pour tout effacer. Les biomes sont enregistrés par clé, les données restent donc robustes d'une version de Minecraft à l'autre et les biomes inconnus ne correspondent tout simplement jamais.
 
 ??? question "Puis-je spécifier un enchantement sur les éléments requis/récompensés ?"
-    Malheureusement, Spigot n'a pas de mécanique d'analyse d'éléments générale. Les auteurs de plugins doivent créer la leur. Le module challenges utilise le [Item Parser](/en/latest/BentoBox/ItemParser/) de BentoBox. Si la fonction n'est pas supportée par celui-ci, alors vous ne pouvez pas. Cependant, vous pouvez toujours utiliser l'interface graphique admin en jeu pour définir les éléments que vous voulez. Il n'y a pas de limitation.
+    Malheureusement, Spigot n'a pas de mécanique d'analyse d'éléments générale. Les auteurs de plugins doivent créer la leur. Le module challenges utilise le [Item Parser](/en/latest/BentoBox/ItemParser/) de BentoBox. Si la fonction n'est pas supportée par celui-ci, alors tu ne peux pas. Cependant, tu peux toujours utiliser l'interface graphique admin en jeu pour définir les éléments que tu veux. Il n'y a pas de limitation.
 
 ??? question "Comment puis-je savoir quelles valeurs je peux mettre dans le type de défi statistique ?"
-    Le type de statistique que vous pouvez trouver ici : [Statistic](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Statistic.html).
+    Le type de statistique que tu peux trouver ici : [Statistic](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Statistic.html).
 
     Certaines informations peuvent être trouvées sur le site fandom : [minecraft.fandom](https://minecraft.fandom.com/wiki/Statistics)
 
@@ -138,7 +138,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     Ce bouton est disponible dans main_panel.
     Le bouton CHALLENGE crée une entrée dynamique pour un défi. Le bouton ne sera rempli que s'il existe un défi. Par exemple, si tu as seulement 3 défis, mais que tu as défini 7 emplacements pour les défis dans l'interface graphique, alors seulement 3 emplacements seront remplis. Les autres emplacements resteront vides.
 
-    Par défaut, les défis seront ordonnés par leurs numéros d'ordre, cependant, vous pouvez spécifier un défi spécifique pour être dans un emplacement spécifique avec le paramètre `id` sous data.
+    Par défaut, les défis seront ordonnés par leurs numéros d'ordre, cependant, tu peux spécifier un défi spécifique pour être dans un emplacement spécifique avec le paramètre `id` sous data.
 
     ```yaml
       data:
@@ -174,7 +174,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     Ce bouton est disponible dans main_panel.
     Le bouton LEVEL crée une entrée dynamique pour un niveau de défi. Le bouton ne sera rempli que s'il existe un niveau. Par exemple, si tu as seulement 3 niveaux, mais que tu as défini 7 emplacements pour les niveaux dans l'interface graphique, alors seulement 3 emplacements seront remplis. Les autres emplacements resteront vides.
 
-    Par défaut, les niveaux seront ordonnés selon leur progression, cependant, vous pouvez spécifier un niveau spécifique pour être dans un emplacement spécifique avec le paramètre `id` sous data.
+    Par défaut, les niveaux seront ordonnés selon leur progression, cependant, tu peux spécifier un niveau spécifique pour être dans un emplacement spécifique avec le paramètre `id` sous data.
 
     ```yaml
       data:
@@ -218,8 +218,8 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 ## Commandes
 
 !!! tip
-    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le gamemode que vous exécutez.
-    Le fichier `config.yml` des Gamemodes contient des options qui vous permettent de modifier ces valeurs.
+    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le gamemode que tu exécutes.
+    Le fichier `config.yml` des Gamemodes contient des options qui te permettent de modifier ces valeurs.
     Par exemple, sur BSkyBlock, la `[player_command]` par défaut est `island`, et la `[admin_command]` par défaut est `bsbadmin`.
 
 === "Commandes joueur"
@@ -234,9 +234,9 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 ## Permissions
 
 !!! tip
-    `[gamemode]` est un préfixe qui diffère selon le gamemode que vous exécutez.
-    Le préfixe est le nom en minuscules du gamemode, c.-à-d. si vous utilisez BSkyBlock, le préfixe est `bskyblock`.
-    De même, si vous utilisez AcidIsland, le préfixe est `acidisland`.
+    `[gamemode]` est un préfixe qui diffère selon le gamemode que tu exécutes.
+    Le préfixe est le nom en minuscules du gamemode, c.-à-d. si tu utilises BSkyBlock, le préfixe est `bskyblock`.
+    De même, si tu utilises AcidIsland, le préfixe est `acidisland`.
 
 === "Permissions joueur"
     - `[gamemode].challenges` - (défaut : `true`) - Permet au joueur d'utiliser la commande '/[player_command] challenges'.
@@ -252,8 +252,8 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     - `addon.admin.challenges` - (défaut : `op`) - Permet l'accès à la commande '/challengesadmin' si elle est activée dans la config.
 
 ??? question "Quelque chose manque-t-il ?"
-    Vous pouvez trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Challenges/blob/develop/src/main/resources/addon.yml) de ce module.
-    Si quelque chose manque effectivement de la liste ci-dessous, veuillez nous le faire savoir !
+    Tu peux trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Challenges/blob/develop/src/main/resources/addon.yml) de ce module.
+    Si quelque chose manque effectivement de la liste ci-dessous, fais-nous le savoir !
 
 
 ## Placeholders
@@ -272,17 +272,17 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     Cependant, il existe une option pour éditer le fichier de base de données exporté. Cela peut être fait en exportant vers un fichier via : `/[admin_command] challenges` et en cliquant sur le bouton "Export Database".
 
 ??? question "Puis-je activer les défis par île ? Donc tous les membres de l'île ont les mêmes défis ?"
-    Oui, vous pouvez le faire via le fichier de configuration du module : `store-island-data: true`
+    Oui, tu peux le faire via le fichier de configuration du module : `store-island-data: true`
 
 ??? question "Puis-je activer les défis par joueur ?"
-    Oui, vous pouvez le faire via le fichier de configuration du module : `store-island-data: false`
+    Oui, tu peux le faire via le fichier de configuration du module : `store-island-data: false`
 
 ??? question "Les commandes de récompense ne fonctionnent pas. Pourquoi ?"
     Très probablement, les commandes de récompense ne fonctionnent pas en raison d'une définition incorrecte. La commande ne nécessite pas de symbole `/` avant elle.
 
-    Si vous voulez appeler une commande du point de vue du joueur, vous devez ajouter `[SELF]` avant l'appel de commande, par ex. `[SELF] kill` entraînera l'appel de la commande `/kill` par le joueur.
+    Si tu veux appeler une commande du point de vue du joueur, tu dois ajouter `[SELF]` avant l'appel de commande, par ex. `[SELF] kill` entraînera l'appel de la commande `/kill` par le joueur.
 
-    Cela pourrait également être causé par les permissions. `[gamemode].command.challengeexempt` empêchera le joueur d'exécuter les commandes. Vérifiez que le joueur n'a pas cette permission.
+    Cela pourrait également être causé par les permissions. `[gamemode].command.challengeexempt` empêchera le joueur d'exécuter les commandes. Vérifie que le joueur n'a pas cette permission.
 
 ??? question "Comment ajouter des placeholders dans les commandes de récompense ?"
     Actuellement, le module ne supporte pas les placeholders dans les commandes de récompense. Si c'est nécessaire, tu peux les demander sur GitHub.
@@ -306,7 +306,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
             [rewards]
     ```
 
-    Chacune de ces parties est générée par les balises ci-dessous, et vous pouvez les changer aussi. Par ex. la partie [status] est générée à partir de :
+    Chacune de ces parties est générée par les balises ci-dessous, et tu peux les changer aussi. Par ex. la partie [status] est générée à partir de :
 
     ```yaml
     status:
@@ -328,7 +328,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     Une version de correction de bugs et de traduction. Compatibilité : BentoBox 3.14.0 · Minecraft 1.21.x · Java 21. Aucune clé de configuration n'a été ajoutée ou renommée.
 
     - 🐛 **Les livres enchantés faits à l'enclume comptent désormais pour les défis d'inventaire.** Les objets qui passent par une enclume (par exemple deux livres enchantés combinés à un niveau plus élevé) portent un composant `repair_cost`, et la comparaison stricte des objets les traitait comme un objet différent, donc de tels défis ne pouvaient être complétés qu'avec « ignorer les métadonnées » — ce qui acceptait alors *n'importe quel* livre enchanté. Le coût de réparation est maintenant ignoré lors de la correspondance des objets requis ; les enchantements, les niveaux, les noms, le lore et toutes les autres données d'objet sont toujours comparés.
-    - 🔡 **Traduction Chinois traditionnel (`zh-TW`)** améliorée et portée à une couverture complète pour les chaînes de 1.8.0. Si vous exécutez un `zh-TW.yml` personnalisé, supprimez-le (ou fusionnez-le à la main) pour profiter des améliorations. D'autres langues ne sont pas affectées.
+    - 🔡 **Traduction Chinois traditionnel (`zh-TW`)** améliorée et portée à une couverture complète pour les chaînes de 1.8.0. Si tu exécutes un `zh-TW.yml` personnalisé, supprime-le (ou fusionne-le à la main) pour profiter des améliorations. D'autres langues ne sont pas affectées.
 
     [Release v1.8.1](https://github.com/BentoBoxWorld/Challenges/releases/tag/1.8.1)
 
@@ -353,7 +353,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 
     🔺 **Les défis non déployés à bascule nécessitent une mise à jour du panneau.** Le nouveau bouton d'affichage/masquage se trouve dans le modèle de panneau joueur (`panels/main_panel.yml`). Les serveurs qui possèdent déjà ce fichier ne verront pas le bouton tant qu'ils n'auront pas supprimé le fichier pour qu'il soit régénéré, ou ajouté le bouton `TOGGLE_UNDEPLOYED` à la main. Les nouvelles installations l'obtiennent automatiquement. Les modes `VISIBLE` et `HIDDEN` sont inchangés.
 
-    ⚙️ **Les nouvelles clés de configuration** `gui-settings.open-anywhere`, `gui-settings.description-color`, `gui-settings.reward-text-color` et `include-undeployed` (au niveau racine) sont ajoutées automatiquement à votre `config.yml` avec des valeurs par défaut sûres — aucun changement de comportement.
+    ⚙️ **Les nouvelles clés de configuration** `gui-settings.open-anywhere`, `gui-settings.description-color`, `gui-settings.reward-text-color` et `include-undeployed` (au niveau racine) sont ajoutées automatiquement à ton `config.yml` avec des valeurs par défaut sûres — aucun changement de comportement.
 
     🔡 **Note sur les locales.** Plusieurs clés de locale ont été ajoutées (chance de récompense, sélecteur de biomes, bouton de bascule, instruction de confirmation, et d'autres). Si tu maintiens des traductions personnalisées, régénère-les ou fusionne-les afin que les nouvelles chaînes apparaissent.
 
@@ -364,7 +364,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 
     - 🔡 **Défis d'équipe** — une toute nouvelle classe de défi construite pour les équipes d'îles. Les défis d'équipe n'apparaissent que pour les joueurs ayant une équipe, peuvent exiger qu'une part de l'équipe soit en ligne, et peuvent soit mettre en commun les ressources, soit demander à chaque membre de participer. Cinq exemples prêts à l'emploi sont fournis dans le bundle de défis. Voir la FAQ *« Que sont les défis d'équipe ? »* ci-dessus pour plus de détails.
     - **Messages d'erreur d'importation plus clairs.** Les échecs lors de l'importation de défis sont maintenant signalés à l'administrateur exécutant l'importation, avec des détails, au lieu d'être silencieusement écrits dans le journal de console.
-    - 🔡 **Toutes les traductions actualisées** — chaque fichier de locale a été synchronisé avec la source anglaise, y compris les nouvelles chaînes de défi d'équipe. Si vous maintenez des traductions personnalisées, vérifiez-les à nouveau contre `en-US.yml`, car plusieurs nouvelles clés ont été ajoutées (boutons, erreurs et lore de défi d'équipe).
+    - 🔡 **Toutes les traductions actualisées** — chaque fichier de locale a été synchronisé avec la source anglaise, y compris les nouvelles chaînes de défi d'équipe. Si tu maintiens des traductions personnalisées, revérifie-les par rapport à `en-US.yml`, car plusieurs nouvelles clés ont été ajoutées (boutons, erreurs et lore de défi d'équipe).
 
     Les défis existants ne sont pas affectés — tout le comportement d'équipe est opt-in et désactivé par défaut. Nécessite BentoBox 3.14.0+.
 
@@ -373,7 +373,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 ??? warning "Nouveautés dans v1.6.0 — régénération des locales requise"
     **Publié :** 13 avril 2026
 
-    - 🔡 **Tous les fichiers de locale migrés vers MiniMessage.** Chaque fichier de locale a été converti des codes couleur `&` legacy vers les balises MiniMessage. Supprimez `BentoBox/locales/Challenges/` et redémarrez pour régénérer les fichiers mis à jour.
+    - 🔡 **Tous les fichiers de locale migrés vers MiniMessage.** Chaque fichier de locale a été converti des codes couleur `&` legacy vers les balises MiniMessage. Supprime `BentoBox/locales/Challenges/` et redémarre pour régénérer les fichiers mis à jour.
     - Nouveaux paramètres pour le menu de défis (contribution de @stuffyerface).
     - Interface Web Library améliorée : filtre de langue ajouté, descriptions avec retour à la ligne, indicateur de chargement affiché pendant le téléchargement du catalogue, entrées de catalogue malformées gérées proprement.
     - Retour à la ligne appliqué au texte des récompenses dans le lore des défis et niveaux.
@@ -399,7 +399,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 !!! info "Translations for challenges"
     Les traductions ne couvrent pas les défis.
     Chaque défi a son propre "display name" et "description" qui ne sont pas localisés pour garder le processus de configuration aussi simple que possible pour l'utilisateur final.
-    Vous pouvez cependant trouver ou fournir des traductions pour divers défis sur notre [Challenges Library en ligne](https://github.com/BentoBoxWorld/weblink/tree/master/challenges/library) sur GitHub.
+    Tu peux cependant trouver ou fournir des traductions pour divers défis sur notre [Challenges Library en ligne](https://github.com/BentoBoxWorld/weblink/tree/master/challenges/library) sur GitHub.
 
     Il existe également une option pour traduire des parties via le fichier [locales](https://github.com/BentoBoxWorld/Challenges/blob/develop/src/main/resources/locales/en-US.yml#L1248-L1270)
 
@@ -434,7 +434,7 @@ Challenges fournit une API pour d'autres plugins. Cela couvre la version 1.1.0 e
         </dependencies>
     ```
 
-Utilisez la dernière version de Challenges.
+Utilise la dernière version de Challenges.
 
 Les JavaDocs pour Challenges peuvent être trouvés [ici](https://ci.codemc.io/job/BentoBoxWorld/job/Challenges/ws/target/apidocs/index.html).
 

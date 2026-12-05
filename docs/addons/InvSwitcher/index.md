@@ -27,9 +27,9 @@ Ce qui suit est commuté par monde :
 !!! warning "Ne pas exécuter deux gestionnaires d'inventaire"
     InvSwitcher doit être le seul plugin gérant les inventaires par monde. L'exécuter aux côtés de Multiverse-Inventories, PerWorldInventory, MultiInv ou similaire fait que les deux plugins enregistrent et restaurent ton inventaire à chaque changement de monde, et ils écrasent les données de l'autre.
 
-Le symptôme habituel est la disparition d'objets : ramassez un objet sur votre île, allez au hall d'entrée, revenez, et l'inventaire de l'île est vide. Rien n'apparaît dans la console, car aucun plugin n'échoue — chacun enregistre fidèlement un état de joueur que l'autre a déjà réécrit. En test, l'inventaire de l'île s'est avéré être archivé sous la clé de stockage du *hall d'entrée*, et un inventaire vide sous celui de l'île.
+Le symptôme habituel est la disparition d'objets : ramasse un objet sur ton île, va au hall d'entrée, reviens, et l'inventaire de l'île est vide. Rien n'apparaît dans la console, car aucun plugin n'échoue — chacun enregistre fidèlement un état de joueur que l'autre a déjà réécrit. En test, l'inventaire de l'île s'est avéré être archivé sous la clé de stockage du *hall d'entrée*, et un inventaire vide sous celui de l'île.
 
-La version d'InvSwitcher ne fait aucune différence. Si vous voyez cela, cherchez un second plugin d'inventaire avant toute autre chose.
+La version d'InvSwitcher ne fait aucune différence. Si tu vois cela, cherche un second plugin d'inventaire avant toute autre chose.
 
 ### Multiverse-Inventories
 
@@ -45,7 +45,7 @@ share-handling:
   enable-bypass-permissions: true
 ```
 
-Puis accordez `mvinv.bypass.world.<world>` pour chaque monde BentoBox — y compris son nether et son end — à chaque joueur. Avec [LuckPerms](https://luckperms.net/) :
+Puis accorde `mvinv.bypass.world.<world>` pour chaque monde BentoBox — y compris son nether et son end — à chaque joueur. Avec [LuckPerms](https://luckperms.net/) :
 
 ```
 lp group default permission set mvinv.bypass.world.bskyblock_world true
@@ -53,7 +53,7 @@ lp group default permission set mvinv.bypass.world.bskyblock_world_nether true
 lp group default permission set mvinv.bypass.world.bskyblock_world_the_end true
 ```
 
-Définir les nœuds sur un groupe que chaque joueur hérite (comme `default`) couvre automatiquement les nouveaux joueurs. Répétez pour chaque monde de mode de jeu que vous exécutez.
+Définis les nœuds sur un groupe que chaque joueur hérite (comme `default`) couvre automatiquement les nouveaux joueurs. Répète pour chaque monde de mode de jeu que tu exécutes.
 
 !!! tip "Les opérateurs n'obtiennent pas cette permission automatiquement"
     Donner l'accès op n'est pas suffisant — le nœud doit être accordé explicitement. Te tester en tant qu'op sans l'accès semble exactement comme si le correctif ne fonctionnait pas.
@@ -122,7 +122,7 @@ Définis `islands.active: true` pour permettre aux joueurs qui possèdent plus d
 
 ### Économie
 
-**Désactivé par défaut** — InvSwitcher s'enregistre uniquement en tant qu'économie Vault si vous optez pour `options.money: true`. Une fois activé, InvSwitcher s'enregistre comme fournisseur d'économie Vault et garde un **solde distinct pour chaque monde commuté**. Les transactions (ventes en boutique, `/pay`, jobs, etc.) sont dirigées vers le solde du monde auquel elles appartiennent — même quand le joueur ciblé est hors ligne ou dans un autre monde. Les mondes qu'InvSwitcher ne gère pas sont transmis à votre plugin d'économie existant (par ex. EssentialsX) ; si aucune autre économie n'est présente, InvSwitcher gère tous les mondes lui-même.
+**Désactivé par défaut** — InvSwitcher s'enregistre uniquement en tant qu'économie Vault si tu optes pour `options.money: true`. Une fois activé, InvSwitcher s'enregistre comme fournisseur d'économie Vault et garde un **solde distinct pour chaque monde commuté**. Les transactions (ventes en boutique, `/pay`, jobs, etc.) sont dirigées vers le solde du monde auquel elles appartiennent — même quand le joueur ciblé est hors ligne ou dans un autre monde. Les mondes qu'InvSwitcher ne gère pas sont transmis à ton plugin d'économie existant (par ex. EssentialsX) ; si aucune autre économie n'est présente, InvSwitcher gère tous les mondes lui-même.
 
 !!! warning "Nécessite Vault"
     L'argent par monde nécessite le plugin [Vault](https://www.spigotmc.org/resources/vault.34315/). Un plugin d'économie séparé est optionnel — InvSwitcher peut être la seule économie. Si tu utilises l'addon **Bank**, les portefeuilles d'île deviennent eux aussi par monde.
@@ -142,16 +142,16 @@ economy:
 
 ## Commandes
 
-Lorsque l'économie par monde est activée, chaque mode de jeu géré obtient ses propres commandes d'économie, limitées au monde de ce mode de jeu, donc `/bsb balance` affiche votre solde BSkyBlock et `/ai balance` votre solde AcidIsland, où que vous vous trouviez.
+Lorsque l'économie par monde est activée, chaque mode de jeu géré obtient ses propres commandes d'économie, limitées au monde de ce mode de jeu, donc `/bsb balance` affiche ton solde BSkyBlock et `/ai balance` ton solde AcidIsland, où que tu te trouves.
 
 !!! tip
-    `[player_command]` et `[admin_command]` sont les commandes qui diffèrent selon le mode de jeu que vous utilisez.
+    `[player_command]` et `[admin_command]` sont les commandes qui diffèrent selon le mode de jeu que tu utilises.
 
 === "Commandes joueur"
 
     | Commande | Description |
     |---|---|
-    | `/[player_command] balance` | Afficher votre solde d'argent pour ce monde |
+    | `/[player_command] balance` | Affiche ton solde d'argent pour ce monde |
     | `/[player_command] pay <joueur> <montant>` | Payer un autre joueur |
 
 === "Commandes admin"
@@ -166,7 +166,7 @@ Lorsque l'économie par monde est activée, chaque mode de jeu géré obtient se
 ## Permissions
 
 !!! tip
-    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que vous exécutez — par exemple `bskyblock.invswitcher.balance`.
+    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que tu exécutes — par exemple `bskyblock.invswitcher.balance`.
 
 Les commandes d'économie ne sont enregistrées que lorsque `options.money` est activé et que Vault est installé, donc ces permissions n'ont d'importance que sur les serveurs exécutant l'économie par monde.
 

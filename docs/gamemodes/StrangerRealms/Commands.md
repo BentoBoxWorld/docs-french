@@ -25,8 +25,8 @@ Pour voir ce qu'elles font, consultez le [Guide du Joueur](../../BentoBox/Player
 
 | Commande | Ce qu'il fait | Autorisation | Par défaut |
 |---|---|---|---|
-| `/st claim` | Revendiquer la terre sur laquelle vous vous tenez | `strangerrealms.claim` | Tout le monde |
-| `/st unclaim` | Retirer votre revendication | `strangerrealms.unclaim` | Tout le monde |
+| `/st claim` | Revendiquer la terre sur laquelle tu te tiens | `strangerrealms.claim` | Tout le monde |
+| `/st unclaim` | Retirer ta revendication | `strangerrealms.unclaim` | Tout le monde |
 | `/st spawn` | Se téléporter au spawn (remplace la commande spawn standard) | `strangerrealms.spawn` | Tout le monde |
 | `/stranger worldborder [on\|off\|set\|auto\|info]` | Changer les paramètres de la bordure du monde | `strangerrealms.admin.worldborder` | Opérateurs (non déclaré) |
 
@@ -34,4 +34,4 @@ Stranger Realms, les joueurs revendiquent des terres avec `/st claim` au lieu de
 
 ## Commandes des addons { #addon-commands }
 
-Les addons ajoutent des sous-commandes à `/st` et `/stranger`, par exemple `/st level` de [Level](../../addons/Level/index.md) ou `/st challenges` de [Challenges](../../addons/Challenges/index.md). Consultez la page de chaque addon.
+Les addons ajoutent des sous-commandes à `/st` et `/stranger`, par exemple `/st level` de [Level](../../addons/Level/index.md) ou `/st challenges` de [Challenges](../../addons/Challenges/index.md). Consulte la page de chaque addon.

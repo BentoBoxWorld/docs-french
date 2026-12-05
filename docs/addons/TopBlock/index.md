@@ -116,20 +116,20 @@ Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de Bento
 ## Commandes
 
 !!! tip
-    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que vous exécutez.
-    Le fichier `config.yml` des modes de jeu contient des options qui vous permettent de modifier ces valeurs.
+    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que tu exécutes.
+    Le fichier `config.yml` des modes de jeu contient des options qui te permettent de modifier ces valeurs.
     Par exemple, sur BSkyBlock, la `[player_command]` par défaut est `island`, et la `[admin_command]` par défaut est `bsbadmin`.
 
 === "Commandes du joueur"
     - `/[player_command] topblock`: accès au panneau supérieur. Nécessite la permission `island.topblock` pour ce mode de jeu (`aoneblock.island.topblock` ou `chunkblock.island.topblock`).
 
-TopBlock enregistre la sous-commande `topblock` sur **chaque** mode de jeu auquel il se branche, donc avec les deux installés vous obtenez `/ob topblock` pour AOneBlock et l'équivalent sous la commande joueur de ChunkBlock. Chacun ouvre le panneau pour le mode de jeu du monde dans lequel vous l'avez exécuté — les deux classements sont entièrement séparés.
+TopBlock enregistre la sous-commande `topblock` sur **chaque** mode de jeu auquel il se branche, donc avec les deux installés tu obtiens `/ob topblock` pour AOneBlock et l'équivalent sous la commande joueur de ChunkBlock. Chacun ouvre le panneau pour le mode de jeu du monde dans lequel tu l'as exécuté — les deux classements sont entièrement séparés.
 
 ## Permissions
 
 === "Permissions du joueur"
     - `aoneblock.island.topblock` - (défaut: `true`) - Permet au joueur d'utiliser la commande `/[player_command] topblock` dans AOneBlock.
-    - `aoneblock.intopten` - (défaut: `true`) - Contrôle si l'île du joueur apparaît dans le top ten d'AOneBlock. Supprimez d'un admin ou testeur pour le exclure du classement.
+    - `aoneblock.intopten` - (défaut: `true`) - Contrôle si l'île du joueur apparaît dans le top ten d'AOneBlock. Supprime d'un admin ou testeur pour l'exclure du classement.
     - `chunkblock.island.topblock` - (défaut: `true`) - Permet au joueur d'utiliser la commande `/[player_command] topblock` dans ChunkBlock.
     - `chunkblock.intopten` - (défaut: `true`) - Contrôle si l'île du joueur apparaît dans le top ten de ChunkBlock.
 
@@ -144,7 +144,7 @@ TopBlock enregistre la sous-commande `topblock` sur **chaque** mode de jeu auque
     Le changement prend effet à la prochaine actualisation, donc accordez jusqu'à `refresh-time` minutes pour que l'île disparaisse de la liste.
 
 ??? question "Quelque chose manque-t-il?"
-    Vous pouvez trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/TopBlock/blob/develop/src/main/resources/addon.yml) de cet addon.
+    Tu peux trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/TopBlock/blob/develop/src/main/resources/addon.yml) de cet addon.
     Si quelque chose manque vraiment de la liste ci-dessous, veuillez nous le faire savoir!
 
 
@@ -188,7 +188,7 @@ Les espaces réservés sont enregistrés séparément pour chaque mode de jeu au
 
     - ✨ **Support de ChunkBlock.** TopBlock se branche à celui d'AOneBlock et ChunkBlock qu'il trouve au démarrage. Avec les deux installés, chacun garde un top ten entièrement séparé, une commande `topblock`, et un ensemble d'espaces réservés.
     - ✨ **Nouveaux espaces réservés** — l'ensemble complet `%chunkblock_island_*_top_<number>%`, reflétant les existants `aoneblock_` et rapportant le propre classement de ChunkBlock.
-    - ✨ **Nouvelles permissions** — `chunkblock.island.topblock` et `chunkblock.intopten`, tous deux par défaut `true`, reflétant les équivalents AOneBlock. Parce que le préfixe est par mode de jeu, vous pouvez masquer un joueur d'un classement tout en le laissant visible dans l'autre.
+    - ✨ **Nouvelles permissions** — `chunkblock.island.topblock` et `chunkblock.intopten`, tous deux par défaut `true`, reflétant les équivalents AOneBlock. Parce que le préfixe est par mode de jeu, tu peux masquer un joueur d'un classement tout en le laissant visible dans l'autre.
     - 🔺 **AOneBlock est maintenant une dépendance souple.** TopBlock refusait auparavant de charger sans AOneBlock ; il se désactive maintenant uniquement si *ni* l'un ni l'autre mode de jeu pris en charge n'est présent. Les configurations existantes d'AOneBlock uniquement ne sont pas affectées et n'ont besoin d'aucune modification.
     - 🐛 **Chaque top ten affiche uniquement les îles de son propre mode de jeu.** AOneBlock et ChunkBlock stockent tous deux les îles sous `database/OneBlockIslands/`, donc une actualisation ChunkBlock chargeait aussi les enregistrements AOneBlock et les mauvais joueurs apparaissaient. Les îles sont maintenant filtrées par le monde du mode de jeu.
     - 🐛 **Les têtes Steve dans le panneau top ten corrigées.** Si `top_panel.yml` avait `icon: PLAYER_HEAD` décommenté, la résolution de skin n'a jamais été déclenchée et chaque tête s'est affichée comme Steve. Le panneau tombe maintenant dans le chemin basé sur le nom.

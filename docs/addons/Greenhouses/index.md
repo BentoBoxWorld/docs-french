@@ -1,8 +1,8 @@
 # Greenhouses
 
-Greenhouses est un addon BentoBox pour booster votre monde d'île! Il permet aux joueurs de construire leurs propres serres de biome complètes avec météo, génération de mobs amicaux, croissance unique des plantes, et même l'érosion des blocs!
+Greenhouses est un addon BentoBox pour booster ton monde d'île ! Il permet aux joueurs de construire leurs propres serres de biome complètes avec météo, génération de mobs amicaux, croissance unique des plantes, et même l'érosion des blocs !
 
-Les serres sont faites de verre et doivent contenir les blocs trouvés dans la recette du biome pour être valides. Il existe une interface graphique de recette. Une fois construite, la serre peut être utilisée pour cultiver des plantes avec de la farine d'os, et elle peut générer des mobs spécifiques au biome. Si vous incluez un entonnoir avec de l'eau dedans, la neige se formera à l'intérieur de la serre quand il pleut. Si vous mettez de la farine d'os dans l'entonnoir, les plantes spécifiques au biome pousseront. Certains blocs peuvent également se transformer au fil du temps en raison de l'« érosion ».
+Les serres sont faites de verre et doivent contenir les blocs trouvés dans la recette du biome pour être valides. Il existe une interface graphique de recette. Une fois construite, la serre peut être utilisée pour cultiver des plantes avec de la farine d'os, et elle peut générer des mobs spécifiques au biome. Si tu inclus un entonnoir avec de l'eau dedans, la neige se formera à l'intérieur de la serre quand il pleut. Si tu mets de la farine d'os dans l'entonnoir, les plantes spécifiques au biome pousseront. Certains blocs peuvent également se transformer au fil du temps en raison de l'« érosion ».
 
 Créé et maintenu par [tastybento](https://github.com/tastybento).
 
@@ -58,7 +58,7 @@ Cet exemple s'applique quand tu es dans le monde BSkyBlock. Pour AcidIsland, uti
 
 Cette version de Greenhouses est un addon pour BentoBox et ne fonctionne pas de manière autonome!
 
-1. BentoBox - assurez-vous d'utiliser la dernière version ! Greenhouses nécessite BentoBox 3.24.0 ou une version ultérieure, Paper 1.21.11 à 26.3 et Java 25.
+1. BentoBox - assure-toi d'utiliser la dernière version ! Greenhouses nécessite BentoBox 3.24.0 ou une version ultérieure, Paper 1.21.11 à 26.3 et Java 25.
 
 ## Installation et configuration
 
@@ -92,22 +92,22 @@ Ajoute ces commandes à /island, /ai. Le libellé de la commande est `greenhouse
 * **greenhouses** - ouvre l'interface graphique des recettes ; cliquer sur une recette essaie de créer cette serre
 * **greenhouses help** - répertorie ces commandes
 * **greenhouses make [recipe]**: Essaie de créer une serre, en trouvant la première recette valide ou en utilisant celle qui est nommée
-* **greenhouses remove**: Supprime une serre dans laquelle vous vous tenez si vous êtes le propriétaire
+* **greenhouses remove**: Supprime une serre dans laquelle tu te tiens si tu es le propriétaire
 
 ## Commandes Admin
 
-Enregistrées sous la commande admin de votre mode de jeu, par exemple `/bsbadmin greenhouses` ou `/acid greenhouses`. Le libellé est `greenhouses`, avec les alias `greenhouse` et `gh`.
+Enregistrées sous la commande admin de ton mode de jeu, par exemple `/bsbadmin greenhouses` ou `/acid greenhouses`. Le libellé est `greenhouses`, avec les alias `greenhouse` et `gh`.
 
 | Commande | Rôle |
 |---|---|
 | `list [player] [page]` | Liste paginée des serres, éventuellement celles d'un seul joueur. Les enregistrements qui n'ont pas pu être chargés sont **toujours** listés eux aussi, avec la raison. |
-| `info [id]` | Recette, propriétaire, monde, emplacement, boîte englobante, superficie, biome d'origine, entonnoir, état de dégradation et blocs manquants. Sans identifiant, utilise la serre dans laquelle vous vous tenez. |
-| `delete <id>` | Supprime un enregistrement — chargé ou non — après vous avoir demandé de confirmer. |
-| `tp <id>` | Vous téléporte au milieu du sol de la serre. Alias : `teleport`. |
+| `info [id]` | Recette, propriétaire, monde, emplacement, boîte englobante, superficie, biome d'origine, entonnoir, état de dégradation et blocs manquants. Sans identifiant, utilise la serre dans laquelle tu te tiens. |
+| `delete <id>` | Supprime un enregistrement — chargé ou non — après te demander de confirmer. |
+| `tp <id>` | Te téléporte au milieu du sol de la serre. Alias : `teleport`. |
 | `verify [id]` | Revérifie une serre ou toutes les serres par rapport à leur recette et signale ce qui manque. Alias : `check`. |
 | `reload` | Relit `biomes.yml`, puis recharge les serres depuis la base de données. |
 | `edit [recipe]` | Ouvre l'[éditeur de recette](#in-game-recipe-editor), ou l'éditeur d'une recette. |
-| `build <recipe> [x y z] [WxDxH] [keep\|clear]` | Construit une [serre de test](#test-greenhouse-builder) pour une recette, autour de vous ou centrée sur le point du sol indiqué. |
+| `build <recipe> [x y z] [WxDxH] [keep\|clear]` | Construit une [serre de test](#test-greenhouse-builder) pour une recette, autour de toi ou centrée sur le point du sol indiqué. |
 
 - Les identifiants proviennent de `list` et peuvent être abrégés en n'importe quel préfixe ne correspondant qu'à **une seule** serre. Un préfixe ambigu est traité comme une absence de correspondance plutôt que comme une supposition, car la suppression d'une mauvaise serre est irréversible.
 - Tout fonctionne depuis la console du serveur, sauf `tp`, `edit` et `build`.
@@ -123,7 +123,7 @@ Exécuter `/bsbadmin greenhouses` sans argument ouvre une interface graphique qu
 
 - **Recettes** ouvre l'éditeur de recettes.
 - **Serres** ouvre le navigateur de serres.
-- **Construire une serre de test** construit une serre de test à l'endroit où vous vous trouvez.
+- **Construire une serre de test** construit une serre de test à l'endroit où tu te trouves.
 - **Vérifier toutes les serres** revérifie chaque serre.
 - **Recharger** effectue le rechargement, après confirmation.
 
@@ -140,7 +140,7 @@ Le navigateur liste toutes les serres, y compris celles qui n'ont pas pu être c
 
 ### Éditeur de recettes en jeu { #in-game-recipe-editor }
 
-`/bsbadmin greenhouses edit [recipe]` (permission `[gamemode].greenhouses.admin.edit`) crée, modifie, duplique et supprime des recettes de biome sans toucher à `biomes.yml` ni redémarrer. Vous pouvez modifier chaque partie d'une recette :
+`/bsbadmin greenhouses edit [recipe]` (permission `[gamemode].greenhouses.admin.edit`) crée, modifie, duplique et supprime des recettes de biome sans toucher à `biomes.yml` ni redémarrer. Tu peux modifier chaque partie d'une recette :
 
 - icône, nom et description ;
 - biome, priorité et permission ;
@@ -148,7 +148,7 @@ Le navigateur liste toutes les serres, y compris celles qui n'ont pas pu être c
 - [limites de mobs par habitat](#mob-limits-per-habitat) ;
 - blocs, plantes et mobs requis (variantes comprises) et conversions de blocs.
 
-Les blocs peuvent être choisis dans une liste avec recherche ou en cliquant sur un objet de votre inventaire.
+Les blocs peuvent être choisis dans une liste avec recherche ou en cliquant sur un objet de ton inventaire.
 
 Quand tu enregistres :
 
@@ -164,7 +164,7 @@ Les modifications non enregistrées de chaque admin sont conservées jusqu'à ce
 `/bsbadmin greenhouses build <recipe> [x y z] [WxDxH] [keep|clear]` (permission `[gamemode].greenhouses.admin.build`) construit une serre fonctionnelle pour une recette et l'enregistre :
 
 - des murs de verre ;
-- une porte d'un style adapté au biome, du côté vers lequel vous regardez ;
+- une porte d'un style adapté au biome, du côté vers lequel tu regardes ;
 - un entonnoir dans le toit, rempli de poudre d'os ;
 - les blocs, l'eau et la lave dont la recette a besoin (les serres océaniques sont inondées, et celles du Nether reçoivent de la lave).
 
@@ -191,7 +191,7 @@ NETHER:
     WITHER_SKELETON: 5:NETHERRACK
 ```
 
-Cela donne 5% de chance par tentative de génération pour un Wither Skeleton d'apparaître sur un bloc de netherrack à l'intérieur de la serre. Le bloc sur lequel générer peut être n'importe quel bloc de la serre — pour une atmosphère plus de forteresse, vous pourriez utiliser `WITHER_SKELETON: 10:NETHER_BRICKS` à la place, mais alors les joueurs ont besoin de briques du Nether à l'intérieur de la serre pour que cela se déclenche.
+Cela donne 5% de chance par tentative de génération pour un Wither Skeleton d'apparaître sur un bloc de netherrack à l'intérieur de la serre. Le bloc sur lequel générer peut être n'importe quel bloc de la serre — pour une atmosphère plus de forteresse, tu pourrais utiliser `WITHER_SKELETON: 10:NETHER_BRICKS` à la place, mais alors les joueurs ont besoin de briques du Nether à l'intérieur de la serre pour que cela se déclenche.
 
 Applique le changement avec **/bsbadmin greenhouses reload** (ou l'équivalent de ton mode de jeu, par ex. **/acid greenhouses reload**), ou redémarre le serveur. Les serres existantes reprennent le nouveau mob sans être reconstruites.
 
@@ -200,7 +200,7 @@ Choses à garder à l'esprit :
 * **Toutes les chances dans une recette doivent ajouter jusqu'à 100 ou moins.** Si une nouvelle entrée pousse le total au-delà de 100, ce mob est ignoré et une erreur est enregistrée au chargement (`Mob chances add up to > 100% in NETHER biome recipe! Skipping ...`).
 * La génération est également limitée par les valeurs `moblimit` et `maxmobs` de la recette, et par l'intervalle de tick de mob dans `config.yml` — donc un pourcentage bas peut sembler rare en pratique.
 * Le `ENTITY_TYPE` doit être un nom [Bukkit EntityType](https://jd.papermc.io/paper/1.21.5/org/bukkit/entity/EntityType.html) valide ; les noms inconnus sont ignorés avec un avertissement.
-* Sur Minecraft 26.x, le mooshroom est `MOOSHROOM`, pas `MUSHROOM_COW`. Renommez toutes les entrées `MUSHROOM_COW` dans votre `biomes.yml`.
+* Sur Minecraft 26.x, le mooshroom est `MOOSHROOM`, pas `MUSHROOM_COW`. Renomme toutes les entrées `MUSHROOM_COW` dans ton `biomes.yml`.
 * Les mêmes changements peuvent être effectués en jeu avec l'[éditeur de recettes](#in-game-recipe-editor).
 
 ### Limites de mobs par habitat { #mob-limits-per-habitat }
@@ -233,7 +233,7 @@ Par exemple, la permission pour le biome Nether est **greenhouses.biome.nether**
 
     permission: greenhouses.biome.nether
 
-La permission peut être n'importe quoi que vous aimez, par exemple, une permission de rang, **myserver.VIP**.
+La permission peut être n'importe quoi que tu aimes, par exemple, une permission de rang, **myserver.VIP**.
 
 ### Les permissions générales sont :
 
@@ -247,7 +247,7 @@ La permission peut être n'importe quoi que vous aimez, par exemple, une permiss
      description: Donne accès aux commandes admin
      default: op
 
-Chaque sous-commande admin possède également son propre nœud — `greenhouses.admin.list`, `.info`, `.delete`, `.tp`, `.verify`, `.reload`, `.edit` et `.build` — tous avec `op` par défaut. Les opérateurs n'ont rien à faire, mais si vous accordez l'accès admin via un plugin de permissions, accordez aussi ces nœuds.
+Chaque sous-commande admin possède également son propre nœud — `greenhouses.admin.list`, `.info`, `.delete`, `.tp`, `.verify`, `.reload`, `.edit` et `.build` — tous avec `op` par défaut. Les opérateurs n'ont rien à faire, mais si tu accordes l'accès admin via un plugin de permissions, accorde aussi ces nœuds.
 
 ## Traductions
 
@@ -260,7 +260,7 @@ Chaque sous-commande admin possède également son propre nœud — `greenhouses
 
     - 🔡 **Hub d'administration.** `/[admin_command] greenhouses` ouvre désormais une interface graphique qui donne accès à tous les outils d'administration : modifier les recettes, parcourir les serres, construire des serres de test, toutes les vérifier et recharger. Voir [Hub d'administration](#admin-hub).
     - 🔡 **Éditeur de recettes en jeu.** `/[admin_command] greenhouses edit [recipe]` crée, modifie, duplique et supprime des recettes de biome sans toucher à `biomes.yml` ni redémarrer. Voir [Éditeur de recettes en jeu](#in-game-recipe-editor).
-    - 🔡 **Constructeur de serre de test.** `/[admin_command] greenhouses build <recipe>` construit, à l'endroit où vous vous trouvez, une serre fonctionnelle pour n'importe quelle recette. Voir [Constructeur de serre de test](#test-greenhouse-builder).
+    - 🔡 **Constructeur de serre de test.** `/[admin_command] greenhouses build <recipe>` construit, à l'endroit où tu te trouves, une serre fonctionnelle pour n'importe quelle recette. Voir [Constructeur de serre de test](#test-greenhouse-builder).
     - ⚙️ **Apparition des mobs et conversion des blocs plus régulières.** Les deux parcouraient auparavant chaque bloc de chaque serre en un seul tick, si bien qu'une serre atteignait d'un coup sa limite de mobs. Elles s'exécutent désormais tous les `sample-ticks` ticks (nouveau paramètre, `20` par défaut) sur un échantillon aléatoire d'emplacements. Les taux moyens sont inchangés, et les mobs sont comptés dans la zone propre à chaque serre plutôt que dans le monde entier.
     - **Limites de mobs distinctes pour l'eau, la lave et l'air.** Nouvelles clés de recette facultatives `moblimit-water`, `moblimit-lava` et `moblimit-air`. Voir [Limites de mobs par habitat](#mob-limits-per-habitat).
     - 🐛 **Les apparitions naturelles à l'intérieur des serres sont bloquées.** La protection contre les apparitions ne reconnaissait que les blocs des murs et du toit, si bien que les serres de taïga se remplissaient de loups, et celles du Nether de ghasts, de cubes de magma et de piglins zombifiés.
@@ -270,9 +270,9 @@ Chaque sous-commande admin possède également son propre nœud — `greenhouses
 
     🔺 **Nécessite BentoBox 3.24.0 et Paper 1.21.11+.** L'éditeur de recettes et le hub d'administration utilisent la nouvelle API de dialogues et de panneaux paginés de BentoBox ; les versions plus anciennes de BentoBox refusent donc de charger cet addon. Mets d'abord BentoBox à jour.
 
-    🔺 **`biomes.yml` n'est pas remplacé.** Le fichier livré a changé : les recettes ont des descriptions et des noms MiniMessage, les limites de mobs par habitat sont définies, et `MUSHROOM_COW` est maintenant `MOOSHROOM`. Votre fichier est conservé tel quel. Pour utiliser les nouvelles valeurs par défaut, fusionnez vous-même les changements ou renommez votre fichier pour qu'un nouveau soit généré. Dans les deux cas, renommez toutes les entrées `MUSHROOM_COW` en `MOOSHROOM`, car l'ancien nom n'est pas valide en 26.x.
+    🔺 **`biomes.yml` n'est pas remplacé.** Le fichier livré a changé : les recettes ont des descriptions et des noms MiniMessage, les limites de mobs par habitat sont définies, et `MUSHROOM_COW` est maintenant `MOOSHROOM`. Ton fichier est conservé tel quel. Pour utiliser les nouvelles valeurs par défaut, fusionnes toi-même les changements ou renommes ton fichier pour qu'un nouveau soit généré. Dans les deux cas, renomme toutes les entrées `MUSHROOM_COW` en `MOOSHROOM`, car l'ancien nom n'est pas valide en 26.x.
 
-    🔡 **Fichiers de locale.** Pour bénéficier de toutes les corrections de texte, supprimez `plugins/BentoBox/locales/Greenhouses/` avant de démarrer le serveur. BentoBox ajoute de nouvelles clés de locale aux fichiers existants, mais ne met pas à jour les clés qui ont changé.
+    🔡 **Fichiers de locale.** Pour bénéficier de toutes les corrections de texte, supprime `plugins/BentoBox/locales/Greenhouses/` avant de démarrer le serveur. BentoBox ajoute de nouvelles clés de locale aux fichiers existants, mais ne met pas à jour les clés qui ont changé.
 
     [Release v1.11.0](https://github.com/BentoBoxWorld/Greenhouses/releases/tag/1.11.0)
 
@@ -287,7 +287,7 @@ Chaque sous-commande admin possède également son propre nœud — `greenhouses
 
     [Release v1.10.2](https://github.com/BentoBoxWorld/Greenhouses/releases/tag/1.10.2)
 
-??? warning "Nouveautés dans v1.10.1 — recompter si vous exécutez Limits"
+??? warning "Nouveautés dans v1.10.1 — recompter si tu exécutes Limits"
     **Publié :** 2026-09-01
 
     Compatibilité : API BentoBox 2.7.1 · Minecraft 1.21.5+ · Java 21. Aucun changement de config ou de locale.
@@ -303,7 +303,7 @@ Chaque sous-commande admin possède également son propre nœud — `greenhouses
 
     Greenhouses dispose enfin d'une arborescence de commandes admin. Compatibilité : API BentoBox 2.7.1 · Minecraft 1.21.5+ · Java 21.
 
-    - 🛠️ **Commandes admin.** `list`, `info`, `delete`, `tp`, `verify` et `reload`, enregistrées sous la commande admin de votre mode de jeu (par exemple `/bsbadmin greenhouses`). Voir la section Commandes Admin ci-dessus. Les enregistrements de serres qui ne peuvent pas être chargés — chevauchement, recette inconnue, monde absent, aucun emplacement — sont désormais conservés en mémoire avec la raison au lieu d'être silencieusement ignorés, ce qui est ce qui les rend affichables et supprimables. Les enregistrements ne sont toujours jamais supprimés automatiquement.
+    - 🛠️ **Commandes admin.** `list`, `info`, `delete`, `tp`, `verify` et `reload`, enregistrées sous la commande admin de ton mode de jeu (par exemple `/bsbadmin greenhouses`). Voir la section Commandes Admin ci-dessus. Les enregistrements de serres qui ne peuvent pas être chargés — chevauchement, recette inconnue, monde absent, aucun emplacement — sont désormais conservés en mémoire avec la raison au lieu d'être silencieusement ignorés, ce qui est ce qui les rend affichables et supprimables. Les enregistrements ne sont toujours jamais supprimés automatiquement.
     - ⚙️ **Nouvelles permissions.** Les six sous-commandes possèdent chacune leur propre nœud sous `greenhouses.admin.*`, tous avec `op` par défaut. Ils étaient totalement absents de `addon.yml` avant cette version, ce qui explique pourquoi seul l'accès op fonctionnait.
     - 🐛 **Vérifier une serre dont la recette n'existe plus ne lève plus de NPE.** Quand un enregistrement de la base de données nomme une recette absente de `biomes.yml`, la vérification signale désormais `FAIL_UNKNOWN_RECIPE`.
     - 🐛 **`getFloorHeight` ne lève plus d'exception sur un enregistrement sans emplacement** — précisément les enregistrements les plus susceptibles d'être invalides. Il retombe sur la boîte englobante.
@@ -319,13 +319,13 @@ Chaque sous-commande admin possède également son propre nœud — `greenhouses
 ??? warning "Nouveautés de la v1.9.6 — les serres qui se chevauchent sont désormais diagnosticables"
     **Publié le :** 2026-07-25
 
-    - 🐛 **Les serres qui se chevauchent sont désormais diagnosticables.** Si deux serres enregistrées se chevauchent, l'une est ignorée au démarrage — mais la ligne de journal ne disait auparavant que `Greenhouse overlaps with another greenhouse. Skipping...`, ce qui ne donnait rien sur quoi agir et se répétait à chaque redémarrage. L'avertissement nomme désormais **les deux** enregistrements avec leur `uniqueId`, recette, propriétaire, monde, emplacement et boîte englobante, et vous indique comment corriger le problème. La ligne de synthèse indique `Loaded 63 greenhouses out of 65 in the database.` et se termine par un décompte du nombre de serres ignorées.
-    - 🔺 **L'ordre de chargement des serres est désormais déterministe.** Les serres étaient chargées dans l'ordre renvoyé par la base de données, donc avec deux enregistrements qui se chevauchent, l'un ou l'autre pouvait gagner, et cela pouvait changer d'un redémarrage à l'autre. Elles sont désormais triées par `uniqueId` avant chargement, donc le résultat est stable jusqu'à ce que vous retiriez l'un des enregistrements.
+    - 🐛 **Les serres qui se chevauchent sont désormais diagnosticables.** Si deux serres enregistrées se chevauchent, l'une est ignorée au démarrage — mais la ligne de journal ne disait auparavant que `Greenhouse overlaps with another greenhouse. Skipping...`, ce qui ne donnait rien sur quoi agir et se répétait à chaque redémarrage. L'avertissement nomme désormais **les deux** enregistrements avec leur `uniqueId`, recette, propriétaire, monde, emplacement et boîte englobante, et t'indique comment corriger le problème. La ligne de synthèse indique `Loaded 63 greenhouses out of 65 in the database.` et se termine par un décompte du nombre de serres ignorées.
+    - 🔺 **L'ordre de chargement des serres est désormais déterministe.** Les serres étaient chargées dans l'ordre renvoyé par la base de données, donc avec deux enregistrements qui se chevauchent, l'un ou l'autre pouvait gagner, et cela pouvait changer d'un redémarrage à l'autre. Elles sont désormais triées par `uniqueId` avant chargement, donc le résultat est stable jusqu'à ce que tu retires l'un des enregistrements.
     - ⚙️ **Entrée `SQUID` en double retirée de la recette `OCEAN`** dans `biomes.yml`. Elle était listée deux fois, ce qui déclenche un avertissement de clé en double de SnakeYAML sur les versions de serveur récentes. YAML conserve la dernière occurrence, donc la valeur effective (`20:WATER`) est préservée et l'apparition des mobs est inchangée.
 
-    ⚙️ **Le correctif de `biomes.yml` ne s'applique pas tout seul.** Votre serveur possède déjà son propre `biomes.yml` sur le disque et l'addon ne l'écrasera pas. Si vous voyez un avertissement de clé en double SnakeYAML pour `SQUID`, ouvrez `plugins/BentoBox/addons/Greenhouses/biomes.yml`, trouvez la section `OCEAN`, et supprimez la première des deux lignes `SQUID:`. Les nouvelles installations reçoivent automatiquement le fichier corrigé.
+    ⚙️ **Le correctif de `biomes.yml` ne s'applique pas tout seul.** Ton serveur possède déjà son propre `biomes.yml` sur le disque et l'addon ne l'écrasera pas. Si tu vois un avertissement de clé en double SnakeYAML pour `SQUID`, ouvre `plugins/BentoBox/addons/Greenhouses/biomes.yml`, trouve la section `OCEAN`, et supprime la première des deux lignes `SQUID:`. Les nouvelles installations reçoivent automatiquement le fichier corrigé.
 
-    🔺 **Cette version signale les serres qui se chevauchent mais ne les retire pas.** Les enregistrements ignorés sont volontairement laissés dans la base de données — supprimer silencieusement la serre d'un joueur serait pire qu'un avertissement récurrent. En 1.9.6, vous deviez retirer vous-même l'enregistrement obsolète en utilisant les `uniqueId` désormais affichés dans le journal ; la 1.10.0 ajoute des commandes admin qui le font en jeu.
+    🔺 **Cette version signale les serres qui se chevauchent mais ne les retire pas.** Les enregistrements ignorés sont volontairement laissés dans la base de données — supprimer silencieusement la serre d'un joueur serait pire qu'un avertissement récurrent. En 1.9.6, tu devais retirer toi-même l'enregistrement obsolète en utilisant les `uniqueId` désormais affichés dans le journal ; la 1.10.0 ajoute des commandes admin qui le font en jeu.
 
     [Release v1.9.6](https://github.com/BentoBoxWorld/Greenhouses/releases/tag/1.9.6)
 

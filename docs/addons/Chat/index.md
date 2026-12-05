@@ -1,6 +1,6 @@
 # Chat
 
-**Chat** fournit un **Chat d'équipe** et un **Chat d'île** pour permettre à vos joueurs de parler en privé à leurs visiteurs ou aux autres membres de l'équipe de l'île.
+**Chat** fournit un **Chat d'équipe** et un **Chat d'île** pour permettre à tes joueurs de parler en privé à leurs visiteurs ou aux autres membres de l'équipe de l'île.
 
 Créé et maintenu par [tastybento](https://github.com/tastybento).
 
@@ -89,16 +89,16 @@ permissions:
 ```
 
 ## Tu aimes cet addon ? { #aimez-cet-addon }
-Vous pouvez [sponsoriser](https://github.com/sponsors/tastybento) pour obtenir plus d'addons comme celui-ci et l'améliorer!
+Tu peux [sponsoriser](https://github.com/sponsors/tastybento) pour obtenir plus d'addons comme celui-ci et l'améliorer !
 
 ## Changelog
 
 ??? note "Nouveautés dans v1.4.0"
     **Publié le :** 13 avril 2026
 
-    - **Team chat dans des mondes supplémentaires** — Le team chat fonctionne maintenant en dehors des mondes de mode de jeu. Utilisez `team-chat.extra-chat-worlds` dans `config.yml` pour lister les mondes supplémentaires (spawn, hub, etc.) par mode de jeu où le team chat doit être capturé.
+    - **Team chat dans des mondes supplémentaires** — Le team chat fonctionne maintenant en dehors des mondes de mode de jeu. Utilise `team-chat.extra-chat-worlds` dans `config.yml` pour lister les mondes supplémentaires (spawn, hub, etc.) par mode de jeu où le team chat doit être capturé.
     - **Mute team chat** — Les joueurs peuvent silencier les messages de team chat entrants avec `/is muteteamchat` sans quitter leur équipe. Le mute est automatiquement effacé à la sortie/expulsion de l'équipe.
-    - **Migration MiniMessage** — Tous les 23 fichiers de locale convertis des anciens codes couleur `&` vers MiniMessage. Si vous avez des fichiers de locale personnalisés, mettez à jour `&a` → `<green>` etc., ou supprimez-les pour les régénérer.
+    - **Migration MiniMessage** — Tous les 23 fichiers de locale convertis des anciens codes couleur `&` vers MiniMessage. Si tu as des fichiers de locale personnalisés, mets à jour `&a` → `<green>` etc., ou supprime-les pour les régénérer.
     - Correction de bug : null pointer exception lorsqu'un joueur utilisait `/is teamchat` sans île.
 
     [Release v1.4.0](https://github.com/BentoBoxWorld/Chat/releases/tag/1.4.0)
@@ -106,7 +106,7 @@ Vous pouvez [sponsoriser](https://github.com/sponsors/tastybento) pour obtenir p
 ??? note "Nouveautés dans v1.4.1"
     **Publié le :** 2026-04-26
 
-    - 🔡 **Correction de la locale tchèque** — Le fichier `cs.yml` contenait une entrée YAML malformée pour `island-chat-spy` provoquant une `ScannerException` au démarrage du serveur. Supprimez `plugins/BentoBox/addons/Chat/locales/cs.yml` avant de redémarrer pour qu'il soit régénéré depuis la version corrigée.
+    - 🔡 **Correction de la locale tchèque** — Le fichier `cs.yml` contenait une entrée YAML malformée pour `island-chat-spy` provoquant une `ScannerException` au démarrage du serveur. Supprime `plugins/BentoBox/addons/Chat/locales/cs.yml` avant de redémarrer pour qu'il soit régénéré depuis la version corrigée.
 
     [Release v1.4.1](https://github.com/BentoBoxWorld/Chat/releases/tag/1.4.1)
 

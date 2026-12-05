@@ -284,7 +284,7 @@ Le complément Level ne compte que les blocs listés dans son `blockconfig.yml`.
 
 ### Devrais-je utiliser le complément Level avec Boxed ?
 
-Généralement non — les mondes Boxed sont préremplis de terrain, donc le « niveau » d'une île est dominé par les chunks sous-jacents plutôt que par ce que le joueur a construit. Utilisez-le sur des modes de jeu de type vide (BSkyBlock, AOneBlock, AcidIsland) où il reflète réellement l'effort du joueur.
+Généralement non — les mondes Boxed sont préremplis de terrain, donc le « niveau » d'une île est dominé par les chunks sous-jacents plutôt que par ce que le joueur a construit. Utilise-le sur des modes de jeu de type vide (BSkyBlock, AOneBlock, AcidIsland) où il reflète réellement l'effort du joueur.
 
 ## Complément Challenges
 
@@ -501,7 +501,7 @@ Si le problème ne se produit plus, cela signifie qu'un autre plugin en est la c
 Dans ce cas, tu peux te référer à [cette section](https://bentobox-world.readthedocs.io/en/latest/FAQ/#another-plugin-is-trying-to-control-the-generator-of-this-world).
 
 Si le problème persiste, cela signifie qu'il s'agit d'un bug BentoBox.
-Veuillez [le signaler sur notre traqueur de bugs](https://github.com/BentoBoxWorld/BentoBox/issues).
+[Signale-le sur notre traqueur de bugs](https://github.com/BentoBoxWorld/BentoBox/issues).
 
 #### Comment nettoyer les chunks superflat par la suite ?
 

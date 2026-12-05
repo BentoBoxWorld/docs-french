@@ -231,8 +231,8 @@ L'addon introduit 2 drapeaux de protection BentoBox :
 
 ## FAQ
 
-??? question "Pouvez-vous ajouter la fonctionnalité X?"
-    S'il vous plaît, ajoutez-la à la liste [ici](https://github.com/BentoBoxWorld/Visit/issues).
+??? question "Peux-tu ajouter la fonctionnalité X?"
+    Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/Visit/issues).
 
 ??? question "Les joueurs peuvent-ils changer le lieu où les visiteurs sont téléportés?"
     Oui, les joueurs peuvent le définir avec la commande : `/[player_cmd] visit setlocation`. Cependant, sois conscient que les visiteurs ne seront pas téléportés dans des endroits "dangereux", et si le lieu n'est pas sûr, ils seront téléportés dans un lieu plus sûr.

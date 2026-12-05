@@ -26,7 +26,7 @@ Les permissions du mode de jeu commencent par le préfixe du mode de jeu, écrit
 
 ## Mode de jeu : commandes du joueur { #game-mode-player-commands }
 
-La plupart de celles-ci sont accordées à tout le monde par le mode de jeu. Vérifiez avec `/bentobox perms` ; dans certains modes de jeu, `island.homes`, `island.deletehome` et `island.renamehome` sont opérateurs uniquement par défaut.
+La plupart de celles-ci sont accordées à tout le monde par le mode de jeu. Vérifie avec `/bentobox perms` ; dans certains modes de jeu, `island.homes`, `island.deletehome` et `island.renamehome` sont opérateurs uniquement par défaut.
 
 | Permission | Permet |
 |---|---|

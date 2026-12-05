@@ -25,4 +25,4 @@ SkyGrid doesn't add any commands of its own.
 
 ## Commandes des addons { #addon-commands }
 
-Les addons ajoutent des sous-commandes à `/skygrid` et `/sgadmin`, par exemple `/skygrid level` de [Level](../../addons/Level/index.md) ou `/skygrid challenges` de [Challenges](../../addons/Challenges/index.md). Consultez la page de chaque addon.
+Les addons ajoutent des sous-commandes à `/skygrid` et `/sgadmin`, par exemple `/skygrid level` de [Level](../../addons/Level/index.md) ou `/skygrid challenges` de [Challenges](../../addons/Challenges/index.md). Consulte la page de chaque addon.

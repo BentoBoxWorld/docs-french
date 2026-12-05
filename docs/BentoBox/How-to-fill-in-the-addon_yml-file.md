@@ -33,7 +33,7 @@ main: fr.poslovitch.myaddon.MySuperAddon
 ```
 
 **Remarques :**
-1. Cela doit contenir l'espace de noms complet y compris le fichier de classe lui-même, comme Bukkit. Par conséquent, si ton espace de noms est `fr.poslovitch.myaddon`, et votre fichier de classe s'appelle `MySuperAddon`, cela doit être `fr.poslovitch.myaddon.MySuperAddon`.
+1. Cela doit contenir l'espace de noms complet y compris le fichier de classe lui-même, comme Bukkit. Par conséquent, si ton espace de noms est `fr.poslovitch.myaddon`, et ton fichier de classe s'appelle `MySuperAddon`, cela doit être `fr.poslovitch.myaddon.MySuperAddon`.
 
 ### version
 

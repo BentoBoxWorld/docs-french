@@ -24,7 +24,7 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Config.yml
 
-Le config.yml est similaire à ASkyBlock mais *pas le même*. Notez que la distance entre les îles et la portée de protection sont des **valeurs de rayon** donc la taille de l'île sera deux fois ces valeurs en blocs ! De plus, la distance entre les îles sera définie automatiquement à une limite de chunk (un multiple de 16 blocs).
+Le config.yml est similaire à ASkyBlock mais *pas le même*. Attention : la distance entre les îles et la portée de protection sont des **valeurs de rayon** donc la taille de l'île sera deux fois ces valeurs en blocs ! De plus, la distance entre les îles sera définie automatiquement à une limite de chunk (un multiple de 16 blocs).
 
 ## Permissions
 

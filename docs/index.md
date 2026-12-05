@@ -114,7 +114,7 @@ hide:
         <span class="bb-step-num">Modèles</span>
       </div>
       <p class="bb-step-title">Îles de démarrage</p>
-      <p class="bb-step-body">Construisez les îles sur lesquelles les joueurs commencent et proposez un choix dans le menu Créer une Île.</p>
+      <p class="bb-step-body">Construis les îles sur lesquelles les joueurs commencent et propose un choix dans le menu Créer une Île.</p>
       <a href="BentoBox/Blueprints" class="bb-step-link">Lire le guide &rarr;</a>
     </div>
     <div class="bb-step-card">
@@ -122,7 +122,7 @@ hide:
         <span class="bb-step-num">Menus</span>
       </div>
       <p class="bb-step-title">Personnaliser les menus</p>
-      <p class="bb-step-body">Changez les titres, les icônes, la mise en page et la taille du menu d'équipe, des paramètres, des maisons et d'autres menus.</p>
+      <p class="bb-step-body">Change les titres, les icônes, la mise en page et la taille du menu d'équipe, des paramètres, des maisons et d'autres menus.</p>
       <a href="Tutorials/generic/Customizable-GUI" class="bb-step-link">Lire le guide &rarr;</a>
     </div>
     <div class="bb-step-card">

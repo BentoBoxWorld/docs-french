@@ -27,7 +27,7 @@ Le `config.yml` le plus récent est disponible [ici](https://github.com/BentoBox
 
 ### Eau purifiée
 
-L'océan reste acide et dangereux, mais il est désormais possible de **purifier** l'eau. Boire une bouteille d'eau acide applique l'effet Poison de vanilla ; boire une bouteille d'eau purifiée soigne le joueur. Chaque objet d'eau porte une description colorée pour qu'on sache d'un coup d'œil ce qu'on a en main. Quatre méthodes permettent de purifier l'eau : cuire une bouteille ou un seau d'eau au four, brasser des bouteilles d'eau avec du charbon, ou récupérer les gouttes d'un stalactite de pointerocher dans un chaudron — à vous de choisir celle qui vous inspire.
+L'océan reste acide et dangereux, mais il est désormais possible de **purifier** l'eau. Boire une bouteille d'eau acide applique l'effet Poison de vanilla ; boire une bouteille d'eau purifiée soigne le joueur. Chaque objet d'eau porte une description colorée pour qu'on sache d'un coup d'œil ce qu'on a en main. Quatre méthodes permettent de purifier l'eau : cuire une bouteille ou un seau d'eau au four, brasser des bouteilles d'eau avec du charbon, ou récupérer les gouttes d'un stalactite de pointerocher dans un chaudron — à toi de choisir celle qui t'inspire.
 
 ??? note "acid.purified-water.enabled"
     Interrupteur maître de la fonctionnalité d'eau purifiée. Mis à `false`, tout s'arrête : le marquage des objets, l'interception des fours/alambics et le suivi des chaudrons.
@@ -40,7 +40,7 @@ L'océan reste acide et dangereux, mais il est désormais possible de **purifier
     Par défaut : `4.0`
 
 ??? note "acid.purified-water.bucket-furnace-enabled"
-    Autorise la cuisson d'un seau d'eau au four pour obtenir un seau d'eau purifiée. La cuisson dure 100 secondes (5 fois plus qu'une bouteille). Passez à `false` si cela vous paraît trop facile pour l'équilibre de votre serveur.
+    Autorise la cuisson d'un seau d'eau au four pour obtenir un seau d'eau purifiée. La cuisson dure 100 secondes (5 fois plus qu'une bouteille). Passe à `false` si cela te paraît trop facile pour l'équilibre de ton serveur.
 
     Par défaut : `true`
 
@@ -59,7 +59,7 @@ L'océan reste acide et dangereux, mais il est désormais possible de **purifier
 À partir de Minecraft 26.2, la mer acide est une eau soufrée vert acide, parsemée de cheminées de soufre bouillonnantes qui gazent la surface avec de la nausée et entrent périodiquement en éruption sous forme de geysers. Le fond de l'océan est un mélange pondéré de sable, de gravier, de grès et de tuf avec des blocs de magma bouillonnants, ainsi que des dépôts de soufre et de cinabre en 26.2+. Sur les serveurs Minecraft 1.21.x, les fonctionnalités 26.2 se désactivent d'elles-mêmes et l'eau retombe sur l'océan chaud classique.
 
 !!! warning "`default-biome` et `make-structures` sont des paramètres de génération de monde"
-    Ces deux options sont figées au moment où un chunk est généré. BentoBox ne prend pas en charge leur modification en cours de partie — les chunks existants conservent leur apparence actuelle, attendez-vous donc à une jointure visible aux frontières des anciens chunks, sauf si vous démarrez un monde neuf. `sulfur-vent-chance` fait exception : elle peut être modifiée sur un serveur en fonctionnement, et n'affecte que les chunks générés à partir de ce moment-là.
+    Ces deux options sont figées au moment où un chunk est généré. BentoBox ne prend pas en charge leur modification en cours de partie — les chunks existants conservent leur apparence actuelle, attends-toi donc à une jointure visible aux frontières des anciens chunks, sauf si tu démarres un monde neuf. `sulfur-vent-chance` fait exception : elle peut être modifiée sur un serveur en fonctionnement, et n'affecte que les chunks générés à partir de ce moment-là.
 
 ??? note "world.default-biome"
     Le biome par défaut de l'Overworld. `SULFUR_CAVES` (Minecraft 26.2+) donne une eau vert acide avec un brouillard vert correspondant. Sur les serveurs plus anciens, ce biome n'existe pas et `WARM_OCEAN` est utilisé à la place.
@@ -80,9 +80,9 @@ L'océan reste acide et dangereux, mais il est désormais possible de **purifier
 
 ### Offrandes aux geysers
 
-Jetez des objets dans l'eau autour d'une cheminée de soufre et le geyser les engloutit en guise d'offrandes. Lors de sa prochaine éruption, la cheminée recrache des récompenses hors du panache — transmutées, et non restituées. Ce que vous lui donnez détermine ce qui en ressort : sacrifiez des minerais et elle penchera vers les gemmes, sacrifiez du bois et elle penchera vers les êtres vivants. Ce mécanisme nécessite Minecraft 26.2 ou une version ultérieure (là où les cheminées de soufre existent) et se désactive discrètement sur les serveurs plus anciens.
+Jette des objets dans l'eau autour d'une cheminée de soufre et le geyser les engloutit en guise d'offrandes. Lors de sa prochaine éruption, la cheminée recrache des récompenses hors du panache — transmutées, et non restituées. Ce que tu lui donnes détermine ce qui en ressort : sacrifie des minerais et elle penchera vers les gemmes, sacrifie du bois et elle penchera vers les êtres vivants. Ce mécanisme nécessite Minecraft 26.2 ou une version ultérieure (là où les cheminées de soufre existent) et se désactive discrètement sur les serveurs plus anciens.
 
-Une cheminée **commerce au lieu de jouer aux dés** : elle calcule ce que valait votre offrande et rend des récompenses d'une valeur à peu près équivalente, si bien qu'un diamant revient en gemmes et qu'une pile de pierre taillée revient en babioles de la même trempe. Les objets qui flottent près d'une cheminée dérivent vers son bassin, une offrande n'a donc pas besoin d'être précise, et une cheminée nourrie est provoquée pour entrer en éruption quelques secondes plus tard, afin que la récompense arrive pendant que le joueur regarde encore.
+Une cheminée **commerce au lieu de jouer aux dés** : elle calcule ce que valait ton offrande et rend des récompenses d'une valeur à peu près équivalente, si bien qu'un diamant revient en gemmes et qu'une pile de pierre taillée revient en babioles de la même trempe. Les objets qui flottent près d'une cheminée dérivent vers son bassin, une offrande n'a donc pas besoin d'être précise, et une cheminée nourrie est provoquée pour entrer en éruption quelques secondes plus tard, afin que la récompense arrive pendant que le joueur regarde encore.
 
 Seuls les objets lancés par un joueur comptent — les objets tombés à la mort, ceux issus de blocs et ceux lâchés par les monstres qui dérivent dans un bassin sont ignorés. Les objets que l'acide dissout à l'intérieur du bassin d'une cheminée comptent comme des offrandes au lieu d'être perdus, et les récompenses recrachées sont marquées afin de ne jamais pouvoir être recyclées en nouvelles offrandes. Une cheminée minée fait perdre les offrandes qu'elle avait en attente.
 
@@ -97,7 +97,7 @@ Seuls les objets lancés par un joueur comptent — les objets tombés à la mor
     Par défaut : `12`
 
 ??? note "world.geyser-offerings.match-value"
-    Répond à une offrande par des récompenses de valeur à peu près équivalente, au lieu d'une récompense aléatoire par objet. Une cheminée transmute plutôt qu'elle ne détruit : donnez-lui un diamant et elle vous doit la valeur d'un diamant, donnez-lui de la pierre taillée et elle vous doit de la pierre taillée. La valeur provient de `geyser-values.yml`, qui peut se rabattre sur les valeurs de blocs de l'addon Level. Désactivez cette option pour retrouver le paiement aléatoire par objet.
+    Répond à une offrande par des récompenses de valeur à peu près équivalente, au lieu d'une récompense aléatoire par objet. Une cheminée transmute plutôt qu'elle ne détruit : donne-lui un diamant et elle te doit la valeur d'un diamant, donne-lui de la pierre taillée et elle te doit de la pierre taillée. La valeur provient de `geyser-values.yml`, qui peut se rabattre sur les valeurs de blocs de l'addon Level. Désactive cette option pour retrouver le paiement aléatoire par objet.
 
     Par défaut : `true`
 
@@ -107,12 +107,12 @@ Seuls les objets lancés par un joueur comptent — les objets tombés à la mor
     Par défaut : `1.0`
 
 ??? note "world.geyser-offerings.reward-ceiling"
-    Valeur maximale d'une seule récompense, exprimée en multiple de la valeur de l'objet le plus précieux offert. Une pile de pierre taillée vaut une émeraude et un générateur de pierre est infini : sans ce plafond, une cheminée devient une imprimante à gemmes. Les récompenses nommées dans une liste `from:` de `geyser-loot.yml` ignorent ce plafond — une transmutation que l'administrateur a lui-même écrite est toujours autorisée. Mettez `0` pour ne pas fixer de limite.
+    Valeur maximale d'une seule récompense, exprimée en multiple de la valeur de l'objet le plus précieux offert. Une pile de pierre taillée vaut une émeraude et un générateur de pierre est infini : sans ce plafond, une cheminée devient une imprimante à gemmes. Les récompenses nommées dans une liste `from:` de `geyser-loot.yml` ignorent ce plafond — une transmutation que l'administrateur a lui-même écrite est toujours autorisée. Mets `0` pour ne pas fixer de limite.
 
     Par défaut : `8.0`
 
 ??? note "world.geyser-offerings.erupt-on-offering"
-    Provoque une cheminée nourrie pour qu'elle entre en éruption quelques secondes après avoir été alimentée, au lieu d'attendre le cycle d'éruption vanilla, afin que la récompense suive l'offrande pendant que le joueur est encore là pour la voir. Désactivez cette option pour laisser entièrement le rythme des éruptions à vanilla — les offrandes sont alors conservées jusqu'à ce que la cheminée entre en éruption.
+    Provoque une cheminée nourrie pour qu'elle entre en éruption quelques secondes après avoir été alimentée, au lieu d'attendre le cycle d'éruption vanilla, afin que la récompense suive l'offrande pendant que le joueur est encore là pour la voir. Désactive cette option pour laisser entièrement le rythme des éruptions à vanilla — les offrandes sont alors conservées jusqu'à ce que la cheminée entre en éruption.
 
     Par défaut : `true`
 
@@ -138,7 +138,7 @@ loot:
 | `value` | Valeur facultative d'une unité de cette récompense, qui remplace la valeur du matériau. Les récompenses de type commande sont gratuites tant qu'elles ne définissent pas cette valeur : donnez donc une valeur aux commandes payantes, sinon elles apparaîtront à chaque paiement. |
 
 !!! warning "Mise à niveau depuis la 2.1.0"
-    `geyser-loot.yml` n'est écrit que lorsqu'il est absent : un exemplaire laissé par la 2.1.0 n'obtiendra donc ni les transmutations `from:` ni les champs `value:`, et aucune des transmutations nommées ne fonctionnera. Supprimez le fichier pour qu'il soit régénéré, puis réappliquez vos modifications.
+    `geyser-loot.yml` n'est écrit que lorsqu'il est absent : un exemplaire laissé par la 2.1.0 n'obtiendra donc ni les transmutations `from:` ni les champs `value:`, et aucune des transmutations nommées ne fonctionnera. Supprime le fichier pour qu'il soit régénéré, puis réapplique tes modifications.
 
 #### geyser-values.yml
 
@@ -147,7 +147,7 @@ loot:
 La valeur est résolue dans cet ordre, le premier résultat l'emportant :
 
 1. la table `values:` du fichier
-2. les valeurs de blocs de l'**addon Level** pour ce monde, si Level est installé et que `use-level-addon: true` — ainsi, un serveur qui a déjà réglé Level n'a pas à tout régler une deuxième fois. Supprimez une entrée de `values:` pour confier ce matériau à Level.
+2. les valeurs de blocs de l'**addon Level** pour ce monde, si Level est installé et que `use-level-addon: true` — ainsi, un serveur qui a déjà réglé Level n'a pas à tout régler une deuxième fois. Supprime une entrée de `values:` pour confier ce matériau à Level.
 3. la valeur `default:`, pour tout ce qu'aucune autre source ne connaît
 
 La valeur dépend uniquement du matériau : les enchantements, les noms personnalisés et le contenu des boîtes de Shulker ne sont pas comptés, l'équipement vaut donc son matériau de base.
@@ -198,23 +198,23 @@ Les autres addons peuvent se greffer sur le mécanisme d'offrandes aux geysers g
     - **Les lancers n'ont plus besoin d'être précis.** Les objets qui flottent près d'une cheminée dérivent vers son bassin, et une cheminée nourrie est provoquée pour entrer en éruption quelques secondes plus tard, afin que le paiement arrive pendant que le joueur regarde encore.
     - **Orientation des canaux par la valeur.** Les offrandes attirent toujours la table des récompenses vers leur propre canal, mais cette attraction est désormais pondérée par la valeur plutôt que par le nombre d'objets — un diamant oriente aussi fermement que la pile de pierre taillée qu'il vaut.
 
-    🔺 **Supprimez `geyser-loot.yml`** de `plugins/BentoBox/addons/AcidIsland/` si vous avez utilisé la 2.1.0. Le fichier n'est écrit que lorsqu'il est absent : un exemplaire existant n'obtiendra donc ni les transmutations `from:` ni les champs `value:`. Réappliquez vos modifications au fichier régénéré.
+    🔺 **Supprime `geyser-loot.yml`** de `plugins/BentoBox/addons/AcidIsland/` si tu as utilisé la 2.1.0. Le fichier n'est écrit que lorsqu'il est absent : un exemplaire existant n'obtiendra donc ni les transmutations `from:` ni les champs `value:`. Réapplique tes modifications au fichier régénéré.
 
-    ⚙️ `geyser-values.yml` est créé automatiquement au premier démarrage, et les quatre nouvelles options sont ajoutées à `config.yml` au lancement, vos réglages existants étant préservés. 🔡 Régénérez ou mettez à jour vos fichiers de langue pour récupérer les chaînes `acidisland.geyser`. Les serveurs qui préféraient le paiement de la 2.1.0 peuvent mettre `match-value: false` et conserver tout le reste.
+    ⚙️ `geyser-values.yml` est créé automatiquement au premier démarrage, et les quatre nouvelles options sont ajoutées à `config.yml` au lancement, tes réglages existants étant préservés. 🔡 Régénère ou mets à jour tes fichiers de langue pour récupérer les chaînes `acidisland.geyser`. Les serveurs qui préféraient le paiement de la 2.1.0 peuvent mettre `match-value: false` et conserver tout le reste.
 
     [Release v2.1.1](https://github.com/BentoBoxWorld/AcidIsland/releases/tag/2.1.1)
 
 ??? note "Nouveautés dans v2.1.0 — offrandes aux geysers"
     **Publié :** 26 juillet 2026
 
-    AcidIsland 2.1.0 transforme les cheminées de soufre, qui passent du décor à une véritable économie. Jetez des objets dans l'eau autour d'une cheminée et le geyser les consomme en guise d'offrandes, puis vous rembourse lors de sa prochaine éruption en recrachant des récompenses transmutées hors du panache. Compatibilité : BentoBox API 3.14.0 · Minecraft 1.21.11 – 26.2 (les offrandes aux geysers nécessitent 26.2+) · Java 21.
+    AcidIsland 2.1.0 transforme les cheminées de soufre, qui passent du décor à une véritable économie. Jette des objets dans l'eau autour d'une cheminée et le geyser les consomme en guise d'offrandes, puis te rembourse lors de sa prochaine éruption en recrachant des récompenses transmutées hors du panache. Compatibilité : BentoBox API 3.14.0 · Minecraft 1.21.11 – 26.2 (les offrandes aux geysers nécessitent 26.2+) · Java 21.
 
     - ⚙️ **Offrandes aux geysers.** Les objets qui flottent dans le bassin autour d'une cheminée de soufre sont consommés dans un grésillement en guise d'offrandes — n'importe quel endroit du bassin convient, nul besoin de viser au pixel près. Lors de la prochaine éruption de la cheminée, une récompense par objet offert (plafonnée, configurable) est recrachée du panache en une fontaine radiale.
     - **Canaux.** Les offrandes sont réparties entre les canaux **gems**, **nether**, **mineral**, **forestry** et **husbandry**, et orientent la table des récompenses vers ce qui a été sacrifié.
     - ⚙️ **Nouveau fichier `geyser-loot.yml`**, copié dans le dossier de données de l'addon au premier démarrage : des entrées d'objets pondérées avec des intervalles de quantité, ainsi que des récompenses sous forme de commandes console avec substitution de `%player%`.
     - ⚙️ **Nouvelle section de configuration `world.geyser-offerings`** : `enabled` (`true` par défaut) et `max-rewards` par éruption (`12` par défaut).
     - **Nouveaux évènements d'API** pour les autres addons : `GeyserSacrificeEvent` (annulable) et `GeyserTransmuteEvent`.
-    - **Compatible avec la destruction d'objets par l'acide.** Les objets que l'acide dissout à l'intérieur du bassin d'une cheminée comptent comme des offrandes au lieu d'être perdus, quel que soit votre temps de destruction `acid.damage.acid.item` — et les récompenses recrachées sont marquées afin de ne jamais pouvoir être recyclées en nouvelles offrandes. Les cheminées minées font perdre leurs offrandes en attente : le geyser n'est pas un coffre de stockage.
+    - **Compatible avec la destruction d'objets par l'acide.** Les objets que l'acide dissout à l'intérieur du bassin d'une cheminée comptent comme des offrandes au lieu d'être perdus, quel que soit ton temps de destruction `acid.damage.acid.item` — et les récompenses recrachées sont marquées afin de ne jamais pouvoir être recyclées en nouvelles offrandes. Les cheminées minées font perdre leurs offrandes en attente : le geyser n'est pas un coffre de stockage.
     - ⚙️ **`world.sulfur-vent-chance` n'exige plus de réinitialiser le monde** pour être modifiée. Elle n'affecte que les chunks nouvellement générés, les administrateurs peuvent donc ajuster la densité des cheminées sur un serveur en fonctionnement.
 
     **Aucune réinitialisation du monde nécessaire.** Les offrandes fonctionnent sur n'importe quelle cheminée de soufre existante — cette version n'apporte aucun changement de génération de monde.
@@ -232,9 +232,9 @@ Les autres addons peuvent se greffer sur le mécanisme d'offrandes aux geysers g
     - **Nouvelle île de départ « Refuge de la Source Sulfureuse ».** Un affleurement d'épicéas robustes avec litière de feuilles, œilfleurs, une rose de Wither, du podzol, un sanctuaire de tuf en dessous et une chèvre, avec le même kit de départ utilitaire que l'île de la grove de cerisiers. Construite entièrement avec des blocs compatibles 1.21.
     - ⚙️ **Structures activées par défaut.** `world.make-structures` vaut désormais `true` par défaut, donc les chambres d'épreuves et autres structures souterraines se génèrent enfouies sous le fond de l'océan.
 
-    🔺 **Changements de génération de monde.** Le nouveau biome aquatique, les cheminées, le fond d'océan et les structures sont tous figés à la génération des chunks. Les mondes existants conservent leur apparence actuelle dans les chunks déjà explorés ; pour l'expérience 2.0.0 complète, démarrez un monde neuf, ou attendez-vous à une jointure visible aux frontières des anciens chunks.
+    🔺 **Changements de génération de monde.** Le nouveau biome aquatique, les cheminées, le fond d'océan et les structures sont tous figés à la génération des chunks. Les mondes existants conservent leur apparence actuelle dans les chunks déjà explorés ; pour l'expérience 2.0.0 complète, démarre un monde neuf, ou attends-toi à une jointure visible aux frontières des anciens chunks.
 
-    ⚙️ **Les configurations existantes ne sont pas modifiées.** Votre `config.yml` conserve ses valeurs enregistrées. Pour adopter les nouvelles valeurs par défaut sur une installation existante, mettez `default-biome: SULFUR_CAVES` et `make-structures: true`, ajoutez `sulfur-vent-chance: 10`, ou supprimez la configuration pour la régénérer.
+    ⚙️ **Les configurations existantes ne sont pas modifiées.** Ton `config.yml` conserve ses valeurs enregistrées. Pour adopter les nouvelles valeurs par défaut sur une installation existante, mets `default-biome: SULFUR_CAVES` et `make-structures: true`, ajoute `sulfur-vent-chance: 10`, ou supprime la configuration pour la régénérer.
 
     🔺 **Nouveaux blueprints sur les installations existantes.** BentoBox n'extrait les blueprints fournis que dans un dossier de blueprints *absent*. Pour voir la nouvelle option d'île sur une installation existante, copiez `sulfur-spring.blueprint` et `sulfur_spring.json` depuis le jar vers `plugins/BentoBox/addons/AcidIsland/blueprints/`.
 
@@ -268,8 +268,8 @@ Les autres addons peuvent se greffer sur le mécanisme d'offrandes aux geysers g
     **Publié :** 12 avril 2026
 
     - **Île de départ Sanctuaire Grove de Cerisiers.** Un nouveau blueprint d'île de départ sur le thème du biome Grove de Cerisiers est inclus pour les serveurs Minecraft 1.21+. Pour l'activer, supprimez `BentoBox/addons/AcidIsland/blueprints/` pour que les blueprints se régénèrent au prochain démarrage.
-    - 🔺 **BentoBox API 3.14.0 est maintenant requis.** Mettez à jour BentoBox avant d'installer cette version.
-    - 🔡 **Les 24 fichiers de locale migrés des codes `&` vers MiniMessage.** Supprimez `BentoBox/locales/AcidIsland/` et redémarrez pour régénérer. Les codes `&` restants dans les fichiers personnalisés s'afficheront en texte brut.
+    - 🔺 **BentoBox API 3.14.0 est maintenant requis.** Mets à jour BentoBox avant d'installer cette version.
+    - 🔡 **Les 24 fichiers de locale migrés des codes `&` vers MiniMessage.** Supprime `BentoBox/locales/AcidIsland/` et redémarre pour régénérer. Les codes `&` restants dans les fichiers personnalisés s'afficheront en texte brut.
     - Correction : NullPointerException dans la vérification du mode dieu EssentialsX quand EssentialsX échoue à se charger au démarrage.
     - Plusieurs bugs de locale pré-existants corrigés lors de la migration.
 

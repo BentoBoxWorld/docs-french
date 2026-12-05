@@ -10,10 +10,10 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
-1. Placez le jar de l'addon Upgrades dans le dossier addons du plugin BentoBox.
-2. Redémarrez le serveur.
+1. Place le jar de l'addon Upgrades dans le dossier addons du plugin BentoBox.
+2. Redémarre le serveur.
 3. Au premier démarrage, 8 exemples d'améliorations sont créés automatiquement pour t'aider à démarrer.
-4. Utilisez `/[admin_command] upgrade` pour personnaliser ou créer des améliorations en jeu.
+4. Utilise `/[admin_command] upgrade` pour personnaliser ou créer des améliorations en jeu.
 
 ## Fonctionnement
 
@@ -77,7 +77,7 @@ Chaque niveau d'amélioration peut accorder n'importe quelle combinaison des ré
 
 ### Limites de blocs, d'entités et de groupes d'entités
 
-Les trois récompenses Limites utilisent toutes le **même éditeur de récompense** et vous permettent d'augmenter une limite par île lorsqu'une amélioration est achetée. Elles nécessitent l'addon [Limits](../Limits/index.md) — sans lui, la récompense ne fait rien.
+Les trois récompenses Limites utilisent toutes le **même éditeur de récompense** et te permettent d'augmenter une limite par île lorsqu'une amélioration est achetée. Elles nécessitent l'addon [Limits](../Limits/index.md) — sans lui, la récompense ne fait rien.
 
 !!! info "Upgrades *ajoute à* la limite de base — il ne la définit pas"
     La **limite de base (de départ)** pour un bloc, une entité ou un groupe est configurée dans l'**addon Limits**, pas ici. Une récompense Limites ne fait qu'ajouter un **décalage** par-dessus cette base. Chaque niveau acheté ajoute à nouveau le montant de la récompense, de sorte que la limite effective du joueur est `base de l'addon Limits + (somme des décalages d'amélioration)`.
@@ -86,14 +86,14 @@ Les trois récompenses Limites utilisent toutes le **même éditeur de récompen
 
 #### Configurer une récompense de limite
 
-1. Exécutez `/[admin_command] upgrade` pour ouvrir l'interface admin et créer ou sélectionner une amélioration.
-2. Ouvrez l'amélioration, ajoutez un **palier** (une amélioration nécessite au moins un palier), puis ouvrez ce palier et cliquez sur **Récompenses**.
-3. Créez une nouvelle récompense **Limits** (l'icône de barrière). L'éditeur de récompense comporte trois paramètres :
+1. Exécute `/[admin_command] upgrade` pour ouvrir l'interface admin et créer ou sélectionner une amélioration.
+2. Ouvre l'amélioration, ajoute un **palier** (une amélioration nécessite au moins un palier), puis ouvre ce palier et clique sur **Récompenses**.
+3. Crée une nouvelle récompense **Limits** (l'icône de barrière). L'éditeur de récompense comporte trois paramètres :
 
 | Paramètre | Description |
 |---|---|
-| **Type** | Cliquez pour faire défiler entre `BLOCK`, `ENTITY` et `ENTITY_GROUP`. Choisissez `BLOCK` pour limiter un bloc tel qu'un entonnoir. |
-| **Cible** | L'élément limité. Tapez-le dans le chat. Pour `BLOCK`, utilisez un nom de [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) Bukkit (par ex. `HOPPER`, `CHEST`) ; pour `ENTITY`, un nom d'[EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html) (par ex. `CHICKEN`) ; pour `ENTITY_GROUP`, un nom de groupe qui **correspond à un groupe défini dans l'addon Limits**. |
+| **Type** | Clique pour faire défiler entre `BLOCK`, `ENTITY` et `ENTITY_GROUP`. Choisis `BLOCK` pour limiter un bloc tel qu'un entonnoir. |
+| **Cible** | L'élément limité. Tape-le dans le chat. Pour `BLOCK`, utilise un nom de [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) Bukkit (par ex. `HOPPER`, `CHEST`) ; pour `ENTITY`, un nom d'[EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html) (par ex. `CHICKEN`) ; pour `ENTITY_GROUP`, un nom de groupe qui **correspond à un groupe défini dans l'addon Limits**. |
 | **Montant** | De combien la limite est augmentée **par niveau**. Accepte un nombre simple ou une formule utilisant les [Variables de formule](#variables-de-formule) (par ex. `1`, ou `[level] * 2`). |
 
 4. Listez la même Cible dans la section correspondante de `config.yml` (`block-limits-upgrade`, `entity-limits-upgrade` ou `entity-group-limits-upgrade`) afin que la limite basée sur les permissions du addon Limits pour elle soit supprimée — voir [Ce que `config.yml` fait toujours](#ce-que-configyml-fait-toujours).
@@ -201,7 +201,7 @@ La classe `UpgradeAPI` est exposée pour que d'autres addons puissent interroger
     - 8 exemples d'améliorations créés automatiquement au premier démarrage.
     - Corrections de compatibilité pour l'addon Limits 1.28.
 
-    🔺 **Non compatible avec la version 0.x.** Supprimez votre ancien `config.yml` et toutes les données d'amélioration existantes avant d'installer. Il n'y a pas de migration automatique.
+    🔺 **Non compatible avec la version 0.x.** Supprime ton ancien `config.yml` et toutes les données d'amélioration existantes avant d'installer. Il n'y a pas de migration automatique.
 
     [Release v1.0.0](https://github.com/BentoBoxWorld/Upgrades/releases/tag/1.0.0)
 

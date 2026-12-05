@@ -58,7 +58,7 @@ Les opérateurs et modérateurs disposant des permissions de contournement ignor
 | Commande | Ce qu'elle fait |
 |---|---|
 | `/bentobox version` | Versions de BentoBox, du mode de jeu et des add-ons, version du serveur et base de données. **Inclue ceci quand tu demandes de l'aide ou signales un bug.** |
-| `/bentobox manage` | Le Panneau de Gestion : onglets pour vos modes de jeu, add-ons et crochets (autres plugins avec lesquels BentoBox fonctionne), plus le catalogue des add-ons |
+| `/bentobox manage` | Le Panneau de Gestion : onglets pour tes modes de jeu, add-ons et crochets (autres plugins avec lesquels BentoBox fonctionne), plus le catalogue des add-ons |
 | `/bentobox catalog` | Parcourir les modes de jeu et les add-ons que tu peux télécharger |
 | `/bentobox reload` | Recharge les paramètres de BentoBox et des add-ons, les fichiers de langue et les modèles de menu |
 | `/bsbadmin reload` | Recharge les paramètres d'un mode de jeu |
@@ -72,7 +72,7 @@ Certains paramètres, comme la génération du monde et `distance-between-island
 
 BentoBox stocke les îles et les joueurs dans une base de données définie dans le `config.yml` de BentoBox. La valeur par défaut est des fichiers **JSON** dans le dossier BentoBox, qui ne nécessite aucune configuration. Pour les serveurs plus importants, ou plusieurs serveurs partageant des données, tu peux utiliser **MySQL** (5.7+), **MariaDB** (10.2.3+), **PostgreSQL** (9.4+), **SQLite** (3.28+) ou **MongoDB** (3.6+).
 
-Pour changer le type de base de données sans perdre les données, voir [Modification de la Base de Données](../Database-transition.md). Faites toujours une sauvegarde en premier.
+Pour changer le type de base de données sans perdre les données, voir [Modification de la Base de Données](../Database-transition.md). Fais toujours une sauvegarde en premier.
 
 ## Voir aussi { #see-also }
 

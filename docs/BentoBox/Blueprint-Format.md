@@ -4,7 +4,7 @@
 
 Cette page documente le format JSON sur disque qu'utilise BentoBox pour les blueprints d'île (fichiers `.blueprint`) et les bundles de blueprints (fichiers bundle `.json`). C'est le compagnon lisible par l'humain aux [JSON Schemas](https://github.com/BentoBoxWorld/BentoBox/tree/develop/schemas) lisibles par la machine livrés dans le dépôt BentoBox, qui peuvent être utilisés pour valider les fichiers dans les éditeurs ou CI.
 
-Si vous voulez *faire* des blueprints dans le jeu, voir la page [Blueprints](Blueprints.md). Cette page est pour les développeurs et utilisateurs avancés qui génèrent, modifient ou valident les fichiers blueprint directement.
+Si tu veux *faire* des blueprints dans le jeu, voir la page [Blueprints](Blueprints.md). Cette page est pour les développeurs et utilisateurs avancés qui génèrent, modifient ou valident les fichiers blueprint directement.
 
 ## Historique de révision
 
@@ -27,14 +27,14 @@ Les deux types de fichiers se trouvent dans le dossier `blueprints/` d'un addon 
 
 ## Règles de sérialisation
 
-Les blueprints sont écrits avec Gson. Ces règles s'appliquent partout et expliquent les formes que vous verrez ci-dessous :
+Les blueprints sont écrits avec Gson. Ces règles s'appliquent partout et expliquent les formes que tu verras ci-dessous :
 
 - Seuls les champs listés dans cette spécification sont émis ; les producteurs ne doivent pas ajouter d'autres clés.
 - **Vecteurs** (`org.bukkit.util.Vector`) sont un tableau JSON à 3 éléments de nombres : `[x, y, z]`. Les positions de bloc contiennent généralement des entiers, mais le type sous-jacent est double.
 - **Maps indexées par un Vecteur** utilisent la forme de clé de map complexe de Gson : un *tableau de paires* JSON — `[[<vecteur>, <valeur>], ...]` — **pas** un objet JSON. Cela s'applique à `blocks`, `attached` et `entities`. Une map **vide** est écrite comme un objet vide `{}` : les lecteurs doivent donc accepter `[]` comme `{}` pour une map vide.
 - **Maps indexées par une énumération** (par exemple, la map `blueprints` d'un bundle) sont des objets JSON ordinaires avec le nom de l'énumération comme clé.
 - **Maps indexées par un entier** (slot d'inventaire → article) sont des objets JSON avec des clés entières stringifiées (`"0"`, `"13"`, …).
-- **ItemStacks** sont sérialisés en YAML Bukkit (via `ConfigurationSerializable`) et stockés comme une chaîne JSON *string*. Traitez la valeur comme un document YAML opaque analysable par `YamlConfiguration#loadFromString`.
+- **ItemStacks** sont sérialisés en YAML Bukkit (via `ConfigurationSerializable`) et stockés comme une chaîne JSON *string*. Traite la valeur comme un document YAML opaque analysable par `YamlConfiguration#loadFromString`.
 - **Enumerations** sont sérialisées par leur Java `name()`.
 - **Couleurs** (`org.bukkit.Color`) sont sérialisées comme `{"ALPHA": int, "RED": int, "GREEN": int, "BLUE": int}`.
 - Les fichiers sont jolis-imprimés par l'écrivain ; les consommateurs ne doivent pas se fier aux espaces.
@@ -88,11 +88,11 @@ Une position absente de `blocks` signifie normalement « laisser le monde tel qu
 
 Quand les `blocks` d'un blueprint couvrent **chaque** position de leur boîte englobante, BentoBox enregistre une seule fois le bloc *simple* le plus courant comme `fill`, avec les coins de la boîte dans `fillMin` et `fillMax`, et retire ces blocs de `blocks`. Un bloc simple n'a que `blockData` et éventuellement `biome` : pas de texte de panneau, d'inventaire, de générateur, de motifs de bannière ni d'identifiant ItemsAdder. Les blocs dont le biome diffère de celui du remplissage restent dans `blocks`.
 
-Pour coller un blueprint avec remplissage, placez le bloc de remplissage à chaque position de `fillMin` à `fillMax` qui n'a pas d'entrée dans `blocks`, puis collez `blocks`, `attached` et `entities` comme d'habitude. Le résultat est identique au blueprint non compacté.
+Pour coller un blueprint avec remplissage, place le bloc de remplissage à chaque position de `fillMin` à `fillMax` qui n'a pas d'entrée dans `blocks`, puis colle `blocks`, `attached` et `entities` comme d'habitude. Le résultat est identique au blueprint non compacté.
 
 - Une copie qui omet des positions, faite sans `air` ou avec `air nowater`, ne peut pas utiliser de remplissage, car il écraserait les emplacements censés rester intacts. Elle est écrite sans remplissage.
 - Les blueprints sans remplissage sont lus exactement comme avant. BentoBox compacte en mémoire un ancien blueprint entièrement couvert quand il le charge, et écrit la forme compacte la prochaine fois qu'il l'enregistre.
-- Les versions de BentoBox antérieures à la 3.24.0 ignorent les champs de remplissage, donc ne partagez pas les blueprints compacts avec les serveurs exécutant un ancien BentoBox : ils sont collés sans leur air ni leur eau.
+- Les versions de BentoBox antérieures à la 3.24.0 ignorent les champs de remplissage, donc ne partage pas les blueprints compacts avec les serveurs exécutant un ancien BentoBox : ils sont collés sans leur air ni leur eau.
 
 ```json
 {
@@ -147,7 +147,7 @@ Configuration du spawner de mob vanilla (non-essai).
 
 ### BlueprintTrialSpawner
 
-Configuration du spawner d'essai (Minecraft 1.21+). Utilisez `spawnedType` **ou** `potentialSpawns`, pas les deux.
+Configuration du spawner d'essai (Minecraft 1.21+). Utilise `spawnedType` **ou** `potentialSpawns`, pas les deux.
 
 | Champ | Type | Description |
 |---|---|---|
@@ -271,10 +271,10 @@ Le dépôt BentoBox publie deux JSON Schemas (draft 2020-12) :
 - [`schemas/blueprint.schema.json`](https://github.com/BentoBoxWorld/BentoBox/blob/develop/schemas/blueprint.schema.json) — valide un fichier `.blueprint` ou un bundle
 - [`schemas/blueprint-bundle.schema.json`](https://github.com/BentoBoxWorld/BentoBox/blob/develop/schemas/blueprint-bundle.schema.json) — valide un fichier bundle seul
 
-Pointez votre éditeur ou validateur CI dessus, par exemple avec [ajv](https://ajv.js.org/) :
+Pointe ton éditeur ou validateur CI dessus, par exemple avec [ajv](https://ajv.js.org/) :
 
 ```bash
 ajv validate --spec=draft2020 -s blueprint.schema.json -d island.blueprint
 ```
 
-Notez que les chaînes ItemStack codées en YAML et quelques objets Bukkit `ConfigurationSerializable` (transformations, règles de spawn) sont opaques pour le schéma — un fichier valide pour le schéma peut toujours ne pas charger si ces documents intégrés sont mal formés.
+Note que les chaînes ItemStack codées en YAML et quelques objets Bukkit `ConfigurationSerializable` (transformations, règles de spawn) sont opaques pour le schéma — un fichier valide pour le schéma peut toujours ne pas charger si ces documents intégrés sont mal formés.

@@ -64,7 +64,7 @@ Comment le nombre est déterminé :
 | Ne peut pas être banni ou expulsé des îles | `bskyblock.admin.noban`, `bskyblock.admin.noexpel` |
 | Ne peut pas changer un paramètre d'île particulier | Supprimer `bskyblock.settings.<FLAG_ID>`. Voir [Protection, Drapeaux et Rangs](Island-Protection,-Flags-&-Ranks.md#settings-tab) |
 
-Les choses qui ne sont **pas** des autorisations : les réinitialisations d'îles supplémentaires (utilisez `/bsbadmin resets`, voir [Îles](About/IslandManagement.md#resetting-islands)), et le droit d'inviter, d'expulser ou de bannir sur l'île de quelqu'un d'autre (les propriétaires d'îles contrôlent cela avec les rangs, voir [Équipes et Rangs](About/Teams.md#letting-members-manage-the-team)).
+Les choses qui ne sont **pas** des autorisations : les réinitialisations d'îles supplémentaires (utilise `/bsbadmin resets`, voir [Îles](About/IslandManagement.md#resetting-islands)), et le droit d'inviter, d'expulser ou de bannir sur l'île de quelqu'un d'autre (les propriétaires d'îles contrôlent cela avec les rangs, voir [Équipes et Rangs](About/Teams.md#letting-members-manage-the-team)).
 
 ## Exemple : un rang VIP { #example-a-vip-rank }
 
@@ -109,7 +109,7 @@ Un nombre inférieur dans un autre groupe a remplacé la valeur de configuration
 Exécute `/bentobox perms` et vérifie la valeur par défaut pour cette commande. Donne l'autorisation à ton groupe par défaut si elle est `OP` ou `FALSE`.
 
 **L'avantage fonctionne dans un mode de jeu mais pas dans un autre.**
-Chaque mode de jeu a son propre préfixe. Donnez l'autorisation à nouveau pour `aoneblock.`, `acidisland.` et ainsi de suite.
+Chaque mode de jeu a son propre préfixe. Donne l'autorisation à nouveau pour `aoneblock.`, `acidisland.` et ainsi de suite.
 
 ## Voir aussi { #see-also }
 

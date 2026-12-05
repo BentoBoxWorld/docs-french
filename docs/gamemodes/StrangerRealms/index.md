@@ -30,7 +30,7 @@ En tant que mode de jeu BentoBox, la survie dépend de la revendication d'une pa
 
 ### Bordure du monde dynamique (Fonctionnalité Admin)
 
-Encouragez les joueurs à rejoindre et à développer votre serveur avec l'option Bordure du monde dynamique.
+Encourage les joueurs à rejoindre et à développer ton serveur avec l'option Bordure du monde dynamique.
 
   * **Taille adaptative :** Les administrateurs peuvent définir une bordure du monde qui grandit ou rétrécit automatiquement en fonction du nombre actuel de joueurs en ligne. Envahis le serveur et élargis ta zone de jeu\!
   * **Rétention de revendication :** Si la bordure du monde se rétrécit, les joueurs conservent leurs revendications même si elles sortent des limites de la nouvelle bordure. Cependant, une fois sortie de la bordure, ils ne peuvent opérer que dans les limites protégées de leurs frontières de revendication préexistantes, encourageant la possession stratégique de terres.
@@ -81,12 +81,12 @@ Les permissions peuvent être trouvées [ici](Permissions).
 
     Correctif pour un bug pouvant corrompre les îles d'autres modes de jeu partageant le même serveur. Voir les notes complètes : [Release 1.0.5](https://github.com/BentoBoxWorld/StrangerRealms/releases/tag/1.0.5)
 
-    - 🔺 **Correction de `TeamListener` corrompant la plage des îles d'autres modes de jeu.** Quand un joueur quittait une équipe ou était expulsé, le code de réinitialisation de revendication affectait les îles appartenant à d'autres modes de jeu (par ex. AOneBlock) sur le même serveur. Mettez à niveau immédiatement si vous exécutez StrangerRealms aux côtés d'un autre mode de jeu.
+    - 🔺 **Correction de `TeamListener` corrompant la plage des îles d'autres modes de jeu.** Quand un joueur quittait une équipe ou était expulsé, le code de réinitialisation de revendication affectait les îles appartenant à d'autres modes de jeu (par ex. AOneBlock) sur le même serveur. Mets à niveau immédiatement si tu exécutes StrangerRealms aux côtés d'un autre mode de jeu.
 
     **Récupération pour les serveurs affectés.** Si une version précédente de StrangerRealms a corrompu les îles d'autres modes de jeu, ces îles échoueront toujours à charger au démarrage avec une erreur `Island distance mismatch`. Pour récupérer, choisissez l'une des options suivantes :
 
     - Éditez `plugins/BentoBox/database/Island/*.json` et restaurez `range` à la `distance-between-islands` configurée du mode de jeu affecté (par ex. `400` pour AOneBlock / BSkyBlock, `320` pour Boxed), **ou**
-    - Supprimez les fichiers JSON d'île concernés si vous acceptez de les perdre.
+    - Supprime les fichiers JSON d'île concernés si tu acceptes de les perdre.
 
     **Compatibilité :** BentoBox API 3.9.0+, Minecraft 1.21.10+, Java 21.
 

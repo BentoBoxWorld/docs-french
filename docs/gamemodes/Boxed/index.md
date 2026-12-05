@@ -18,11 +18,11 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ### Démarrage rapide
 
-1. Placez l'addon Boxed dans le dossier addons de BentoBox avec InvSwitcher et Border (utilisez les dernières versions !).
-2. Redémarrez le serveur — de nouveaux mondes seront créés. *Cela prendra longtemps la première fois*
-3. Connectez-vous
-4. Tapez `/boxed` pour commencer.
-5. (Optionnel) Désactivez les annonces d'avancements `/gamerule announceAdvancements false` sinon il y aura beaucoup de spam du serveur quand les joueurs obtiennent des avancements.
+1. Place l'addon Boxed dans le dossier addons de BentoBox avec InvSwitcher et Border (utilise les dernières versions !).
+2. Redémarre le serveur — de nouveaux mondes seront créés. *Cela prendra longtemps la première fois*
+3. Connecte-toi
+4. Tape `/boxed` pour commencer.
+5. (Optionnel) Désactive les annonces d'avancements `/gamerule announceAdvancements false` sinon il y aura beaucoup de spam du serveur quand les joueurs obtiennent des avancements.
 
 * Tu commenceras près d'un arbre. Il y a un coffre avec des articles pratiques dedans. (C'est le blueprint de l'île)
 * La seule zone sur laquelle tu peux opérer est ta boîte qui apparaît sous forme de bordure.
@@ -34,16 +34,16 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Avancements personnalisés
 
-Le **BoxedDataPack** officiel ajoute un ensemble d'avancements personnalisés spécialement conçus pour Boxed, donnant aux joueurs plus à faire et à votre serveur une expérience plus complète hors de la boîte.
+Le **BoxedDataPack** officiel ajoute un ensemble d'avancements personnalisés spécialement conçus pour Boxed, donnant aux joueurs plus à faire et à ton serveur une expérience plus complète hors de la boîte.
 
-[Téléchargez la dernière version de BoxedDataPack](https://github.com/BentoBoxWorld/BoxedDataPack/releases) et déposez le `.zip` dans le dossier `world/datapacks/` de votre serveur (ou le monde dans lequel Boxed s'exécute), puis exécutez `/reload` ou redémarrez.
+[Télécharge la dernière version de BoxedDataPack](https://github.com/BentoBoxWorld/BoxedDataPack/releases) et dépose le `.zip` dans le dossier `world/datapacks/` de ton serveur (ou le monde dans lequel Boxed s'exécute), puis exécute `/reload` ou redémarre.
 
 Préfères construire le tien ? Consulte la [vidéo de tutoriel](https://youtu.be/zNzQvIbweQs) pour savoir comment créer des avancements personnalisés qui s'intègrent au système d'expansion de Boxed.
 
 ## Réduire la taille du monde
 
-!!! warning "N'utilisez pas Regionerator"
-    BentoBox élimine lui-même les chunks inutilisés en supprimant directement les fichiers de région (`.mca`), donc le plugin tiers [Regionerator](https://github.com/Jikoo/Regionerator) n'est pas nécessaire ni recommandé pour Boxed. Si vous l'utilisez, retirez-le : il est redondant et, à moins que ses exemptions de mondes de graines ne soient correctement configurées, il peut supprimer les mondes de graines de Boxed et rendre le démarrage du serveur très lent.
+!!! warning "N'utilise pas Regionerator"
+    BentoBox élimine lui-même les chunks inutilisés en supprimant directement les fichiers de région (`.mca`), donc le plugin tiers [Regionerator](https://github.com/Jikoo/Regionerator) n'est pas nécessaire ni recommandé pour Boxed. Si tu l'utilises, retire-le : il est redondant et, à moins que ses exemptions de mondes de graines ne soient correctement configurées, il peut supprimer les mondes de graines de Boxed et rendre le démarrage du serveur très lent.
 
 Les mondes Boxed grandissent à mesure que les joueurs agrandissent et réinitialisent leurs boîtes, et BentoBox récupère cet espace disque de deux façons.
 
@@ -74,9 +74,9 @@ island:
 * `/boxadmin purge unowned` — marque chaque boîte sans propriétaire comme supprimable afin que le prochain balayage la retire.
 
 !!! note "Redémarrez après une grosse purge"
-    Les fichiers de région sont supprimés du disque immédiatement, mais Paper conserve les chunks récemment chargés dans un cache en mémoire. **Redémarrez le serveur après une grosse purge** afin que ce cache soit vidé et que l'espace libéré soit pleinement restitué. Les boîtes protégées de la purge, les îles de spawn et (si l'addon Level est installé) les boîtes au-dessus du niveau de purge configuré sont toujours ignorées. Comme toujours, **sauvegardez votre dossier de monde avant de purger.**
+    Les fichiers de région sont supprimés du disque immédiatement, mais Paper conserve les chunks récemment chargés dans un cache en mémoire. **Redémarre le serveur après une grosse purge** afin que ce cache soit vidé et que l'espace libéré soit pleinement restitué. Les boîtes protégées de la purge, les îles de spawn et (si l'addon Level est installé) les boîtes au-dessus du niveau de purge configuré sont toujours ignorées. Comme toujours, **sauvegarde ton dossier de monde avant de purger.**
 
-Les boîtes sont toujours supprimées en douceur lors d'une réinitialisation et nettoyées par l'entretien automatique, il n'y a donc rien à configurer. Si votre `config.yml` contient toujours une ligne `keep-previous-island-on-reset`, elle ne fait rien et peut être supprimée.
+Les boîtes sont toujours supprimées en douceur lors d'une réinitialisation et nettoyées par l'entretien automatique, il n'y a donc rien à configurer. Si ton `config.yml` contient toujours une ligne `keep-previous-island-on-reset`, elle ne fait rien et peut être supprimée.
 
 
 ## Configuration avancée
@@ -87,12 +87,12 @@ La configuration est très similaire à BSkyBlock, AcidIsland, etc.
 Chaque joueur aura sa propre terre à explorer jusqu'à la limite de la valeur de distance de l'île. La valeur par défaut est 400, donc la terre sera 800 x 800 blocs. La terre est semi-aléatoire, mais chaque joueur obtiendra à peu près la même disposition (voir la configuration des biomes). Les structures telles que les villages, les portes du nether cassées, les épaves, etc. sont aléatoires et donc certains joueurs peuvent les obtenir, d'autres non. Dans une version future, l'arrêt des structures sera une option de configuration. Les forteresses sont désactivées et n'existent pas. La terre de chaque joueur est entourée de mers de différentes températures. Si la bordure n'est pas solide, les joueurs peuvent théoriquement explorer d'autres terres.
 
 *Graine du monde*
-La graine du monde est ce qui est utilisé pour générer les terres. Je recommande de conserver cette valeur. Si vous la changez, la terre peut être très différente.
+La graine du monde est ce qui est utilisé pour générer les terres. Je recommande de conserver cette valeur. Si tu la changes, la terre peut être très différente.
 
 Autres options :
 
 ??? note "boxed.structure-time-budget"
-    Millisecondes par tick que le placement des structures vanilla (villages, épaves, etc.) dans les boîtes peut utiliser. Les structures sont placées une par une jusqu'à épuisement de ce temps, si bien qu'une nouvelle boîte reçoit ses structures en quelques secondes quand le serveur a du temps disponible. Un tick dure 50 ms. Baissez cette valeur si le placement des structures cause du lag. `0` place une structure par tick.
+    Millisecondes par tick que le placement des structures vanilla (villages, épaves, etc.) dans les boîtes peut utiliser. Les structures sont placées une par une jusqu'à épuisement de ce temps, si bien qu'une nouvelle boîte reçoit ses structures en quelques secondes quand le serveur a du temps disponible. Un tick dure 50 ms. Baisse cette valeur si le placement des structures cause du lag. `0` place une structure par tick.
 
     Une structure n'est placée qu'une fois que tous les chunks qu'elle pourrait toucher sont chargés : une structure proche du bord d'une boîte apparaît donc quand un joueur s'en approche pour la première fois, et non juste après la création de la boîte.
 
@@ -110,23 +110,23 @@ Autres options :
     Par défaut : `{}`
 
 ??? note "area.teams-disabled"
-    Désactive le système d'équipe dans les mondes Boxed. Avec `true`, les joueurs ne peuvent pas inviter, accepter d'invitations d'équipe, expulser, quitter l'équipe, promouvoir, rétrograder ni changer le propriétaire. La confiance et la coopération fonctionnent toujours. Après l'avoir activé, exécutez une fois `/boxadmin team disbandall` pour dissoudre les équipes existantes. Voir [Désactiver les équipes](../../BentoBox/About/Teams.md#turning-teams-off).
+    Désactive le système d'équipe dans les mondes Boxed. Avec `true`, les joueurs ne peuvent pas inviter, accepter d'invitations d'équipe, expulser, quitter l'équipe, promouvoir, rétrograder ni changer le propriétaire. La confiance et la coopération fonctionnent toujours. Après l'avoir activé, exécute une fois `/boxadmin team disbandall` pour dissoudre les équipes existantes. Voir [Désactiver les équipes](../../BentoBox/About/Teams.md#turning-teams-off).
 
     Par défaut : `false`
 
 !!! tip "Si la création d'une boîte cause du lag"
-    Essayez la prégénération de chunks de BentoBox : `island.pregeneration.enabled: true` dans le `config.yml` de BentoBox. Elle génère en arrière-plan les chunks des prochaines boîtes, avant que quiconque en ait besoin.
+    Essaie la prégénération de chunks de BentoBox : `island.pregeneration.enabled: true` dans le `config.yml` de BentoBox. Elle génère en arrière-plan les chunks des prochaines boîtes, avant que quiconque en ait besoin.
 
 ### Blueprint
 
-Il y a un blueprint "island" qui est utilisé pour générer l'arbre, le coffre et les blocs en dessous jusqu'à y = 5. La hauteur de la surface par défaut est d'environ y = 65, donc le blueprint doit faire environ 60 blocs de haut. Si vous créez de bons blueprints, veuillez les partager !
+Il y a un blueprint "island" qui est utilisé pour générer l'arbre, le coffre et les blocs en dessous jusqu'à y = 5. La hauteur de la surface par défaut est d'environ y = 65, donc le blueprint doit faire environ 60 blocs de haut. Si tu crées de bons blueprints, partage-les !
 
 ### advancements.yml
-Ce fichier contient tous les avancements et de combien votre boîte doit grandir si vous en obtenez un. Le fichier peut contenir des avancements personnalisés si vous les avez.
+Ce fichier contient tous les avancements et de combien ta boîte doit grandir si tu en obtiens un. Le fichier peut contenir des avancements personnalisés si tu les as.
 
-Il y a deux paramètres en haut — le premier `default-root-increase` vous n'avez probablement pas besoin de le changer. Cela définit le score de tout avancement racine à 0. En d'autres termes, les joueurs n'obtiendront pas l'expansion de boîte juste en voyant le nouvel onglet d'avancement.
+Il y a deux paramètres en haut — le premier `default-root-increase` : tu n'as probablement pas besoin de le changer. Cela définit le score de tout avancement racine à 0. En d'autres termes, les joueurs n'obtiendront pas l'expansion de boîte juste en voyant le nouvel onglet d'avancement.
 
-Le deuxième paramètre `unknown-advancement-increase` donne à tous les avancements inconnus, c'est-à-dire ceux non listés dans ce fichier, une valeur par défaut. C'est la valeur par défaut utilisée si vous ajoutez des avancements personnalisés via un data pack et elle vous libère de devoir énumérer chaque nouvel avancement dans ce fichier.
+Le deuxième paramètre `unknown-advancement-increase` donne à tous les avancements inconnus, c'est-à-dire ceux non listés dans ce fichier, une valeur par défaut. C'est la valeur par défaut utilisée si tu ajoutes des avancements personnalisés via un data pack et elle te libère de devoir énumérer chaque nouvel avancement dans ce fichier.
 
 Exemple :
 
@@ -150,7 +150,7 @@ La terre du joueur a des biomes et ils sont définis ici. Il n'est pas possible 
 
 Définir les biomes océaniques à des nombres de hauteur plus élevés entraînera le lit océanique au-dessus du niveau de la mer et créera de la terre.
 
-Beaucoup de ces nombres sont des estimations approximatives en ce moment et si vous trouvez de meilleures valeurs, veuillez les partager !
+Beaucoup de ces nombres sont des estimations approximatives en ce moment et si tu trouves de meilleures valeurs, partage-les !
 
 
 ## Permissions
