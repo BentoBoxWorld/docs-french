@@ -29,4 +29,4 @@ Pour voir ce qu'elles font, consultez le [Guide du Joueur](../../BentoBox/Player
 
 ## Commandes des addons { #addon-commands }
 
-Les addons ajoutent des sous-commandes à `/island` et `/bsbadmin`, par exemple `/island level` de [Level](../../addons/Level/index.md) ou `/island challenges` de [Challenges](../../addons/Challenges/index.md). Consultez la page de chaque addon.
+Les addons ajoutent des sous-commandes à `/island` et `/bsbadmin`, par exemple `/island level` de [Level](../../addons/Level/index.md) ou `/island challenges` de [Challenges](../../addons/Challenges/index.md). Consulte la page de chaque addon.

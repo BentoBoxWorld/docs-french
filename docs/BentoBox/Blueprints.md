@@ -19,8 +19,8 @@ Chaque mode de jeu est livré avec quelques bundles. Tu peux les modifier, ajout
 
 Pour remplacer l'île par défaut du mode de jeu au lieu d'en ajouter une nouvelle, enregistre-la sur son blueprint (généralement `island`, `nether-island` et `end-island`). On te demandera de confirmer.
 
-!!! tip "Gardez-la petite"
-    Le plaisir des modes de jeu d'îles est de grandir à partir de très peu. Commencez les joueurs avec juste assez de blocs et d'objets pour commencer.
+!!! tip "Garde-la petite"
+    Le plaisir des modes de jeu d'îles est de grandir à partir de très peu. Commence les joueurs avec juste assez de blocs et d'objets pour commencer.
 
 **Conversion de schematics WorldEdit :** les blueprints ne sont pas des schematics, mais tu peux coller un schematic avec WorldEdit, ajouter le bedrock et les panneaux, puis sélectionner, copier et enregistrer avec les commandes blueprint comme ci-dessus. Fais ceci pour chaque île Nether et End aussi.
 
@@ -68,7 +68,7 @@ lp user [player] parent add skyblock-starter
 
 ### Facturer un bundle { #charging-for-a-bundle }
 
-Définissez un coût sur le bundle avec l'lingot d'or. Le joueur paie quand il crée ou réinitialise une île avec, et ne peut pas le choisir s'il n'a pas les moyens. Cela nécessite `use-economy: true` dans le `config.yml` de BentoBox et Vault avec un plugin économique ; sans eux l'lingot d'or n'est pas affiché.
+Définis un coût sur le bundle avec l'lingot d'or. Le joueur paie quand il crée ou réinitialise une île avec, et ne peut pas le choisir s'il n'a pas les moyens. Cela nécessite `use-economy: true` dans le `config.yml` de BentoBox et Vault avec un plugin économique ; sans eux l'lingot d'or n'est pas affiché.
 
 ## Panneaux { #signs }
 
@@ -78,23 +78,23 @@ Définissez un coût sur le bundle avec l'lingot d'or. Le joueur paie quand il c
 | `[start]` | Remplacé par le texte de bienvenue du fichier de locale du mode de jeu (`bskyblock.sign.line0` à `line3`), dans la langue du propriétaire. `[name]` dans ce texte devient le nom du propriétaire |
 | N'importe quoi d'autre | Collé tel que écrit |
 
-**Mobs nommés :** renommez une balise de nom pour inclure `[name]` dans une enclume et mettez-la sur un mob dans votre île avant de copier. Le mob est nommé d'après le propriétaire de l'île quand l'île est collée.
+**Mobs nommés :** renomme une balise de nom pour inclure `[name]` dans une enclume et mets-la sur un mob dans ton île avant de copier. Le mob est nommé d'après le propriétaire de l'île quand l'île est collée.
 
 ## Toutes les commandes blueprint { #all-blueprint-commands }
 
 | Commande | Ce qu'elle fait |
 |---|---|
 | `/bsbadmin bp` | Ouvrir le Gestionnaire de Blueprint |
-| `/bsbadmin bp pos1`, `pos2` | Définissez les coins de la zone à copier |
-| `/bsbadmin bp copy [air] [biome] [nowater]` | Copiez la zone dans votre presse-papiers |
+| `/bsbadmin bp pos1`, `pos2` | Définis les coins de la zone à copier |
+| `/bsbadmin bp copy [air] [biome] [nowater]` | Copie la zone dans ton presse-papiers |
 | `/bsbadmin bp origin` | Définis l'origine du collage sur le bloc auquel tu regardes |
 | `/bsbadmin bp paste` | Colle ton presse-papiers où tu te tiens |
-| `/bsbadmin bp save <name>` | Enregistrez votre presse-papiers comme un blueprint |
-| `/bsbadmin bp load <name>` | Chargez un blueprint dans votre presse-papiers pour le modifier |
-| `/bsbadmin bp list` | Listez les blueprints |
-| `/bsbadmin bp rename <name> <new name>` | Renommez un blueprint |
-| `/bsbadmin bp delete <name>` | Supprimez un blueprint |
-| `/bsbadmin bp sink` | Basculez si ce blueprint s'enfonce au fond de la mer quand collé |
+| `/bsbadmin bp save <name>` | Enregistre ton presse-papiers comme un blueprint |
+| `/bsbadmin bp load <name>` | Charge un blueprint dans ton presse-papiers pour le modifier |
+| `/bsbadmin bp list` | Liste les blueprints |
+| `/bsbadmin bp rename <name> <new name>` | Renomme un blueprint |
+| `/bsbadmin bp delete <name>` | Supprime un blueprint |
+| `/bsbadmin bp sink` | Bascule si ce blueprint s'enfonce au fond de la mer quand collé |
 
 ## Les fichiers { #the-files }
 

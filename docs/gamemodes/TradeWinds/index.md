@@ -6,7 +6,7 @@
 
 Créé et maintenu par [tastybento](https://github.com/tastybento).
 
-**TradeWinds** est un mode de jeu de commerce maritime pour BentoBox : un océan procéduralement généré infini parsemé d'îles commerciales contrôlées par des PNJ. Vos joueurs commencent sans rien d'autre qu'un bateau à rames et une poche pleine de charbon — et le bateau **EST** leur soute à cargaison. Achetez pas cher sur une île agricole, vendez cher dans un port industriel, et regardez l'argent entrer… ou prenez le raccourci par la contrebande, les chasseurs de primes et la piraterie, et affrontez les conséquences.
+**TradeWinds** est un mode de jeu de commerce maritime pour BentoBox : un océan procéduralement généré infini parsemé d'îles commerciales contrôlées par des PNJ. Tes joueurs commencent sans rien d'autre qu'un bateau à rames et une poche pleine de charbon — et le bateau **EST** leur soute à cargaison. Achète pas cher sur une île agricole, vends cher dans un port industriel, et regarde l'argent entrer… ou prends le raccourci par la contrebande, les chasseurs de primes et la piraterie, et affronte les conséquences.
 
 Si tu as perdu un week-end sur *Elite* ou *TradeWars 2002*, c'est exactement cette sensation, recréée dans Minecraft. Si ce n'est pas le cas — tes joueurs sont sur le point de découvrir pourquoi tu l'aurais fait.
 
@@ -75,7 +75,7 @@ Autres sections qui méritent un coup d'œil : `boats` (l'échelle des coques et
 
 ## 📄 Plus de documentation
 
-- **[Le Manuel du Marin](Gameplay.md)** — le guide complet de gameplay : commerce, bateaux, cartes, réclamation, crime et l'Interstice. Lisez celle-ci pour voir ce que vos joueurs verront.
+- **[Le Manuel du Marin](Gameplay.md)** — le guide complet de gameplay : commerce, bateaux, cartes, réclamation, crime et l'Interstice. Lis celle-ci pour voir ce que tes joueurs verront.
 - **[Commandes](Commands.md)** — chaque commande de joueur et d'administrateur.
 - **[Permissions](Permissions.md)** — chaque nœud de permission et sa valeur par défaut.
 - **[Espaces réservés](Placeholders.md)** — espaces réservés de rang et de classement pour les tableaux de bord.

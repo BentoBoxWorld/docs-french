@@ -124,7 +124,7 @@ Vérifier l'existence d'un objet peut aussi prendre longtemps, donc ne le fais p
 
 # Suppression d'un objet dans la base de données
 
-La suppression d'un objet nécessite que tu connaisses l'uniqueId. Supprimez les objets comme ceci :
+La suppression d'un objet nécessite que tu connaisses l'uniqueId. Supprime les objets comme ceci :
 
 `names.deleteObject("tastybento");`
 

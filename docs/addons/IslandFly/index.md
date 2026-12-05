@@ -8,13 +8,13 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
-0. Installez BentoBox et exécutez-le sur le serveur au moins une fois pour créer ses dossiers de données.
-1. Placez ce fichier jar dans le dossier des addons du plugin BentoBox.
-2. Redémarrez le serveur.
+0. Installe BentoBox et exécute-le sur le serveur au moins une fois pour créer ses dossiers de données.
+1. Place ce fichier jar dans le dossier des addons du plugin BentoBox.
+2. Redémarre le serveur.
 3. L'addon créera un dossier de données et à l'intérieur du dossier se trouvera un config.yml.
-4. Arrêtez le serveur.
+4. Arrête le serveur.
 5. Modifie config.yml comme tu le souhaites.
-7. Redémarrez le serveur.
+7. Redémarre le serveur.
 
 ## Configuration
 

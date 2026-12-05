@@ -69,7 +69,7 @@ Lorsque les limites sont partagées, les limites de l'Overworld de l'île s'appl
 - **Sont ignorés :** les sections de configuration `-nether` et `-end`, les entrées du Nether et de l'End sous `worlds:`, et les permissions propres au Nether ou à l'End. Un avertissement est consigné au démarrage pour chaque section de configuration ignorée.
 - **Placeholders :** les placeholders `_limit`, `_base_limit` et `reached_limits` indiquent la limite partagée et le total de toute l'île. Les placeholders `_count` suffixés par dimension affichent toujours le comptage propre à chaque dimension.
 
-Défaut : `true` pour les nouvelles installations. Un `config.yml` antérieur à la 1.33.0 ne contient pas cette ligne, il conserve donc des limites séparées par dimension jusqu'à ce que vous ajoutiez `shared-dimension-limits: true`.
+Défaut : `true` pour les nouvelles installations. Un `config.yml` antérieur à la 1.33.0 ne contient pas cette ligne, il conserve donc des limites séparées par dimension jusqu'à ce que tu ajoutes `shared-dimension-limits: true`.
 
 !!! warning "Vérifie tes limites avant l'activation"
     Une limite partagée vaut pratiquement un tiers de ce qu'elle permettait avant, si les joueurs utilisaient les trois dimensions. Une île qui dépasse déjà une limite partagée garde tout, mais ne peut plus rien placer ni faire apparaître tant qu'elle n'est pas sous la limite. Tu voudras peut-être augmenter certaines limites à l'activation. Note aussi que supprimer `config.yml` pour le régénérer **active** les limites partagées ; règle-le sur `false` pour garder des limites séparées.
@@ -184,7 +184,7 @@ blocklimits:
 
 === "log-limits-on-join"
     !!! summary "Description"
-        Journalise les limites d'une île dans la console lorsque son propriétaire se connecte. Depuis la **1.29.0**, cette option est **par défaut à `false`** (elle était auparavant à `true`) car elle inondait la console sur les serveurs comportant de nombreuses limites basées sur les permissions. Remettez-la à `true` si vous vous appuyiez sur cette sortie pour le débogage.
+        Journalise les limites d'une île dans la console lorsque son propriétaire se connecte. Depuis la **1.29.0**, cette option est **par défaut à `false`** (elle était auparavant à `true`) car elle inondait la console sur les serveurs comportant de nombreuses limites basées sur les permissions. Remets-la à `true` si tu t'appuyais sur cette sortie pour le débogage.
 
         Par défaut : `false`
 
@@ -194,7 +194,7 @@ Les comptages d'entités sont maintenus de façon incrémentale, donc tout évé
 
 === "recount-on-join"
     !!! summary "Description"
-        Lancez un recomptage en arrière-plan des entités uniquement pour une île quand son propriétaire se connecte.
+        Lance un recomptage en arrière-plan des entités uniquement pour une île quand son propriétaire se connecte.
 
         Par défaut : `false`
 
@@ -218,7 +218,7 @@ Les comptages d'entités sont maintenus de façon incrémentale, donc tout évé
 
 === "recount-periodic-batch"
     !!! summary "Description"
-        Îles à réconcilier par cycle de balayage. Gardez petit sur les serveurs à forte population.
+        Îles à réconcilier par cycle de balayage. Garde petit sur les serveurs à forte population.
 
         Par défaut : `2`
 
@@ -271,7 +271,7 @@ Les permissions complètes sont listées [ici](Permissions).
 {{ translations("Limits") }}
 
 ## Articles qui ne peuvent pas être limités
-Certains articles ne peuvent pas être limités (pour l'instant). Les raisons sont généralement parce qu'il y a trop de façons de supprimer l'article sans qu'il soit suivi. Si vous êtes un programmeur et pouvez trouver comment corriger ceux-ci, veuillez soumettre une PR!
+Certains articles ne peuvent pas être limités (pour l'instant). Les raisons sont généralement parce qu'il y a trop de façons de supprimer l'article sans qu'il soit suivi. Si tu es un programmeur et peux trouver comment corriger ceux-ci, soumets une PR !
 
 * Primed TNT
 * Evoker Fangs
@@ -317,7 +317,7 @@ Une entité marquée :
 - ne change aucun comptage quand elle meurt, est supprimée ou traverse un portail
 - est ignorée par les recomptages, à la fois la commande `calc` et [les recomptages automatiques](#automatic-entity-recounts)
 
-Les entités non marquées sur la même île sont limitées comme d'habitude. Le tag est sauvegardé avec l'entité, donc l'exemption persiste après les déchargements de chunks et les redémarrages du serveur. Vous n'avez pas besoin de Limits comme dépendance ; si vous compilez avec, `Limits.EXEMPT_KEY` est la même clé.
+Les entités non marquées sur la même île sont limitées comme d'habitude. Le tag est sauvegardé avec l'entité, donc l'exemption persiste après les déchargements de chunks et les redémarrages du serveur. Tu n'as pas besoin de Limits comme dépendance ; si tu compiles avec, `Limits.EXEMPT_KEY` est la même clé.
 
 !!! warning "Ajoute le tag uniquement au moment du spawn"
     Ajoute le tag quand l'entité se génère et ne l'ajoute ni ne l'enlève jamais ensuite. Une entité marquée plus tard a déjà été comptée et ne sera pas décrémentée quand elle est supprimée, et retirer le tag plus tard cause le problème inverse. Dans les deux cas, le comptage de l'île est faux jusqu'au prochain recomptage.
@@ -334,7 +334,7 @@ Les entités non marquées sur la même île sont limitées comme d'habitude. Le
     - 🔡 **Titre du panneau corrigé dans les autres langues.** Toutes les langues sauf l'anglais affichaient un `[sort]` littéral dans le titre du panneau des limites. Il affiche maintenant le nom de la dimension. Aucune régénération des locales n'est nécessaire.
     - 🔡 **Messages de `calc all` traduits** dans toutes les langues ; pris en compte automatiquement au redémarrage.
 
-    🔺 Une limite partagée vaut en pratique un tiers de ce que le même nombre permettait auparavant si les joueurs utilisent les trois dimensions — vérifiez vos limites avant de l'activer. Régénérer `config.yml` l'active.
+    🔺 Une limite partagée vaut en pratique un tiers de ce que le même nombre permettait auparavant si les joueurs utilisent les trois dimensions — vérifie tes limites avant de l'activer. Régénérer `config.yml` l'active.
 
     [Release v1.33.0](https://github.com/BentoBoxWorld/Limits/releases/tag/1.33.0)
 
@@ -360,7 +360,7 @@ Les entités non marquées sur la même île sont limitées comme d'habitude. Le
     - ✨ **Les plugins peuvent exempter leurs propres entités.** Une entité marquée avec la clé de données persistantes `limits:exempt` n'est jamais bloquée ni comptée. Voir [Pour les développeurs : exemption d'entités](#for-developers-exempting-entities). Corrige [#304](https://github.com/BentoBoxWorld/Limits/issues/304).
     - Compilé avec Paper 26.3 et BentoBox 3.23.1. Le jar cible toujours Java 21 et se charge sur les serveurs antérieurs à 26.3.
 
-    **Coussins existants :** les coussins posés avant cette mise à jour n'ont jamais été comptés. Exécutez `/[admin_command] limits calc <player>` sur les îles qui en ont déjà, sinon elles peuvent dépasser la limite d'autant.
+    **Coussins existants :** les coussins posés avant cette mise à jour n'ont jamais été comptés. Exécute `/[admin_command] limits calc <player>` sur les îles qui en ont déjà, sinon elles peuvent dépasser la limite d'autant.
 
     [Release v1.31.0](https://github.com/BentoBoxWorld/Limits/releases/tag/1.31.0)
 
@@ -369,7 +369,7 @@ Les entités non marquées sur la même île sont limitées comme d'habitude. Le
 
     Un correctif de comptage de piston plus une nouvelle fonctionnalité opt-in. Compatibilité : API BentoBox 2.7.1 · Paper Minecraft 1.21.11 – 26.2 · Java 21.
 
-    - ⚙️ **Recomptages automatiques d'entités (opt-in).** Les nouvelles options `recount-on-join` et `recount-periodic` réconcilient les comptages d'entités qui dérivent en arrière-plan — voir [Recomptages automatiques des entités](#automatic-entity-recounts) ci-dessus. Six nouvelles clés (`recount-on-join`, `recount-on-join-cooldown`, `recount-periodic`, `recount-periodic-interval`, `recount-periodic-batch`, `recount-max-chunks`) sont ajoutées automatiquement à `config.yml` avec des valeurs par défaut sûres, donc rien ne change sauf si vous les activez. Lisez les commentaires de configuration avant de les activer. Merci @daniel-skopek.
+    - ⚙️ **Recomptages automatiques d'entités (opt-in).** Les nouvelles options `recount-on-join` et `recount-periodic` réconcilient les comptages d'entités qui dérivent en arrière-plan — voir [Recomptages automatiques des entités](#automatic-entity-recounts) ci-dessus. Six nouvelles clés (`recount-on-join`, `recount-on-join-cooldown`, `recount-periodic`, `recount-periodic-interval`, `recount-periodic-batch`, `recount-max-chunks`) sont ajoutées automatiquement à `config.yml` avec des valeurs par défaut sûres, donc rien ne change sauf si tu les actives. Lis les commentaires de configuration avant de les activer. Merci @daniel-skopek.
     - 🐛 **Les pistons étendus ne sont plus comptés deux fois.** Le recomptage admin (`calc`) comptait à la fois la base et la tête de chaque piston étendu, donc une construction redstone avec tous ses pistons étendus doublait le comptage (16 pistons collants affichant 32/30) et chaque recalc remettait le mauvais chiffre. Le recomptage ne compte maintenant que la base, et les explosions qui détruisent les deux parties décrémentent une fois.
     - 🐛 **Les entités franchissant les portails hors-île décrémentent correctement.** Une entité franchissant un portail alors qu'elle était hors de la plage de protection de son île n'avait jamais eu son comptage de dimension source décrémenté.
 
@@ -377,7 +377,7 @@ Les entités non marquées sur la même île sont limitées comme d'habitude. Le
 
     [Release v1.30.2](https://github.com/BentoBoxWorld/Limits/releases/tag/1.30.2)
 
-??? warning "Nouveautés dans v1.30.1 — recomptage si vous utilisez Greenhouses"
+??? warning "Nouveautés dans v1.30.1 — recomptage si tu utilises Greenhouses"
     **Publié :** 4 septembre 2026
 
     Deux corrections de précision. Compatibilité : API BentoBox 2.7.1 · Paper Minecraft 1.21.11 – 26.2 · Java 21. Aucune modification de configuration ou locale.
@@ -385,7 +385,7 @@ Les entités non marquées sur la même île sont limitées comme d'habitude. Le
     - 🐛 **Les placeholders de comptage et limite de blocs fonctionnent à nouveau.** Depuis 1.28.0, chaque placeholder de bloc était enregistré avec l'espace de noms `minecraft:` intégré dans son nom, donc `%Limits_bskyblock_island_spawner_limit%` était vraiment `%Limits_bskyblock_island_minecraft:spawner_limit%` et PlaceholderAPI le renvoyait non analysé. Tous les placeholders `_count`, `_limit` et `_base_limit` des blocs, y compris les variantes `_overworld`, `_nether` et `_end`, sont maintenant enregistrés sous les noms documentés. Les placeholders d'entités n'ont jamais été affectés.
     - 🔺 🐛 **Les comptages d'entités ne dérivent plus quand un spawn annulé est supprimé.** Quand Limits annulait un spawn à la limite et que le plugin de génération appelait ensuite `remove()` sur cette entité jamais ajoutée (Greenhouses faisait ceci), Paper déclenchait toujours `EntityRemoveEvent` et Limits décrémentait le comptage d'un mob qui n'a jamais été compté, donc le prochain spawn glissait (par ex. 4/3 ghasts). Les suppressions d'entités qui n'ont jamais entré le monde sont maintenant ignorées.
 
-    🔺 **Note sur le recomptage :** si vous utilisez Greenhouses (ou tout plugin qui supprime les entités dont il n'a pas pu générer), les comptages d'entités sur les îles affectées peuvent avoir dérivé bas sous les versions précédentes. Lancez `/[admin_command] limits calc <joueur>` sur les îles affectées, ou laissez les joueurs exécuter `/[player_command] limits recount`, pour que les comptages correspondent à la réalité.
+    🔺 **Note sur le recomptage :** si tu utilises Greenhouses (ou tout plugin qui supprime les entités dont il n'a pas pu générer), les comptages d'entités sur les îles affectées peuvent avoir dérivé bas sous les versions précédentes. Lance `/[admin_command] limits calc <joueur>` sur les îles affectées, ou laisse les joueurs exécuter `/[player_command] limits recount`, pour que les comptages correspondent à la réalité.
 
     [Release v1.30.1](https://github.com/BentoBoxWorld/Limits/releases/tag/1.30.1)
 
@@ -397,7 +397,7 @@ Les entités non marquées sur la même île sont limitées comme d'habitude. Le
     - 🐛 **Les abeilles peuvent toujours quitter leurs ruches.** Une abeille quittant une ruche n'est pas une nouvelle abeille — son décompte a déjà été soustrait quand elle est entrée — mais la sortie était toujours vérifiée par limite. Sur une île à sa limite d'abeilles, la libération était annulée, le serveur réessayait chaque quelques ticks, les joueurs à proximité étaient spammés avec « La reproduction des abeilles est limitée à … » et les abeilles stockées restaient piégées pour toujours. Les sorties de ruche sont maintenant exemptes de la vérification tout en restant comptées, de sorte que le cycle d'entrée/sortie reste net-zéro. Un élément de ruche placé transportant des abeilles jamais comptées peut laisser l'île légèrement au-dessus de sa limite ; cela bloque simplement les apparitions supplémentaires et l'élevage jusqu'à ce que la population chute.
     - 🔺 🐛 **Les colonnes de varech comptent correctement.** La croissance du varech convertit le `KELP` tip en segment de tige `KELP_PLANT` sans événement Bukkit, de sorte que l'ancien bloc n'a jamais été décrémenté et les comptages de varech ne faisaient que croître, bloquant finalement la pose à totaux fantômes. `KELP_PLANT` est maintenant normalisé à `KELP` (comme `BAMBOO_SAPLING`/`BAMBOO`) : la croissance est neutre pour le comptage, casser la base d'une colonne décrémente chaque segment, `KELP` participe à `stacked-plants-count-as-one`, et les noms de variantes tels que `KELP_PLANT` ou `CHIPPED_ANVIL` utilisés comme clés de limite configurent la limite canonique.
 
-    🔺 **Si vous limitez le varech, lancez un recomptage.** Les comptages de varech stockés peuvent avoir dérivé vers le haut sous les versions précédentes. Lancez `/[admin_command] limits calc <joueur>` sur les îles affectées — ou laissez les joueurs exécuter `/[player_command] limits recount` — pour que les décomptes correspondent à la réalité.
+    🔺 **Si tu limites le varech, lance un recomptage.** Les comptages de varech stockés peuvent avoir dérivé vers le haut sous les versions précédentes. Lance `/[admin_command] limits calc <joueur>` sur les îles affectées — ou laisse les joueurs exécuter `/[player_command] limits recount` — pour que les décomptes correspondent à la réalité.
 
     [Release v1.30.0](https://github.com/BentoBoxWorld/Limits/releases/tag/1.30.0)
 
@@ -429,10 +429,10 @@ Les entités non marquées sur la même île sont limitées comme d'habitude. Le
     - 🔡 **Traductions manuelles des noms de matériaux/entités.** Les fichiers de locale peuvent désormais traduire les noms de blocs/entités affichés dans l'interface graphique et les messages de limite atteinte.
     - **Les cadres, cadres lumineux et peintures peuvent désormais être limités** sous `entitylimits`.
     - 🐛 **Correction : comptages d'entités fantômes provenant de mobs passés par un portail** (par exemple `Chicken 10/10` sans aucune poule sur l'île) et un golem de cuivre contournant la limite `COPPER_CHEST` en construisant.
-    - ⚙️ **`log-limits-on-join` est désormais par défaut à `false`** — remettez-le à `true` si vous vous appuyiez sur cette sortie console.
+    - ⚙️ **`log-limits-on-join` est désormais par défaut à `false`** — remets-le à `true` si tu t'appuyais sur cette sortie console.
 
     !!! warning "Les nouvelles options de configuration ne sont pas ajoutées automatiquement"
-        Les nouvelles clés n'apparaissent **pas** dans un `config.yml` existant — ajoutez celles que vous voulez depuis la liste ci-dessus, ou supprimez la config pour la régénérer. Après avoir ajouté un groupe de blocs ou modifié `stacked-plants-count-as-one`, lancez un recomptage pour que les comptages stockés correspondent aux nouvelles règles de comptage.
+        Les nouvelles clés n'apparaissent **pas** dans un `config.yml` existant — ajoute celles que tu veux depuis la liste ci-dessus, ou supprime la config pour la régénérer. Après avoir ajouté un groupe de blocs ou modifié `stacked-plants-count-as-one`, lance un recomptage pour que les comptages stockés correspondent aux nouvelles règles de comptage.
 
     [Release v1.29.0](https://github.com/BentoBoxWorld/Limits/releases/tag/1.29.0)
 
@@ -462,7 +462,7 @@ Les entités non marquées sur la même île sont limitées comme d'habitude. Le
     - **Les fermes de duplication de Shulker sont maintenant correctement limitées sur Paper.** Utilise le `ShulkerDuplicateEvent` de Paper pour appliquer les limites avant la duplication, corrigeant un contournement où les Shulkers se téléportaient hors de l'île avant la vérification.
     - **Les limites de coffres en cuivre ne peuvent plus être contournées.** Toutes les variantes de coffres en cuivre (oxydés, cirés, grattés, créés par golem) sont maintenant normalisées vers un seul matériau suivi. Les transitions d'état de bloc sont correctement comptées.
     - **Les entrées de configuration invalides sont gérées proprement.** Les clés d'espace de noms malformées, les matériaux non-blocs et les matériaux incomptables (lave, eau, air) dans `blocklimits` produisent maintenant des messages d'avertissement clairs au lieu d'erreurs NPE.
-    - 🔺 **Java 21 est maintenant requis** (précédemment Java 17). Assurez-vous que votre serveur utilise Java 21 avant de mettre à jour.
+    - 🔺 **Java 21 est maintenant requis** (précédemment Java 17). Assure-toi que ton serveur utilise Java 21 avant de mettre à jour.
     - Cible Spigot mise à jour vers 1.21.11.
 
     [Release v1.28.0](https://github.com/BentoBoxWorld/Limits/releases/tag/1.28.0)
@@ -485,7 +485,7 @@ Les entités non marquées sur la même île sont limitées comme d'habitude. Le
     - 🔺 **Permissions par dimension.** Un nouveau format à 6 segments, `<gamemode>.island.limit.<overworld|nether|end>.<KEY>.<NUMBER>`, limite une limite à une seule dimension. Le format à 5 segments existant s'applique toujours à toutes les dimensions.
     - 🐛 Corrections de précision du comptage : lits/portes comptés en double ([#86](https://github.com/BentoBoxWorld/Limits/issues/86)), retrait de blocs des golems/bonshommes de neige ancré sur la citrouille plutôt que sur le bloc de génération ([#127](https://github.com/BentoBoxWorld/Limits/issues/127)), trois bugs de comptage d'entités, œufs d'apparition qui ne sont plus consommés à la limite ([#134](https://github.com/BentoBoxWorld/Limits/issues/134)), et fuites de comptage lors du recomptage.
     - 🩹 Résout un crash `NoSuchFieldError` sur Minecraft 1.21.8 et antérieur causé par la référence à des blocs de cuivre de 1.21.9 ; ceux-ci sont maintenant résolus par nom.
-    - 🔡 Tous les fichiers de localisation fournis ont été convertis des anciens codes couleur `&` vers MiniMessage, et les clés manquantes ont été synchronisées dans les 21 langues. Vérifiez vos chaînes de localisation personnalisées par rapport aux nouveaux fichiers.
+    - 🔡 Tous les fichiers de localisation fournis ont été convertis des anciens codes couleur `&` vers MiniMessage, et les clés manquantes ont été synchronisées dans les 21 langues. Vérifie tes chaînes de localisation personnalisées par rapport aux nouveaux fichiers.
 
     Compatibilité : BentoBox API 2.7.1 · Minecraft 1.21.5 – 26.1.2 · Java 21.
 

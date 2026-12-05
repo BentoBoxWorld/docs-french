@@ -45,8 +45,8 @@ L'addon fonctionne en trois étapes et s'arrête à la première qui réussit.
 ## Commandes
 
 !!! tip
-    `[commande joueur]` et `[commande administrateur]` diffèrent en fonction du mode de jeu que vous exécutez.
-    La configuration de `config.yml` du mode de jeu contient les paramètres qui vous permettent de les modifier.
+    `[commande joueur]` et `[commande administrateur]` diffèrent en fonction du mode de jeu que tu exécutes.
+    La configuration de `config.yml` du mode de jeu contient les paramètres qui te permettent de les modifier.
     Par exemple, sur BSkyBlock la `[commande joueur]` par défaut est `island` et la `[commande administrateur]` par défaut est `bsbadmin`.
 
 ### deathchest
@@ -91,9 +91,9 @@ Requiert que `commands.allow-teleport` soit `true` dans `config.yml`. Un coffre 
 **Permission** : `[gamemode].admin.deathchest`. Défaut : `op`.
 
 !!! tip
-    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que vous exécutez.
-    Le préfixe est le nom du mode de jeu en minuscules, c'est-à-dire que si vous utilisez BSkyBlock, le préfixe est `bskyblock`.
-    De la même manière, si vous utilisez AcidIsland, le préfixe est `acidisland`.
+    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que tu exécutes.
+    Le préfixe est le nom du mode de jeu en minuscules, c'est-à-dire que si tu utilises BSkyBlock, le préfixe est `bskyblock`.
+    De la même manière, si tu utilises AcidIsland, le préfixe est `acidisland`.
 
 ## Permissions
 
@@ -128,7 +128,7 @@ Le fichier `config.yml` contient les paramètres ci-dessous. Les valeurs affich�
 
 ### Désactiver les modes de jeu
 DeathChest opère dans tous les mondes de mode de jeu sur le serveur BentoBox par défaut.
-Vous pouvez désactiver un mode de jeu en écrivant son nom sur une nouvelle ligne qui commence par `-`.
+Tu peux désactiver un mode de jeu en écrivant son nom sur une nouvelle ligne qui commence par `-`.
 
 Exemple pour désactiver BSkyBlock :
 
@@ -285,4 +285,4 @@ commands:
 {{ translations("DeathChest") }}
 
 ## Source
-Vous voulez contribuer ? Voir le code source de cette documentation à [GitHub](https://github.com/BentoBoxWorld/docs/blob/master/docs/addons/DeathChest/).
+Tu veux contribuer ? Voir le code source de cette documentation à [GitHub](https://github.com/BentoBoxWorld/docs/blob/master/docs/addons/DeathChest/).

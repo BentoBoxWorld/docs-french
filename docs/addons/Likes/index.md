@@ -8,13 +8,13 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 ## Installation
 
-0. Installez BentoBox et exécutez-le sur le serveur au moins une fois pour créer ses dossiers de données.
-1. Placez ce fichier jar dans le dossier des addons du plugin BentoBox.
-2. Redémarrez le serveur.
+0. Installe BentoBox et exécute-le sur le serveur au moins une fois pour créer ses dossiers de données.
+1. Place ce fichier jar dans le dossier des addons du plugin BentoBox.
+2. Redémarre le serveur.
 3. L'addon créera un dossier de données et à l'intérieur du dossier se trouvera un config.yml.
-4. Arrêtez le serveur.
-5. Modifiez config.yml comme tu le souhaites.
-7. Redémarrez le serveur.
+4. Arrête le serveur.
+5. Modifie config.yml comme tu le souhaites.
+7. Redémarre le serveur.
 
 ## Configuration
 
@@ -26,7 +26,7 @@ Le fichier `config.yml` principal contient les informations de base sur la confi
 ### config.yml
 
 Une fois l'addon correctement installé, il créera un fichier config.yml. Chaque option dans ce fichier est accompagnée de commentaires. Vérifie le fichier pour plus d'infos.
-Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/Likes/blob/develop/src/main/resources/config.yml)
+Tu peux trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/Likes/blob/develop/src/main/resources/config.yml)
 
 Certaines options de configuration peuvent être modifiées via l'interface graphique d'administration en jeu. Cependant, certaines options ne peuvent pas l'être.
 
@@ -44,7 +44,7 @@ Tu ne peux utiliser qu'un seul mode à la fois.
 ### Interfaces graphiques personnalisables
 
 Cet addon utilise les modèles d'interfaces graphiques personnalisables de BentoBox. Nous avons essayé d'être aussi simples que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
-Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Interfaces graphiques personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
+Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Interfaces graphiques personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "Comment puis-je personnaliser les interfaces graphiques"
     L'addon crée un nouveau répertoire sous `/plugins/BentoBox/addons/Likes` portant le nom `panels`
@@ -61,8 +61,8 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 ## Commandes
 
 !!! tip
-    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que vous exécutez.
-    Le fichier `config.yml` des modes de jeu contient des options qui vous permettent de modifier ces valeurs.
+    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que tu exécutes.
+    Le fichier `config.yml` des modes de jeu contient des options qui te permettent de modifier ces valeurs.
     Par exemple, sur BSkyBlock, la `[player_command]` par défaut est `island`, et la `[admin_command]` par défaut est `bsbadmin`.
 
 === "Commandes du joueur"
@@ -77,9 +77,9 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 ## Permissions
 
 !!! tip
-    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que vous exécutez.
-    Le préfixe est le nom du mode de jeu en minuscules, c'est-à-dire que si vous utilisez BSkyBlock, le préfixe est `bskyblock`.
-    De même, si vous utilisez AcidIsland, le préfixe est `acidisland`.
+    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que tu exécutes.
+    Le préfixe est le nom du mode de jeu en minuscules, c'est-à-dire que si tu utilises BSkyBlock, le préfixe est `bskyblock`.
+    De même, si tu utilises AcidIsland, le préfixe est `acidisland`.
 
 === "Permissions du joueur"
     - `[gamemode].likes` - (défaut: `true`) - Permet au joueur d'utiliser la commande '/[player_command] likes'.
@@ -94,8 +94,8 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     - `[gamemode].likes.admin.settings` - (défaut: `op`) - Permet d'utiliser la commande '/[admin_command] likes settings'.
 
 ??? question "Quelque chose manque-t-il?"
-    Vous pouvez trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Likes/blob/develop/src/main/resources/addon.yml) de cet addon.
-    Si quelque chose manque vraiment de la liste ci-dessous, veuillez nous le faire savoir!
+    Tu peux trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Likes/blob/develop/src/main/resources/addon.yml) de cet addon.
+    Si quelque chose manque vraiment de la liste ci-dessous, fais-le nous savoir !
 
 ## Placeholders
 
@@ -114,7 +114,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     - Stars : permet d'évaluer les îles des joueurs de 1 à 5 étoiles
        
 ??? question "Puis-je voir les j'aime d'autres joueurs ?"
-    Oui, mais vous avez besoin de la permission : `[gamemode].likes.view.others`. 
+    Oui, mais tu as besoin de la permission : `[gamemode].likes.view.others`. 
     
     Avec cette permission, les joueurs peuvent utiliser `/[playercmd] likes view <player>` pour voir les j'aime d'autres joueurs. 
     
@@ -161,7 +161,7 @@ Likes fournit une API pour les autres plugins. Cela couvre la version 2.2.0 et u
         </dependencies>
     ```
 
-Utilisez la dernière version de Likes.
+Utilise la dernière version de Likes.
 
 Les JavaDocs pour Likes peuvent être trouvés [ici](https://ci.codemc.io/job/BentoBoxWorld/job/Likes/ws/target/apidocs/index.html).
 

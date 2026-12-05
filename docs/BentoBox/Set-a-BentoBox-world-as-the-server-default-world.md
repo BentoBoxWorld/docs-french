@@ -17,9 +17,9 @@
 
 ## server.properties
 
-Ouvrez le fichier `server.properties`.
+Ouvre le fichier `server.properties`.
 
-Trouvez la ligne suivante :
+Trouve la ligne suivante :
 ```properties
 level-name=world
 ```
