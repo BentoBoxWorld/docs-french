@@ -1,8 +1,8 @@
 # 🧭 Le Manuel du Marin
 
-Tout ce qu'un joueur découvre ses premières semaines sur l'eau, en un seul endroit — et tout ce qu'un administrateur a besoin de savoir sur comment les pièces s'assemblent. TradeWinds est un jeu de règles simples avec des conséquences profondes ; les règles sont ci-dessous, les conséquences dépendent de vos joueurs.
+Tout ce qu'un joueur découvre ses premières semaines sur l'eau, en un seul endroit — et tout ce qu'un administrateur a besoin de savoir sur comment les pièces s'assemblent. TradeWinds est un jeu de règles simples avec des conséquences profondes ; les règles sont ci-dessous, les conséquences dépendent de tes joueurs.
 
-## ⛵ Votre première heure
+## ⛵ Ta première heure { #votre-premiere-heure }
 
 Vous arrivez au **port d'apparition** avec un bateau en chêne de démarrage — 3 emplacements de cargaison, du charbon déjà dans le réservoir — et un conseil qui vaut la peine d'être répété : *le bateau est votre soute et vos moyens de subsistance ; gardez-le près de vous.*
 
@@ -59,7 +59,7 @@ Les prix suivent la géographie : plus loin de la sécurité, meilleures sont le
 
 Cartographier des îles est l'odomètre du jeu, et 19 rangs de Marin marquent la distance — **Moussaillon** au départ ; **Explorateur de Baie** à 10 ; **Cartographe** à 20 ; **Capitaine de la Marée** à 36, où la réclamation se déverrouille ; **Commodore Chevronné** à 56 ; jusqu'à **Marin Légendaire** à 100. Le top dix de `/tw rank` et les espaces réservés `%tradewinds_rank%` / `%tradewinds_top_name_1%` donnent aux serveurs une culture de classement prête à l'emploi. Les administrateurs peuvent promouvoir, rétrograder ou réinitialiser avec `/twadmin rank`.
 
-## 🏠 Une île à vous
+## 🏠 Une île à toi { #une-ile-a-vous }
 
 Disséminés entre les îles commerciales se trouvent des **îlots sauvages** — petits, non possédés et claimables :
 
@@ -80,7 +80,7 @@ La couche de criminalité (un commutateur maître dans la config) est ce qui tra
 
 Le design est intentionnel : le crime paie, et il vous paie *en vous poussant vers le danger*. Les contrebandiers les plus riches finissent par commercer exactement où les équipages de pirates et les chasseurs de primes se trouvent déjà.
 
-## 🌊 Les choses qui vous trouvent en mer
+## 🌊 Ce qui te trouve en mer { #les-choses-qui-vous-trouvent-en-mer }
 
 L'eau ouverte déroule des rencontres adaptées à la distance du dock et à la bande dans laquelle vous vous trouvez :
 

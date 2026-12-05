@@ -26,7 +26,7 @@ La commande `/bentobox` (alias `/bbox`) gère BentoBox lui-même.
 | Commande | Description | Permission |
 |---|---|---|
 | `/bentobox about` | Informations sur le copyright et la licence | `bentobox.about` |
-| `/bentobox version` | Versions BentoBox, addon et serveur. Incluez ceci quand vous demandez de l'aide | `bentobox.version` |
+| `/bentobox version` | Versions BentoBox, addon et serveur. Inclue ceci quand tu demandes de l'aide | `bentobox.version` |
 | `/bentobox reload` | Rechargez BentoBox et tous les addons, les paramètres, les locales et les modèles de menu | `bentobox.admin.reload` |
 | `/bentobox reload locales` | Rechargez seulement les fichiers de locale | `bentobox.admin.reload` |
 | `/bentobox manage` | Ouvrir le Panneau de Gestion | `bentobox.admin.manage` |

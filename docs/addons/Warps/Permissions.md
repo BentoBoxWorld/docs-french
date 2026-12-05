@@ -1,6 +1,6 @@
 ## Permissions Warps
 
-Les permissions d'utilisation sont (mettez le nom du mode de jeu, par exemple acidisland à l'avant):
+Les permissions d'utilisation sont (mets le nom du mode de jeu, par exemple acidisland à l'avant):
 
 ```
    [gamemode].island.warp:

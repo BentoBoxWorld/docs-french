@@ -9,7 +9,7 @@ Décidez d'abord lequel de ces cas vous concerne vraiment, car ils nécessitent 
 - **Vous voulez juste que le menu *paraisse* plus grand** (plus de lignes d'espace, par exemple pour un look encadré/spacieux) → utilisez le raccourci d'une seule ligne [`force-shown`](#vous-voulez-juste-un-menu-plus-grand-force-shown) ci-dessous. Les rangées supplémentaires seront remplies de fond vide.
 - **Vous voulez plus d'îles visibles à la fois / moins de pages** → vous devez [ajouter plus de boutons de lot](#exemple-un-menu-6-lignes). `force-shown` seul ne fera pas cela.
 
-## Vous voulez juste un menu plus grand ? (`force-shown`)
+## Tu veux juste un menu plus grand ? (`force-shown`) { #vous-voulez-juste-un-menu-plus-grand-force-shown }
 
 Si vous voulez juste un menu plus grand — plus de lignes visibles, sans forcément montrer plus d'îles — c'est une modification en une seule ligne. Ajoutez (ou modifiez) la ligne `force-shown` dans `island_creation_panel.yml` :
 
@@ -133,7 +133,7 @@ island_creation_panel:
           tooltip: panels.tips.click-to-choose
 ```
 
-### Vous voulez un menu 5-lignes à la place ?
+### Tu préfères un menu de 5 lignes ? { #vous-voulez-un-menu-5-lignes-a-la-place }
 
 Supprimez la ligne `5` de `content` et changez `force-shown: 6` à `force-shown: 5`. Déplacez les flèches de pagination jusqu'à la ligne `5` si vous le souhaitez. N'importe quel nombre de lignes de 1 à 6 fonctionne de la même manière — ajoutez ou supprimez simplement des lignes d'entrées `blueprint_bundle_button`.
 

@@ -10,7 +10,7 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 1. Placez le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
 2. Redémarrez le serveur
-3. En jeu, vous pouvez modifier les indicateurs qui permettent d'utiliser l'addon actuel.
+3. En jeu, tu peux modifier les indicateurs qui permettent d'utiliser l'addon actuel.
 
 ## Informations
 

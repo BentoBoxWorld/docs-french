@@ -1,6 +1,6 @@
 # Biomes
 
-**Biomes** permet à vos joueurs de **changer le biome** sur leur île.
+**Biomes** permet à tes joueurs de **changer le biome** sur leur île.
 
 Créé et maintenu par [BONNe](https://github.com/BONNe).
 
@@ -8,27 +8,27 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 ## Installation
 
-1. Placez le fichier jar de l'addon dans le dossier `plugins/BentoBox/addons`.
-2. Démarrez et arrêtez le serveur pour laisser Biomes générer ses fichiers de configuration.
-3. Modifiez les fichiers [`config.yml`](#config.yml) et [`biomesTemplate.yml`](#Template) (vous pouvez les trouver dans le dossier `plugins/BentoBox/addons/Biomes`).
-4. Redémarrez le serveur.
-5. Importez les biomes dans le mode de jeu.
+1. Place le fichier jar de l'addon dans le dossier `plugins/BentoBox/addons`.
+2. Démarre et arrête le serveur pour laisser Biomes générer ses fichiers de configuration.
+3. Modifie les fichiers [`config.yml`](#config.yml) et [`biomesTemplate.yml`](#Template) (tu peux les trouver dans le dossier `plugins/BentoBox/addons/Biomes`).
+4. Redémarre le serveur.
+5. Importe les biomes dans le mode de jeu.
 
 ## Configuration
 
 ### config.yml
 
-Une fois l'addon correctement installé, il créera un fichier config.yml. Chaque option dans ce fichier est accompagnée de commentaires. Veuillez vérifier le fichier pour plus d'informations.
-Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/resources/config.yml)
+Une fois l'addon correctement installé, il créera un fichier config.yml. Chaque option dans ce fichier est accompagnée de commentaires. Vérifie le fichier pour plus d'infos.
+Tu peux trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/resources/config.yml)
 
 ### Modèle
 
 !!! warning
-    Contrairement aux fichiers de configuration habituels, les modifications que vous apportez au fichier `biomesTemplate.yml` ne sont pas automatiquement prises en compte au démarrage du serveur.
-    Vous devez importer manuellement les modifications que vous avez apportées et éventuellement les remplacer si vous en aviez déjà importé une configuration précédente.
+    Contrairement aux fichiers de configuration habituels, les modifications que tu apportes au fichier `biomesTemplate.yml` ne sont pas automatiquement prises en compte au démarrage du serveur.
+    Tu dois importer manuellement les modifications que tu as apportées et éventuellement les remplacer si tu en avais déjà importé une configuration précédente.
 
 Ce fichier contient toutes les informations nécessaires sur les biomes par défaut.
-Si vous modifiez les valeurs dans biomes.yml, alors pour les appliquer, vous devez exécuter **/[admin_command] biomes**.
+Si tu modifies les valeurs dans biomes.yml, alors pour les appliquer, tu dois exécuter **/[admin_command] biomes**.
 
 Le fichier modèle par défaut se trouve ici : [biomesTemplate.yml](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/resources/biomesTemplate.yml)
 
@@ -68,12 +68,12 @@ Le fichier modèle par défaut se trouve ici : [biomesTemplate.yml](https://gith
 ### Interfaces graphiques personnalisables
 
 Cet addon utilise les modèles d'interfaces graphiques personnalisables de BentoBox. Nous avons essayé d'être aussi simples que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
-Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Interfaces graphiques personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
+Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Interfaces graphiques personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "Comment puis-je personnaliser les interfaces graphiques"
     L'addon crée un nouveau répertoire sous `/plugins/BentoBox/addons/Biomes` portant le nom `panels`
 
-    Actuellement, vous pouvez personnaliser 3 interfaces graphiques :
+    Actuellement, tu peux personnaliser 3 interfaces graphiques :
 
     - Panneau principal : `main_panel` - panneau qui contient tous les biomes que les utilisateurs peuvent acheter ou utiliser.
     - Panneau avancé : `advanced_panel` - panneau qui contient différentes façons dont le biome peut être appliqué sur l'île.
@@ -82,7 +82,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     Chaque interface graphique contient des fonctions qui ne sont supportées que par elle-même.
 
 ??? question "Que fait le type de bouton `PREVIOUS`|`NEXT`?"
-    Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, lorsque vous avez plus de biomes que d'espace dans l'interface graphique.
+    Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, lorsque tu as plus de biomes que d'espace dans l'interface graphique.
     Ces types ont des paramètres supplémentaires sous les données :
 
     - `indexing` - indique si le bouton affichera le numéro de page.
@@ -102,7 +102,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ??? question "Qu'est-ce que le type de bouton `RETURN`?"
     Ce bouton est disponible dans tous les panneaux.
-    Il crée un bouton qui permet de retourner au menu précédent ou de quitter l'interface graphique. La description est générée par l'addon, cependant, comme pour tous les boutons, vous pouvez spécifier votre propre texte dans le panneau.
+    Il crée un bouton qui permet de retourner au menu précédent ou de quitter l'interface graphique. La description est générée par l'addon, cependant, comme pour tous les boutons, tu peux spécifier ton propre texte dans le panneau.
 
     Exemple :
     ```yaml
@@ -112,7 +112,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ??? question "Qu'est-ce que le type de bouton `BIOME`?"
     Ce bouton est disponible dans main_panel et buy_panel.
-    Le bouton BIOME crée une entrée dynamique pour un objet biome. Le bouton ne sera rempli que s'il existe un biome. Par exemple, si vous avez seulement 3 biomes, mais que vous avez défini 7 endroits pour eux dans l'interface graphique, alors seulement 3 endroits seront remplis. Les autres endroits seront laissés vides.
+    Le bouton BIOME crée une entrée dynamique pour un objet biome. Le bouton ne sera rempli que s'il existe un biome. Par exemple, si tu as seulement 3 biomes, mais que tu as défini 7 endroits pour eux dans l'interface graphique, alors seulement 3 endroits seront remplis. Les autres endroits seront laissés vides.
 
     Par défaut, les biomes seront triés par leurs numéros d'ordre, cependant, vous pouvez spécifier un biome spécifique à placer dans un emplacement spécifique avec le paramètre `id` sous les données.
 
@@ -214,13 +214,13 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     Par exemple, sur BSkyBlock, la `[player_command]` par défaut est `island`, et la `[admin_command]` par défaut est `bsbadmin`.
 
 !!! info
-    Les commandes du joueur du addon Biomes sont complètement configurables. Vous pouvez les modifier dans le fichier de configuration du addon Biomes. Ci-dessous se trouvent seulement les noms par défaut de ces commandes.
+    Les commandes du joueur du addon Biomes sont complètement configurables. Tu peux les modifier dans le fichier de configuration du addon Biomes. Ci-dessous se trouvent seulement les noms par défaut de ces commandes.
 
 === "Commandes du joueur"
-    - `/[player_command] biomes`: Cette méthode ouvre une interface graphique qui permet de changer le biome sur l'île de l'utilisateur.
+    - `/[player_command] biomes`: Ouvre une interface graphique pour changer le biome sur ton île.
     - `/[player_command] biomes help`: Affiche l'aide pour toutes les commandes
-    - `/[player_command] biomes set <biome> [<type>] [<size>]`: Cette commande permet de changer le biome sur l'île sans ouvrir l'interface graphique. Si les paramètres < type> et < size> ne sont pas fournis, la commande utilise les valeurs par défaut de la configuration de l'addon.
-    - `/[player_command] biomes buy <biome>`: Cette commande permet d'acheter un biome sans ouvrir l'interface graphique.
+    - `/[player_command] biomes set <biome> [<type>] [<size>]`: Permet de changer le biome sur l'île sans ouvrir l'interface graphique. Si les paramètres < type> et < size> ne sont pas fournis, la commande utilise les valeurs par défaut de la configuration de l'addon.
+    - `/[player_command] biomes buy <biome>`: Permet d'acheter un biome sans ouvrir l'interface graphique.
 
     !!! info
         - `<biome>` peut ne pas être le nom réel du biome Minecraft. Il est défini par l'administrateur.
@@ -243,8 +243,8 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     De même, si vous utilisez AcidIsland, le préfixe est `acidisland`.
 
 ??? question "Quelque chose manque-t-il?"
-    Vous pouvez trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/resources/addon.yml) de cet addon.
-    Si quelque chose manque vraiment de la liste ci-dessous, veuillez nous le faire savoir!
+    Tu peux trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/resources/addon.yml) de cet addon.
+    Si quelque chose manque vraiment de la liste ci-dessous, fais-le nous savoir!
 
 === "Permissions du joueur"
     - `[gamemode].biomes` (défaut: `true`): le joueur peut utiliser la commande biomes qui ouvre l'interface graphique.
@@ -313,7 +313,7 @@ D'autres plugins peuvent accéder directement aux données de l'addon Biomes. Ce
 Biomes fournit une API pour d'autres plugins. Cela couvre la version 2.1.0 et ultérieures.
 
 !!! note
-Ajoutez la dépendance Biomes à votre Maven POM.xml :
+    Ajoute la dépendance Biomes à ton Maven POM.xml :
 
     ```xml
         <repositories>

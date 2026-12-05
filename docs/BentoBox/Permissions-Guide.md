@@ -20,10 +20,10 @@ Les add-ons ajoutent leurs propres autorisations. Elles sont listées sur la pag
 
 ### Vérifier ce que les joueurs ont par défaut { #check-what-players-have-by-default }
 
-Exécutez **`/bentobox perms`** dans la console. Elle imprime chaque autorisation de commande BentoBox et mode de jeu avec sa valeur par défaut (`TRUE` pour tout le monde, `OP` pour les opérateurs, `FALSE` pour personne), dans un format que vous pouvez coller dans un plugin d'autorisations.
+Exécute **`/bentobox perms`** dans la console. Elle imprime chaque autorisation de commande BentoBox et mode de jeu avec sa valeur par défaut (`TRUE` pour tout le monde, `OP` pour les opérateurs, `FALSE` pour personne), dans un format que tu peux coller dans un plugin d'autorisations.
 
 !!! warning "Certaines commandes de joueur ne sont que pour les opérateurs par défaut"
-    Dans BSkyBlock et AcidIsland, `island.deletehome` et `island.renamehome` ne sont que pour les opérateurs par défaut. Dans AcidIsland, il en va de même pour `island.homes`. Si vous donnez aux joueurs plus d'une maison, donnez-leur aussi celles-ci :
+    Dans BSkyBlock et AcidIsland, `island.deletehome` et `island.renamehome` ne sont que pour les opérateurs par défaut. Dans AcidIsland, il en va de même pour `island.homes`. Si tu donnes aux joueurs plus d'une maison, donne-leur aussi celles-ci :
 
     ```
     /lp group default permission set bskyblock.island.homes true
@@ -48,8 +48,8 @@ Ces autorisations se terminent par un nombre. Le nombre remplace la valeur dans 
 Comment le nombre est déterminé :
 
 - **Le nombre le plus élevé gagne.** Un joueur avec à la fois `team.maxsize.6` et `team.maxsize.10` obtient 10. Les rangs peuvent s'empiler sans conflits.
-- **Le nombre remplace la valeur de configuration, même s'il est inférieur.** `team.maxsize.2` donne une équipe de 2 même si la configuration dit 4. Ne donnez ces autorisations que pour augmenter les limites.
-- **`.*` est ignoré.** Un joueur avec `bskyblock.team.maxsize.*` (par exemple via un wildcard ou un plugin d'opérateurs) obtient la valeur de configuration, pas l'illimité. Utilisez un nombre élevé à la place.
+- **Le nombre remplace la valeur de configuration, même s'il est inférieur.** `team.maxsize.2` donne une équipe de 2 même si la configuration dit 4. Ne donne ces autorisations que pour augmenter les limites.
+- **`.*` est ignoré.** Un joueur avec `bskyblock.team.maxsize.*` (par exemple via un wildcard ou un plugin d'opérateurs) obtient la valeur de configuration, pas l'illimité. Utilise un nombre élevé à la place.
 - **Les avantages de l'île suivent le propriétaire.** La taille de l'équipe, la portée et les maisons viennent des autorisations du **propriétaire** de l'île, pas de chaque membre. Ils sont mis à jour quand le propriétaire se connecte, et la portée est aussi fixée quand l'île est créée.
 - **La taille de l'île est limitée** à `distance-between-islands` ; demander plus n'a aucun effet. Voir [Îles](About/IslandManagement.md#island-size-protection-range).
 
@@ -100,13 +100,13 @@ Toutes les autorisations de contournement de protection sont expliquées dans [P
 ## Résolution des problèmes { #troubleshooting }
 
 **Un avantage ne s'applique pas.**
-Les avantages de l'île proviennent du propriétaire de l'île et sont mis à jour quand il se connecte. Faites se déconnecter et reconnecter le propriétaire. Pour la portée, vérifiez que `distance-between-islands` n'est pas inférieur au nombre.
+Les avantages de l'île proviennent du propriétaire de l'île et sont mis à jour quand il se connecte. Fais se déconnecter et reconnecter le propriétaire. Pour la portée, vérifie que `distance-between-islands` n'est pas inférieur au nombre.
 
 **Un VIP a obtenu une équipe plus petite que les joueurs normaux.**
-Un nombre inférieur dans un autre groupe a remplacé la valeur de configuration. Supprimez-le ; le nombre le plus élevé qu'un joueur a est utilisé.
+Un nombre inférieur dans un autre groupe a remplacé la valeur de configuration. Supprime-le ; le nombre le plus élevé qu'un joueur a est utilisé.
 
 **Les joueurs ne peuvent pas utiliser une commande.**
-Exécutez `/bentobox perms` et vérifiez la valeur par défaut pour cette commande. Donnez l'autorisation à votre groupe par défaut si elle est `OP` ou `FALSE`.
+Exécute `/bentobox perms` et vérifie la valeur par défaut pour cette commande. Donne l'autorisation à ton groupe par défaut si elle est `OP` ou `FALSE`.
 
 **L'avantage fonctionne dans un mode de jeu mais pas dans un autre.**
 Chaque mode de jeu a son propre préfixe. Donnez l'autorisation à nouveau pour `aoneblock.`, `acidisland.` et ainsi de suite.

@@ -2,7 +2,7 @@
 
 Les équipes permettent à plusieurs joueurs de partager une île. Chaque île a un **propriétaire**, et le propriétaire peut inviter d'autres joueurs à rejoindre en tant que **membres**. Les joueurs qui ont seulement besoin d'aider pendant un moment peuvent être de **confiance** ou en **coopération** au lieu de rejoindre.
 
-Cette page explique comment fonctionnent les équipes, ce que vous pouvez configurer en tant qu'administrateur et comment gérer les demandes courantes que vous recevrez des joueurs.
+Cette page explique comment fonctionnent les équipes, ce que tu peux configurer en tant qu'administrateur et comment gérer les demandes courantes que tu recevras des joueurs.
 
 !!! info "Commandes sur cette page"
     Les commandes sont affichées pour BSkyBlock (`/island`, `/bsbadmin`). Les autres modes de jeu utilisent leurs propres noms de commandes, par exemple `/ob` dans AOneBlock ou `/acid` dans AcidIsland. Les autorisations commencent par le préfixe du mode de jeu, par exemple `bskyblock.` ou `aoneblock.`.
@@ -26,7 +26,7 @@ Cette page explique comment fonctionnent les équipes, ce que vous pouvez config
 | Visiteur | 0 | Tous les autres joueurs de l'île | Non |
 | Banni | -1 | Joueurs bannis avec `/island ban` | Non |
 
-Les rangs supérieurs peuvent faire tout ce que les rangs inférieurs peuvent faire. Vous pouvez ajouter vos propres rangs entre ceux-ci avec `/bentobox rank add` (voir [Rangs personnalisés](#custom-ranks)).
+Les rangs supérieurs peuvent faire tout ce que les rangs inférieurs peuvent faire. Tu peux ajouter tes propres rangs entre ceux-ci avec `/bentobox rank add` (voir [Rangs personnalisés](#custom-ranks)).
 
 ### Confiance et Coopération : aider sans rejoindre { #trusted-and-coop-helping-without-joining }
 
@@ -111,7 +111,7 @@ Pour changer la limite d'une île sans autorisations, utilisez `/bsbadmin team m
 
 Quand un joueur accepte une invitation d'équipe, il **perd généralement sa propre île**. Avant d'accepter, il est averti et on lui demande de confirmer.
 
-BentoBox peut également effacer l'inventaire du joueur, le coffre de l'Ender, l'argent, la santé, la faim et l'XP quand il rejoint ou quitte une équipe. Cela empêche les joueurs de transporter des objets d'une île à l'autre. Définissez-le dans le `config.yml` du mode de jeu :
+BentoBox peut également effacer l'inventaire du joueur, le coffre de l'Ender, l'argent, la santé, la faim et l'XP quand il rejoint ou quitte une équipe. Cela empêche les joueurs de transporter des objets d'une île à l'autre. Définis-le dans le `config.yml` du mode de jeu :
 
 ```yaml
 island:
@@ -135,9 +135,9 @@ island:
 ```
 
 !!! warning "Recommandé pour la plupart des serveurs"
-    Les valeurs par défaut conservent les inventaires afin que vous ne perdiez pas d'objets lors des tests. Sur un serveur en direct, envisagez de définir les `inventory` et `ender-chest` de `on-join` et `on-leave` à `true`, et `leavers-lose-reset: true`. Sinon, un joueur peut remplir son inventaire, rejoindre l'île d'un ami, partir et recommencer.
+    Les valeurs par défaut conservent les inventaires afin que tu ne perdes pas d'objets lors des tests. Sur un serveur en direct, envisage de définir les `inventory` et `ender-chest` de `on-join` et `on-leave` à `true`, et `leavers-lose-reset: true`. Sinon, un joueur peut remplir son inventaire, rejoindre l'île d'un ami, partir et recommencer.
 
-Vous pouvez également exécuter des commandes quand les joueurs rejoignent ou quittent, par exemple pour réinitialiser leurs défis ou donner un kit :
+Tu peux également exécuter des commandes quand les joueurs rejoignent ou quittent, par exemple pour réinitialiser leurs défis ou donner un kit :
 
 ```yaml
 island:
@@ -151,7 +151,7 @@ Celles-ci s'exécutent depuis la console sauf si la commande commence par `[SUDO
 
 ### Expiration des invitations, refroidissements et confirmations { #expiration-des-invitations-refroidissements-et-confirmations }
 
-Ceux-ci sont dans le `config.yml` **de BentoBox** (dans `plugins/BentoBox/`), et s'appliquent à tous les modes de jeu :
+Ceux-ci sont dans le `config.yml` **de BentoBox** (dans `plugins/BentoBox/`) et s'appliquent à tous les modes de jeu :
 
 ```yaml
 island:
@@ -171,15 +171,15 @@ island:
 
 Le refroidissement d'invitation empêche les joueurs de rejoindre, terminer les défis, partir et de rejoindre à plusieurs reprises.
 
-Réglez `invite-expiry-hours` sur `0` pour que les invitations restent ouvertes jusqu'à ce qu'elles soient acceptées, rejetées ou retirées.
+Règle `invite-expiry-hours` à `0` pour que les invitations restent ouvertes jusqu'à ce qu'elles soient acceptées, rejetées ou retirées.
 
 ### Désactiver les équipes { #turning-teams-off }
 
-Certains modes de jeu sont conçus pour le jeu en solo. Un mode de jeu peut désactiver les équipes pour son monde. Ensuite, les commandes invite, kick, leave, promote, demote et setowner refusent de s'exécuter, mais la confiance et la coopération fonctionnent toujours pour que les joueurs puissent s'aider mutuellement. Si vous activez cela pour un monde qui a déjà des équipes, exécutez `/bsbadmin team disbandall` une fois pour casser les équipes existantes.
+Certains modes de jeu sont conçus pour le jeu en solo. Un mode de jeu peut désactiver les équipes pour son monde. Ensuite, les commandes invite, kick, leave, promote, demote et setowner refusent de s'exécuter, mais la confiance et la coopération fonctionnent toujours pour que les joueurs puissent s'aider mutuellement. Si tu actives cela pour un monde qui a déjà des équipes, exécute `/bsbadmin team disbandall` une fois pour casser les équipes existantes.
 
 ### Joueurs avec plus d'une île { #players-with-more-than-one-island }
 
-Si vous permettez plusieurs îles par joueur (`concurrent-islands` au-dessus de 1), `disallow-team-member-islands: true` empêche les membres d'équipe de créer aussi leurs propres îles. Voir [Îles Multiples](../ConcurrentIslands.md).
+Si tu permets plusieurs îles par joueur (`concurrent-islands` au-dessus de 1), `disallow-team-member-islands: true` empêche les membres d'équipe de créer aussi leurs propres îles. Voir [Îles Multiples](../ConcurrentIslands.md).
 
 ## Tâches courantes d'administration { #common-admin-tasks }
 
@@ -206,7 +206,7 @@ Vous pouvez ajouter des rangs entre les rangs intégrés avec la commande `/bent
 /bentobox rank remove ranks.veteran
 ```
 
-La valeur décide où le rang s'assied. `700` est entre Membre (500) et Sous-propriétaire (900), donc promouvoir un Membre le rend Vétéran, et promouvoir à nouveau le rend Sous-propriétaire. Ajoutez le nom d'affichage du rang à vos fichiers de locale sous la référence que vous avez utilisée (ici `ranks.veteran`).
+La valeur décide où le rang s'assied. `700` est entre Membre (500) et Sous-propriétaire (900), donc promouvoir un Membre le rend Vétéran, et promouvoir à nouveau le rend Sous-propriétaire. Ajoute le nom d'affichage du rang à tes fichiers de locale sous la référence que tu as utilisée (ici `ranks.veteran`).
 
 ## Dépannage { #troubleshooting }
 

@@ -10,8 +10,8 @@ hide:
 <!-- ── HERO ───────────────────────────────────────────────────── -->
 <div class="bb-hero">
   <p class="bb-hero__eyebrow">docs.bentobox.world</p>
-  <h1>Vos joueurs vont passer un excellent moment.</h1>
-  <p>BSkyBlock, AOneBlock, ChunkBlock, AcidIsland, CaveBlock, SkyGrid, Boxed, Poseidon, Stranger Realms, TradeWinds — tous tournant côte à côte sur votre serveur Paper, chacun avec son propre monde, ses règles et sa progression. Un seul plugin. Ajoutez les modes de jeu que vous voulez.</p>
+  <h1>Tes joueurs vont passer un excellent moment.</h1>
+  <p>BSkyBlock, AOneBlock, ChunkBlock, AcidIsland, CaveBlock, SkyGrid, Boxed, Poseidon, Stranger Realms, TradeWinds — tous tournant côte à côte sur ton serveur Paper, chacun avec son propre monde, ses règles et sa progression. Un seul plugin. Ajoute les modes de jeu que tu veux.</p>
 
   <div class="bb-cta-row">
     <a href="BentoBox/First-Steps" class="bb-btn bb-btn-primary">Premiers 30 minutes &rarr;</a>
@@ -54,7 +54,7 @@ hide:
         <span class="bb-step-time">5 min</span>
       </div>
       <p class="bb-step-title">Installer BentoBox</p>
-      <p class="bb-step-body">Déposez le plugin dans <code>/plugins</code>, redémarrez Paper, votre serveur est prêt.</p>
+      <p class="bb-step-body">Dépose le plugin dans <code>/plugins</code>, redémarre Paper, ton serveur est prêt.</p>
       <a href="BentoBox/Install-Bentobox" class="bb-step-link">Lire le guide &rarr;</a>
     </div>
     <div class="bb-step-card">
@@ -82,7 +82,7 @@ hide:
 <div class="bb-section">
   <div class="bb-section-header">
     <h2>Guides Administrateur</h2>
-    <a href="BentoBox/Player-Guide" class="bb-section-link">Guide du Joueur pour vos joueurs &rarr;</a>
+    <a href="BentoBox/Player-Guide" class="bb-section-link">Guide du Joueur pour tes joueurs &rarr;</a>
   </div>
   <div class="bb-steps">
     <div class="bb-step-card">
@@ -251,7 +251,7 @@ hide:
     <div class="bb-sponsor-card">
       <p class="bb-card-eyebrow" style="color:oklch(0.78 0.13 220)">Open source</p>
       <p class="bb-card-title">Sponsoriser BentoBox</p>
-      <p class="bb-card-body">Chaque contribution maintient les jeux en vie et les mises à jour arrivent. Gratuit et open source, utilisé sur 1,600+ serveurs dans le monde.</p>
+      <p class="bb-card-body">Chaque contribution maintient les jeux en vie et les mises à jour arrivent. Gratuit et open source, utilisé sur 1 600+ serveurs dans le monde.</p>
       <div class="bb-btn-row">
         <a href="https://github.com/sponsors/tastybento" class="bb-btn bb-btn-sm bb-btn-ink">&#9829; GitHub Sponsors</a>
         <a href="https://www.paypal.me/BentoBoxWorld" class="bb-btn bb-btn-sm bb-btn-ghost">PayPal</a>

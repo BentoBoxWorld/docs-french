@@ -2,7 +2,7 @@
 
 Addon pour BentoBox qui produit un classement Top Ten pour les modes de jeu à blocs magiques. Les classements sont déterminés par le nombre de blocs magiques qui ont été minés - le nombre.
 
-TopBlock supporte [**AOneBlock**](../../gamemodes/AOneBlock/index.md) et [**ChunkBlock**](../../gamemodes/ChunkBlock/index.md). Vous pouvez installer l'un ou l'autre ou les deux — quand les deux sont présents, chaque mode de jeu obtient son propre classement Top Ten entièrement séparé, sa propre commande `topblock`, et son propre ensemble d'espaces réservés. Le classement d'un joueur dans AOneBlock n'a aucune effet sur son classement dans ChunkBlock.
+TopBlock supporte [**AOneBlock**](../../gamemodes/AOneBlock/index.md) et [**ChunkBlock**](../../gamemodes/ChunkBlock/index.md). Tu peux installer l'un ou l'autre ou les deux — quand les deux sont présents, chaque mode de jeu obtient son propre classement Top Ten entièrement séparé, sa propre commande `topblock`, et son propre ensemble d'espaces réservés. Le classement d'un joueur dans AOneBlock n'a aucune effet sur son classement dans ChunkBlock.
 
 Créé et maintenu par [tastybento](https://github.com/tastybento).
 
@@ -10,11 +10,11 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
-1. Placez le fichier jar du addon top block dans le dossier des addons du plugin BentoBox
-2. Redémarrez le serveur
+1. Place le fichier jar du addon top block dans le dossier des addons du plugin BentoBox
+2. Redémarre le serveur
 3. L'addon créera un dossier de données et à l'intérieur du dossier se trouvera un config.yml
-4. Modifiez le config.yml comme vous le souhaitez.
-5. Redémarrez le serveur si vous apportez une modification
+4. Modifie le config.yml comme tu le souhaites.
+5. Redémarre le serveur si tu apportes une modification
 
 !!! note "TopBlock n'est pas autonome"
     TopBlock nécessite **au moins un** de [AOneBlock](../../gamemodes/AOneBlock/index.md) ou [ChunkBlock](../../gamemodes/ChunkBlock/index.md) soit installé avec. Si aucun n'est trouvé, TopBlock enregistre une erreur et se désactive. Il se branche à celui des deux qu'il trouve au démarrage, donc installer ou supprimer un mode de jeu plus tard n'a d'effet qu'après un redémarrage.
@@ -36,7 +36,7 @@ Cette section définit un certain nombre de paramètres généraux pour l'addon.
 
 ??? note "refresh-time"
     À quelle fréquence le Top Ten devrait être actualisé en minutes. Le minimum est 1 minute, le défaut est 5.
-    Chaque actualisation nécessite la lecture de chaque île de chaque mode de jeu auquel le addon s'est branché à partir de la base de données, donc cela ne devrait pas être fait trop souvent (depuis 2.1.1 cette lecture s'exécute en dehors du thread principal, donc elle ne provoque plus de pics de lag). Si vous utilisez à la fois AOneBlock et ChunkBlock, chaque actualisation lit les deux ensembles d'îles, donc envisagez de laisser ceci à la valeur par défaut ou de l'augmenter.
+    Chaque actualisation nécessite la lecture de chaque île de chaque mode de jeu auquel le addon s'est branché à partir de la base de données, donc cela ne devrait pas être fait trop souvent (depuis 2.1.1 cette lecture s'exécute en dehors du thread principal, donc elle ne provoque plus de pics de lag). Si tu utilises à la fois AOneBlock et ChunkBlock, chaque actualisation lit les deux ensembles d'îles, donc envisage de laisser ceci à la valeur par défaut ou de l'augmenter.
 
     Par défaut: `5`
 
@@ -49,13 +49,13 @@ Cette section définit un certain nombre de paramètres généraux pour l'addon.
 
 ### Interfaces graphiques personnalisables
 
-Cet addon utilise les modèles d'interfaces graphiques personnalisables de BentoBox. Nous avons essayé d'être aussi simples que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
-Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Interfaces graphiques personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
+Cet addon utilise les modèles d'interfaces graphiques personnalisables de BentoBox. On a essayé d'être aussi simple que possible pour la personnalisation, mais certaines fonctionnalités demandent une explication.
+Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de BentoBox ici : [Interfaces graphiques personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
 
-??? question "Comment puis-je personnaliser les interfaces graphiques"
+??? question "Comment je personnalise les interfaces graphiques"
     L'addon crée un nouveau répertoire sous `/plugins/bentobox/addons/topblock` portant le nom `panels`
 
-    Actuellement, vous pouvez personnaliser les interfaces graphiques :
+    Actuellement, tu peux personnaliser les interfaces graphiques :
 
     - Panneau supérieur : `top_panel` - permet de voir les 10 meilleures îles.
 
@@ -134,7 +134,7 @@ TopBlock enregistre la sous-commande `topblock` sur **chaque** mode de jeu auque
     - `chunkblock.intopten` - (défaut: `true`) - Contrôle si l'île du joueur apparaît dans le top ten de ChunkBlock.
 
 ??? question "Comment masquer un joueur du classement?"
-    Supprimez (ou niez) la permission `intopten` pour le mode de jeu dont vous voulez le masquer — `aoneblock.intopten` ou `chunkblock.intopten`. Parce que le préfixe est par mode de jeu, vous pouvez masquer quelqu'un d'un classement tout en le laissant visible dans l'autre.
+    Supprime (ou nie) la permission `intopten` pour le mode de jeu dont tu veux le masquer — `aoneblock.intopten` ou `chunkblock.intopten`. Parce que le préfixe est par mode de jeu, tu peux masquer quelqu'un d'un classement tout en le laissant visible dans l'autre.
 
     Deux choses à connaître :
 
@@ -156,8 +156,8 @@ Les espaces réservés sont enregistrés séparément pour chaque mode de jeu au
 
 ## FAQ
 
-??? question "Pouvez-vous ajouter une fonctionnalité X?"
-    Veuillez l'ajouter à la liste [ici](https://github.com/BentoBoxWorld/TopBlock/issues).
+??? question "Peux-tu ajouter une fonctionnalité X?"
+    Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/TopBlock/issues).
 
 ## Changelog
 
@@ -168,7 +168,7 @@ Les espaces réservés sont enregistrés séparément pour chaque mode de jeu au
 
     - 🐛 **Plus de lectures de base de données du thread principal lors de l'actualisation du top ten.** 2.1.1 a déplacé la lecture des données d'île du mode de jeu du thread principal, mais l'appariement de chaque entrée à son île BentoBox s'y déroulait toujours. Cela chargeait chaque île hors ligne de la base de données lors de la première actualisation après un redémarrage, et exécutait une requête d'existence par entrée AOneBlock/ChunkBlock périmée à chaque actualisation (un problème sur MySQL et autres backends SQL). Les recherches d'îles s'exécutent maintenant dans la tâche d'actualisation asynchrone, les îles inconnues sont ignorées sans toucher à la base de données, et les îles ne sont plus extraites dans le cache de BentoBox juste pour construire le top ten.
 
-    Si vous êtes toujours sur 2.1.0 et voyez des pics de lag toutes les 5 minutes, mettez à jour maintenant.
+    Si tu es toujours sur 2.1.0 et vois des pics de lag toutes les 5 minutes, mets à jour maintenant.
 
     [Release v2.1.2](https://github.com/BentoBoxWorld/TopBlock/releases/tag/2.1.2)
 
@@ -205,9 +205,9 @@ Les espaces réservés sont enregistrés séparément pour chaque mode de jeu au
     - 🔡 **22 nouvelles locales** — cs, de, es, fr, hr, hu, id, it, ja, ko, lv, nl, pl, pt, pt-BR, ro, ru, tr, uk, vi, zh-CN, zh-HK.
     - 🔺 Requiert désormais **Paper 1.21.x**, **Java 21**, **BentoBox 3.14.0+** et **AOneBlock 1.18.0+**. Spigot n'est plus supporté.
 
-    🔺 **Supprimez `addons/TopBlock/panels/top_panel.yml`** avant de redémarrer pour que le nouveau modèle de panneau soit extrait. Réappliquez vos personnalisations de mise en page après.
+    🔺 **Supprime `addons/TopBlock/panels/top_panel.yml`** avant de redémarrer pour que le nouveau modèle de panneau soit extrait. Réapplique tes personnalisations de mise en page après.
 
-    🔡 Exécutez `/bentobox reload` après la mise à jour pour que BentoBox fusionne les nouvelles clés de locale dans vos fichiers existants.
+    🔡 Exécute `/bentobox reload` après la mise à jour pour que BentoBox fusionne les nouvelles clés de locale dans tes fichiers existants.
 
     [Release v2.0.0](https://github.com/BentoBoxWorld/TopBlock/releases/tag/2.0.0)
 
@@ -221,7 +221,7 @@ Les espaces réservés sont enregistrés séparément pour chaque mode de jeu au
 TopBlock fournit une API pour d'autres plugins.
 
 !!! note
-    Ajoutez la dépendance TopBlock à votre Maven POM.xml :
+    Ajoute la dépendance TopBlock à ton Maven POM.xml :
 
     ```xml
         <repositories>

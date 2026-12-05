@@ -9,7 +9,7 @@ nav:
     - Accueil: index.md
     - "Démarrage rapide":
         - "Comment installer": BentoBox/Install-Bentobox.md
-        - "Vos 30 premières minutes": BentoBox/First-Steps.md
+        - "Tes 30 premières minutes": BentoBox/First-Steps.md
         - "Choisir un mode de jeu": gamemodes/Comparison.md
         - "Définir un monde BentoBox comme monde par défaut": BentoBox/Set-a-BentoBox-world-as-the-server-default-world.md
         - Glossaire: Glossary.md

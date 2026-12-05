@@ -1,8 +1,8 @@
 # Limits
 
-**Limits** vous permet de limiter les blocs et les entités de l'île dans les modes de jeu comme BSkyBlock et AcidIsland.
+**Limits** te permet de limiter les blocs et les entités de ton île dans les modes de jeu comme BSkyBlock et AcidIsland.
 
-Cet addon a été créé pour aider à limiter les entités ou les blocs causant du lag, par exemple les entonnoirs. Il peut être utilisé pour limiter les blocs et les entités réguliers, mais pas tous peuvent être limités.
+Cet addon a été créé pour aider à limiter les entités ou les blocs qui causent du lag, par exemple les entonnoirs. Il peut limiter les blocs et les entités réguliers, mais pas tous peuvent être limités.
 
 Créé et maintenu par [tastybento](https://github.com/tastybento).
 
@@ -10,33 +10,33 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
-1. Placez le fichier jar de l'addon Limits dans le dossier des addons du plugin BentoBox
-2. Redémarrez le serveur
-3. L'addon créera un dossier de données et à l'intérieur du dossier se trouvera un config.yml
-4. Modifiez le config.yml comme vous le souhaitez.
-5. Redémarrez le serveur si vous apportez une modification
+1. Place le fichier jar de l'addon Limits dans le dossier des addons du plugin BentoBox
+2. Redémarre le serveur
+3. L'addon créera un dossier de données et un config.yml à l'intérieur
+4. Modifie le config.yml comme tu le souhaites.
+5. Redémarre le serveur si tu apportes une modification
 
 ## Commandes { #commands }
-Il existe une commande d'utilisateur et une commande admin appelées « limits ». Les administrateurs peuvent vérifier les limites d'un propriétaire d'île spécifique. Les deux affichent un panneau GUI avec les limites et le nombre actuel.
+Il existe une commande joueur et une commande admin appelées « limits ». Les admins peuvent vérifier les limites d'un propriétaire d'île spécifique. Les deux affichent un panneau GUI avec les limites et le nombre actuel.
 
-Les comptages peuvent être reconstruits à partir de ce qui se trouve réellement sur l'île :
+Les comptages peuvent être reconstruits à partir de ce qui se trouve réellement sur ton île :
 
 | Commande | Description |
 |---|---|
-| `/[player_command] limits recount` | Recompter la propre île du joueur. |
-| `/[admin_command] limits calc <player>` | Recompter l'île d'un joueur (blocs et entités). |
-| `/[admin_command] limits calc <player> entities` | Recompter uniquement les entités de l'île d'un joueur ; les comptages de blocs ne sont pas modifiés. |
-| `/[admin_command] limits calc all` | Mettre en file d'attente toutes les îles possédées du monde pour un recomptage. |
-| `/[admin_command] limits calc all entities` | Recompter uniquement les entités sur toutes les îles possédées. Beaucoup moins coûteux, et le moyen le plus rapide de corriger des comptages de mobs effacés. |
+| `/[player_command] limits recount` | Recompte ton île. |
+| `/[admin_command] limits calc <player>` | Recompte l'île d'un joueur (blocs et entités). |
+| `/[admin_command] limits calc <player> entities` | Recompte seulement les entités d'une île ; les blocs ne changent pas. |
+| `/[admin_command] limits calc all` | Met toutes les îles possédées en file d'attente pour un recomptage. |
+| `/[admin_command] limits calc all entities` | Recompte seulement les entités sur toutes les îles possédées. Beaucoup moins coûteux et le moyen le plus rapide de corriger les comptages effacés. |
 
-Les recomptages s'exécutent strictement une île à la fois en arrière-plan, et la commande joueur `recount` et la commande admin `calc` partagent une même file d'attente. Demander le recomptage d'une île déjà en file d'attente indique que le recomptage est en cours. Avec `calc all`, l'administrateur est informé du nombre d'îles mises en file d'attente, puis du nombre d'îles terminées et du nombre ayant expiré.
+Les recomptages s'exécutent une île à la fois en arrière-plan, et les commandes `recount` et `calc` partagent la même file d'attente. Demander le recomptage d'une île déjà en file indique que c'est en cours. Avec `calc all`, tu es informé du nombre d'îles mises en file, puis du nombre terminé et du nombre expiré.
 
 !!! tip "Corriger des comptages d'entités effacés"
-    Exécutez une fois `/[admin_command] limits calc all entities` (par ex. `/bsbadmin limits calc all entities`) pour reconstruire les comptages d'entités de toutes les îles d'un mode de jeu. Pour qu'ils restent corrects ensuite, activez les [recomptages automatiques](#automatic-entity-recounts).
+    Exécute une fois `/[admin_command] limits calc all entities` (par ex. `/bsbadmin limits calc all entities`) pour reconstruire les comptages d'entités de toutes les îles. Pour qu'ils restent corrects ensuite, active les [recomptages automatiques](#automatic-entity-recounts).
 
 ## Setup - Config.yml
 
-Le config.yml a les sections suivantes :
+Le config.yml a ces sections :
 
 * blocklimits
 * blocklimits-nether
@@ -49,12 +49,12 @@ Le config.yml a les sections suivantes :
 * entitylimits-end
 * entitygrouplimits
 
-Il possède également ces commutateurs de premier niveau : `shared-dimension-limits`, `apply-member-limit-perms`, `show-limit-messages`, `stacked-plants-count-as-one` et `log-limits-on-join`.
+Il a aussi ces commutateurs de premier niveau : `shared-dimension-limits`, `apply-member-limit-perms`, `show-limit-messages`, `stacked-plants-count-as-one` et `log-limits-on-join`.
 
 !!! info "Limites par dimension"
-    Les comptages de blocs, les comptages d'entités, les limites et les offsets sont suivis **indépendamment pour l'Overworld, le Nether et l'End**. Sauf si [`shared-dimension-limits`](#shared-dimension-limits) est activé, une limite unique définie dans `blocklimits` ou `entitylimits` s'applique séparément à chaque dimension — par exemple `HOPPER: 10` autorise 10 entonnoirs dans l'Overworld, 10 dans le Nether et 10 dans l'End (30 au total sur l'île). Utilisez les sections optionnelles `-nether` / `-end` pour remplacer une seule dimension.
+    Les comptages de blocs, d'entités, les limites et les offsets sont suivis **indépendamment pour l'Overworld, le Nether et l'End**. Sauf si [`shared-dimension-limits`](#shared-dimension-limits) est activé, une limite unique dans `blocklimits` ou `entitylimits` s'applique à chaque dimension — par exemple `HOPPER: 10` permet 10 entonnoirs à l'Overworld, 10 au Nether et 10 à l'End (30 au total sur l'île). Utilise les sections optionnelles `-nether` / `-end` pour remplacer une seule dimension.
 
-    Lors d'une mise à jour antérieure à la 1.28.2, les données existantes à dimension unique sont automatiquement migrées vers l'emplacement **Overworld** au premier chargement. Le format sur disque change, alors faites une sauvegarde avant la mise à jour ; notez que le retour à une version antérieure n'est pas pris en charge.
+    À la mise à jour avant 1.28.2, les données existantes sont automatiquement migrées vers **Overworld** au premier chargement. Le format sur disque change, donc fais une sauvegarde avant ; note que le retour à une version antérieure n'est pas supporté.
 
 ### shared-dimension-limits
 
@@ -71,35 +71,35 @@ Lorsque les limites sont partagées, les limites de l'Overworld de l'île s'appl
 
 Défaut : `true` pour les nouvelles installations. Un `config.yml` antérieur à la 1.33.0 ne contient pas cette ligne, il conserve donc des limites séparées par dimension jusqu'à ce que vous ajoutiez `shared-dimension-limits: true`.
 
-!!! warning "Vérifiez vos limites avant l'activation"
-    Une limite partagée vaut en pratique un tiers de ce que le même nombre permettait auparavant, si les joueurs utilisaient les trois dimensions. Une île qui dépasse déjà une limite partagée conserve tout ce qu'elle a, mais ne peut plus rien placer ni faire apparaître tant qu'elle n'est pas repassée sous la limite. Vous voudrez peut-être augmenter certaines limites lors de l'activation. Notez aussi que supprimer `config.yml` pour le régénérer **active** les limites partagées ; réglez-le sur `false` pour conserver des limites séparées.
+!!! warning "Vérifie tes limites avant l'activation"
+    Une limite partagée vaut pratiquement un tiers de ce qu'elle permettait avant, si les joueurs utilisaient les trois dimensions. Une île qui dépasse déjà une limite partagée garde tout, mais ne peut plus rien placer ni faire apparaître tant qu'elle n'est pas sous la limite. Tu voudras peut-être augmenter certaines limites à l'activation. Note aussi que supprimer `config.yml` pour le régénérer **active** les limites partagées ; règle-le sur `false` pour garder des limites séparées.
 
 ### blocklimits
 
-Cette section répertorie le nombre maximum de blocs autorisés pour chaque matériau de bloc. N'utilisez pas de matériaux non-blocs car ils ne fonctionneront pas. Sauf si [`shared-dimension-limits`](#shared-dimension-limits) est activé, les limites s'appliquent indépendamment dans chaque dimension (Overworld, Nether, End).
+Cette section répertorie le nombre maximal de blocs autorisés pour chaque matériau. N'utilise pas de matériaux non-blocs car ça ne marchera pas. Sauf si [`shared-dimension-limits`](#shared-dimension-limits) est activé, les limites s'appliquent à chaque dimension (Overworld, Nether, End).
 
-Les variantes de croissance et d'endommagement sont normalisées vers leur bloc canonique — `BAMBOO_SAPLING` compte comme `BAMBOO`, et `KELP_PLANT` compte comme `KELP` — de sorte qu'un nom de variante utilisé comme clé de limite (par ex. `KELP_PLANT` ou `CHIPPED_ANVIL`) configure la limite du bloc canonique.
+Les variantes de croissance et d'endommagement sont normalisées vers leur bloc canonique — `BAMBOO_SAPLING` compte comme `BAMBOO`, et `KELP_PLANT` compte comme `KELP` — donc un nom de variante utilisé comme clé de limite (par ex. `KELP_PLANT` ou `CHIPPED_ANVIL`) configure la limite du bloc canonique.
 
 ### blocklimits-nether / blocklimits-end
 
-Sections optionnelles qui remplacent les valeurs par défaut de `blocklimits` respectivement pour le Nether ou l'End. Elles sont commentées dans la configuration par défaut ; décommentez-les et ajoutez des entrées pour définir des limites de blocs spécifiques à une dimension.
+Sections optionnelles qui remplacent `blocklimits` pour le Nether ou l'End. Elles sont commentées par défaut ; décommente-les et ajoute des entrées pour définir des limites spécifiques à une dimension.
 
 ### worlds
 
-Cette section répertorie les limites de blocs pour des mondes spécifiques. Vous devez nommer le monde spécifiquement, par exemple AcidIsland_world et ensuite répertorier les matériaux et la limite. Les limites nommées par monde remplacent la limite par défaut de la dimension ci-dessus pour ce monde spécifique.
+Cette section répertorie les limites de blocs pour des mondes spécifiques. Nomme le monde spécifiquement (par ex. AcidIsland_world), puis répertorie les matériaux et la limite. Les limites par monde remplacent la limite de la dimension ci-dessus pour ce monde spécifique.
 
 ### entitylimits
 
-Cette section répertorie les limites d'entité par défaut dans l'espace d'île d'un joueur (zone protégée et limite de l'île). Une limite de 5 permettra jusqu'à 5 entités. Affecte tous les types de génération de créatures. Inclut également les entités comme MINECARTS. Sauf si [`shared-dimension-limits`](#shared-dimension-limits) est activé, les limites d'entité s'appliquent indépendamment par dimension.
+Cette section répertorie les limites d'entité par défaut sur ton île (zone protégée et limite). Une limite de 5 permet jusqu'à 5 entités. Affecte tous les types de génération. Inclut aussi les MINECARTS. Sauf si [`shared-dimension-limits`](#shared-dimension-limits) est activé, les limites s'appliquent à chaque dimension.
 
 !!! tip "Coussins (Minecraft 26.3+)"
-    Les coussins peuvent être limités comme n'importe quelle autre entité, par exemple `CUSHION: 10`. Ils peuvent aussi être limités par permissions (`<gamemode>.island.limit.CUSHION.<number>`) et utilisés dans des groupes d'entités. Les coussins placés avant Limits 1.31.0 n'ont jamais été comptés : exécutez donc `/[admin_command] limits calc <player>` sur les îles qui en ont déjà.
+    Les coussins peuvent être limités comme n'importe quelle autre entité, par ex. `CUSHION: 10`. Ils peuvent aussi être limités par permissions (`<gamemode>.island.limit.CUSHION.<number>`) et utilisés dans des groupes d'entités. Les coussins placés avant Limits 1.31.0 n'ont jamais été comptés : exécute donc `/[admin_command] limits calc <player>` sur les îles qui en ont.
 
 ### entitylimits-nether / entitylimits-end
 
-Sections optionnelles qui remplacent les valeurs par défaut de `entitylimits` respectivement pour le Nether ou l'End. Elles sont commentées dans la configuration par défaut ; décommentez-les et ajoutez des entrées pour définir des limites d'entité spécifiques à une dimension.
+Sections optionnelles qui remplacent `entitylimits` pour le Nether ou l'End. Elles sont commentées par défaut ; décommente-les et ajoute des entrées pour des limites spécifiques à une dimension.
 
-Remarque : Seuls les 49 premiers blocs et entités limités sont affichés dans l'interface graphique de limites.
+Remarque : Seuls les 49 premiers blocs et entités limités s'affichent dans la GUI de limites.
 
 ### entitygrouplimits
 
@@ -119,9 +119,9 @@ entitygrouplimits:
 
 ### blockgrouplimits
 
-Le pendant côté blocs de `entitygrouplimits` : une limite partagée sur un ensemble de matériaux de blocs. Les comptages de chaque membre sont additionnés et vérifiés par rapport à la limite du groupe, de sorte que les joueurs ne peuvent pas contourner une limite en convertissant des blocs apparentés (par exemple herbe → terre) ou en les répartissant entre variantes (piston / piston collant). Les `blocklimits` individuelles s'appliquent toujours par-dessus si les deux sont définies.
+L'équivalent blocs de `entitygrouplimits` : une limite partagée sur un ensemble de matériaux. Les comptages sont additionnés et vérifiés contre la limite du groupe, donc les joueurs ne peuvent pas contourner une limite en convertissant des blocs apparentés (par ex. herbe → terre) ou en les répartissant entre variantes (piston / piston collant). Les `blocklimits` individuelles s'appliquent toujours si les deux sont définies.
 
-Définissez un groupe nommé avec une `icon`, une `limit` partagée et une liste de `materials` :
+Définis un groupe nommé avec une `icon`, une `limit` partagée et une liste de `materials` :
 
 ```yaml
 blockgrouplimits:
@@ -141,20 +141,20 @@ blockgrouplimits:
     - FARMLAND
 ```
 
-Les remplacements par environnement sont pris en charge via `blockgrouplimits-nether` / `blockgrouplimits-end`, qui remplacent uniquement la limite numérique d'un groupe déjà défini dans `blockgrouplimits` :
+Les remplacements par environnement sont supportés via `blockgrouplimits-nether` / `blockgrouplimits-end`, qui remplacent seulement la limite numérique d'un groupe défini dans `blockgrouplimits` :
 
 ```yaml
 blockgrouplimits-nether:
   Pistons: 5
 ```
 
-!!! warning "Lancez un recomptage après avoir modifié les groupes"
-    Après avoir ajouté un groupe de blocs (ou modifié `stacked-plants-count-as-one` ci-dessous), lancez `/[player_command] limits recount` pour que les comptages stockés correspondent aux nouvelles règles de comptage.
+!!! warning "Recompte après modification des groupes"
+    Après avoir ajouté un groupe de blocs (ou modifié `stacked-plants-count-as-one`), lance `/[player_command] limits recount` pour que les comptages correspondent aux nouvelles règles.
 
 ### Blocs personnalisés ItemsAdder & Oraxen
 
-!!! info "Depuis la 1.29.0"
-    Les blocs personnalisés d'**ItemsAdder** et d'**Oraxen** peuvent être limités en utilisant leurs identifiants directement dans la section `blocklimits` existante (et ses remplacements `-nether`/`-end` et `worlds:`). L'application utilise les propres événements de pose/casse de chaque plugin via les hooks BentoBox, enregistrés uniquement lorsque le plugin est installé. Mettez entre guillemets les clés contenant deux-points.
+!!! info "Depuis 1.29.0"
+    Les blocs personnalisés d'**ItemsAdder** et d'**Oraxen** peuvent être limités en utilisant leurs identifiants directement dans `blocklimits` (et ses remplacements `-nether`/`-end` et `worlds:`). Le plugin utilise les propres événements de pose/casse via les hooks BentoBox, enregistrés seulement quand le plugin est installé. Mets entre guillemets les clés contenant deux-points.
 
 ```yaml
 blocklimits:
@@ -176,9 +176,9 @@ blocklimits:
 
         Par défaut : `true`
 
-=== "stacked-plants-count-as-one"
+===  "stacked-plants-count-as-one"
     !!! summary "Description"
-        (**1.29.0+**) Lorsque `true`, une tige de `SUGAR_CANE`, `BAMBOO` ou `KELP` (kelp depuis **1.30.0**) compte comme une seule plante quelle que soit sa hauteur — seul le segment de base est compté. Lancez un recomptage après avoir modifié cette option.
+        (**1.29.0+**) Quand `true`, une tige de `SUGAR_CANE`, `BAMBOO` ou `KELP` (kelp depuis **1.30.0**) compte comme une seule plante peu importe son hauteur — seul le segment de base est compté. Lance un recomptage après avoir modifié cette option.
 
         Par défaut : `false`
 
@@ -319,8 +319,8 @@ Une entité marquée :
 
 Les entités non marquées sur la même île sont limitées comme d'habitude. Le tag est sauvegardé avec l'entité, donc l'exemption persiste après les déchargements de chunks et les redémarrages du serveur. Vous n'avez pas besoin de Limits comme dépendance ; si vous compilez avec, `Limits.EXEMPT_KEY` est la même clé.
 
-!!! warning "Ajoutez le tag uniquement au moment du spawn"
-    Ajoutez le tag quand l'entité se génère et ne l'ajoutez ni ne l'enlevez jamais ensuite. Une entité marquée plus tard a déjà été comptée et ne sera pas décrémentée quand elle est supprimée, et retirer le tag plus tard cause le problème inverse. Dans les deux cas, le comptage de l'île est faux jusqu'au prochain recomptage.
+!!! warning "Ajoute le tag uniquement au moment du spawn"
+    Ajoute le tag quand l'entité se génère et ne l'ajoute ni ne l'enlève jamais ensuite. Une entité marquée plus tard a déjà été comptée et ne sera pas décrémentée quand elle est supprimée, et retirer le tag plus tard cause le problème inverse. Dans les deux cas, le comptage de l'île est faux jusqu'au prochain recomptage.
 
 
 ## Journal des modifications

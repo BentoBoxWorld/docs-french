@@ -1,6 +1,6 @@
 # DeathChest
 
-**DeathChest** met les articles d'un joueur dans un coffre quand il meurt au lieu de les laisser tomber au sol — et, contrairement à un plugin de coffre de mort à usage général, il sait où se trouvent les îles.
+**DeathChest** met tes articles dans un coffre quand tu meurs au lieu de les laisser tomber au sol — et, contrairement à un plugin de coffre de mort à usage général, il sait où se trouvent les îles.
 
 Créé et maintenu par [tastybento](https://github.com/tastybento).
 
@@ -23,9 +23,9 @@ DeathChest résout le problème du placement à la place, donc la mort peut touj
 
 L'addon fonctionne en trois étapes et s'arrête à la première qui réussit.
 
-1. **Où le joueur est mort** — mais uniquement s'il est mort à l'intérieur de la partie *protégée* d'une île dont il est membre, **et** il y a du sol accessible : un bloc libre avec quelque chose de solide dessous, dans `chest.search-depth` blocs sous eux, et non submergé. C'est le cas normal. Vous êtes mort sur votre île, vos affaires sont là où vous êtes mort.
+1. **Où tu es mort** — mais uniquement s'il y a du sol accessible : un bloc libre avec quelque chose de solide dessous, dans `chest.search-depth` blocs sous toi, et non submergé. C'est le cas normal. Tu es mort sur ton île, tes affaires sont là où tu es mort.
 
-2. **Sur sa propre île** — à côté du point d'accueil de son île. Les morts au vide, les morts en mer, les morts dans la lave, les morts en visitant quelqu'un d'autre et les morts dans le sauvage atterrissent tous ici, c'est aussi où le joueur réapparaît.
+2. **Sur ta propre île** — à côté du point d'accueil de ton île. Les morts au vide, les morts en mer, les morts dans la lave, les morts en visitant quelqu'un d'autre et les morts dans le sauvage atterrissent tous ici, c'est aussi où tu réapparais.
 
 3. **Tenu par l'addon** — si le joueur n'a pas d'île du tout, les articles vont dans la base de données de l'addon et sont récupérés avec `/[commande joueur] deathchest claim 1`.
 
@@ -34,13 +34,13 @@ L'addon fonctionne en trois étapes et s'arrête à la première qui réussit.
 
 ## Installation
 
-1. Mettez le jar de l'addon dans le dossier `plugins/BentoBox/addons`
-2. Redémarrez le serveur (pour activer l'addon et avoir le fichier `config.yml` généré)
-3. Personnalisez les paramètres dans `config.yml` (optionnel)
-4. Exécutez `/bentobox reload` ou redémarrez le serveur pour appliquer les nouveaux paramètres
+1. Mets le jar de l'addon dans le dossier `plugins/BentoBox/addons`
+2. Redémarre le serveur (pour activer l'addon et avoir le fichier `config.yml` généré)
+3. Personnalise les paramètres dans `config.yml` (optionnel)
+4. Exécute `/bentobox reload` ou redémarre le serveur pour appliquer les nouveaux paramètres
 
 !!! warning "DeathChest ne fait rien quand `keepInventory` est activé"
-    Si la règle du jeu `keepInventory` conserve l'inventaire d'un joueur, il n'y a rien à stocker et l'addon s'écarte. Désactivez `keepInventory` dans vos mondes de mode de jeu si vous voulez que les coffres de mort sauvent les articles des joueurs.
+    Si la règle du jeu `keepInventory` conserve l'inventaire d'un joueur, il n'y a rien à stocker et l'addon s'écarte. Désactive `keepInventory` dans tes mondes de mode de jeu si tu veux que les coffres de mort sauvent les articles des joueurs.
 
 ## Commandes
 
@@ -52,7 +52,7 @@ L'addon fonctionne en trois étapes et s'arrête à la première qui réussit.
 ### deathchest
 **Commande** : `/[commande joueur] deathchest`
 **Alias** : `deaths`, `grave`
-**Description** : Répertoriez vos coffres de mort, le plus récent en premier, avec où chacun est et combien de temps il lui reste.
+**Description** : Répertorie tes coffres de mort, le plus récent en premier, avec où chacun est et combien de temps il lui reste.
 **Permission** : `[gamemode].deathchest`. Défaut : `true`.
 
 Les coffres tenus par l'addon plutôt que placés dans le monde sont affichés comme tenus au lieu de coordonnées.
@@ -99,9 +99,9 @@ Requiert que `commands.allow-teleport` soit `true` dans `config.yml`. Un coffre 
 
 | Permission | Défaut | Description |
 |---|---|---|
-| `[gamemode].deathchest` | `true` | Utilisez `/[commande joueur] deathchest` pour répertorier les coffres et réclamer les articles retenus |
-| `[gamemode].deathchest.teleport` | `true` | Utilisez `/[commande joueur] deathchest tp {number}` |
-| `[gamemode].admin.deathchest` | `op` | Utilisez la commande d'administrateur |
+| `[gamemode].deathchest` | `true` | Utilise `/[commande joueur] deathchest` pour répertorier tes coffres et réclamer les articles retenus |
+| `[gamemode].deathchest.teleport` | `true` | Utilise `/[commande joueur] deathchest tp {number}` |
+| `[gamemode].admin.deathchest` | `op` | Utilise la commande d'administrateur |
 
 ## Comment les articles sont stockés
 
@@ -120,7 +120,7 @@ Seul le propriétaire peut ouvrir ou casser son propre coffre de mort. Quiconque
 - Les records sont supprimés quand une île est réinitialisée ou supprimée, parce que les blocs s'en vont être effacés avec.
 
 !!! warning "Les entonnoirs ne sont pas bloqués"
-    Un entonnoir sous un coffre de mort le viders. Le coffre se trouve sur la propre île du propriétaire, donc c'est auto-infligé plutôt que du griefing, mais c'est bon de savoir si vos joueurs construisent des systèmes de tri près du point d'accueil de leur île. Suivi comme [issue #5](https://github.com/BentoBoxWorld/DeathChest/issues/5).
+    Un entonnoir sous un coffre de mort le vide. Le coffre se trouve sur ta propre île, donc c'est auto-infligé plutôt que du griefing, mais c'est bon de savoir si tes joueurs construisent des systèmes de tri près du point d'accueil de leur île. Suivi comme [issue #5](https://github.com/BentoBoxWorld/DeathChest/issues/5).
 
 ## Configuration
 
@@ -156,9 +156,9 @@ chest:
 ```
 
 ### Placer au lieu de mort
-Placez le coffre où le joueur est mort, si c'est un endroit qu'il peut atteindre et construire.
+Place le coffre où le joueur est mort, si c'est un endroit qu'il peut atteindre et construire.
 
-Définissez à `false` pour toujours envoyer les coffres au point d'accueil de l'île à la place.
+Définis à `false` pour toujours envoyer les coffres au point d'accueil de l'île à la place.
 
 Les morts au vide, en dehors d'une zone d'autorisation de construction, ou dans un endroit inaccessible reviennent au point d'accueil de l'île indépendamment de ce paramètre.
 
@@ -178,7 +178,7 @@ chest:
 ### Profondeur de recherche
 Jusqu'où regarder **vers le bas**, en blocs, pour le sol pour que le coffre se tienne dessus. Plage 1 à 64.
 
-C'est ce qui empêche un coffre de se retrouver loin en dessous du joueur — sur le fond marin d'un monde océanique, ou enterré dans le terrain. Si aucun sol n'est trouvé dans cette distance, le coffre va à l'île du joueur à la place, ce qui est généralement ce que vous voulez.
+C'est ce qui empêche un coffre de se retrouver loin en dessous du joueur — sur le fond marin d'un monde océanique, ou enterré dans le terrain. Si aucun sol n'est trouvé dans cette distance, le coffre va à l'île du joueur à la place, ce qui est généralement ce que tu veux.
 
 L'augmenter permet aux coffres de suivre une longue chute jusqu'au sol ; l'abaisser envoie plus de morts à l'île.
 
@@ -225,9 +225,9 @@ chest:
 ```
 
 ### Accès à l'équipe
-Laissez les membres de l'équipe de l'île ouvrir les coffres de mort les uns des autres.
+Laisse les membres de l'équipe de l'île ouvrir les coffres de mort les uns des autres.
 
-Définissez à `false` si seul le propriétaire devrait jamais ouvrir son propre coffre.
+Définis à `false` si seul le propriétaire devrait jamais ouvrir son propre coffre.
 
 ```yml
 chest:
@@ -261,7 +261,7 @@ experience:
 ```
 
 ### Notifier à la mort
-Dites au joueur où son coffre de mort est quand il meurt, et combien de temps il durera.
+Dis au joueur où son coffre de mort est quand il meurt, et combien de temps il durera.
 
 Le message nomme le monde en utilisant le nom convivial du mode de jeu, ajoutant `Nether` ou `The End` quand la mort n'était pas dans le monde d'en haut.
 

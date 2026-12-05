@@ -5,7 +5,7 @@
 | Players | `/boxed` (also `/bx`, `/box`) | `boxed.` |
 | Admins | `/boxadmin` | `boxed.` |
 
-Vous pouvez renommer les deux commandes dans le `config.yml` du du mode de jeu.
+Tu peux renommer les deux commandes dans le `config.yml` du du mode de jeu.
 
 ## Commandes standard { #standard-commands }
 

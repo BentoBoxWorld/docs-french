@@ -3,10 +3,10 @@
 Ceci est une API optionnelle qui améliore l'API de configuration Bukkit pour les fichiers YAML. L'API de Configuration BentoBox ajoute les fonctionnalités suivantes :
 
 1. Le fichier de configuration peut conserver les commentaires même après la sauvegarde
-2. Le fichier de configuration peut être mis à jour avec de nouveaux paramètres quand vous mettez à jour votre complément
-3. La classe de configuration est aussi l'endroit où vous allez pour obtenir et définir les paramètres
+2. Le fichier de configuration peut être mis à jour avec de nouveaux paramètres quand tu mets à jour ton add-on
+3. La classe de configuration est aussi l'endroit où tu obtiens et définis les paramètres
 
-Si vous ne voulez pas utiliser cette API, vous pouvez utiliser les méthodes d'API Bukkit standard telles que saveDefaultConfig(), getConfig(), etc.
+Si tu ne veux pas utiliser cette API, tu peux utiliser les méthodes d'API Bukkit standard telles que saveDefaultConfig(), getConfig(), etc.
 
 ## Démarrage — un exemple
 
@@ -130,13 +130,13 @@ Settings settings = new Settings();
 new Config<>(this, Settings.class).saveConfigObject(settings);
 ```
 
-C'est une bonne pratique pour un complément de charger les paramètres, puis de les enregistrer immédiatement. Cela permettra de garder le fichier de configuration à jour avec les dernières options et commentaires. Pour créer la configuration initiale, utilisez la méthode `saveDefaultConfig()` du complément pour enregistrer le config.yml par défaut stocké dans le pot du complément. Si vous utilisez un fichier différent de config.yml, vous pouvez utiliser la méthode `saveResource(resourcePath, replace)`.
+C'est une bonne pratique pour un add-on de charger les paramètres, puis de les enregistrer immédiatement. Cela permet de garder le fichier de configuration à jour avec les dernières options et commentaires. Pour créer la configuration initiale, utilise la méthode `saveDefaultConfig()` de l'add-on pour enregistrer le config.yml par défaut stocké dans le jar de l'add-on. Si tu utilises un fichier différent de config.yml, tu peux utiliser la méthode `saveResource(resourcePath, replace)`.
 
 ### Fichier de configuration par défaut
-Configurez un fichier config.yml par défaut dans le pot de votre complément. Puis enregistrez-le sur le système de fichiers dans votre complément en utilisant la méthode standard `saveDefaultConfig()`. Donc l'approche globale est comme suit :
+Configure un fichier config.yml par défaut dans le jar de ton add-on. Puis enregistre-le sur le système de fichiers dans ton add-on en utilisant la méthode standard `saveDefaultConfig()`. L'approche globale est donc comme suit :
 
-1. saveDefaultConfig() - cela enregistrera le config.yml par défaut du pot s'il n'existe pas.
+1. saveDefaultConfig() - cela enregistrera le config.yml par défaut du jar s'il n'existe pas.
 2. Charger la configuration en utilisant Config API pour obtenir les paramètres des administrateurs
 3. Enregistrer la configuration en utilisant Config API pour mettre à jour config.yml avec les dernières options de paramètre et commentaires
 
-C'est tout ! Veuillez lire les JavaDocs pour plus d'informations sur cette API.
+Et voilà ! Consulte les JavaDocs pour plus d'informations sur cette API.

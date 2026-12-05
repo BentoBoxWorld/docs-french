@@ -1,10 +1,10 @@
-# Vos Premiers 30 Minutes avec BentoBox
+# Tes 30 premières minutes avec BentoBox { #vos-premiers-30-minutes-avec-bentobox }
 
 Vous avez installé BentoBox et un complément de mode de jeu. Et maintenant ? Ce guide vous guide à travers tout ce que vous devez vérifier et faire avant d'ouvrir votre serveur aux joueurs.
 
 ---
 
-## Étape 1 — Confirmez que Tout a Chargé
+## Étape 1 — Vérifie que tout est chargé { #etape-1-confirmez-que-tout-a-charge }
 
 Démarrez votre serveur et cherchez les messages d'erreur dans la console. Puis exécutez :
 
@@ -19,7 +19,7 @@ Vous devriez voir le numéro de version de BentoBox, suivi d'une liste de chaque
 
 ---
 
-## Étape 2 — Testez la Création d'Île en Tant que Joueur
+## Étape 2 — Crée une île comme un joueur { #etape-2-testez-la-creation-dile-en-tant-que-joueur }
 
 Rejoignez votre serveur en tant que joueur régulier (utilisez un compte alt ou demandez à un ami) et exécutez la commande de joueur principale du mode de jeu. Pour BSkyBlock :
 
@@ -37,7 +37,7 @@ Essayez quelques choses à partir de l'île :
 
 ---
 
-## Étape 3 — Testez la Protection
+## Étape 3 — Teste la protection { #etape-3-testez-la-protection }
 
 Tenez-vous sur votre île et demandez à un autre joueur (ou utilisez un alt) de visiter. En tant que visiteur, il ne devrait **pas** être capable de :
 
@@ -57,7 +57,7 @@ Et en tant qu'administrateur, vous pouvez ouvrir les paramètres mondiaux avec :
 
 ---
 
-## Étape 4 — Examinez les Paramètres de Configuration Clé
+## Étape 4 — Passe en revue les réglages clés { #etape-4-examinez-les-parametres-de-configuration-cle }
 
 Avant l'arrivée des joueurs, ouvrez le `config.yml` du mode de jeu (trouvé dans `plugins/BentoBox/addons/[GameMode]/`) et examinez ces paramètres :
 
@@ -73,7 +73,7 @@ Avant l'arrivée des joueurs, ouvrez le `config.yml` du mode de jeu (trouvé dan
 
 ---
 
-## Étape 5 — Configurez les Permissions
+## Étape 5 — Configure les permissions { #etape-5-configurez-les-permissions }
 
 BentoBox utilise le plugin de permissions de votre serveur (comme LuckPerms) pour contrôler ce que les joueurs peuvent faire. Les joueurs recevront généralement un ensemble de permissions par défaut, qui incluent :
 
@@ -93,7 +93,7 @@ Pour voir la liste complète des permissions, exécutez :
 
 ---
 
-## Étape 6 — Installez les Compléments Recommandés
+## Étape 6 — Installe les add-ons recommandés { #etape-6-installez-les-complements-recommandes }
 
 Un mode de jeu BentoBox nu fonctionne, mais les joueurs s'attendront à quelques extras. Envisagez d'ajouter ceux-ci avant d'ouvrir :
 
@@ -106,7 +106,7 @@ Téléchargez les compléments à partir de [BentoBoxWorld](https://download.ben
 
 ---
 
-## Étape 7 — Personnalisez Votre Île de Démarrage (Optionnel)
+## Étape 7 — Personnalise ton île de départ (optionnel) { #etape-7-personnalisez-votre-ile-de-demarrage-optionnel }
 
 L'île de démarrage par défaut est fonctionnelle mais générique. Pour donner à votre serveur une atmosphère unique, construisez une île de démarrage personnalisée et enregistrez-la en tant que Blueprint.
 
@@ -120,7 +120,7 @@ Voir [Starter Islands (Blueprints)](Blueprints.md) pour la procédure complète.
 
 ---
 
-## Étape 8 — Ouvrez aux Joueurs
+## Étape 8 — Ouvre aux joueurs { #etape-8-ouvrez-aux-joueurs }
 
 Vous êtes prêt. Quelques dernières choses à vérifier avant d'annoncer :
 

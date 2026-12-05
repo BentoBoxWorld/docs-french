@@ -21,7 +21,7 @@ Pour montrer comment cela fonctionne, regardons le code BSkyBlock (certaines lig
     }
 ----
 
-Les commentaires sont assez clairs, mais les deux premiers appels servent à configurer le fichier config.yml et les paramètres. Dans ce cas, nous utilisons la classe Config de l'API de Configuration BentoBox qui permet la sauvegarde dynamique des fichiers YAML avec commentaires. C'est une API de configuration puissante. Vous n'êtes *pas* obligé de l'utiliser si vous ne le voulez pas. À la place, vous pouvez juste utiliser le système de configuration standard de style Bukkit. Nous l'avons utilisée parce qu'elle nous permet de garder le fichier config.yml à jour automatiquement.
+Les commentaires sont assez clairs, mais les deux premiers appels servent à configurer le fichier config.yml et les paramètres. Dans ce cas, nous utilisons la classe Config de l'API de Configuration BentoBox qui permet la sauvegarde dynamique des fichiers YAML avec commentaires. C'est une API de configuration puissante. Tu n.es *pas* obligé de l'utiliser si vous ne le voulez pas. À la place, tu peux juste utiliser le système de configuration standard de style Bukkit. Nous l'avons utilisée parce qu'elle nous permet de garder le fichier config.yml à jour automatiquement.
 
 = La Classe des Paramètres
 
@@ -32,7 +32,7 @@ Regardons la classe Settings (à nouveau, certaines lignes ont été supprimées
 @StoreAt(filename="config.yml", path="addons/BSkyBlock") // Appelez explicitement le nom que cela devrait avoir.
 @ConfigComment("Configuration BSkyBlock [version]")
 @ConfigComment("Ce fichier de configuration est dynamique et enregistré quand le serveur s'arrête.")
-@ConfigComment("Vous ne pouvez pas l'éditer pendant que le serveur est en cours d'exécution car les modifications seront")
+@ConfigComment("Tu ne peux pas l'éditer pendant que le serveur est en cours d'exécution car les modifications seront")
 @ConfigComment("perdues! Utilisez l'interface graphique des paramètres en jeu ou éditez quand le serveur est hors ligne.")
 @ConfigComment("")
 public class Settings implements DataObject, WorldSettings {
@@ -44,13 +44,13 @@ public class Settings implements DataObject, WorldSettings {
 ...
 ----
 
-Ce que vous voyez ici sont beaucoup de notations suivies par la déclaration de classe, suivi par plus de notations autour d'une déclaration de champ. Prenons-les un par un :
+Ce que tu vois ici sont beaucoup de notations suivies par la déclaration de classe, suivi par plus de notations autour d'une déclaration de champ. Prenons-les un par un :
 
 . L'annotation @StoreAt avant la classe définit où ce fichier de configuration sera enregistré. Il est relatif au dossier de données du plugin BentoBox. Les fichiers ne doivent être enregistrés que dans le dossier BentoBox. C'est très important que vous déclariez explicitement cet emplacement !
 . L'annotation @Comment est utilisée pour ajouter une ligne de commentaire dans le fichier YAML. Le placeholder « [version] » est automatiquement remplacé par le numéro de version du complément.
 . La classe doit implémenter à la fois DataObject et WorldSettings. DataObject est utilisé pour que la classe puisse être enregistrée dans la base de données (via BBConfig) et WorldSettings est utilisé parce que c'est un complément Game Mode
 . Le champ « allowObsidianScooping » est déclaré, avec une valeur par défaut et il a une annotation de commentaire et une annotation @ConfigEntry. Celle-ci est utilisée pour définir où cette valeur sera placée dans le fichier YAML. Remarquez que les entrées YAML sont généralement placées dans le même ordre qu'elles sont écrites dans le code sauf si @ConfigEntry force les place ailleurs.
-. Après la déclaration du champ, vous devez également créer un getter et un setter pour le champ. (Non affiché dans le code)
+. Après la déclaration du champ, tu dois aussi créer un getter et un setter pour le champ. (Non affiché dans le code)
 
 Remarquez qu'en implémentant l'interface WorldSetting, vous devrez @Override un certain nombre de getters pour les paramètres mondiaux obligatoires. Dans la classe BSkyBlock Settings, presque tous ceux-ci sont chargés à partir du fichier de configuration. Une exception est le *Optional<Addon> getAddon()*. Cela doit retourner l'instance du complément. En ce moment, le complément doit le définir. À l'avenir, BentoBox peut le faire.
 
@@ -79,9 +79,9 @@ addon.getPlugin().registerWorld(islandWorld, addon.getSettings());
 addon.getPlugin().getSchemsManager().loadIslands(islandWorld);
 ----
 
-Dans ce code, *addon* est l'instance du complément. getPlugin() est utilisé pour obtenir BentoBox et registerWorld() est utilisé pour enregistrer le monde. Remarquez que vous **n'enregistrez pas** les mondes nether et end avec BentoBox. BentoBox supposera que tout Nether ou End associé est également possédé par votre complément s'il existe.
+Dans ce code, *addon* est l'instance du complément. getPlugin() est utilisé pour obtenir BentoBox et registerWorld() est utilisé pour enregistrer le monde. Remarque que tu **n'enregistrez pas** les mondes nether et end avec BentoBox. BentoBox supposera que tout Nether ou End associé est également possédé par ton add-on s'il existe.
 
-Pour les schems (le format propriétaire de fichiers schematics de BentoBox), vous devriez avoir des schems pour l'île par défaut pour chaque monde de votre complément dans le dossier schems du complément. Ils doivent être nommés comme suit :
+Pour les schems (le format propriétaire de fichiers schematics de BentoBox), tu devrais avoir des schems pour l'île par défaut pour chaque monde de votre complément dans le dossier schems du complément. Ils doivent être nommés comme suit :
 
 * island.schem (Obligatoire)
 * nether-island.schem (Optionnel)
@@ -144,4 +144,4 @@ Après cela, la commande instancie un certain nombre de sous-commandes, en passa
 
 = Conclusion
 
-Ce qui précède décrit ce qui devrait être fait si vous créez un nouveau type de complément de mode de jeu. Nous continuons à travailler sur l'API, donc certaines choses peuvent devenir plus simples à l'avenir.
+Ce qui précède décrit ce qui devrait être fait si tu crées un nouveau type de complément de mode de jeu. Nous continuons à travailler sur l'API, donc certaines choses peuvent devenir plus simples à l'avenir.

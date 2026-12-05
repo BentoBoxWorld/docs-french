@@ -58,7 +58,7 @@ Les administrateurs peuvent voir ou modifier le rang d'un joueur avec `/[admin_c
 
 ## Panneau des Paramètres de l'Île { #island-settings-panel }
 
-Le **Panneau des Paramètres** est l'endroit où un propriétaire d'île configure son île. Ouvrez-le avec `/[player_command] settings` (permission `[gamemode].island.settings`). Tout le monde sur l'île peut le voir. Seul le propriétaire peut le modifier, ainsi que tout rang que le propriétaire autorise avec le drapeau **Modifier les paramètres** (la table de craft, haut).
+Le **Panneau des Paramètres** est l'endroit où un propriétaire d'île configure son île. Ouvre-le avec `/[player_command] settings` (permission `[gamemode].island.settings`). Tout le monde sur l'île peut le voir. Seul le propriétaire peut le modifier, ainsi que tout rang que le propriétaire autorise avec le drapeau **Modifier les paramètres** (la table de craft, haut).
 
 ![Vue par défaut du Panneau des Paramètres](https://user-images.githubusercontent.com/20014332/80591492-1689c100-8a1e-11ea-9a59-c55f35ab6ad9.png)
 
@@ -138,27 +138,27 @@ Masquer un drapeau ne le supprime que du panneau. Le drapeau garde sa valeur act
 
 Le Panneau des Paramètres est disposé par un fichier modèle, comme les autres [GUIs personnalisables](/en/latest/Tutorials/generic/Customizable-GUI/).
 
-La disposition du Panneau des Paramètres provient de `plugins/BentoBox/panels/settings_panel.yml`, que BentoBox écrit au premier démarrage. Un addon de mode de jeu peut en fournir sa propre copie dans son dossier `panels` (par exemple `plugins/BentoBox/addons/BSkyBlock/panels/settings_panel.yml`), et celle-ci est utilisée pour ce mode de jeu à la place. Le fichier par défaut reproduit le panneau exactement comme il était avant, donc rien ne change jusqu'à ce que vous le modifiiez. Si le fichier ne peut pas être lu, BentoBox enregistre une erreur et affiche le panneau intégré.
+La disposition du Panneau des Paramètres provient de `plugins/BentoBox/panels/settings_panel.yml`, que BentoBox écrit au premier démarrage. Un addon de mode de jeu peut en fournir sa propre copie dans son dossier `panels` (par exemple `plugins/BentoBox/addons/BSkyBlock/panels/settings_panel.yml`), et celle-ci est utilisée pour ce mode de jeu à la place. Le fichier par défaut reproduit le panneau exactement comme il était avant, donc rien ne change jusqu'à ce que tu le modifies. Si le fichier ne peut pas être lu, BentoBox enregistre une erreur et affiche le panneau intégré.
 
 Chaque bouton est placé avec un `data.type` :
 
 | Type | Ce qu'il affiche |
 | --- | --- |
 | `TAB` | Un bouton d'onglet. `data.tab` est `PROTECTION`, `SETTING`, ou `WORLD_PROTECTION` (la vue en lecture seule qu'un joueur obtient en ne se tenant pas sur une île). Un onglet qui ne s'applique pas n'est pas affiché et l'`fallback` du bouton est utilisé à la place. |
-| `FLAG` | Un slot de la liste de drapeaux paginée. Mettez autant de ceux-ci que vous le souhaitez de drapeaux par page. Avec `data.flag: <FLAG_ID>`, le slot affiche toujours ce drapeau à la place, et le drapeau quitte la liste paginée ; c'est ainsi que les icônes de verrouillage et de modification des paramètres sont placées. |
+| `FLAG` | Un slot de la liste de drapeaux paginée. Mets autant de ceux-ci que tu le souhaites de drapeaux par page. Avec `data.flag: <FLAG_ID>`, le slot affiche toujours ce drapeau à la place, et le drapeau quitte la liste paginée ; c'est ainsi que les icônes de verrouillage et de modification des paramètres sont placées. |
 | `MODE` | Le commutateur de mode d'affichage. Les icônes peuvent être définies par mode avec `basic-icon`, `advanced-icon` et `expert-icon` dans `data`. |
 | `RESET` | Réinitialiser chaque drapeau à sa valeur par défaut. Seul le propriétaire de l'île le voit. |
 | `NEXT`, `PREVIOUS` | Pagination. Affichée uniquement s'il y a une page à aller. |
 
-**Le titre et les noms des onglets sont séparés.** Le titre du panneau est le `title` du modèle, par défaut l'entrée de locale `panels.settings.title`, qui est traduite avec `[tab]` (le nom de l'onglet affiché) et `[world_name]`. La valeur par défaut est juste `[tab]`. Chaque bouton d'onglet a son propre `title` et `description`, par défaut les entrées `protection.panel.PROTECTION.title` et similaires. Donc vous pouvez styliser le titre d'une manière et les boutons d'onglet d'une autre, soit dans le modèle, soit dans la locale.
+**Le titre et les noms des onglets sont séparés.** Le titre du panneau est le `title` du modèle, par défaut l'entrée de locale `panels.settings.title`, qui est traduite avec `[tab]` (le nom de l'onglet affiché) et `[world_name]`. La valeur par défaut est juste `[tab]`. Chaque bouton d'onglet a son propre `title` et `description`, par défaut les entrées `protection.panel.PROTECTION.title` et similaires. Donc tu peux styliser le titre d'une manière et les boutons d'onglet d'une autre, soit dans le modèle, soit dans la locale.
 
-**Disposition du lore.** Le lore d'un drapeau est construit à partir de `protection.panel.flag-item.description-layout` (drapeaux de protection), `setting-layout` (paramètres) ou `menu-layout` (drapeaux qui ouvrent un sous-panneau) dans la locale. Ces dispositions peuvent contenir `[ranks]`, où la liste des rangs d'un drapeau de protection est insérée, et `[tooltips]`, où les bulles d'aide des actions du bouton drapeau dans le modèle sont insérées. Sans `[ranks]`, la liste des rangs est ajoutée après la disposition, comme avant ; sans `[tooltips]`, les bulles d'aide sont ajoutées après une ligne vide. Pour déplacer les conseils de clic sous la liste des rangs, supprimez-les de la disposition, mettez `[ranks]` et `[tooltips]` où vous les voulez, et déclarez les conseils comme des bulles d'aide sur `flag_button` dans le modèle. Le propre `title` et `description` d'un bouton drapeau dans le modèle peuvent nommer une autre entrée de locale à utiliser comme nom et disposition du lore pour ce panneau uniquement.
+**Disposition du lore.** Le lore d'un drapeau est construit à partir de `protection.panel.flag-item.description-layout` (drapeaux de protection), `setting-layout` (paramètres) ou `menu-layout` (drapeaux qui ouvrent un sous-panneau) dans la locale. Ces dispositions peuvent contenir `[ranks]`, où la liste des rangs d'un drapeau de protection est insérée, et `[tooltips]`, où les bulles d'aide des actions du bouton drapeau dans le modèle sont insérées. Sans `[ranks]`, la liste des rangs est ajoutée après la disposition, comme avant ; sans `[tooltips]`, les bulles d'aide sont ajoutées après une ligne vide. Pour déplacer les conseils de clic sous la liste des rangs, supprime-les de la disposition, mets `[ranks]` et `[tooltips]` où tu les veux, et déclare les conseils comme des bulles d'aide sur `flag_button` dans le modèle. Le propre `title` et `description` d'un bouton drapeau dans le modèle peuvent nommer une autre entrée de locale à utiliser comme nom et disposition du lore pour ce panneau uniquement.
 
 ### Rangs de Commande { #command-ranks }
 
 L'icône **Rangs de Commande** sur l'onglet Paramètres ouvre un panneau où le propriétaire de l'île choisit le [rang](#ranks) minimum qui peut utiliser chaque commande d'équipe, par exemple qui peut inviter, expulser ou définir le nom de l'île. **Clic gauche** et **clic droit** sur une commande parcourt les rangs, comme pour un Drapeau de Protection. Les opérateurs peuvent masquer une commande aux joueurs avec ++shift+left-button++, de la même manière que [masquer un Drapeau](#hide-flags).
 
-Un joueur ne voit que les commandes qu'il a la permission d'utiliser. Si vous refusez la permission d'une commande sur votre serveur, par exemple `[gamemode].island.border`, elle n'apparaît pas dans ce panneau non plus.
+Un joueur ne voit que les commandes qu'il a la permission d'utiliser. Si tu refuses la permission d'une commande sur ton serveur, par exemple `[gamemode].island.border`, elle n'apparaît pas dans ce panneau non plus.
 
 #### Personnaliser le panneau Rangs de Commande { #customizing-the-command-ranks-panel }
 
@@ -170,7 +170,7 @@ Chaque bouton est placé avec un `data.type` :
 
 | Type | Ce qu'il affiche |
 | --- | --- |
-| `COMMAND` | Un slot de la liste de commandes paginée. Mettez autant de ceux-ci que vous le souhaitez de commandes par page ; la valeur par défaut en a 45. |
+| `COMMAND` | Un slot de la liste de commandes paginée. Mets autant de ceux-ci que tu le souhaites de commandes par page ; la valeur par défaut en a 45. |
 | `NEXT`, `PREVIOUS` | Pagination. Affichée uniquement s'il y a une page à aller. |
 
 Le panneau intégré s'arrêtait à 49 commandes, donc celles au-delà n'ont jamais été affichées. Le modèle pagine à la place.
@@ -206,7 +206,7 @@ command_ranks_panel:
 Exécutez `/[admin_command] settings` **sans arguments** tout en jouant dans le monde du jeu pour ouvrir le **Panneau des Paramètres Administrateur** (permission `[gamemode].admin.settings`). Il a trois onglets. Ils contrôlent le monde et les nouvelles îles, pas une île existante.
 
 !!! tip
-    Chaque mode de jeu a sa propre commande administrative et ses propres paramètres. Exécutez la commande du mode de jeu que vous voulez modifier, par exemple `/bsbadmin settings` pour BSkyBlock ou `/acid settings` pour AcidIsland.
+    Chaque mode de jeu a sa propre commande administrative et ses propres paramètres. Exécute la commande du mode de jeu que tu veux modifier, par exemple `/bsbadmin settings` pour BSkyBlock ou `/acid settings` pour AcidIsland.
 
 Le Panneau des Paramètres Administrateur est disposé par `plugins/BentoBox/panels/admin_settings_panel.yml`, de la même manière que le [Panneau des Paramètres du joueur](#customizing-the-settings-panel). Ses types d'onglets sont `WORLD_SETTING`, `WORLD_DEFAULTS` et `ISLAND_DEFAULTS` ; les deux derniers ont besoin de la permission `[gamemode].admin.set-world-defaults` et sont masqués sans elle. Le même fichier dispose `/[admin_command] settings <player_name>` : chaque onglet de monde nomme un onglet d'île (`PROTECTION`, `SETTING`) comme son `fallback`, qui est ce qui est montré quand il y a une île.
 
@@ -232,11 +232,11 @@ Ce sont les paramètres mondiaux que la plupart des serveurs voudront examiner. 
 |---|---|---|
 | **Types d'entité toujours autorisés** | Entités qui apparaissent indépendamment de ce que disent les drapeaux de génération d'animaux et de monstres, sur les îles et dans le monde. Utilisez-le pour laisser fonctionner les fermes de fer du village sur un serveur ou une île qui a la génération d'animaux désactivée. Golem de Fer est autorisé par défaut. La liste de blocage (*Génération de créatures mondiale*) gagne toujours. Voir [Précédence de la génération de créatures](#mob-spawning-precedence). | Golem de Fer |
 | **Dégâts des explosions des coffres** | Protège les coffres d'être détruits par des explosions (Creepers, TNT, Withers, Ghasts). Prévient les dégâts mais signifie que les coffres peuvent être utilisés pour faire des pièces à l'épreuve des explosions. | Activé |
-| **Nettoyage du terrain plat super** | Si le générateur de monde cesse de fonctionner, les nouveaux chunks se génèrent comme de l'herbe plate. Ce paramètre détecte et répare ces chunks. Laissez-le désactivé à moins que vous ayez ce problème — c'est gourmand en ressources. | Désactivé |
+| **Nettoyage du terrain plat super** | Si le générateur de monde cesse de fonctionner, les nouveaux chunks se génèrent comme de l'herbe plate. Ce paramètre détecte et répare ces chunks. Laisse-le désactivé à moins que tu aies ce problème — c'est gourmand en ressources. | Désactivé |
 | **Labour de la terre grossière** | Empêche les joueurs de convertir la terre grossière en terre régulière à l'aide d'une houe. La terre est rare et précieuse dans la plupart des modes de jeu ; le labour de terre grossière peut être exploité pour la générer bon marché si le gravier est facile à obtenir. | Désactivé (prévention activée) |
 | **Explosions des Creepers** | Empêcher les dégâts des explosions des Creepers aux blocs de l'île. Les Creepers sont la cause la plus courante de destruction d'île. Prévenir cela rend le jeu plus facile, mais réduit la charge de support administrateur. | Activé |
 | **Allumage des Creepers par les visiteurs** | Empêcher les visiteurs d'utiliser du silex et de l'acier pour amorcer les Creepers sur l'île de quelqu'un d'autre — une méthode courante de griefing. | Activé |
-| **Coffres de l'Ender** | Bloquer l'accès et l'artisanat des Coffres de l'Ender, qui peuvent contrebande des éléments entre les mondes du mode de jeu. Désactivez si vous utilisez un plugin Coffre de l'Ender par monde. | Activé (bloqué) |
+| **Coffres de l'Ender** | Bloquer l'accès et l'artisanat des Coffres de l'Ender, qui peuvent contrebande des éléments entre les mondes du mode de jeu. Désactive si tu utilises un plugin Coffre de l'Ender par monde. | Activé (bloqué) |
 | **Vol de blocs des Endermen** | Empêcher les Endermen de prendre des blocs des îles. Sans cela, les joueurs perdent des blocs qu'ils n'ont pas eux-mêmes supprimés. | Activé |
 | **Limitation géographique des créatures** | Empêcher certaines créatures (par exemple le Wither, les créatures volantes) de quitter l'île sur laquelle elles ont été générées. S'ils traversent la limite, ils sont supprimés. | Activé |
 | **Protection des visiteurs** | Protéger les visiteurs de la plupart des types de dégâts tout en étant sur l'île d'un autre joueur. Téléporte également les visiteurs en sécurité s'ils tombent dans le vide. | Activé |
@@ -298,7 +298,7 @@ Le troisième onglet définit la valeur de départ de chaque drapeau pour les **
 
 Ces valeurs sont stockées dans `world.default-island-flags` et `world.default-island-settings` dans le `config.yml` du mode de jeu. Un drapeau qui n'est pas répertorié là utilise la valeur par défaut intégrée du drapeau.
 
-Les modifications s'appliquent uniquement aux îles créées **après** le changement. Pour appliquer les valeurs par défaut aux **îles existantes**, exécutez `/[admin_command] resetflags` pour réinitialiser chaque drapeau sur chaque île, ou `/[admin_command] resetflags <FLAG_ID>` pour réinitialiser un seul drapeau. Cela remplace ce que les propriétaires d'île ont défini, donc on vous demande de confirmer.
+Les modifications s'appliquent uniquement aux îles créées **après** le changement. Pour appliquer les valeurs par défaut aux **îles existantes**, exécute `/[admin_command] resetflags` pour réinitialiser chaque drapeau sur chaque île, ou `/[admin_command] resetflags <FLAG_ID>` pour réinitialiser un seul drapeau. Cela remplace ce que les propriétaires d'île ont défini, donc on te demande de confirmer.
 
 Cet onglet **ne** contrôle pas ce que les joueurs peuvent faire en dehors des îles. Pour cela, utilisez [Protections Mondiales](#world-protections).
 
@@ -350,7 +350,7 @@ La commande `/[admin_command] switch` (permission `[gamemode].mod.switch`) bascu
 Les verrous d'île, les bannissements et les expulsions ont leurs propres permissions de contournement, séparées du système de drapeaux :
 
 - `[gamemode].mod.bypasslock` — entrer une île verrouillée.
-- `[gamemode].mod.bypassban` — entrer une île dont vous êtes banni.
+- `[gamemode].mod.bypassban` — entrer une île dont tu es banni.
 - `[gamemode].mod.bypassexpel` et `[gamemode].admin.noexpel` — ne peut pas être expulsé.
 - `[gamemode].admin.noban` — ne peut pas être banni.
 
@@ -381,7 +381,7 @@ Les refroidissements de commande et les délais de préparation de téléportati
 ## Dépannage { #troubleshooting }
 
 **Les joueurs ne peuvent pas construire ou casser des blocs entre les îles.**
-Cette zone est en dehors de l'île, donc l'onglet [Protections Mondiales](#world-protections) s'applique. Activez les drapeaux dont vous avez besoin là-bas. Modifier les Défauts de l'Île ne servira à rien.
+Cette zone est en dehors de l'île, donc l'onglet [Protections Mondiales](#world-protections) s'applique. Active les drapeaux dont tu as besoin là-bas. Modifier les Défauts de l'Île ne servira à rien.
 
 **J'ai modifié les Défauts de l'Île mais les îles existantes n'ont pas changé.**
 Les Défauts de l'Île ne s'appliquent qu'aux îles créées après. Utilisez `/[admin_command] resetflags` pour les appliquer aux îles existantes, ou modifiez une seule île avec `/[admin_command] settings <player>`.
@@ -399,4 +399,4 @@ Exécutez `/[admin_command] why <player>` pour enregistrer chaque vérification 
 Quelque chose d'autre que BentoBox le bloque : un autre plugin, ou le serveur lui-même (par exemple la protection de spawn dans `server.properties`).
 
 **Dois-je utiliser WorldGuard dans les mondes BentoBox ?**
-Vous n'en avez pas besoin : BentoBox protège les îles et l'espace entre elles. Si vous l'utilisez là-bas, ses régions et les drapeaux de BentoBox s'appliquent tous les deux, ce qui peut bloquer les choses de manière inattendue. Gardez les régions WorldGuard en dehors des mondes du mode de jeu, ou vérifiez-les d'abord quand quelque chose est bloqué.
+Tu n'en as pas besoin : BentoBox protège les îles et l'espace entre elles. Si tu l'utilises là-bas, ses régions et les drapeaux de BentoBox s'appliquent tous les deux, ce qui peut bloquer les choses de manière inattendue. Garde les régions WorldGuard en dehors des mondes du mode de jeu, ou vérifie-les d'abord quand quelque chose est bloqué.

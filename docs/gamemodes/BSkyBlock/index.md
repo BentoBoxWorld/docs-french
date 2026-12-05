@@ -1,8 +1,8 @@
 # BSkyBlock
 
-Le classique. Une minuscule île, un arbre, un coffre, et le vide s'étendant dans toutes les directions. C'est tout ce que reçoivent vos joueurs — et d'une manière ou d'une autre, c'est jamais assez. Ils passeront des heures à agrandir cette île, à chasser les ressources, à relever les défis, et à grimper dans les classements de niveau. Puis ils reviendront demain et recommenceront.
+Le classique. Une minuscule île, un arbre, un coffre, et le vide s'étendant dans toutes les directions. C'est tout ce que reçoivent tes joueurs — et d'une manière ou d'une autre, c'est jamais assez. Ils passeront des heures à agrandir cette île, à chasser les ressources, à relever les défis, et à grimper dans les classements de niveau. Puis ils reviendront demain et recommenceront.
 
-**BSkyBlock** est le mode de jeu SkyBlock pour BentoBox, et le successeur du légendaire **ASkyBlock** qui a popularisé le genre. Si vous voulez exécuter SkyBlock, c'est par où commencer.
+**BSkyBlock** est le mode de jeu SkyBlock pour BentoBox, et le successeur du légendaire **ASkyBlock** qui a popularisé le genre. Si tu veux exécuter SkyBlock, c'est par où commencer.
 
 Créé et maintenu par [tastybento](https://github.com/tastybento).
 
@@ -13,14 +13,14 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
-0. Installez BentoBox et exécutez-le sur le serveur au moins une fois pour créer ses dossiers de données.
-1. Placez ce jar dans le dossier addons du plugin BentoBox.
-2. Redémarrez le serveur.
+0. Installe BentoBox et exécute-le sur le serveur au moins une fois pour créer ses dossiers de données.
+1. Place ce jar dans le dossier addons du plugin BentoBox.
+2. Redémarre le serveur.
 3. L'addon créera des mondes et un dossier de données contenant un fichier config.yml.
-4. Arrêtez le serveur.
-5. Modifiez le fichier config.yml selon vos préférences.
-6. Supprimez tous les mondes créés par défaut si vous avez apporté des modifications qui les affecteraient.
-7. Redémarrez le serveur.
+4. Arrête le serveur.
+5. Modifie le fichier config.yml selon tes préférences.
+6. Supprime tous les mondes créés par défaut si tu as apporté des modifications qui les affecteraient.
+7. Redémarre le serveur.
 
 ## Config.yml
 

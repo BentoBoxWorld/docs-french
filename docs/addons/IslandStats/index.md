@@ -11,8 +11,8 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 1. Placez le fichier jar de l'addon IslandStats dans le dossier addons du plugin BentoBox.
 2. Redémarrez le serveur.
 3. L'addon créera un dossier de données et dans ce dossier se trouvera un config.yml.
-4. Modifiez le config.yml comme vous le souhaitez.
-5. Redémarrez le serveur si vous apportez une modification.
+4. Modifie le config.yml comme tu le souhaites.
+5. Redémarrez le serveur si tu apportes une modification.
 
 IslandStats nécessite BentoBox 3.23.0 ou version ultérieure, Minecraft 26.2 ou version ultérieure et Java 25.
 
@@ -92,7 +92,7 @@ Le dernier `config.yml` se trouve [ici](https://github.com/BentoBoxWorld/IslandS
     - `/[admin_command] stats <player>` : affiche les statistiques de l'île de ce joueur. Un joueur voit la boîte de dialogue, et la console reçoit les statistiques sous forme de lignes de chat.
     - `/[admin_command] stats <player> reset` : efface les statistiques de l'île après confirmation.
 
-!!! warning "Utilisez la commande du monde dans lequel vous êtes"
+!!! warning "Utilise la commande du monde dans lequel tu es"
     `/[player_command] stats` ne fonctionne que dans le monde de ce mode de jeu. Par exemple, dans le monde OneBlock, utilisez la commande OneBlock, pas `/is`, afin que les joueurs qui ont des îles dans plusieurs modes de jeu voient la bonne.
 
 ## Permissions

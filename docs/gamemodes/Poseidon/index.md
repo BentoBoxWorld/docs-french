@@ -2,13 +2,13 @@
 
 Créé et maintenu par [tastybento](https://github.com/tastybento).
 
-**Poseidon** est une expérience de survie immersive sous-marine pour Minecraft. Échoué après un naufrage mystérieux, vous vous réveillez avec l'étrange capacité de respirer sous l'eau — mais il y a une prise. Comme un requin, vous devez continuer à vous déplacer pour survivre.
+**Poseidon** est une expérience de survie immersive sous-marine pour Minecraft. Échoué après un naufrage mystérieux, tu te réveilles avec l'étrange capacité de respirer sous l'eau — mais il y a une prise. Comme un requin, tu dois continuer à te déplacer pour survivre.
 
-Bienvenue dans un monde où l'océan est à la fois votre sanctuaire et votre plus grande menace. Des ruines des profondeurs aux villes de corail fluorescent, Poseidon vous met au défi de survivre, construire et explorer dans un royaume où la mer est votre seule constante — jusqu'à ce que vous osiez mettre un pied sur la terre redoutée et brûlante au-dessus.
+Bienvenue dans un monde où l'océan est à la fois ton sanctuaire et ta plus grande menace. Des ruines des profondeurs aux villes de corail fluorescent, Poseidon te met au défi de survivre, construire et explorer dans un royaume où la mer est ta seule constante — jusqu'à ce que tu oses mettre un pied sur la terre redoutée et brûlante au-dessus.
 
 ## 🐚 Fonctionnalités
 
-- 🧭 **Survie réimaginée** : Continuez à vous déplacer pour rester en vie. L'immobilité invite le danger.
+- 🧭 **Survie réimaginée** : Continue à te déplacer pour rester en vie. L'immobilité invite le danger.
 - 🏰 **Construction du royaume sous-marin** : Construisez des châteaux couverts de corail et des villes aquatiques dans les profondeurs.
 - ⚔️ **Rencontres défiant** : Affrontez les noyés impitoyables, les monstres marins et les secrets enfouis.
 - 🌋 **Le Nether rempli d'eau** : Découvrez une version immergée de l'enfer.
@@ -20,7 +20,7 @@ Bienvenue dans un monde où l'océan est à la fois votre sanctuaire et votre pl
 > Recommandé : Installer aux côtés de l'[addon BentoBox Challenges](https://github.com/BentoBoxWorld/Challenges) pour la pleine fonctionnalité de Poseidon.
 
 1. **Téléchargez et installez l'addon Poseidon.**
-2. **Placez-le dans votre dossier `/plugins/BentoBox/addons/`.**
+2. **Place-le dans ton dossier `/plugins/BentoBox/addons/`.**
 3. **Démarrez votre serveur** – les nouveaux mondes pour Poseidon seront générés automatiquement.
 4. **Laissez la pré-génération s'exécuter.** Elle ne fonctionne que lorsqu'aucun joueur n'est en ligne. Plus de chunks sont pré-générés, meilleure est la performance.
 5. **Connectez-vous et configurez les défis** :
@@ -31,7 +31,7 @@ Bienvenue dans un monde où l'océan est à la fois votre sanctuaire et votre pl
     - Épave avec un petit monument
     - Épave avec les petits et grands monuments
     - Personnalisez les royaumes en utilisant `/padmin bp`
-7. **(Optionnel)** Modifiez `config.yml` ou utilisez l'interface graphique des paramètres admin.
+7. **(Optionnel)** Modifie `config.yml` ou utilise l'interface graphique des paramètres admin.
     - Les modifications majeures peuvent nécessiter la suppression de la base de données et la réinitialisation des mondes.
 
 ## ⚠️ Notes

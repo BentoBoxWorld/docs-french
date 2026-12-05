@@ -13,7 +13,7 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 2. Redémarrez le serveur.
 3. L'addon créera un dossier de données et à l'intérieur du dossier se trouvera un config.yml.
 4. Arrêtez le serveur.
-5. Modifiez config.yml comme vous le souhaitez.
+5. Modifiez config.yml comme tu le souhaites.
 7. Redémarrez le serveur.
 
 ## Configuration
@@ -25,7 +25,7 @@ Le fichier `config.yml` principal contient les informations de base sur la confi
 
 ### config.yml
 
-Une fois l'addon correctement installé, il créera un fichier config.yml. Chaque option dans ce fichier est accompagnée de commentaires. Veuillez vérifier le fichier pour plus d'informations.
+Une fois l'addon correctement installé, il créera un fichier config.yml. Chaque option dans ce fichier est accompagnée de commentaires. Vérifie le fichier pour plus d'infos.
 Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/Likes/blob/develop/src/main/resources/config.yml)
 
 Certaines options de configuration peuvent être modifiées via l'interface graphique d'administration en jeu. Cependant, certaines options ne peuvent pas l'être.
@@ -39,7 +39,7 @@ L'option de configuration la plus importante est le mode :
     - LIKES_DISLIKES - Permet d'ajouter uniquement Like et Dislikes à l'île.
     - STARS - Permet d'ajouter des Stars à l'île.
 
-Vous ne pouvez utiliser qu'un seul mode à la fois.
+Tu ne peux utiliser qu'un seul mode à la fois.
 
 ### Interfaces graphiques personnalisables
 
@@ -49,7 +49,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 ??? question "Comment puis-je personnaliser les interfaces graphiques"
     L'addon crée un nouveau répertoire sous `/plugins/BentoBox/addons/Likes` portant le nom `panels`
 
-    Actuellement, vous pouvez personnaliser 3 interfaces graphiques :
+    Actuellement, tu peux personnaliser 3 interfaces graphiques :
 
     - Panneau d'affichage : `view_panels` - panneau qui permet de voir qui a aimé l'île du joueur.
     - Panneau supérieur : `top_panel` - panneau qui contient les meilleures îles par certaine valeur.
@@ -103,8 +103,8 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ## FAQ
 
-??? question "Pouvez-vous ajouter la fonctionnalité X ?"
-    Veuillez l'ajouter à la liste [ici](https://github.com/BentoBoxWorld/Likes/issues).
+??? question "Peux-tu ajouter la fonctionnalité X ?"
+    Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/Likes/issues).
 
 ??? question "Puis-je désactiver les dislikes ?"
     Oui, l'addon Likes supporte 3 modes de fonctionnement :
@@ -123,7 +123,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     
     Il y a 2 façons :
     
-    1. En utilisant l'interface graphique Admin, vous pouvez choisir l'île et le bloc qui sera affiché pour elle.
+    1. En utilisant l'interface graphique Admin, tu peux choisir l'île et le bloc qui sera affiché pour elle.
     2. En ajoutant une permission au propriétaire de l'île : `[gamemode].likes.icon.[MATERIAL]`
         
     Sachez que PLAYER_HEAD sera converti à la tête du propriétaire de l'île.
@@ -141,7 +141,7 @@ Les autres plugins peuvent accéder directement aux données de l'addon Likes.
 Likes fournit une API pour les autres plugins. Cela couvre la version 2.2.0 et ultérieures.
 
 !!! note
-    Ajoutez la dépendance Likes à votre fichier Maven POM.xml :
+    Ajoute la dépendance Likes à ton fichier Maven POM.xml :
 
     ```xml
         <repositories>

@@ -1,8 +1,8 @@
 # Boxed
 
-Vous commencez à l'intérieur d'une boîte. Une petite boîte. Tout ce qui se trouve en dehors — les mobs, les blocs, les ressources — est interdit. Pour obtenir plus d'espace, vous devez le gagner : accomplissez des avancements et votre boîte grandit. Chaque avancement compte. Chaque nouveau bloc de territoire est une récompense pour laquelle vous avez travaillé.
+Tu commences à l'intérieur d'une boîte. Une petite boîte. Tout ce qui se trouve en dehors — les mobs, les blocs, les ressources — est interdit. Pour obtenir plus d'espace, tu dois le gagner : accomplis des avancements et ta boîte grandit. Chaque avancement compte. Chaque nouveau bloc de territoire est une récompense pour laquelle tu as travaillé.
 
-**Boxed** est un mode de jeu d'îles avec une particularité : votre monde ne s'étend pas en minant ou en construisant, il s'étend en *faisant des choses*. Créez quelque chose de nouveau. Explorez une structure. Tuez un mob. Cultivez une récolte. Tout l'arbre d'avancement vanilla alimente votre progression, et le datapack personnalisé optionnel ajoute encore plus à chercher.
+**Boxed** est un mode de jeu d'îles avec une particularité : ton monde ne s'étend pas en minant ou en construisant, il s'étend en *faisant des choses*. Crée quelque chose de nouveau. Explore une structure. Tue un mob. Cultive une récolte. Tout l'arbre d'avancement vanilla alimente ta progression, et le datapack personnalisé optionnel ajoute encore plus à chercher.
 
 Créé et maintenu par [tastybento](https://github.com/tastybento).
 
@@ -24,13 +24,13 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 4. Tapez `/boxed` pour commencer.
 5. (Optionnel) Désactivez les annonces d'avancements `/gamerule announceAdvancements false` sinon il y aura beaucoup de spam du serveur quand les joueurs obtiennent des avancements.
 
-* Vous commencerez près d'un arbre. Il y a un coffre avec des articles pratiques dedans. (C'est le blueprint de l'île)
-* La seule zone sur laquelle vous pouvez opérer est votre boîte qui apparaît sous forme de bordure.
-* Pour agrandir votre boîte, complétez les avancements.
-* Vérifiez votre progression avec l'écran Avancements, (touche L).
-* Les monstres ne se reproduisent pas par défaut en dehors de votre boîte, mais votre boîte s'agrandit, et il ne faut qu'un bloc pour générer un mob !
+* Tu commenceras près d'un arbre. Il y a un coffre avec des articles pratiques dedans. (C'est le blueprint de l'île)
+* La seule zone sur laquelle tu peux opérer est ta boîte qui apparaît sous forme de bordure.
+* Pour agrandir ta boîte, complète les avancements.
+* Vérifie ta progression avec l'écran Avancements, (touche L).
+* Les monstres ne se reproduisent pas par défaut en dehors de ta boîte, mais ta boîte s'agrandit, et il ne faut qu'un bloc pour générer un mob !
 * Le propriétaire de la boîte peut déplacer la boîte en utilisant des enderpearls lancées de l'intérieur. Attention ! C'est un aller simple. (Paramètre optionnel dans config.yml)
-* Les paramètres de la boîte ont une option pour permettre le déplacement de la boîte par d'autres rangs (recherchez l'icône du composter)
+* Les paramètres de la boîte ont une option pour permettre le déplacement de la boîte par d'autres rangs (cherche l'icône du composter)
 
 ## Avancements personnalisés
 
@@ -38,7 +38,7 @@ Le **BoxedDataPack** officiel ajoute un ensemble d'avancements personnalisés sp
 
 [Téléchargez la dernière version de BoxedDataPack](https://github.com/BentoBoxWorld/BoxedDataPack/releases) et déposez le `.zip` dans le dossier `world/datapacks/` de votre serveur (ou le monde dans lequel Boxed s'exécute), puis exécutez `/reload` ou redémarrez.
 
-Préférez construire le vôtre ? Consultez la [vidéo de tutoriel](https://youtu.be/zNzQvIbweQs) pour savoir comment créer des avancements personnalisés qui s'intègrent au système d'expansion de Boxed.
+Préfères construire le tien ? Consulte la [vidéo de tutoriel](https://youtu.be/zNzQvIbweQs) pour savoir comment créer des avancements personnalisés qui s'intègrent au système d'expansion de Boxed.
 
 ## Réduire la taille du monde
 
@@ -67,7 +67,7 @@ island:
         min-age-days: 60
 ```
 
-**Purge manuelle.** Vous pouvez aussi récupérer de l'espace à la demande depuis la console du serveur ou en jeu (voir [Commandes](Commands)) :
+**Purge manuelle.** Tu peux aussi récupérer de l'espace à la demande depuis la console du serveur ou en jeu (voir [Commandes](Commands)) :
 
 * `/boxadmin purge deleted` — récupère immédiatement les fichiers de région de chaque boîte déjà marquée pour suppression.
 * `/boxadmin purge <days>` — récupère les fichiers de région des boîtes dont les propriétaires ne se sont pas connectés depuis `<days>` jours et dont les fichiers de région sont au moins aussi anciens.

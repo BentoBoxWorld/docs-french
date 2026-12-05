@@ -1,6 +1,6 @@
 # Challenges
 
-**Challenges** permet à vos joueurs de **compléter divers défis personnalisables et de recevoir des récompenses** !
+**Challenges** permet à tes joueurs de **compléter divers défis personnalisables et de recevoir des récompenses** !
 
 Créé et maintenu par [BONNe](https://github.com/BONNe).
 
@@ -8,9 +8,9 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 ## Installation
 
-1. Placez le fichier jar du module dans le dossier addons du plugin BentoBox
-2. Redémarrez le serveur
-3. Exécutez la commande challenges admin, par exemple `/bsbadmin challenges` pour configurer le module
+1. Place le fichier jar du module dans le dossier addons du plugin BentoBox
+2. Redémarre le serveur
+3. Exécute la commande challenges admin, par exemple `/bsbadmin challenges` pour configurer le module
 
 ## Configuration
 
@@ -55,8 +55,8 @@ Le dernier config.yml se trouve [ici](https://github.com/BentoBoxWorld/Challenge
 
 ### Template
 
-Le module challenges contient un fichier template qui peut être utilisé pour importer des défis dans la base de données. Ce fichier est utile pour ajouter en masse des défis pour ceux qui n'aiment pas utiliser l'interface graphique en jeu. Cependant, soyez conscient que toutes les fonctions ne sont pas disponibles pour le fichier template, et certains éléments/options ne peuvent être ajoutés que via l'interface graphique.
-Vous pouvez avoir autant de fichiers template que vous le souhaitez. L'interface graphique Admin vous permettra de choisir lequel vous voulez importer.
+Le module challenges contient un fichier template qui peut être utilisé pour importer des défis dans la base de données. Ce fichier est utile pour ajouter en masse des défis pour ceux qui n'aiment pas utiliser l'interface graphique en jeu. Cependant, sois conscient que toutes les fonctions ne sont pas disponibles pour le fichier template, et certains éléments/options ne peuvent être ajoutés que via l'interface graphique.
+Tu peux avoir autant de fichiers template que tu le souhaites. L'interface graphique Admin te permettra de choisir lequel tu veux importer.
 Le fichier template d'exemple : [template.yml](https://github.com/BentoBoxWorld/Challenges/blob/develop/src/main/resources/template.yml)
 
 !!! tip
@@ -95,17 +95,17 @@ Le fichier template d'exemple : [template.yml](https://github.com/BentoBoxWorld/
 
     Certaines informations peuvent être trouvées sur le site fandom : [minecraft.fandom](https://minecraft.fandom.com/wiki/Statistics)
 
-    Cependant, il n'y a pas d'endroit où vous pouvez découvrir ce que vous pouvez spécifier. Je recommanderais d'utiliser l'interface graphique admin en jeu pour créer des défis de statistique, car elle offre plus d'options pour détecter quels champs peuvent être remplis.
+    Cependant, il n'y a pas d'endroit où tu peux découvrir ce que tu peux spécifier. Je recommande d'utiliser l'interface graphique admin en jeu pour créer des défis de statistique, car elle offre plus d'options pour détecter quels champs peuvent être remplis.
 
 ### Interface graphique personnalisable
 
 Le module challenges utilise les modèles d'interfaces graphiques personnalisables de BentoBox. Nous avons essayé d'être aussi simple que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
-Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
+Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "Comment puis-je personnaliser les interfaces graphiques ?"
     Le module créera un nouveau répertoire sous `/plugins/bentobox/addons/challenges` nommé `panels`
 
-    Actuellement, vous pouvez personnaliser 3 interfaces graphiques :
+    Actuellement, tu peux personnaliser 3 interfaces graphiques :
 
     - Main Challenges Panel: `main_panel` - panel qui s'ouvre quand le joueur peut voir la liste des défis.
     - Multiple Completion Panel: `multiple_panel` - panel qui s'ouvre quand le joueur veut spécifier le nombre de fois que le défi doit être complété.
@@ -115,7 +115,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ??? question "Que fait le type de bouton `PREVIOUS`|`NEXT` ?"
     Ce bouton est disponible dans main_panel et gamemode_panel.
-    Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, quand vous avez plus de défis que d'espaces dans l'interface graphique.
+    Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, quand tu as plus de défis que d'espaces dans l'interface graphique.
     Ces types ont des paramètres supplémentaires sous data:
     - `target` - indique si le bouton basculera `LEVEL` ou `CHALLENGE` dans main_panel et `GAMEMODE` dans gamemode_panel.
     - `indexing` - indique si le bouton affichera le numéro de page.
@@ -136,7 +136,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ??? question "Que fait le type de bouton `CHALLENGE` ?"
     Ce bouton est disponible dans main_panel.
-    Le bouton CHALLENGE crée une entrée dynamique pour un défi. Le bouton ne sera rempli que s'il existe un défi. Par exemple, si vous avez seulement 3 défis, mais que vous avez défini 7 emplacements pour les défis dans l'interface graphique, alors seulement 3 emplacements seront remplis. Les autres emplacements resteront vides.
+    Le bouton CHALLENGE crée une entrée dynamique pour un défi. Le bouton ne sera rempli que s'il existe un défi. Par exemple, si tu as seulement 3 défis, mais que tu as défini 7 emplacements pour les défis dans l'interface graphique, alors seulement 3 emplacements seront remplis. Les autres emplacements resteront vides.
 
     Par défaut, les défis seront ordonnés par leurs numéros d'ordre, cependant, vous pouvez spécifier un défi spécifique pour être dans un emplacement spécifique avec le paramètre `id` sous data.
 
@@ -172,7 +172,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ??? question "Que fait le type de bouton `LEVEL` ?"
     Ce bouton est disponible dans main_panel.
-    Le bouton LEVEL crée une entrée dynamique pour un niveau de défi. Le bouton ne sera rempli que s'il existe un niveau. Par exemple, si vous avez seulement 3 niveaux, mais que vous avez défini 7 emplacements pour les niveaux dans l'interface graphique, alors seulement 3 emplacements seront remplis. Les autres emplacements resteront vides.
+    Le bouton LEVEL crée une entrée dynamique pour un niveau de défi. Le bouton ne sera rempli que s'il existe un niveau. Par exemple, si tu as seulement 3 niveaux, mais que tu as défini 7 emplacements pour les niveaux dans l'interface graphique, alors seulement 3 emplacements seront remplis. Les autres emplacements resteront vides.
 
     Par défaut, les niveaux seront ordonnés selon leur progression, cependant, vous pouvez spécifier un niveau spécifique pour être dans un emplacement spécifique avec le paramètre `id` sous data.
 
@@ -223,13 +223,13 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     Par exemple, sur BSkyBlock, la `[player_command]` par défaut est `island`, et la `[admin_command]` par défaut est `bsbadmin`.
 
 === "Commandes joueur"
-    - `/challenges`: Accédez à l'interface graphique Player Challenges. Contient soit les défis du monde actuel, soit une liste de mondes où les défis sont activés. Ceci doit être activé dans la configuration.
-    - `/[player_command] challenges [challenge] [number]`: Accédez à l'interface graphique Player Challenges de BSkyBlock. Si le nom du défi est fourni, cette méthode complétera ce défi une fois. Si un nombre est fourni, il complétera le défi de 0 à plusieurs fois.
+    - `/challenges`: Accède à l'interface graphique Player Challenges. Contient soit les défis du monde actuel, soit une liste de mondes où les défis sont activés. Ceci doit être activé dans la configuration.
+    - `/[player_command] challenges [challenge] [number]`: Accède à l'interface graphique Player Challenges de BSkyBlock. Si le nom du défi est fourni, cette méthode complétera ce défi une fois. Si un nombre est fourni, il complétera le défi de 0 à plusieurs fois.
 
 === "Commandes admin"
-    - `/challengesadmin`: Accédez à l'interface graphique Admin Challenges. Contient une liste des mondes où les défis sont activés. Ceci doit être activé dans la configuration.
-    - `/[admin_command] challenges`: Accédez à l'interface graphique Admin Challenges de BSkyBlock
-    - `/[admin_command] challenges reload [hard]`: Capacité à recharger la configuration du module Challenges. Cette méthode efface également les données en cache. Le paramètre hard permet de réinitialiser la connexion à la base de données.
+    - `/challengesadmin`: Accède à l'interface graphique Admin Challenges. Contient une liste des mondes où les défis sont activés. Ceci doit être activé dans la configuration.
+    - `/[admin_command] challenges`: Accède à l'interface graphique Admin Challenges de BSkyBlock
+    - `/[admin_command] challenges reload [hard]`: Permet de recharger la configuration du module Challenges. Cette méthode efface également les données en cache. Le paramètre hard permet de réinitialiser la connexion à la base de données.
 
 ## Permissions
 
@@ -262,12 +262,12 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 ## FAQ
 
-??? question "Pouvez-vous ajouter la fonctionnalité X ?"
-    Veuillez l'ajouter à la liste [ici](https://github.com/BentoBoxWorld/Challenges/issues).
+??? question "Peux-tu ajouter la fonctionnalité X ?"
+    Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/Challenges/issues).
 
 ??? question "Comment puis-je ajouter un nouveau défi ?"
     La manière officielle est d'ajouter un défi via l'interface graphique Admin ou le fichier Template.
-    Soyez conscient que le fichier template n'est importé qu'après utilisation de l'icône appropriée dans l'interface graphique Admin ("Import Template"). L'interface graphique vous permettra de choisir quel template vous voulez importer dans le gamemode.
+    Sois conscient que le fichier template n'est importé qu'après utilisation de l'icône appropriée dans l'interface graphique Admin ("Import Template"). L'interface graphique te permettra de choisir quel template tu veux importer dans le gamemode.
 
     Cependant, il existe une option pour éditer le fichier de base de données exporté. Cela peut être fait en exportant vers un fichier via : `/[admin_command] challenges` et en cliquant sur le bouton "Export Database".
 
@@ -285,7 +285,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     Cela pourrait également être causé par les permissions. `[gamemode].command.challengeexempt` empêchera le joueur d'exécuter les commandes. Vérifiez que le joueur n'a pas cette permission.
 
 ??? question "Comment ajouter des placeholders dans les commandes de récompense ?"
-    Actuellement, le module ne supporte pas les placeholders dans les commandes de récompense. Si c'est nécessaire, vous pouvez les demander sur gitHub.
+    Actuellement, le module ne supporte pas les placeholders dans les commandes de récompense. Si c'est nécessaire, tu peux les demander sur GitHub.
 
     Le seul placeholder actuellement supporté dans les commandes de récompense est `[player]` qui retourne le nom du joueur qui a complété le défi.
 
@@ -355,7 +355,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
     ⚙️ **Les nouvelles clés de configuration** `gui-settings.open-anywhere`, `gui-settings.description-color`, `gui-settings.reward-text-color` et `include-undeployed` (au niveau racine) sont ajoutées automatiquement à votre `config.yml` avec des valeurs par défaut sûres — aucun changement de comportement.
 
-    🔡 **Note sur les locales.** Plusieurs clés de locale ont été ajoutées (chance de récompense, sélecteur de biomes, bouton de bascule, instruction de confirmation, et d'autres). Si vous maintenez des traductions personnalisées, régénérez-les ou fusionnez-les afin que les nouvelles chaînes apparaissent.
+    🔡 **Note sur les locales.** Plusieurs clés de locale ont été ajoutées (chance de récompense, sélecteur de biomes, bouton de bascule, instruction de confirmation, et d'autres). Si tu maintiens des traductions personnalisées, régénère-les ou fusionne-les afin que les nouvelles chaînes apparaissent.
 
     [Release v1.8.0](https://github.com/BentoBoxWorld/Challenges/releases/tag/1.8.0)
 
@@ -414,7 +414,7 @@ D'autres plugins peuvent accéder directement aux données du module Challenges.
 Challenges fournit une API pour d'autres plugins. Cela couvre la version 1.1.0 et ultérieure.
 
 !!! note
-    Ajoutez la dépendance Challenges à votre POM.xml Maven :
+    Ajoute la dépendance Challenges à ton POM.xml Maven :
 
     ```xml
         <repositories>

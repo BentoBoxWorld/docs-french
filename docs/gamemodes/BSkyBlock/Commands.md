@@ -5,7 +5,7 @@
 | Joueurs | `/island` (aussi `/is`, `/skyblock`, `/sb`) | `bskyblock.` |
 | Administrateurs | `/bsbadmin` (aussi `/bsb`, `/skyblockadmin`, `/sbadmin`, `/sba`) | `bskyblock.` |
 
-Vous pouvez renommer les deux commandes dans le `config.yml` du du mode de jeu.
+Tu peux renommer les deux commandes dans le `config.yml` du du mode de jeu.
 
 ## Commandes standard { #standard-commands }
 

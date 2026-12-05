@@ -1,6 +1,6 @@
 # ControlPanel
 
-**ControlPanel** donne à vos joueurs un menu interface graphique cliquable pour exécuter leurs commandes d'île les plus utilisées - aucune saisie requise. Les administrateurs du serveur construisent des panneaux entièrement personnalisables en utilisant un simple fichier YAML, avec support pour plusieurs actions de clic, des icônes personnalisées et des placeholders en direct.
+**ControlPanel** donne à tes joueurs un menu d'interface graphique cliquable pour exécuter leurs commandes d'île les plus utilisées — aucune saisie requise. Côté admin, tu construis des panneaux entièrement personnalisables en utilisant un simple fichier YAML, avec support pour plusieurs actions de clic, des icônes personnalisées et des placeholders en direct.
 
 Créé et maintenu par [BONNe](https://github.com/BONNe).
 
@@ -8,16 +8,16 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 ## Installation
 
-1. Placez le fichier jar de l'addon ControlPanel dans le dossier `addons` du plugin BentoBox.
-2. Redémarrez le serveur. ControlPanel créera un `controlPanelTemplate.yml` par défaut dans `plugins/BentoBox/addons/ControlPanel/`.
-3. Modifiez `controlPanelTemplate.yml` pour construire vos panneaux (voir [Configuration](#configuration) ci-dessous).
-4. Importez les panneaux avec la commande admin :
+1. Place le fichier jar de l'addon ControlPanel dans le dossier `addons` du plugin BentoBox.
+2. Redémarre le serveur. ControlPanel créera un `controlPanelTemplate.yml` par défaut dans `plugins/BentoBox/addons/ControlPanel/`.
+3. Modifie `controlPanelTemplate.yml` pour construire tes panneaux (voir [Configuration](#configuration) ci-dessous).
+4. Importe les panneaux avec la commande admin :
 ```
 /{admin} cp import
 ```
 
 !!! tip
-    Remplacez `{admin}` par l'étiquette de la commande admin de votre mode de jeu, par exemple `bsb` pour BSkyBlock, `oa` pour AOneBlock, `acid` pour AcidIsland.
+    Remplace `{admin}` par l'étiquette de la commande admin de ton mode de jeu, par exemple `bsb` pour BSkyBlock, `oa` pour AOneBlock, `acid` pour AcidIsland.
 
 ## Commandes
 
@@ -28,9 +28,9 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 | `/[label] controlpanel` | Ouvre le panneau de contrôle assigné au joueur | `[gamemode].controlpanel` |
 | `/[label] cp` | Alias raccourci de la commande ci-dessus | `[gamemode].controlpanel` |
 
-Remplacez `[label]` par la commande du joueur du mode de jeu, par exemple `island` pour BSkyBlock ou `ob` pour AOneBlock.
+Remplace `[label]` par la commande du joueur de ton mode de jeu, par exemple `island` pour BSkyBlock ou `ob` pour AOneBlock.
 
-Le panneau affiché dépend des permissions du joueur. Les joueurs sans une permission de panneau spécifique voient le panneau marqué `defaultPanel: true`. Si un joueur a la permission pour un panneau particulier via `[gamemode].controlpanel.panel.<suffix>`, ce panneau est affiché à la place.
+Le panneau affiché dépend de tes permissions. Sans permission de panneau spécifique, tu vois le panneau marqué `defaultPanel: true`. Si tu as la permission pour un panneau particulier via `[gamemode].controlpanel.panel.<suffix>`, ce panneau est affiché à la place.
 
 ### Commande Admin
 
@@ -53,7 +53,7 @@ Le nom du fichier n'a pas besoin de l'extension `.yml` — il est ajouté automa
 | `[gamemode].controlpanel.panel.default` | `true` | Accordez l'accès au panneau par défaut |
 | `[gamemode].controlpanel.panel.<suffix>` | — | Accordez l'accès à un panneau personnalisé avec le suffixe donné |
 
-Remplacez `[gamemode]` par le nom du mode de jeu en minuscules, par exemple `bskyblock`, `acidisland`, `aoneblock`, `caveblock`, `skygrid`.
+Remplace `[gamemode]` par le nom de ton mode de jeu en minuscules, par exemple `bskyblock`, `acidisland`, `aoneblock`, `caveblock`, `skygrid`.
 
 !!! note
     Si un joueur a plusieurs permissions de panneau, le premier panneau marqué `defaultPanel: true` parmi ceux auxquels il a accès est affiché. Si le joueur a des permissions de caractère générique `*`, le premier panneau par défaut défini est utilisé.
@@ -84,16 +84,16 @@ Le fichier de configuration principal a deux paramètres :
     ```
 
 ??? note "template-file"
-    Le fichier modèle à partir duquel les panneaux de contrôle sont importés. Il est lu lors de la première création des panneaux et relu à chaque `/{admin} bentobox reload`, afin que l'édition et le rechargement appliquent vos modifications. Il doit exister dans le dossier de l'addon (`plugins/BentoBox/addons/ControlPanel/`). Le rechargement, la commande admin `import` et la création initiale honorent tous ce paramètre, afin que vous puissiez pointer l'addon vers votre propre fichier.
+    Le fichier modèle à partir duquel les panneaux de contrôle sont importés. Il est lu lors de la première création des panneaux et relu à chaque `/{admin} bentobox reload`, afin que l'édition et le rechargement appliquent tes modifications. Il doit exister dans le dossier de l'addon (`plugins/BentoBox/addons/ControlPanel/`). Le rechargement, la commande admin `import` et la création initiale honorent tous ce paramètre, afin que tu puisses pointer l'addon vers ton propre fichier.
 
     Défaut : `controlPanelTemplate.yml`
 
 ### controlPanelTemplate.yml
 
-Ce fichier définit tous les panneaux de contrôle et leurs boutons. Après l'avoir modifié, exécutez `/{admin} bentobox reload` ou `/{admin} cp import` pour charger vos modifications.
+Ce fichier définit tous les panneaux de contrôle et leurs boutons. Après l'avoir modifié, exécute `/{admin} bentobox reload` ou `/{admin} cp import` pour charger tes modifications.
 
 !!! warning "Le rechargement remplace les panneaux stockés"
-    Les panneaux vivent dans la base de données de BentoBox. Chaque rechargement efface les panneaux stockés de chaque mode de jeu actif et les réimporte à partir du fichier modèle. Les panneaux que vous *avez supprimés* du modèle disparaissent également, et tout ce qui existait uniquement dans la base de données est perdu — gardez tous vos changements dans le fichier modèle.
+    Les panneaux vivent dans la base de données de BentoBox. Chaque rechargement efface les panneaux stockés de chaque mode de jeu actif et les réimporte à partir du fichier modèle. Les panneaux que tu *as supprimés* du modèle disparaissent également, et tout ce qui existait uniquement dans la base de données est perdu — garde tous tes changements dans le fichier modèle.
 
 #### Structure du panneau
 
@@ -121,7 +121,7 @@ panel-list:
 
 | Champ | Type | Description |
 |---|---|---|
-| `defaultPanel` | booléen | Définissez sur `true` pour afficher ce panneau aux joueurs sans permission de panneau spécifique. |
+| `defaultPanel` | booléen | Définis sur `true` pour afficher ce panneau aux joueurs sans permission de panneau spécifique. |
 | `panelName` | chaîne | Titre de l'interface graphique d'inventaire. Supporte les codes de couleur `&`. |
 | `permission` | chaîne | Le suffixe ajouté à `[gamemode].controlpanel.panel.<suffix>`. Les joueurs avec cette permission voient ce panneau. |
 
@@ -129,7 +129,7 @@ panel-list:
 
 | Champ | Requis | Description |
 |---|---|---|
-| `slot` | Oui | Numéro d'emplacement d'inventaire (0–53). Utilisez une plage entre guillemets comme `"0-8"` pour remplir plusieurs emplacements avec le même bouton. |
+| `slot` | Oui | Numéro d'emplacement d'inventaire (0–53). Utilise une plage entre guillemets comme `"0-8"` pour remplir plusieurs emplacements avec le même bouton. |
 | `name` | Oui | Nom d'affichage du bouton. Supporte les codes de couleur `&`. |
 | `material` | Non | Matériel Minecraft vanille, par exemple `GRASS_BLOCK`. Utilisé comme icône de secours. |
 | `icon` | Non | Format BentoBox `ItemParser`, par exemple `minecraft:diamond_block`. Prend priorité sur `material`. |
@@ -186,7 +186,7 @@ Ligne 5: 36 37 38 39 40 41 42 43 44
 Ligne 6: 45 46 47 48 49 50 51 52 53
 ```
 
-Utilisez une plage entre guillemets comme `"0-8"` pour placer le même bouton sur toute une ligne. Ceci est utile pour les bordures décoratives.
+Utilise une plage entre guillemets comme `"0-8"` pour placer le même bouton sur toute une ligne. Ceci est utile pour les bordures décoratives.
 
 ## Exemple: Panneaux par défaut et VIP
 
@@ -295,7 +295,7 @@ panel-list:
 ## Conseils
 
 ??? tip "Créer des bordures décoratives"
-    Utilisez des plages d'emplacements avec des vitres teintées pour créer des bordures nettes autour de votre panneau. Définissez `command: ''` et `name: ' '` pour rendre le bouton non interactif :
+    Utilise des plages d'emplacements avec des vitres teintées pour créer des bordures nettes autour de ton panneau. Définis `command: ''` et `name: ' '` pour rendre le bouton non interactif :
     ```yaml
     "0-8":
       name: ' '
@@ -305,16 +305,16 @@ panel-list:
     ```
 
 ??? tip "Exécuter les commandes en tant que console"
-    Préfixez une commande avec `[server]` pour l'exécuter en tant que console du serveur. Cela vous permet d'accorder des kits, d'exécuter des commandes d'économie, ou d'effectuer des actions admin que le joueur n'aurait pas la permission d'exécuter directement :
+    Préfixe une commande avec `[server]` pour l'exécuter en tant que console du serveur. Ça te permet d'accorder des kits, d'exécuter des commandes d'économie, ou d'effectuer des actions admin que le joueur n'aurait pas la permission d'exécuter directement :
     ```yaml
     command: '[server] give [player] diamond 64'
     ```
 
 ??? tip "Utiliser plusieurs panneaux pour les rangs"
-    Créez des panneaux séparés pour différents groupes de joueurs tels que par défaut, VIP ou staff. Assignez-les en utilisant des permissions comme `bskyblock.controlpanel.panel.vip` ou `bskyblock.controlpanel.panel.staff`. Chaque groupe voit un panneau adapté aux boutons appropriés.
+    Crée des panneaux séparés pour différents groupes de joueurs tels que par défaut, VIP ou staff. Assigne-les en utilisant des permissions comme `bskyblock.controlpanel.panel.vip` ou `bskyblock.controlpanel.panel.staff`. Chaque groupe voit un panneau adapté aux boutons appropriés.
 
 ??? tip "Utiliser PlaceholderAPI dans les descriptions"
-    Les descriptions des boutons sont traitées par PlaceholderAPI au moment où le panneau est ouvert, donc elles affichent toujours des données en direct. Utilisez `[gamemode]` dans les noms des placeholders afin que le même modèle fonctionne dans les modes de jeu :
+    Les descriptions des boutons sont traitées par PlaceholderAPI au moment où le panneau est ouvert, donc elles affichent toujours des données en direct. Utilise `[gamemode]` dans les noms des placeholders afin que le même modèle fonctionne dans les modes de jeu :
     ```yaml
     description: |-
       &7 Level: &e%Level_[gamemode]_island_level%
@@ -323,27 +323,27 @@ panel-list:
     ```
 
 ??? tip "Recharger après les modifications"
-    Après avoir modifié `controlPanelTemplate.yml`, exécutez `/{admin} bentobox reload` (ceci réimporte le modèle) ou `/{admin} cp import`. Les modifications à `config.yml` nécessitent également `/{admin} bentobox reload`.
+    Après avoir modifié `controlPanelTemplate.yml`, exécute `/{admin} bentobox reload` (ceci réimporte le modèle) ou `/{admin} cp import`. Les modifications à `config.yml` nécessitent également `/{admin} bentobox reload`.
 
 ## FAQ
 
 ??? question "Comment puis-je modifier le ControlPanel?"
-    ControlPanel stocke les panneaux dans la base de données, mais vous les modifiez via le fichier modèle. Après avoir apporté des modifications à `controlPanelTemplate.yml`, exécutez `/{admin} bentobox reload` ou importez-les avec `/{admin} controlpanel import`. Vous pouvez également créer des fichiers modèles supplémentaires et les importer par nom : `/{admin} controlpanel import myPanels`, ou pointer l'option de configuration `template-file` vers votre propre fichier.
+    ControlPanel stocke les panneaux dans la base de données, mais tu les modifies via le fichier modèle. Après avoir apporté des modifications à `controlPanelTemplate.yml`, exécute `/{admin} bentobox reload` ou importe-les avec `/{admin} controlpanel import`. Tu peux également créer des fichiers modèles supplémentaires et les importer par nom : `/{admin} controlpanel import myPanels`, ou pointer l'option de configuration `template-file` vers ton propre fichier.
 
 ??? question "Puis-je avoir différents panneaux pour différents utilisateurs?"
-    Oui. Définissez plusieurs panneaux dans le fichier modèle, chacun avec un suffixe `permission` différent. Assignez ensuite aux joueurs la permission correspondante, par exemple `bskyblock.controlpanel.panel.vip`. Les joueurs sans une permission de panneau spécifique voient le panneau marqué `defaultPanel: true`.
+    Oui. Définis plusieurs panneaux dans le fichier modèle, chacun avec un suffixe `permission` différent. Assigne ensuite aux joueurs la permission correspondante, par exemple `bskyblock.controlpanel.panel.vip`. Sans permission de panneau spécifique, ils voient le panneau marqué `defaultPanel: true`.
 
 ??? question "Quels types d'icônes sont supportés?"
-    ControlPanel supporte trois types d'icônes, vérifiés dans cet ordre de priorité : éléments personnalisés ItemsAdder (champ `itemsadder`), format BentoBox ItemParser (champ `icon`), et matériaux Minecraft vanille (champ `material`). Si aucun n'est spécifié, le bouton utilise par défaut du papier.
+    ControlPanel supporte trois types d'icônes, vérifiés dans cet ordre de priorité : éléments personnalisés ItemsAdder (champ `itemsadder`), format BentoBox ItemParser (champ `icon`), et matériaux Minecraft vanille (champ `material`). Si tu n'en spécifies aucun, le bouton utilise par défaut du papier.
 
 ??? question "Puis-je exécuter une commande en tant que console du serveur?"
-    Oui. Préfixez la commande avec `[server]` et elle sera exécutée par la console au lieu du joueur. Vous pouvez également utiliser `[player]` dans la chaîne de commande pour insérer le nom du joueur qui a cliqué. Par exemple : `[server] give [player] diamond 64`.
+    Oui. Préfixe la commande avec `[server]` et elle sera exécutée par la console au lieu du joueur. Tu peux également utiliser `[player]` dans la chaîne de commande pour insérer le nom du joueur qui a cliqué. Par exemple : `[server] give [player] diamond 64`.
 
 ??? question "Un seul bouton peut-il faire différentes choses selon la façon dont je le clique?"
     Oui. Chaque bouton supporte jusqu'à trois commandes différentes : `command` pour le clic gauche, `right_click_command` pour le clic droit, et `shift_click_command` pour shift+clic gauche. Si une commande de clic spécifique n'est pas définie, elle revient à la `command` régulière.
 
 ??? question "Pouvez-vous ajouter une fonctionnalité X?"
-    Veuillez l'ajouter à la liste [ici](https://github.com/BentoBoxWorld/ControlPanel/issues).
+    Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/ControlPanel/issues).
 
 ## Journal des modifications
 
@@ -353,11 +353,11 @@ panel-list:
     Compatibilité : BentoBox 2.7.1 ou version ultérieure (vérifié avec 3.7.4 sur Minecraft 1.21.4) · Minecraft 1.21.4 – 26.2 · Java 21.
 
     - 🔺 ⚙️ **`bbox reload` réimporte le modèle.** Modifier `controlPanelTemplate.yml` et recharger ne faisait rien, car les panneaux vivent dans la base de données et le modèle était seulement une création ponctuelle. Le rechargement efface maintenant les panneaux stockés de chaque mode de jeu actif et les réimporte à partir du modèle, afin que les modifications du modèle prennent effet sans `cp import` — et les panneaux supprimés du modèle disparaissent au lieu de rester.
-    - ⚙️ **Nouvelle option de configuration `template-file`** (défaut `controlPanelTemplate.yml`). Le rechargement, la création initiale et la commande admin `import` honorent tous ce paramètre, afin que vous puissiez pointer l'addon vers votre propre fichier.
+    - ⚙️ **Nouvelle option de configuration `template-file`** (défaut `controlPanelTemplate.yml`). Le rechargement, la création initiale et la commande admin `import` honorent tous ce paramètre, afin que tu puisses pointer l'addon vers ton propre fichier.
     - 🔺 **Version minimale de BentoBox abaissée à 2.7.1.** 1.16.0 déclarait une `api-version` de 3.10.0 que rien dans le code ne nécessitait, si bien que BentoBox le refusait (`INCOMPATIBLE`) sur les serveurs qui ne peuvent pas exécuter BentoBox 3.10+ — notamment Minecraft 1.21.4, qui plafonne à BentoBox 3.7.4. Ces serveurs peuvent à nouveau utiliser le ControlPanel actuel.
     - 🔡 Traductions Chinois traditionnel (`zh-TW`) mises à jour.
 
-    🔺 **Le rechargement remplace maintenant les panneaux stockés.** Si vous avez compté sur des modifications de panneau uniquement dans la base de données (n'importe quoi qui ne soit pas dans `controlPanelTemplate.yml`), mettez-les dans le modèle avant de mettre à jour sinon elles seront perdues au prochain rechargement. La nouvelle clé `template-file` est ajoutée automatiquement à `config.yml` ; les installations existantes continuent de fonctionner sans changements.
+    🔺 **Le rechargement remplace maintenant les panneaux stockés.** Si tu as compté sur des modifications de panneau uniquement dans la base de données (n'importe quoi qui ne soit pas dans `controlPanelTemplate.yml`), mets-les dans le modèle avant de mettre à jour sinon elles seront perdues au prochain rechargement. La nouvelle clé `template-file` est ajoutée automatiquement à `config.yml` ; les installations existantes continuent de fonctionner sans changements.
 
     [Release v1.16.1](https://github.com/BentoBoxWorld/ControlPanel/releases/tag/1.16.1)
 

@@ -1,11 +1,11 @@
 # Glossaire
 
-Nouveau sur BentoBox ? Cette page explique les termes clés utilisés dans la documentation.
+Nouveau sur BentoBox ? Cette page t'explique les termes clés utilisés dans la documentation.
 
 ---
 
 ## Addon
-Un fichier (`.jar`) qui étend BentoBox avec de nouvelles fonctionnalités. Les addons vont dans `plugins/BentoBox/addons/` — **pas** dans le dossier `plugins/` de votre serveur. Il y a deux types : [addons de mode de jeu](#mode-de-jeu) et [addons de fonctionnalité](#addon-de-fonctionnalite). Voir [Addons](BentoBox/About/Addons.md).
+Un fichier (`.jar`) qui étend BentoBox avec de nouvelles fonctionnalités. Les addons vont dans `plugins/BentoBox/addons/` — **pas** dans le dossier `plugins/` de ton serveur. Il y a deux types : [addons de mode de jeu](#mode-de-jeu) et [addons de fonctionnalité](#addon-de-fonctionnalite). Voir [Addons](BentoBox/About/Addons.md).
 
 ## Commande d'administration
 Chaque mode de jeu a une commande réservée aux administrateurs pour gérer les îles, les paramètres et les joueurs. Pour BSkyBlock c'est `/bsb`, pour AcidIsland c'est `/acid admin`, etc. La commande exacte est listée dans la documentation de chaque mode de jeu.
@@ -26,7 +26,7 @@ Un addon qui ajoute des fonctionnalités supplémentaires (défis, vol, portails
 Un seul bouton de protection ou de paramètres qui contrôle ce qui est ou n'est pas autorisé sur une île ou dans le monde du jeu. Les drapeaux sont gérés via l'interface graphique des paramètres en jeu. Exemples : si les visiteurs peuvent casser des blocs, si les creepers peuvent exploser, si les blocs de feuilles pourrissent. Voir [Protection](BentoBox/Island-Protection,-Flags-&-Ranks.md).
 
 ## Mode de jeu
-Un addon qui définit le type de monde de jeu dans lequel jouent les joueurs — le type de monde, la façon dont les îles sont générées et le défi global. Exemples : BSkyBlock, AcidIsland, AOneBlock. Vous devez installer au moins un mode de jeu pour que BentoBox fasse quelque chose. Voir [Modes de jeu](BentoBox/About/GameModes.md).
+Un addon qui définit le type de monde de jeu dans lequel jouent les joueurs — le type de monde, la façon dont les îles sont générées et le défi global. Exemples : BSkyBlock, AcidIsland, AOneBlock. Tu dois installer au moins un mode de jeu pour que BentoBox fasse quelque chose. Voir [Modes de jeu](BentoBox/About/GameModes.md).
 
 ## Île
 La zone protégée du monde du jeu qui appartient à un joueur ou à une équipe. Chaque joueur obtient une île par mode de jeu. Les îles sont créées automatiquement lorsqu'un joueur utilise la commande principale pour la première fois. Voir [Gestion des îles](BentoBox/About/IslandManagement.md).

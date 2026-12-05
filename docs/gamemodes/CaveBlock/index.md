@@ -1,8 +1,8 @@
 # CaveBlock
 
-Pas de ciel. Pas de surface. Juste de la pierre dans toutes les directions et une pioche dans votre main.
+Pas de ciel. Pas de surface. Juste de la pierre dans toutes les directions et une pioche dans ta main.
 
-**CaveBlock** renverse le jeu des îles sur sa tête : au lieu de construire vers l'air ouvert, les joueurs creusent leur monde à partir de pierre solide souterraine. Excavez pour trouver des minerais, creusez un espace habitable, développez-vous à travers l'obscurité. C'est la même progression d'îles satisfaisante — défis, niveaux, coéquipiers — mais tout se joue sous terre. ~~Les nains~~ Les joueurs adorent ça.
+**CaveBlock** renverse le jeu des îles sur sa tête : au lieu de construire vers l'air ouvert, les joueurs creusent leur monde à partir de pierre solide souterraine. Excave pour trouver des minerais, creuse un espace habitable, développe-toi à travers l'obscurité. C'est la même progression d'îles satisfaisante — défis, niveaux, coéquipiers — mais tout se joue sous terre. ~~Les nains~~ Les joueurs adorent ça.
 
 Créé et maintenu par [BONNe](https://github.com/BONNe).
 
@@ -10,14 +10,14 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 ## Installation
 
-0. Installez BentoBox et exécutez-le sur le serveur au moins une fois pour créer ses dossiers de données.
-1. Placez ce jar dans le dossier addons du plugin BentoBox.
-2. Redémarrez le serveur.
+0. Installe BentoBox et exécute-le sur le serveur au moins une fois pour créer ses dossiers de données.
+1. Place ce jar dans le dossier addons du plugin BentoBox.
+2. Redémarre le serveur.
 3. L'addon créera des mondes et un dossier de données contenant un fichier config.yml.
-4. Arrêtez le serveur.
-5. Modifiez le fichier config.yml selon vos préférences.
-6. Supprimez tous les mondes créés par défaut si vous avez apporté des modifications qui les affecteraient.
-7. Redémarrez le serveur.
+4. Arrête le serveur.
+5. Modifie le fichier config.yml selon tes préférences.
+6. Supprime tous les mondes créés par défaut si tu as apporté des modifications qui les affecteraient.
+7. Redémarre le serveur.
 
 ## Configuration
 
@@ -25,9 +25,9 @@ Le fichier principal `config.yml` contient les informations de base sur la confi
 
 ### config.yml
 
-Après que l'addon soit installé avec succès, il créera un fichier config.yml. Chaque option de ce fichier est accompagnée de commentaires. Veuillez vérifier le fichier pour plus d'informations.
+Après que l'addon soit installé avec succès, il créera un fichier config.yml. Chaque option de ce fichier est accompagnée de commentaires. Vérifie le fichier pour plus d'informations.
 
-Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/CaveBlock/blob/develop/src/main/resources/config.yml)
+Tu peux trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/CaveBlock/blob/develop/src/main/resources/config.yml)
 
 !!! info "Comment le monde est généré"
     L'Overworld est taillé par le propre générateur de bruit vanilla 1.18+ de Minecraft, donc les îles traversent de véritables cavernes fromage, spaghetti, luxuriantes, pierre à stalactite et ombre profonde — complètes avec des minerais vanilla, des décorations, des structures et des biomes souterrains. Chaque colonne est ensuite plafonnée pour que le monde reste du roc solide sans ciel ouvert. Le Nether et l'End utilisent une approche de remplissage-et-décoration avec un générateur de veines de minerai.
@@ -38,7 +38,7 @@ Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/
     !!! summary "Description"
         La profondeur du monde indique jusqu'à quelle hauteur les blocs seront générés dans le monde. Définir cette valeur à -64 créera simplement un monde vide.
 
-        Permet de créer un peu d'air frais au-dessus de votre caverne.
+        Permet de créer un peu d'air frais au-dessus de ta caverne.
 
 === "world.structures"
     !!! summary "Description"
@@ -73,7 +73,7 @@ Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/
         Générer les cavernes de carver vanilla (grandes ravines et longs tunnels ronds) dans l'Overworld. Celles-ci se superposent aux cavernes de bruit. Définissez sur `false` pour supprimer les ravines et tunnels larges tout en conservant les cavernes de bruit.
 
         !!! warning
-            BentoBox ne supporte pas de changer cette valeur en milieu de partie. Si vous avez besoin de le changer, effectuez une réinitialisation complète de vos mondes et bases de données.
+            BentoBox ne supporte pas de changer cette valeur en milieu de partie. Si tu as besoin de le changer, effectue une réinitialisation complète de tes mondes et bases de données.
 
         Par défaut : `true`
 
@@ -116,13 +116,13 @@ Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/
 ## Commandes
 
 !!! tip
-    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que vous exécutez.
+    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que tu exécutes.
     
-    Le fichier `config.yml` du mode de jeu contient des options qui vous permettent de modifier ces valeurs.
+    Le fichier `config.yml` du mode de jeu contient des options qui te permettent de modifier ces valeurs.
     
     Par exemple, sur CaveBlock, la `[player_command]` par défaut est `cave`, et la `[admin_command]` par défaut est `cba`.
     
-    Soyez conscient que cet addon permet de modifier les alias des commandes de joueur dans le fichier `config.yml` de l'addon.
+    Sois conscient que cet addon permet de modifier les alias des commandes de joueur dans le fichier `config.yml` de l'addon.
 
 
 Par défaut, les addons BentoBox GameMode sont livrés avec l'ensemble de sous-commandes par défaut, cependant, chaque addon peut introduire encore plus de sous-commandes.
@@ -154,11 +154,11 @@ L'addon introduit 1 drapeau de paramètres BentoBox :
 
 ## FAQ
 
-??? question "Pouvez-vous ajouter une fonctionnalité X ?"
-    Veuillez l'ajouter à la liste [ici](https://github.com/BentoBoxWorld/CaveBlock/issues).
+??? question "Peux-tu ajouter une fonctionnalité X ?"
+    Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/CaveBlock/issues).
 
 ??? question "J'ai un bug, où devrais-je le signaler ?"
-    Veuillez l'ajouter à la liste [ici](https://github.com/BentoBoxWorld/CaveBlock/issues).
+    Ajoute-le à la liste [ici](https://github.com/BentoBoxWorld/CaveBlock/issues).
 
 ??? question "Les niveaux des îles valent 0, sont énormes ou augmentent à mesure que les joueurs explorent. Pourquoi ?"
     CaveBlock est un monde plein : l'addon [Level](../../addons/Level/index.md) a donc besoin que le terrain naturel vaille 0. Utilisez Level 2.31.0 ou une version ultérieure, copiez la section `caveblock-world` depuis son `blockconfig.yml` par défaut, et ajoutez `CaveBlock` à `zero-disabled-game-modes` dans le `config.yml` de Level. Les nouvelles installations de Level ont déjà ces valeurs de blocs. Voir [Nouveautés dans Level 2.31.0](../../addons/Level/index.md#changelog).

@@ -1,6 +1,6 @@
 # Introduction
 
-Veuillez lire la page [Placeholders](../../../BentoBox/Placeholders).
+Lis la page [Placeholders](../../../BentoBox/Placeholders).
 
 # Placeholders
 

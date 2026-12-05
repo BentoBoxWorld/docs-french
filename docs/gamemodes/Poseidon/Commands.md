@@ -5,7 +5,7 @@
 | Players | `/po` | `poseidon.` |
 | Admins | `/padmin` | `poseidon.` |
 
-Vous pouvez renommer les deux commandes dans le `config.yml` du du mode de jeu.
+Tu peux renommer les deux commandes dans le `config.yml` du du mode de jeu.
 
 ## Commandes standard { #standard-commands }
 

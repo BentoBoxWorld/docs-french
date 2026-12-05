@@ -22,7 +22,7 @@ Chaque île a un compte bancaire. Les joueurs peuvent déposer ou retirer de l'a
 ## Commandes
 ### Commandes du joueur
 
-La commande par défaut est `bank` et elle peut être modifiée dans le config.yml. Donc pour utiliser la banque, vous faites `/island bank` par exemple.
+La commande par défaut est `bank` et elle peut être modifiée dans le config.yml. Donc pour utiliser la banque, tu fais `/island bank` par exemple.
 
 * `bank deposit <amount>` - déposer de l'argent dans la banque d'île
 * `bank withdraw <amount>` - retirer de l'argent de la banque d'île
@@ -112,7 +112,7 @@ permissions:
 
 ```
 
-## Aimez cet addon?
+## Tu aimes cet addon ? { #aimez-cet-addon }
 Vous pouvez [sponsoriser](https://github.com/sponsors/tastybento) pour obtenir plus d'addons comme celui-ci et l'améliorer!
 
 ## Journal des modifications

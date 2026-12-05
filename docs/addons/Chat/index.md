@@ -88,7 +88,7 @@ permissions:
 
 ```
 
-## Aimez cet addon?
+## Tu aimes cet addon ? { #aimez-cet-addon }
 Vous pouvez [sponsoriser](https://github.com/sponsors/tastybento) pour obtenir plus d'addons comme celui-ci et l'améliorer!
 
 ## Changelog

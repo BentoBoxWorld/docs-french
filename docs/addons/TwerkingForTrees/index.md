@@ -19,7 +19,7 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Arbres
 
-La plupart des arbres poussent à partir d'une seule pousse twerkée. Le **Chêne noir** et le **Chêne pâle** font exception : comme dans Minecraft vanilla, ce sont des arbres géants uniquement en 2x2, vous devez donc disposer quatre pousses en grille 2x2 et twerker à côté — une seule pousse ne poussera pas.
+La plupart des arbres poussent à partir d'une seule pousse twerkée. Le **Chêne noir** et le **Chêne pâle** font exception : comme dans Minecraft vanilla, ce sont des arbres géants uniquement en 2x2, tu dois donc disposer quatre pousses en grille 2x2 et twerker à côté — une seule pousse ne poussera pas.
 
 ## Fichier de configuration
 

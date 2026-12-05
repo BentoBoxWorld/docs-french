@@ -246,22 +246,22 @@ def define_env(env):
     @env.macro
     def translations(repo: str, branch: str = "develop"):
         intro = (
-            '!!! note "Aidez-nous à maintenir des traductions précises"\n'
+            '!!! note "Aide-nous à maintenir des traductions précises"\n'
             "    La plupart des traductions de BentoBox et de ses extensions sont\n"
             "    désormais générées avec l'aide de l'IA, donc l'essentiel du travail\n"
             "    est déjà fait — mais **l'IA n'est pas parfaite**. Ce dont nous avons\n"
             "    vraiment besoin de la part de la communauté, ce sont des **rapports\n"
             "    d'erreurs et des corrections**.\n"
             "\n"
-            "    * Vous avez repéré une erreur ou une formulation maladroite ? Ouvrez\n"
+            "    * Tu as repéré une erreur ou une formulation maladroite ? Ouvre\n"
             "    une issue ou une PR sur le dépôt concerné via\n"
             "    [bentobox.world](https://bentobox.world) (un lien court vers notre\n"
-            "    organisation GitHub), ou prévenez-nous sur\n"
+            "    organisation GitHub), ou préviens-nous sur\n"
             "    [Discord](https://discord.bentobox.world).\n"
-            "    * Vous voulez ajouter une toute nouvelle langue ? Ouvrez une PR\n"
+            "    * Tu veux ajouter une toute nouvelle langue ? Ouvre une PR\n"
             "    ajoutant un nouveau fichier de locale dans\n"
-            "    `src/main/resources/locales/` du dépôt concerné, ou demandez sur\n"
-            "    Discord et nous vous aiderons à démarrer.\n"
+            "    `src/main/resources/locales/` du dépôt concerné, ou demande sur\n"
+            "    Discord et nous t'aiderons à démarrer.\n"
             "\n"
         )
 

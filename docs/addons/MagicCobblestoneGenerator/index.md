@@ -1,6 +1,6 @@
 # MagicCobblestoneGenerator
 
-**MagicCobblestoneGenerator** transforme les générateurs de roche plats et ennuyeux en une source géniale et fiable de blocs configurables!
+**MagicCobblestoneGenerator** transforme tes générateurs de roche plats et ennuyeux en une source géiale et fiable de blocs configurables !
 
 Créé et maintenu par [BONNe](https://github.com/BONNe).
 
@@ -8,16 +8,16 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 ## Installation
 
-1. Placez le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
-2. Redémarrez le serveur
-3. Exécutez la commande `/[admincmd] generator` pour configurer l'addon
+1. Place le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
+2. Redémarre le serveur
+3. Exécute la commande `/[admincmd] generator` pour configurer l'addon
 
 ## Configuration
 
-Par défaut, l'addon tente d'importer toutes les données du fichier modèle, pour simplifier la première configuration. De nombreux paramètres du addon sont exposés dans l'interface graphique Admin, cependant, certains ne le sont pas.
-Les dernières options de configuration et leurs explications détaillées se trouvent [ici](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/resources/config.yml).
+Par défaut, l'addon essaie d'importer toutes les données du fichier modèle pour simplifier la première configuration. De nombreux paramètres de l'addon sont exposés dans l'interface Admin, mais pas tous.
+Les dernières options de configuration et leurs explications détaillées sont [ici](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/resources/config.yml).
 
-Les fichiers modèles sont principalement pour les utilisateurs qui n'aiment pas utiliser l'interface graphique d'édition en jeu. Cependant, le fichier modèle n'est pas automatiquement importé à chaque modification. Cela nécessite une importation via une commande ou l'interface graphique Admin.
+Les fichiers modèles sont surtout pour ceux qui préfèrent pas l'interface d'édition en jeu. Cependant, le fichier modèle n'est pas importé automatiquement à chaque modif. Ça demande une importation via commande ou l'interface Admin.
 
 ??? question "Structure du fichier modèle"
     ```

@@ -9,7 +9,7 @@ Les placeholders permettent à d'autres plugins d'afficher les informations de B
 
 C'est tout. BentoBox enregistre ses placeholders auprès de PlaceholderAPI lui-même ; il n'y a pas d'expansion à télécharger avec `/papi ecloud`.
 
-Utilisez ensuite les placeholders dans n'importe quel plugin qui supporte PlaceholderAPI (tableaux de bord, listes de tab, chat, hologrammes…).
+Utilise ensuite les placeholders dans n'importe quel plugin qui supporte PlaceholderAPI (tableaux de bord, listes de tab, chat, hologrammes…).
 
 ## Comment les placeholders sont nommés { #how-placeholders-are-named }
 
@@ -34,7 +34,7 @@ Il y a deux sortes :
 |---|---|
 | `/bentobox placeholders` | Ouvre un menu pour parcourir chaque placeholder de BentoBox et les addons, et activez ou désactivez les placeholders individuels |
 | `/bentobox dump-placeholders` | Écrit chaque placeholder enregistré dans `plugins/BentoBox/placeholder-dump.md` |
-| `/papi parse me %bskyblock_island_name%` | Montre ce qu'un placeholder retourne pour vous (une commande de PlaceholderAPI) |
+| `/papi parse me %bskyblock_island_name%` | Montre ce qu'un placeholder retourne pour toi (une commande de PlaceholderAPI) |
 
 ## Placeholders BentoBox { #bentobox-placeholders }
 
@@ -75,13 +75,13 @@ La page de chaque mode de jeu répertorie ces placeholders avec son propre préf
 ## Dépannage { #troubleshooting }
 
 **Un placeholder s'affiche comme du texte (`%bskyblock_island_name%`) au lieu d'une valeur.**
-Vérifiez que PlaceholderAPI est installé, que le plugin qui l'affiche supporte PlaceholderAPI, et que le placeholder n'est pas désactivé dans `/bentobox placeholders`. Certains plugins de chat ont besoin d'un paramètre supplémentaire ou d'un plugin pour analyser les placeholders dans les messages de chat. Testez avec `/papi parse me <placeholder>`.
+Vérifie que PlaceholderAPI est installé, que le plugin qui l'affiche supporte PlaceholderAPI, et que le placeholder n'est pas désactivé dans `/bentobox placeholders`. Certains plugins de chat ont besoin d'un paramètre supplémentaire ou d'un plugin pour analyser les placeholders dans les messages de chat. Teste avec `/papi parse me <placeholder>`.
 
 **Un placeholder est vide.**
 Le joueur n'a pas d'île dans ce mode de jeu, ou pour les placeholders `visited_island_`, ne se tient pas sur une île.
 
 **Un placeholder d'un addon n'existe pas.**
-Vérifiez que l'addon est installé et activé pour ce mode de jeu. Les placeholders des addons commencent par le nom de l'addon, puis le mode de jeu : `%Level_bskyblock_island_level%`. Vérifiez aussi qu'il n'a pas été désactivé dans `/bentobox placeholders`.
+Vérifie que l'addon est installé et activé pour ce mode de jeu. Les placeholders des addons commencent par le nom de l'addon, puis le mode de jeu : `%Level_bskyblock_island_level%`. Vérifie aussi qu'il n'a pas été désactivé dans `/bentobox placeholders`.
 
 **J'ai besoin d'un placeholder qui n'existe pas.**
 [Demandez-en un](https://github.com/BentoBoxWorld/BentoBox/issues/new?labels=Status%3A+Pending%2C+Type%3A+Enhancement&template=placeholder_request.md&title=Placeholder%3A+) sur GitHub.

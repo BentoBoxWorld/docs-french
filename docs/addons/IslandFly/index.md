@@ -13,13 +13,13 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 2. Redémarrez le serveur.
 3. L'addon créera un dossier de données et à l'intérieur du dossier se trouvera un config.yml.
 4. Arrêtez le serveur.
-5. Modifiez config.yml comme vous le souhaitez.
+5. Modifie config.yml comme tu le souhaites.
 7. Redémarrez le serveur.
 
 ## Configuration
 
-Une fois l'addon correctement installé, il créera un fichier config.yml. Chaque option dans ce fichier est accompagnée de commentaires. Veuillez vérifier le fichier pour plus d'informations.
-Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/IslandFly/blob/develop/src/main/resources/config.yml)
+Une fois l'addon correctement installé, il créera un fichier config.yml. Chaque option dans ce fichier est accompagnée de commentaires. Vérifie le fichier pour plus d'infos.
+Le dernier fichier config est ici : [config.yml](https://github.com/BentoBoxWorld/IslandFly/blob/develop/src/main/resources/config.yml)
 
 === "fly-timeout"
     !!! summary "Description"
@@ -46,8 +46,8 @@ Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/
 ## Commandes
 
 !!! tip
-    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que vous exécutez.
-    Le fichier `config.yml` des modes de jeu contient des options qui vous permettent de modifier ces valeurs.
+    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que tu utilises.
+    Le fichier `config.yml` des modes de jeu contient des options qui te permettent de modifier ces valeurs.
     Par exemple, sur BSkyBlock, la `[player_command]` par défaut est `island`, et la `[admin_command]` par défaut est `bsbadmin`.
 
 === "Commandes du joueur"
@@ -56,9 +56,9 @@ Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/
 ## Permissions
 
 !!! tip
-    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que vous exécutez.
-    Le préfixe est le nom du mode de jeu en minuscules, c'est-à-dire que si vous utilisez BSkyBlock, le préfixe est `bskyblock`.
-    De même, si vous utilisez AcidIsland, le préfixe est `acidisland`.
+    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que tu utilises.
+    Le préfixe est le nom du mode de jeu en minuscules, c'est-à-dire que si tu utilises BSkyBlock, le préfixe est `bskyblock`.
+    De même, si tu utilises AcidIsland, le préfixe est `acidisland`.
 
 === "Permissions"
     - `[gamemode].island.fly` - (défaut: `true`) - Permet au joueur d'utiliser la commande '/[player_command] fly'.
@@ -67,11 +67,11 @@ Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/
 
 ## FAQ
 
-??? question "Pouvez-vous ajouter une fonctionnalité X?"
-    Veuillez l'ajouter à la liste [ici](https://github.com/BentoBoxWorld/IslandFly/issues).
+??? question "Peux-tu ajouter une fonctionnalité X?"
+    Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/IslandFly/issues).
 
 ??? question "J'ai un bogue, où dois-je le signaler?"
-    Veuillez l'ajouter à la liste [ici](https://github.com/BentoBoxWorld/IslandFly/issues).
+    Ajoute-le à la liste [ici](https://github.com/BentoBoxWorld/IslandFly/issues).
 
 ## Traductions
 

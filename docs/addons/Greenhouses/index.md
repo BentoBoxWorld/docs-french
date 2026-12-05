@@ -10,9 +10,9 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Fonctionnalités
 
-* Créez votre propre serre de biome autonome sur une île (ou ailleurs si vous le souhaitez)
+* Crée ta propre serre de biome autonome sur une île (ou ailleurs si tu le souhaites)
 * Les serres peuvent cultiver des plantes qui ne peuvent normalement pas être cultivées, comme les tournesols
-* Les mobs amicaux peuvent générer si votre serre est bien conçue - vous avez besoin de slimes? Construisez une serre de marais!
+* Les mobs amicaux peuvent générer si ta serre est bien conçue — tu as besoin de slimes? Construis une serre de marais!
 * Les blocs changent dans les biomes au fil du temps - la terre devient du sable dans un désert, la terre devient de l'argile dans une rivière, par exemple.
 * Les serres peuvent fonctionner dans plusieurs mondes.
 * Interface graphique facile à utiliser qui affiche les recettes de serre (par exemple **/is greenhouses**)
@@ -20,39 +20,39 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Comment construire une serre
 
-Cet exemple s'applique quand vous êtes dans le monde BSkyBlock. Pour AcidIsland, utilisez simplement /ai au lieu de /island.
+Cet exemple s'applique quand tu es dans le monde BSkyBlock. Pour AcidIsland, utilise simplement /ai au lieu de /island.
 
-1. Fabriquez des blocs de verre et construisez un ensemble rectangulaire de murs avec un toit plat.
-2. Placez un entonnoir dans le mur ou le toit.
-3. Placez une porte dans le mur pour pouvoir entrer et sortir.
-4. Tapez **/island greenhouses** et lisez les règles pour la serre que vous voulez.
-5. Quittez l'interface graphique et placez des blocs, de l'eau, de la lave et de la glace pour créer votre biome souhaité.
-6. Tapez **/island greenhouses** à nouveau et cliquez sur le biome pour le créer.
-7. Tapez **/island greenhouses help** pour voir d'autres options.
+1. Fabrique des blocs de verre et construis un ensemble rectangulaire de murs avec un toit plat.
+2. Place un entonnoir dans le mur ou le toit.
+3. Place une porte dans le mur pour pouvoir entrer et sortir.
+4. Tape **/island greenhouses** et lis les règles pour la serre que tu veux.
+5. Quitte l'interface graphique et place des blocs, de l'eau, de la lave et de la glace pour créer ton biome souhaité.
+6. Tape **/island greenhouses** à nouveau et clique sur le biome pour le créer.
+7. Tape **/island greenhouses help** pour voir d'autres options.
 
 ### Une fois créée :
 
-* Utilisez de la farine d'os pour cultiver des petites plantes sur les blocs d'herbe immédiatement dans la serre.
-* Ou placez de la farine d'os dans l'entonnoir pour que la serre vaporise automatiquement de la farine d'os. Revenez plus tard pour voir ce qui pousse!
-* Placez un seau d'eau (ou plus) dans l'entonnoir pour faire tomber la neige dans les biomes froids. La neige tombera quand il pleut dans le monde. Chaque chute de neige vide un seau d'eau.
-* Les mobs amicaux spécifiques au biome peuvent générer dans votre serre - les règles habituelles s'appliquent (être à plus de 24 blocs de distance).
+* Utilise de la farine d'os pour cultiver des petites plantes sur les blocs d'herbe immédiatement dans la serre.
+* Ou place de la farine d'os dans l'entonnoir pour que la serre vaporise automatiquement de la farine d'os. Reviens plus tard pour voir ce qui pousse!
+* Place un seau d'eau (ou plus) dans l'entonnoir pour faire tomber la neige dans les biomes froids. La neige tombera quand il pleut dans le monde. Chaque chute de neige vide un seau d'eau.
+* Les mobs amicaux spécifiques au biome peuvent générer dans ta serre — les règles habituelles s'appliquent (être à plus de 24 blocs de distance).
 
 ## FAQ
 
-* Puis-je utiliser du verre teinté? Oui, vous pouvez. C'est joli.
+* Puis-je utiliser du verre teinté? Oui, tu peux. C'est joli.
 * Puis-je remplir ma serre complètement d'eau? Oui. C'est un océan.
 * Un calmar va-t-il générer là-bas? Peut-être... d'accord, oui, il va générer si c'est un océan assez grand.
-* Comment puis-je placer une porte haut dans le mur si le mur est tout en verre? Placez-la sur un entonnoir.
-* Comment puis-je placer une porte sur un entonnoir? Accroupissez-vous et ensuite placez-la.
+* Comment puis-je placer une porte haut dans le mur si le mur est tout en verre? Place-la sur un entonnoir.
+* Comment puis-je placer une porte sur un entonnoir? Accroupis-toi et ensuite place-la.
 * Puis-je utiliser des portes en métal? Oui.
 * Puis-je utiliser une trappe? Oui.
-* Puis-je cultiver des fleurs de marais avec cela? Oui. Créez un biome de marais et utilisez de la farine d'os.
+* Puis-je cultiver des fleurs de marais avec cela? Oui. Crée un biome de marais et utilise de la farine d'os.
 * Combien de farine d'os est utilisé pour cultiver des plantes? Une pour chaque plante réussie.
 * Combien d'eau dois-je mettre dans l'entonnoir pour qu'il neige? Un seau d'eau (juste l'eau) est utilisé à chaque fois qu'il pleut. Cela ne se produit que dans les biomes froids.
-* Puis-je construire une serre du Nether? Essayez et voyez... (En fait, vous avez peut-être besoin d'une permission)
-* Puis-je construire des serres dans le Nether? Oui. Vous pouvez coloniser le Nether avec elles.
-* Quel type de mobs spawner dans les biomes? C'est ce que vous attendriez, des loups dans Taiga froid, des chevaux dans les plaines, etc.
-* Comment un administrateur peut-il mettre à jour la serre du Nether pour avoir une chance de générer des Wither Skeletons ? Ajoutez le mob à la recette `NETHER` dans `biomes.yml` — consultez [Personnaliser les spawns de mobs](#personnaliser-les-spawns-de-mobs-exemple-wither-skeletons) ci-dessous.
+* Puis-je construire une serre du Nether? Essaie et vois... (En fait, tu as peut-être besoin d'une permission)
+* Puis-je construire des serres dans le Nether? Oui. Tu peux coloniser le Nether avec elles.
+* Quel type de mobs spawner dans les biomes? C'est ce que tu attendrais, des loups dans Taiga froid, des chevaux dans les plaines, etc.
+* Comment un administrateur peut-il mettre à jour la serre du Nether pour avoir une chance de générer des Wither Skeletons ? Ajoute le mob à la recette `NETHER` dans `biomes.yml` — consulte [Personnaliser les spawns de mobs](#personnaliser-les-spawns-de-mobs-exemple-wither-skeletons) ci-dessous.
 
 ## Plugin requis
 
@@ -62,14 +62,14 @@ Cette version de Greenhouses est un addon pour BentoBox et ne fonctionne pas de 
 
 ## Installation et configuration
 
-1. Téléchargez et installez BentoBox si vous ne l'avez pas déjà fait
-2. Téléchargez l'addon
-3. Placez-le dans le dossier des addons de BentoBox
-4. Redémarrez votre serveur
-5. L'addon créera un dossier de données appelé greenhouses. Ouvrez ce dossier.
-6. Vérifiez **config.yml** et modifiez-le comme vous le souhaitez, notez la liste des noms de mondes.
-7. Configurez le **biomes.yml** si vous le souhaitez (avancé).
-8. Tapez **/bsbadmin greenhouses reload** dans le jeu pour recharger la configuration ou redémarrez le serveur.
+1. Télécharge et installe BentoBox si tu ne l'as pas déjà fait
+2. Télécharge l'addon
+3. Place-le dans le dossier des addons de BentoBox
+4. Redémarre ton serveur
+5. L'addon créera un dossier de données appelé greenhouses. Ouvre ce dossier.
+6. Vérifie **config.yml** et modifie-le comme tu le souhaites, note la liste des noms de mondes.
+7. Configure le **biomes.yml** si tu le souhaites (avancé).
+8. Tape **/bsbadmin greenhouses reload** dans le jeu pour recharger la configuration ou redémarre le serveur.
 9. Fait!
 
 Une option notable de `config.yml` :
@@ -79,15 +79,15 @@ Une option notable de `config.yml` :
 
     Par défaut : `20`
 
-Pour construire votre première serre, construisez une boîte de verre et tapez **/is greenhouses make** pour voir quel type de serre vous obtenez. Tapez **/is greenhouses** pour voir les recettes.
+Pour construire ta première serre, construis une boîte de verre et tape **/is greenhouses make** pour voir quel type de serre tu obtiens. Tape **/is greenhouses** pour voir les recettes.
 
 ## Mise à niveau
 
-Lisez le fichier notes de version pour les modifications et les instructions de mise à niveau.
+Lis le fichier notes de version pour les modifications et les instructions de mise à niveau.
 
 ## Commandes du joueur
 
-Ajoutez ces commandes à /island, /ai. Le libellé de la commande est `greenhouse`, avec les alias `gh` et `greenhouses`.
+Ajoute ces commandes à /island, /ai. Le libellé de la commande est `greenhouse`, avec les alias `gh` et `greenhouses`.
 
 * **greenhouses** - ouvre l'interface graphique des recettes ; cliquer sur une recette essaie de créer cette serre
 * **greenhouses help** - répertorie ces commandes
@@ -115,7 +115,7 @@ Enregistrées sous la commande admin de votre mode de jeu, par exemple `/bsbadmi
 - Les enregistrements ne sont jamais supprimés automatiquement. Retirer la serre d'un joueur sans qu'on le demande serait pire qu'un avertissement récurrent.
 
 !!! tip "Serres qui se chevauchent"
-    Si deux serres enregistrées se chevauchent, l'une est ignorée au démarrage et nommée dans le journal, avec l'enregistrement qu'elle chevauche. Utilisez `/bsbadmin greenhouses list` pour voir les enregistrements ignorés et pourquoi, puis `/bsbadmin greenhouses delete <id>` pour retirer celui que vous ne voulez pas. Aucune modification de base de données et aucun redémarrage nécessaires.
+    Si deux serres enregistrées se chevauchent, l'une est ignorée au démarrage et nommée dans le journal, avec l'enregistrement qu'elle chevauche. Utilise `/bsbadmin greenhouses list` pour voir les enregistrements ignorés et pourquoi, puis `/bsbadmin greenhouses delete <id>` pour retirer celui que tu ne veux pas. Aucune modification de base de données et aucun redémarrage nécessaires.
 
 ### Hub d'administration { #admin-hub }
 
@@ -127,7 +127,7 @@ Exécuter `/bsbadmin greenhouses` sans argument ouvre une interface graphique qu
 - **Vérifier toutes les serres** revérifie chaque serre.
 - **Recharger** effectue le rechargement, après confirmation.
 
-Chaque bouton n'apparaît que si vous avez la permission de la sous-commande correspondante, et il exécute la même commande que celle que vous taperiez : les vérifications de permission et les messages sont donc identiques.
+Chaque bouton n'apparaît que si tu as la permission de la sous-commande correspondante, et il exécute la même commande que celle que tu taperais : les vérifications de permission et les messages sont donc identiques.
 
 Le navigateur liste toutes les serres, y compris celles qui n'ont pas pu être chargées, et peut être filtré par propriétaire. Dans le navigateur :
 
@@ -150,14 +150,14 @@ Le navigateur liste toutes les serres, y compris celles qui n'ont pas pu être c
 
 Les blocs peuvent être choisis dans une liste avec recherche ou en cliquant sur un objet de votre inventaire.
 
-Quand vous enregistrez :
+Quand tu enregistres :
 
 - La recette est d'abord vérifiée.
 - `biomes.yml` est sauvegardé dans `backups/`, et les 10 dernières sauvegardes sont conservées.
 - Seule la recette modifiée est réécrite, et les commentaires sont conservés.
 - Les serres appliquent immédiatement les nouvelles règles, sans redémarrage.
 
-Les modifications non enregistrées de chaque admin sont conservées jusqu'à ce qu'il les enregistre ou les abandonne. Si un autre admin enregistre la même recette pendant que vous la modifiez, vous pouvez écraser sa version ou repartir de celle-ci. Supprimer une recette ne supprime jamais de serres : les serres qui l'utilisaient apparaissent alors comme non chargées.
+Les modifications non enregistrées de chaque admin sont conservées jusqu'à ce qu'il les enregistre ou les abandonne. Si un autre admin enregistre la même recette pendant que tu la modifies, tu peux écraser sa version ou repartir de celle-ci. Supprimer une recette ne supprime jamais de serres : les serres qui l'utilisaient apparaissent alors comme non chargées.
 
 ### Constructeur de serre de test { #test-greenhouse-builder }
 
@@ -178,7 +178,7 @@ Chaque mob qu'une serre peut générer est défini par recette dans `plugins/Ben
 ENTITY_TYPE: chance:BLOCK_TO_SPAWN_ON
 ```
 
-Par exemple, pour donner à la serre du Nether une chance de générer des Wither Skeletons, trouvez la recette `NETHER:` et ajoutez une ligne à sa section `mobs:` :
+Par exemple, pour donner à la serre du Nether une chance de générer des Wither Skeletons, trouve la recette `NETHER:` et ajoute une ligne à sa section `mobs:` :
 
 ```yaml
 NETHER:
@@ -193,7 +193,7 @@ NETHER:
 
 Cela donne 5% de chance par tentative de génération pour un Wither Skeleton d'apparaître sur un bloc de netherrack à l'intérieur de la serre. Le bloc sur lequel générer peut être n'importe quel bloc de la serre — pour une atmosphère plus de forteresse, vous pourriez utiliser `WITHER_SKELETON: 10:NETHER_BRICKS` à la place, mais alors les joueurs ont besoin de briques du Nether à l'intérieur de la serre pour que cela se déclenche.
 
-Appliquez le changement avec **/bsbadmin greenhouses reload** (ou l'équivalent de votre mode de jeu, par ex. **/acid greenhouses reload**), ou redémarrez le serveur. Les serres existantes reprennent le nouveau mob sans être reconstruites.
+Applique le changement avec **/bsbadmin greenhouses reload** (ou l'équivalent de ton mode de jeu, par ex. **/acid greenhouses reload**), ou redémarre le serveur. Les serres existantes reprennent le nouveau mob sans être reconstruites.
 
 Choses à garder à l'esprit :
 
@@ -268,7 +268,7 @@ Chaque sous-commande admin possède également son propre nœud — `greenhouses
     - 🔡 **Descriptions de recettes et couleurs MiniMessage** dans le panneau des recettes, traduites dans les 22 langues.
     - Nouvelles permissions `[gamemode].greenhouses.admin.edit` et `[gamemode].greenhouses.admin.build`, toutes deux `op` par défaut.
 
-    🔺 **Nécessite BentoBox 3.24.0 et Paper 1.21.11+.** L'éditeur de recettes et le hub d'administration utilisent la nouvelle API de dialogues et de panneaux paginés de BentoBox ; les versions plus anciennes de BentoBox refusent donc de charger cet addon. Mettez d'abord BentoBox à jour.
+    🔺 **Nécessite BentoBox 3.24.0 et Paper 1.21.11+.** L'éditeur de recettes et le hub d'administration utilisent la nouvelle API de dialogues et de panneaux paginés de BentoBox ; les versions plus anciennes de BentoBox refusent donc de charger cet addon. Mets d'abord BentoBox à jour.
 
     🔺 **`biomes.yml` n'est pas remplacé.** Le fichier livré a changé : les recettes ont des descriptions et des noms MiniMessage, les limites de mobs par habitat sont définies, et `MUSHROOM_COW` est maintenant `MOOSHROOM`. Votre fichier est conservé tel quel. Pour utiliser les nouvelles valeurs par défaut, fusionnez vous-même les changements ou renommez votre fichier pour qu'un nouveau soit généré. Dans les deux cas, renommez toutes les entrées `MUSHROOM_COW` en `MOOSHROOM`, car l'ancien nom n'est pas valide en 26.x.
 
@@ -283,7 +283,7 @@ Chaque sous-commande admin possède également son propre nœud — `greenhouses
 
     - 🐛 **La croissance des plantes ne plante plus lorsqu'un entonnoir manque de farine d'os.** Lorsque l'entonnoir du toit contenait une seule farine d'os et qu'au moins une plante a grandi, Greenhouses a écrit le reste sous la forme d'un objet avec zéro quantité. Les anciens serveurs toléraient cela silencieusement ; Paper 26.2 lance `IllegalArgumentException: amount must be greater than 0` depuis `EcoSystemManager.setBoneMeal` à chaque tick de plante et interrompt la passe de croissance pour cette serre. La dernière farine d'os est maintenant simplement retirée de l'entonnoir.
 
-    🔺 **Si vous êtes sur Paper 26.2 ou plus récent, cette mise à jour est fortement recommandée.** Chaque serre dont l'entonnoir se vide enregistrera sinon cette erreur à chaque tick et arrêtera la croissance des plantes jusqu'à ce que de la farine d'os soit ajoutée à nouveau.
+    🔺 **Si tu es sur Paper 26.2 ou plus récent, cette mise à jour est fortement recommandée.** Chaque serre dont l'entonnoir se vide enregistrera sinon cette erreur à chaque tick et arrêtera la croissance des plantes jusqu'à ce que de la farine d'os soit ajoutée à nouveau.
 
     [Release v1.10.2](https://github.com/BentoBoxWorld/Greenhouses/releases/tag/1.10.2)
 
@@ -294,7 +294,7 @@ Chaque sous-commande admin possède également son propre nœud — `greenhouses
 
     - 🐛 **Greenhouses ne laisse plus les mobs contourner l'addon Limits.** Lorsque Limits a annulé une génération à la limite d'une entité, Greenhouses a continué avec l'entité jamais générée, a exécuté son contrôle « ce mob s'adapte-t-il à l'intérieur du verre ? » et, lorsqu'il ne s'adaptait pas (les ghasts sont 4×4×4, donc souvent), a appelé `remove()` sur lui. Paper déclenche un `EntityRemoveEvent` pour cela même si le mob n'a jamais entré le monde, et Limits l'a comptabilisé comme une vraie suppression, donc son compteur a diminué lentement et la prochaine génération a été autorisée — le cas signalé était des ghasts à 4/3. Les générations annulées sont maintenant complètement ignorées.
 
-    🔺 **Si vous avez vu cela,** le compteur de Limits pour l'île affectée est toujours faux jusqu'à sa reconstruction. Faites que le joueur exécute `/[player_command] limits recount` (ou exécutez l'admin `/[admin_command] limits calc <joueur>`) une fois après la mise à jour.
+    🔺 **Si tu as vu cela,** le compteur de Limits pour l'île affectée est toujours faux jusqu'à sa reconstruction. Fais que le joueur exécute `/[player_command] limits recount` (ou exécute l'admin `/[admin_command] limits calc <joueur>`) une fois après la mise à jour.
 
     [Release v1.10.1](https://github.com/BentoBoxWorld/Greenhouses/releases/tag/1.10.1)
 

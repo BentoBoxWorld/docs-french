@@ -1,6 +1,6 @@
 # Bienvenue dans la Documentation pour Développeurs BentoBox !
 
-BentoBox est un plugin de plateforme qui supporte une suite d'API pour les Compléments qui s'exécutent dessus. L'architecture est pratiquement identique au système de plugin Bukkit. Vous pouvez créer GameModeAddons comme BSkyBlock qui fournissent aux joueurs votre propre expérience de mode de jeu, ou vous pouvez développer des Compléments utilitaires, comme Warps qui permettent aux joueurs d'utiliser les panneaux warp dans ces modes de jeu.
+BentoBox est un plugin de plateforme qui supporte une suite d'API pour les Compléments qui s'exécutent dessus. L'architecture est pratiquement identique au système de plugin Bukkit. Tu peux créer GameModeAddons comme BSkyBlock qui fournissent aux joueurs ta propre expérience de mode de jeu, ou tu peux développer des Compléments utilitaires, comme Warps qui permettent aux joueurs d'utiliser les panneaux warp dans ces modes de jeu.
 
 ## Pladdons
 

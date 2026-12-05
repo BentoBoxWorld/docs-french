@@ -12,7 +12,7 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 1. Placez le jar de l'addon Upgrades dans le dossier addons du plugin BentoBox.
 2. Redémarrez le serveur.
-3. Au premier démarrage, 8 exemples d'améliorations sont créés automatiquement pour vous aider à démarrer.
+3. Au premier démarrage, 8 exemples d'améliorations sont créés automatiquement pour t'aider à démarrer.
 4. Utilisez `/[admin_command] upgrade` pour personnaliser ou créer des améliorations en jeu.
 
 ## Fonctionnement
@@ -42,7 +42,7 @@ Chaque amélioration est composée d'un ou plusieurs **paliers**. Un palier couv
 ## Commandes
 
 !!! tip
-    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que vous utilisez.
+    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que tu utilises.
 
 === "Commandes joueur"
     - `/[player_command] upgrade`: ouvre le panneau d'achat des améliorations.
@@ -158,11 +158,11 @@ Ces variables permettent d'écrire des formules qui s'adaptent automatiquement, 
 
 ## Permissions
 
-Les permissions sont accordées automatiquement par l'addon selon la configuration des améliorations. Consultez le [addon.yml](https://github.com/BentoBoxWorld/Upgrades/blob/develop/src/main/resources/addon.yml) pour la liste complète des permissions.
+Les permissions sont accordées automatiquement par l'addon selon la configuration des améliorations. Consulte le [addon.yml](https://github.com/BentoBoxWorld/Upgrades/blob/develop/src/main/resources/addon.yml) pour la liste complète des permissions.
 
 ## API
 
-La classe `UpgradeAPI` est exposée pour que d'autres addons puissent interroger et modifier les données d'amélioration de manière programmatique. Consultez les JavaDocs liés depuis la description de l'addon ci-dessus.
+La classe `UpgradeAPI` est exposée pour que d'autres addons puissent interroger et modifier les données d'amélioration de manière programmatique. Consulte les JavaDocs liés depuis la description de l'addon ci-dessus.
 
 ## Journal des modifications
 

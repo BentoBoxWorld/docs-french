@@ -1,8 +1,8 @@
 # AcidIsland
 
-C'est SkyBlock — mais l'océan essaie de vous tuer.
+C'est SkyBlock — mais l'océan essaie de te tuer.
 
-**AcidIsland** place les joueurs sur une petite île entourée d'une mer d'acide. Tomber dedans, c'est prendre des dégâts. Cela change tout : agrandir son île devient une opération délicate et très risquée. Construire par-dessus le bord, c'est un pari. Pourtant, les joueurs peuvent toujours naviguer en bateau pour se visiter les uns les autres — s'ils sont assez courageux.
+**AcidIsland** place les joueurs sur une petite île entourée d'une mer d'acide. Tomber dedans, c'est prendre des dégâts. Ça change tout : agrandir ton île devient une opération délicate et très risquée. Construire par-dessus le bord, c'est un pari. Pourtant, les joueurs peuvent toujours naviguer en bateau pour se visiter les uns les autres — s'ils sont assez courageux.
 
 C'est une prémisse familière avec un détail qui garde les joueurs alertes du début à la fin.
 
@@ -12,14 +12,14 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
-0. Installez BentoBox et exécutez-le sur le serveur au moins une fois pour créer ses dossiers de données.
-1. Placez ce jar dans le dossier addons du plugin BentoBox.
-2. Redémarrez le serveur.
+0. Installe BentoBox et exécute-le sur le serveur au moins une fois pour créer ses dossiers de données.
+1. Place ce jar dans le dossier addons du plugin BentoBox.
+2. Redémarre le serveur.
 3. L'addon créera des mondes et un dossier de données contenant un fichier config.yml.
-4. Arrêtez le serveur.
-5. Modifiez le fichier config.yml selon vos préférences.
-6. Supprimez tous les mondes créés par défaut si vous avez apporté des modifications qui les affecteraient.
-7. Redémarrez le serveur.
+4. Arrête le serveur.
+5. Modifie le fichier config.yml selon tes préférences.
+6. Supprime tous les mondes créés par défaut si tu as apporté des modifications qui les affecteraient.
+7. Redémarre le serveur.
 
 ## Configuration
 
