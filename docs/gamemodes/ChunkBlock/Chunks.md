@@ -111,7 +111,7 @@ Le territoire ne rétrécit jamais. Les chunks coûtent des niveaux à réclamer
 
 ---
 
-## La bordure que vous ne pouvez pas franchir
+## La bordure que tu ne peux pas franchir { #la-bordure-que-vous-ne-pouvez-pas-franchir }
 
 Un chunk verrouillé est verrouillé à **chaque y**, du dessous du vide au-dessus de la limite de construction. Il n'y a pas de couloir de survol et pas de creusement en dessous par construction — la vérification est 2D à dessein.
 

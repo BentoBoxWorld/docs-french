@@ -5,7 +5,7 @@
 | Joueurs | `/ob` (aussi `/oneblock`) | `aoneblock.` |
 | Administrateurs | `/obadmin` (aussi `/oneblockadmin`, `/oba`) | `aoneblock.` |
 
-Vous pouvez renommer les deux commandes dans le `config.yml` du du mode de jeu.
+Tu peux renommer les deux commandes dans le `config.yml` du du mode de jeu.
 
 ## Commandes standard { #standard-commands }
 
@@ -25,14 +25,14 @@ Pour voir ce qu'elles font, consultez le [Guide du Joueur](../../BentoBox/Player
 
 | Commande | Ce qu'il fait | Autorisation | Par défaut |
 |---|---|---|---|
-| `/ob count` | Afficher votre comptage de blocs et votre phase | `aoneblock.count` | Tout le monde |
+| `/ob count` | Afficher ton comptage de blocs et ta phase | `aoneblock.count` | Tout le monde |
 | `/ob phases` | Afficher une liste de toutes les phases | `aoneblock.phases` | Opérateurs |
-| `/ob setCount <count>` | Définissez votre comptage de blocs à une valeur que vous avez déjà atteinte | `aoneblock.island.setcount` | Opérateurs |
+| `/ob setCount <count>` | Définis ton comptage de blocs à une valeur que tu as déjà atteinte | `aoneblock.island.setcount` | Opérateurs |
 | `/ob respawnBlock` | Faire réapparaître le bloc magique s'il a disparu (alias : check) | `aoneblock.respawn-block` | Tout le monde |
 | `/ob bossbar` | Activer ou désactiver la barre de boss de phase | `aoneblock.island.bossbar` | Tout le monde |
 | `/ob actionbar` | Activer ou désactiver la barre d'action de phase | `aoneblock.island.actionbar` | Tout le monde |
 | `/obadmin setcount <name> <count> [lifetime]` | Définir le comptage de blocs d'un joueur | `aoneblock.admin.setcount` | Opérateurs |
-| `/obadmin setchest <phase> <rarity>` | Ajouter le coffre auquel vous regardez à une phase, avec cette rareté | `aoneblock.admin.setchest` | Opérateurs |
+| `/obadmin setchest <phase> <rarity>` | Ajouter le coffre auquel tu regardes à une phase, avec cette rareté | `aoneblock.admin.setchest` | Opérateurs |
 | `/obadmin sanity <phase>` | Imprimer une vérification des probabilités de blocs de la phase dans la console | `aoneblock.admin.sanity` | Opérateurs |
 | `/obadmin phases` | Ouvrir l'éditeur d'ordre des phases | `aoneblock.admin.phases` | Opérateurs |
 
