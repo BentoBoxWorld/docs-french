@@ -1,14 +1,14 @@
 # Introduction
 
 BentoBox repose sur **_les Addons_ pour fournir de nouvelles fonctionnalités ou de nouveaux _Modes de jeu_**.
-Ce tutoriel vous guidera à travers le processus de **création de votre premier addon**.
+Ce tutoriel te guidera à travers le processus de **création de ton premier addon**.
 
 Créer un Addon est souvent plus facile et plus rapide que de créer un addon à partir de zéro, car BentoBox fournit des [wrappers](https://en.wikipedia.org/wiki/Wrapper_function) et des fonctionnalités clés de l'API.
 Les Addons ont également accès direct à l'API des autres addons, contrairement aux plugins, en raison du [principe de visibilité des chargeurs de classes Java](https://www.javatpoint.com/classloader-in-java).
 De plus, ils ont accès à l'[API Config](../../BentoBox/Config-API.md) et l'[API Base de données](../../BentoBox/Database-API.md) de BentoBox.
 
-Pour suivre confortablement ce tutoriel, vous devez avoir une expérience antérieure en développement d'addons.
-Le processus de développement d'addons est en effet très similaire à ce dernier, et nous supposerons tout au long de ce tutoriel que vous compreniez les concepts clés de Java, par souci de concision.
+Pour suivre confortablement ce tutoriel, tu dois avoir une expérience antérieure en développement d'addons.
+Le processus de développement d'addons est en effet très similaire à ce dernier, et nous supposerons tout au long de ce tutoriel que tu comprennes les concepts clés de Java, par souci de concision.
 
 # Préparer le projet
 
@@ -20,15 +20,15 @@ Le modèle n'existe actuellement pas.
 
 ### Importer BentoBox comme dépendance
 
-BentoBox contient toute l'API dont vous aurez besoin pour créer et enregistrer votre addon.
-Par conséquent, vous devez l'ajouter en tant que dépendance de votre projet.
+BentoBox contient toute l'API dont tu auras besoin pour créer et enregistrer ton addon.
+Par conséquent, tu dois l'ajouter en tant que dépendance de ton projet.
 
 BentoBox utilise Maven et notre dépôt Maven est gentiment fourni par [CodeMC](https://codemc.org/).
-Cependant, vous pouvez également utiliser Gradle pour récupérer BentoBox.
+Cependant, tu peux également utiliser Gradle pour récupérer BentoBox.
 
 #### Maven
 
-Ajoutez ce qui suit à votre fichier `pom.xml`.
+Ajoute ce qui suit à ton fichier `pom.xml`.
 
 ```xml
 <repositories>
@@ -50,7 +50,7 @@ Ajoutez ce qui suit à votre fichier `pom.xml`.
 
 #### Gradle
 
-Ajoutez ce qui suit à votre fichier `build.gradle`.
+Ajoute ce qui suit à ton fichier `build.gradle`.
 
 ```groovy
 repositories {
@@ -62,7 +62,7 @@ dependencies {
 }
 ```
 
-Si vous avez des problèmes, veuillez consulter la [documentation de Gradle sur la déclaration des dépendances](https://docs.gradle.org/current/userguide/declaring_dependencies.html).
+Si tu as des problèmes, consulte la [documentation de Gradle sur la déclaration des dépendances](https://docs.gradle.org/current/userguide/declaring_dependencies.html).
 
 ### Configurer l'architecture du projet
 
@@ -83,9 +83,9 @@ public class MyAddon extends Addon {
 ```
 
 !!! tip
-    Lors de la dénomination de votre classe principale, prenez en compte les points suivants :
-    Nous vous recommandons de garder son nom aussi proche que possible du nom de l'addon.
-    Vous pouvez également ajouter « Addon » au nom de la classe pour mieux lever l'ambiguïté sur son objectif.
+    Lors de la dénomination de ta classe principale, prends en compte les points suivants :
+    Nous te recommandons de garder son nom aussi proche que possible du nom de l'addon.
+    Tu peux également ajouter « Addon » au nom de la classe pour mieux lever l'ambiguïté sur son objectif.
 
 *Exemples authentiques* : [Greenhouses](https://github.com/BentoBoxWorld/Greenhouses/blob/develop/src/main/java/world/bentobox/greenhouses/Greenhouses.java),
 [Chat](https://github.com/BentoBoxWorld/Chat/blob/develop/src/main/java/world/bentobox/chat/Chat.java),
@@ -95,7 +95,7 @@ public class MyAddon extends Addon {
 
 Comme les plugins Bukkit, les Addons doivent remplacer quelques méthodes pour être correctement activés.
 
-En tant que tel, votre classe Addon principale devrait ressembler à ceci :
+En tant que tel, ta classe Addon principale devrait ressembler à ceci :
 
 ```java
 import world.bentobox.bentobox.api.addons.Addon;
@@ -167,7 +167,7 @@ Le code dans la méthode onLoad() s'exécute lorsque l'Addon est chargé et avan
 Le code dans cette méthode s'exécute lorsque (ou si) l'administrateur recharge les Addons en utilisant la commande `bbox reload`.
 
 # Créer le addon.yml
-Le addon.yml est requis pour décrire votre addon à BentoBox. C'est presque identique à plugin.yml utilisé par Bukkit. Voici un exemple minimal :
+Le addon.yml est requis pour décrire ton addon à BentoBox. C'est presque identique à plugin.yml utilisé par Bukkit. Voici un exemple minimal :
 
 ```
 name: Bank
@@ -199,7 +199,7 @@ Les balises ci-dessus sont obligatoires et doivent être incluses dans chaque ad
            </td>
            <td>oui
            </td>
-           <td>Le nom de votre addon.
+           <td>Le nom de ton addon.
            </td>
            <td>
                <code>name: MyAddon</code>
@@ -208,7 +208,7 @@ Les balises ci-dessus sont obligatoires et doivent être incluses dans chaque ad
                <ul>
                    <li>Caractères alphanumériques et traits de soulignement (a-z,A-Z,0-9, _)</li>
                    <li>Utilisé pour déterminer le nom du dossier de données de l'addon. Les dossiers de données sont placés dans le répertoire ./addons/ par défaut.</li>
-                   <li>C'est une bonne pratique de nommer votre jar de la même manière, par exemple « Bank.jar »</li>
+                   <li>C'est une bonne pratique de nommer ton jar de la même manière, par exemple « Bank.jar »</li>
                </ul>
            </td>
        </tr>
@@ -225,7 +225,7 @@ Les balises ci-dessus sont obligatoires et doivent être incluses dans chaque ad
            <td>
                <ul>
                    <li>La version est une chaîne arbitraire, mais le format le plus courant est MajorRelease.MinorRelease.Build (par exemple : 1.4.1).</li>
-                   <li>Généralement, vous l'incrémenterez à chaque fois que vous lancez une nouvelle fonctionnalité ou une correction de bug.</li>
+                   <li>Généralement, tu l'incrémenteras à chaque fois que tu lances une nouvelle fonctionnalité ou une correction de bug.</li>
                    <li>
                        Affiché quand un utilisateur tape
                        <code>/bbox version</code>
@@ -238,7 +238,7 @@ Les balises ci-dessus sont obligatoires et doivent être incluses dans chaque ad
            </td>
            <td>non
            </td>
-           <td>Description conviviale de la fonctionnalité fournie par votre addon.
+           <td>Description conviviale de la fonctionnalité fournie par ton addon.
            </td>
            <td>
                <code>description: This addon is so boxy.</code>
@@ -258,7 +258,7 @@ Les balises ci-dessus sont obligatoires et doivent être incluses dans chaque ad
            </td>
            <td>oui
            </td>
-           <td>Vous permet de lister un ou plusieurs auteurs, s'il s'agit d'un projet collaboratif. Si vous en listez plus d'un, utilisez un format de liste de chaînes YAML.
+           <td>Te permet de lister un ou plusieurs auteurs, s'il s'agit d'un projet collaboratif. Si tu en listes plus d'un, utilise un format de liste de chaînes YAML.
            C'est effectivement un élément obligatoire.
            </td>
            <td>
@@ -270,7 +270,7 @@ ou<br>
            </td>
            <td>
                <ul>
-                   <li>Vous pouvez lister un auteur ou plusieurs auteurs.</li>
+                   <li>Tu peux lister un auteur ou plusieurs auteurs.</li>
                </ul>
            </td>
        </tr>
@@ -286,11 +286,11 @@ ou<br>
            </td>
            <td>
                <ul>
-                   <li>Notez que cela doit contenir l'espace de noms complet, y compris le fichier de classe lui-même.</li>
+                   <li>Note que cela doit contenir l'espace de noms complet, y compris le fichier de classe lui-même.</li>
                    <li>
-                       Si votre espace de noms est
+                       Si ton espace de noms est
                        <code>world.bentobox.addon</code>
-                       , et votre fichier de classe est appelé
+                       , et ton fichier de classe est appelé
                        <code>Myaddon</code>
                         alors cela doit être
                        <code>world.bentobox.addon.Myaddon</code>
@@ -303,7 +303,7 @@ ou<br>
            </td>
            <td>non
            </td>
-           <td>Une liste d'addons que votre addon doit charger.
+           <td>Une liste d'addons que ton addon doit charger.
            </td>
            <td>
                <code>depend: Oneaddon, Anotheraddon</code>
@@ -313,8 +313,8 @@ ou<br>
                    <li>
                        La valeur est délimitée par des virgules
                    </li>
-                   <li>Utilisez l'attribut « name » de l'addon requis pour spécifier la dépendance.</li>
-                   <li>Si un addon listé ici n'est pas trouvé, votre addon échouera au chargement.</li>
+                   <li>Utilise l'attribut « name » de l'addon requis pour spécifier la dépendance.</li>
+                   <li>Si un addon listé ici n'est pas trouvé, ton addon échouera au chargement.</li>
                    <li>Si plusieurs addons se listent mutuellement comme dépendance, de sorte qu'il n'y ait pas d'addons sans une dépendance non chargeable, tous échoueront au chargement.</li>
                </ul>
            </td>
@@ -324,7 +324,7 @@ ou<br>
            </td>
            <td>non
            </td>
-           <td>Une liste d'addons que votre addon peut nécessiter mais qui ne sont pas obligatoires.
+           <td>Une liste d'addons que ton addon peut nécessiter mais qui ne sont pas obligatoires.
            </td>
            <td>
                <code>softdepend: AcidIsland, BSkyBlock, SkyGrid, CaveBock, AOneBlock</code>
@@ -334,8 +334,8 @@ ou<br>
                    <li>
                        La valeur est délimitée par des virgules.
                    </li>
-                   <li>Utilisez l'attribut « name » de l'addon souhaité pour spécifier la dépendance.</li>
-                   <li>Votre addon se chargera après tous les plugins listés ici.</li>
+                   <li>Utilise l'attribut « name » de l'addon souhaité pour spécifier la dépendance.</li>
+                   <li>Ton addon se chargera après tous les plugins listés ici.</li>
                    <li>Les dépendances logicielles circulaires sont chargées arbitrairement.</li>
                </ul>
            </td>
@@ -362,7 +362,7 @@ ou<br>
            <td>
                <ul>
                    <li>L'enregistrement des permissions est optionnel, peut également être fait à partir du code</li>
-                   <li>L'enregistrement des permissions vous permet de définir les descriptions, les valeurs par défaut et les relations parent-enfant</li>
+                   <li>L'enregistrement des permissions te permet de définir les descriptions, les valeurs par défaut et les relations parent-enfant</li>
                    <li>Les noms de permissions peuvent inclure la balise <code>[gamemode]</code> pour permettre à la permission de s'appliquer à tous les modes de jeu chargés sur le serveur.</li>
                </ul>
            </td>
@@ -371,10 +371,10 @@ ou<br>
 </table>
 
 # Pladdons
-Les Pladdons sont une combinaison d'un Plugin Bukkit et d'un Addon. Le principal avantage d'un Pladdon est qu'il est chargé avec le chargeur de classe du serveur Bukkit et que les données qu'il contient peuvent être accédées directement par les Plugins. Si vous écrivez un Addon utilitaire, par exemple un addon Level, d'autres auteurs de Plugins peuvent vouloir accéder aux données qu'il génère dans le code via une API. Le moyen le plus simple de faire cela est de faire un Pladdon et ils peuvent appeler directement des méthodes dans votre code. Si vous **ne voulez pas** que les plugins accèdent aux données de votre addon, gardez-le comme un Addon.
+Les Pladdons sont une combinaison d'un Plugin Bukkit et d'un Addon. Le principal avantage d'un Pladdon est qu'il est chargé avec le chargeur de classe du serveur Bukkit et que les données qu'il contient peuvent être accédées directement par les Plugins. Si tu écris un Addon utilitaire, par exemple un addon Level, d'autres auteurs de Plugins peuvent vouloir accéder aux données qu'il génère dans le code via une API. Le moyen le plus simple de faire cela est de faire un Pladdon et ils peuvent appeler directement des méthodes dans ton code. Si tu **ne veux pas** que les plugins accèdent aux données de ton addon, garde-le comme un Addon.
 
 ## Faire du Addon un Pladdon
-Pour ce faire, créez une classe avec le nom recommandé `MyAddonPladdon.java`, où MyAddon est le même nom que votre Addon, et étendez `Pladdon`. Au lieu de créer un `plugin.yml`, les composants sont déclarés à l'aide d'Annotations. Les annotations doivent être les suivantes. La ApiVersion peut être mise à jour vers la dernière version du serveur si vous l'exigez.
+Pour ce faire, crée une classe avec le nom recommandé `MyAddonPladdon.java`, où MyAddon est le même nom que ton Addon, et étends `Pladdon`. Au lieu de créer un `plugin.yml`, les composants sont déclarés à l'aide d'Annotations. Les annotations doivent être les suivantes. La ApiVersion peut être mise à jour vers la dernière version du serveur si tu l'exiges.
 
 ```
 @Plugin(name="Pladdon", version="1.0")
@@ -393,6 +393,6 @@ public class LevelPladdon extends Pladdon {
 }
 ```
 
-La seule méthode qui doit être définie est la méthode `getAddon()` qui doit retourner l'instance de votre Addon. Assurez-vous de retourner une seule instance afin que les doublons ne soient pas créés si cette méthode est appelée plusieurs fois.
+La seule méthode qui doit être définie est la méthode `getAddon()` qui doit retourner l'instance de ton Addon. Assure-toi de retourner une seule instance afin que les doublons ne soient pas créés si cette méthode est appelée plusieurs fois.
 
 Une fois cela fait, l'Addon sera chargé tout comme un plugin et sera accessible via d'autres plugins.

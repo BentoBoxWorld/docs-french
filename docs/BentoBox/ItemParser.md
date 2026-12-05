@@ -8,7 +8,7 @@ Donc BentoBox utilise un format très étrange qui vient des temps ASkyBlock.
 
 ### Traductions d'Objet Minecraft Générique
 
-Vous pouvez écrire les objets de la même façon que dans la commande vanilla `/give`, en utilisant la syntaxe des composants :
+Tu peux écrire les objets de la même façon que dans la commande vanilla `/give`, en utilisant la syntaxe des composants :
 
     - minecraft:diamond_sword[lore=["A legendary weapon"]]
     - minecraft:stone
@@ -20,15 +20,15 @@ Par défaut, tous les objets sont traduits au format :
 
     - [TYPE]<:QUANTITY>
 
-La Quantité n'est pas nécessaire, cependant, si vous la fournissez, vous devez ajouter `:` avant.
+La Quantité n'est pas nécessaire, cependant, si tu la fournis, tu dois ajouter `:` avant.
 
-Tous les types que vous pouvez trouver ici : [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
+Tous les types que tu peux trouver ici : [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
 
-Cependant, il y a quelques exceptions qui ont quelques personnalisations disponibles. Vous pouvez les vérifier ci-dessous.
+Cependant, il y a quelques exceptions qui ont quelques personnalisations disponibles. Tu peux les vérifier ci-dessous.
 
 ### Objets Dommageables
 
-Vous pouvez également définir des objets dommageables en suivant ce format :
+Tu peux également définir des objets dommageables en suivant ce format :
 
     - [TYPE]:<DAMAGE_AMOUNT>:<QUANTITY>
 
@@ -40,8 +40,8 @@ Les Potions, Potions de Splash, Potions Flottantes et Flèches Empoisonnées sui
 
     - [TYPE]:<POTION_TYPE>:QUANTITY
 
-[TYPE] vous pouvez remplacer par POTION, SPLASH_POTION, LINGERING_POTION ou TIPPED_ARROW.
-Tous les types de potions que vous pouvez trouver par ce lien : [PotionTypes](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionType.html)
+[TYPE] tu peux remplacer par POTION, SPLASH_POTION, LINGERING_POTION ou TIPPED_ARROW.
+Tous les types de potions que tu peux trouver par ce lien : [PotionTypes](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionType.html)
 
 Exemples :
 
@@ -56,11 +56,11 @@ Les Bannières ont des options d'analyse personnalisées qui suivent le schéma 
 
     - [color]_BANNER:QUANTITY<:PatternType:DyeColor>
 
-Vous pouvez spécifier autant de motifs que vous le souhaitez, mais ils doivent suivre la séquence donnée, le motif, puis la couleur de teinture.
+Tu peux spécifier autant de motifs que tu le souhaites, mais ils doivent suivre la séquence donnée, le motif, puis la couleur de teinture.
 
-Vous pouvez trouver tous les types de motif ici : [PatternType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/banner/PatternType.html)
+Tu peux trouver tous les types de motif ici : [PatternType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/banner/PatternType.html)
 
-Vous pouvez trouver toutes les couleurs de teinture ici : [DyeColor](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html)
+Tu peux trouver toutes les couleurs de teinture ici : [DyeColor](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html)
 
 
 ### Têtes de Joueur
@@ -70,14 +70,14 @@ Les Têtes de Joueur ont des options d'analyse personnalisées. Il suit ce sché
  - PLAYER_HEAD:<Name|Trimmed UUID|UUID|Texture>:<QUANTITY>
 
 PLAYER_HEAD - indique que l'objet sera une Tête de Joueur.
-Dans la partie suivante, vous pouvez spécifier :
+Dans la partie suivante, tu peux spécifier :
 
     - Nom du Joueur
     - UUID Taillé du Joueur (sans -)
     - UUID du Joueur (avec -)
     - Lien de Texture
 
-À la fin, vous pouvez spécifier le montant des têtes de joueur dans la pile.
+À la fin, tu peux spécifier le montant des têtes de joueur dans la pile.
 Comme exemple : `PLAYER_HEAD:BONNe1704` - donnera 1 tête de joueur avec la peau BONNe1704.
 
 ### Données de Modèle Personnalisé

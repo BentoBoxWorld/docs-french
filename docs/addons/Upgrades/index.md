@@ -10,16 +10,16 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
-1. Placez le jar de l'addon Upgrades dans le dossier addons du plugin BentoBox.
-2. Redémarrez le serveur.
-3. Au premier démarrage, 8 exemples d'améliorations sont créés automatiquement pour vous aider à démarrer.
-4. Utilisez `/[admin_command] upgrade` pour personnaliser ou créer des améliorations en jeu.
+1. Place le jar de l'addon Upgrades dans le dossier addons du plugin BentoBox.
+2. Redémarre le serveur.
+3. Au premier démarrage, 8 exemples d'améliorations sont créés automatiquement pour t'aider à démarrer.
+4. Utilise `/[admin_command] upgrade` pour personnaliser ou créer des améliorations en jeu.
 
 ## Fonctionnement
 
 Les améliorations, leurs niveaux, prix et récompenses sont stockés dans la base de données de BentoBox (YAML, JSON, MySQL, MongoDB, etc.). Il n'y a pas de grand fichier de configuration à éditer. Toutes les données d'amélioration sont chargées, mises en cache et sauvegardées automatiquement par l'addon.
 
-Au premier démarrage, 8 exemples d'améliorations sont créés. Une fois qu'une amélioration exemple est supprimée, elle ne sera plus recréée au prochain redémarrage. Pour déclencher à nouveau la création, supprimez le fichier marqueur `.seeded-gamemodes` du dossier de données de l'addon.
+Au premier démarrage, 8 exemples d'améliorations sont créés. Une fois qu'une amélioration exemple est supprimée, elle ne sera plus recréée au prochain redémarrage. Pour déclencher à nouveau la création, supprime le fichier marqueur `.seeded-gamemodes` du dossier de données de l'addon.
 
 ### Ce que `config.yml` fait
 
@@ -34,7 +34,7 @@ Trois sections sont toujours lues — `block-limits-upgrade`, `entity-limits-upg
 Chaque amélioration est composée d'un ou plusieurs **paliers**. Un palier couvre une plage de niveaux — par exemple, un palier peut couvrir les niveaux 0 à 4, ce qui signifie que tout joueur dont le niveau d'amélioration se situe dans cette plage bénéficie des récompenses de ce palier.
 
 - Chaque fois qu'un joueur achète une amélioration, son niveau augmente de 1.
-- Le panneau d'achat affiche la progression de chaque amélioration dans l'étiquette de l'objet, par ex. `Niveau : 2 / 5` — le niveau actuel de l'île et le niveau le plus élevé que ses paliers permettent. La ligne est stylisée par la clé de locale `upgrades.ui.upgradepanel.currentlevel` ; videz la clé pour la masquer.
+- Le panneau d'achat affiche la progression de chaque amélioration dans l'étiquette de l'objet, par ex. `Niveau : 2 / 5` — le niveau actuel de l'île et le niveau le plus élevé que ses paliers permettent. La ligne est stylisée par la clé de locale `upgrades.ui.upgradepanel.currentlevel` ; vide la clé pour la masquer.
 - Les récompenses appliquées sont toujours celles du palier dont la plage contient le niveau actuel du joueur. Entrer dans la plage d'un nouveau palier bascule immédiatement vers les récompenses de ce palier.
 - Un palier peut exiger **plusieurs prix** (tous doivent être payés) et accorder **plusieurs récompenses** (toutes sont appliquées).
 - Les formules de prix et de récompenses peuvent utiliser des variables (voir [Variables de formule](#variables-de-formule)) pour s'adapter automatiquement au niveau, au niveau d'île ou à la taille de l'équipe.
@@ -42,7 +42,7 @@ Chaque amélioration est composée d'un ou plusieurs **paliers**. Un palier couv
 ## Commandes
 
 !!! tip
-    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que vous utilisez.
+    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que tu utilises.
 
 === "Commandes joueur"
     - `/[player_command] upgrade`: ouvre le panneau d'achat des améliorations.
@@ -77,7 +77,7 @@ Chaque niveau d'amélioration peut accorder n'importe quelle combinaison des ré
 
 ### Limites de blocs, d'entités et de groupes d'entités
 
-Les trois récompenses Limites utilisent toutes le **même éditeur de récompense** et vous permettent d'augmenter une limite par île lorsqu'une amélioration est achetée. Elles nécessitent l'addon [Limits](../Limits/index.md) — sans lui, la récompense ne fait rien.
+Les trois récompenses Limites utilisent toutes le **même éditeur de récompense** et te permettent d'augmenter une limite par île lorsqu'une amélioration est achetée. Elles nécessitent l'addon [Limits](../Limits/index.md) — sans lui, la récompense ne fait rien.
 
 !!! info "Upgrades *ajoute à* la limite de base — il ne la définit pas"
     La **limite de base (de départ)** pour un bloc, une entité ou un groupe est configurée dans l'**addon Limits**, pas ici. Une récompense Limites ne fait qu'ajouter un **décalage** par-dessus cette base. Chaque niveau acheté ajoute à nouveau le montant de la récompense, de sorte que la limite effective du joueur est `base de l'addon Limits + (somme des décalages d'amélioration)`.
@@ -86,22 +86,22 @@ Les trois récompenses Limites utilisent toutes le **même éditeur de récompen
 
 #### Configurer une récompense de limite
 
-1. Exécutez `/[admin_command] upgrade` pour ouvrir l'interface admin et créer ou sélectionner une amélioration.
-2. Ouvrez l'amélioration, ajoutez un **palier** (une amélioration nécessite au moins un palier), puis ouvrez ce palier et cliquez sur **Récompenses**.
-3. Créez une nouvelle récompense **Limits** (l'icône de barrière). L'éditeur de récompense comporte trois paramètres :
+1. Exécute `/[admin_command] upgrade` pour ouvrir l'interface admin et créer ou sélectionner une amélioration.
+2. Ouvre l'amélioration, ajoute un **palier** (une amélioration nécessite au moins un palier), puis ouvre ce palier et clique sur **Récompenses**.
+3. Crée une nouvelle récompense **Limits** (l'icône de barrière). L'éditeur de récompense comporte trois paramètres :
 
 | Paramètre | Description |
 |---|---|
-| **Type** | Cliquez pour faire défiler entre `BLOCK`, `ENTITY` et `ENTITY_GROUP`. Choisissez `BLOCK` pour limiter un bloc tel qu'un entonnoir. |
-| **Cible** | L'élément limité. Tapez-le dans le chat. Pour `BLOCK`, utilisez un nom de [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) Bukkit (par ex. `HOPPER`, `CHEST`) ; pour `ENTITY`, un nom d'[EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html) (par ex. `CHICKEN`) ; pour `ENTITY_GROUP`, un nom de groupe qui **correspond à un groupe défini dans l'addon Limits**. |
+| **Type** | Clique pour faire défiler entre `BLOCK`, `ENTITY` et `ENTITY_GROUP`. Choisis `BLOCK` pour limiter un bloc tel qu'un entonnoir. |
+| **Cible** | L'élément limité. Tape-le dans le chat. Pour `BLOCK`, utilise un nom de [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) Bukkit (par ex. `HOPPER`, `CHEST`) ; pour `ENTITY`, un nom d'[EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html) (par ex. `CHICKEN`) ; pour `ENTITY_GROUP`, un nom de groupe qui **correspond à un groupe défini dans l'addon Limits**. |
 | **Montant** | De combien la limite est augmentée **par niveau**. Accepte un nombre simple ou une formule utilisant les [Variables de formule](#variables-de-formule) (par ex. `1`, ou `[level] * 2`). |
 
-4. Listez la même Cible dans la section correspondante de `config.yml` (`block-limits-upgrade`, `entity-limits-upgrade` ou `entity-group-limits-upgrade`) afin que la limite basée sur les permissions du addon Limits pour elle soit supprimée — voir [Ce que `config.yml` fait toujours](#ce-que-configyml-fait-toujours).
+4. Liste la même Cible dans la section correspondante de `config.yml` (`block-limits-upgrade`, `entity-limits-upgrade` ou `entity-group-limits-upgrade`) afin que la limite basée sur les permissions du addon Limits pour elle soit supprimée — voir [Ce que `config.yml` fait toujours](#ce-que-configyml-fait-toujours).
 
 Un panneau vert dans l'éditeur de récompense signifie que la configuration est valide ; un panneau rouge signifie qu'un champ requis (généralement la Cible) est toujours manquant.
 
 !!! tip "Différents blocs nécessitent différentes améliorations ou paliers"
-    Chaque récompense Limites cible un seul bloc/entité/groupe. Pour augmenter la limite de plusieurs types de blocs, ajoutez une récompense Limites distincte pour chacun — soit en tant que récompenses multiples sur le même palier, soit en tant qu'améliorations distinctes — et donnez à chacune sa propre Cible.
+    Chaque récompense Limites cible un seul bloc/entité/groupe. Pour augmenter la limite de plusieurs types de blocs, ajoute une récompense Limites distincte pour chacun — soit en tant que récompenses multiples sur le même palier, soit en tant qu'améliorations distinctes — et donne à chacune sa propre Cible.
 
 ### Commandes
 
@@ -158,18 +158,18 @@ Ces variables permettent d'écrire des formules qui s'adaptent automatiquement, 
 
 ## Permissions
 
-Les permissions sont accordées automatiquement par l'addon selon la configuration des améliorations. Consultez le [addon.yml](https://github.com/BentoBoxWorld/Upgrades/blob/develop/src/main/resources/addon.yml) pour la liste complète des permissions.
+Les permissions sont accordées automatiquement par l'addon selon la configuration des améliorations. Consulte le [addon.yml](https://github.com/BentoBoxWorld/Upgrades/blob/develop/src/main/resources/addon.yml) pour la liste complète des permissions.
 
 ## API
 
-La classe `UpgradeAPI` est exposée pour que d'autres addons puissent interroger et modifier les données d'amélioration de manière programmatique. Consultez les JavaDocs liés depuis la description de l'addon ci-dessus.
+La classe `UpgradeAPI` est exposée pour que d'autres addons puissent interroger et modifier les données d'amélioration de manière programmatique. Consulte les JavaDocs liés depuis la description de l'addon ci-dessus.
 
 ## Journal des modifications
 
 ??? note "Nouveautés dans v1.0.5"
     **Publié :** 3 août 2026
 
-    - 🔡 **Niveau actuel / max dans l'étiquette de l'amélioration.** Chaque élément d'amélioration dans le panneau d'achat conduit maintenant son étiquette avec une ligne `Niveau : courant / max`, y compris sur les améliorations au maximum, afin que les joueurs puissent voir leur progression en un coup d'œil. Piloté par la nouvelle clé de locale `upgrades.ui.upgradepanel.currentlevel` (traduite dans les cinq locales fournies) — restylisez ou videz-la pour personnaliser ou masquer la ligne.
+    - 🔡 **Niveau actuel / max dans l'étiquette de l'amélioration.** Chaque élément d'amélioration dans le panneau d'achat conduit maintenant son étiquette avec une ligne `Niveau : courant / max`, y compris sur les améliorations au maximum, afin que les joueurs puissent voir leur progression en un coup d'œil. Piloté par la nouvelle clé de locale `upgrades.ui.upgradepanel.currentlevel` (traduite dans les cinq locales fournies) — restylise-la ou vide-la pour personnaliser ou masquer la ligne.
     - **API :** `UpgradeAPI` gagne un crochet `getMaxLevel(Island)` remplaçable (défaut `-1` = inconnu, qui omet la ligne) afin que les améliorations personnalisées puissent adhérer.
 
     [Release v1.0.5](https://github.com/BentoBoxWorld/Upgrades/releases/tag/1.0.5)
@@ -177,7 +177,7 @@ La classe `UpgradeAPI` est exposée pour que d'autres addons puissent interroger
 ??? note "Nouveautés dans v1.0.4"
     **Publié :** 2 août 2026
 
-    - 🔺 **Les améliorations de limites fonctionnent à nouveau.** L'achat d'améliorations de bloc/entité/groupe d'entité a échoué avec une `NoSuchMethodError` contre les versions actuelles de l'addon Limits. Upgrades utilise maintenant l'API Limits par environnement — **mettez à jour Limits à 1.28.2 ou plus récent**.
+    - 🔺 **Les améliorations de limites fonctionnent à nouveau.** L'achat d'améliorations de bloc/entité/groupe d'entité a échoué avec une `NoSuchMethodError` contre les versions actuelles de l'addon Limits. Upgrades utilise maintenant l'API Limits par environnement — **mets à jour Limits à 1.28.2 ou plus récent**.
     - ⚙️ **`config.yml` nettoyé.** Le fichier documente maintenant que les améliorations sont pilotées par base de données ; les sections inertes de l'ancien système axé sur la configuration ont été supprimées. Les noms de clés `block/entity/entity-group-limits-upgrade` sont toujours lus pour supprimer les propres limites basées sur les permissions du addon Limits.
     - Neuf bugs latents corrigés (NPEs potentielles dans les chemins de formule) et nettoyage interne des classes inutilisées.
 
@@ -201,7 +201,7 @@ La classe `UpgradeAPI` est exposée pour que d'autres addons puissent interroger
     - 8 exemples d'améliorations créés automatiquement au premier démarrage.
     - Corrections de compatibilité pour l'addon Limits 1.28.
 
-    🔺 **Non compatible avec la version 0.x.** Supprimez votre ancien `config.yml` et toutes les données d'amélioration existantes avant d'installer. Il n'y a pas de migration automatique.
+    🔺 **Non compatible avec la version 0.x.** Supprime ton ancien `config.yml` et toutes les données d'amélioration existantes avant d'installer. Il n'y a pas de migration automatique.
 
     [Release v1.0.0](https://github.com/BentoBoxWorld/Upgrades/releases/tag/1.0.0)
 

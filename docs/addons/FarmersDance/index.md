@@ -8,39 +8,39 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 ## Installation
 
-1. Placez le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
-2. Redémarrez le serveur
-3. L'addon générera un fichier config que vous pouvez modifier.
+1. Place le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
+2. Redémarre le serveur
+3. L'addon générera un fichier config que tu peux modifier.
 
 ## Informations
 
-L'idée principale du addon est de permettre une croissance plus rapide de n'importe quelle plante sur votre île.
+L'idée principale du addon est de permettre une croissance plus rapide de n'importe quelle plante sur ton île.
 La principale différence avec TwerkingForTrees est que cet addon devrait fonctionner sur n'importe quelle plante cultivable, y compris les cactus, les citrouilles et les champignons.
 
 ### config.yml
 
-Une fois l'addon correctement installé, il créera un fichier config.yml. Chaque option dans ce fichier est accompagnée de commentaires. Veuillez vérifier le fichier pour plus d'informations.
-Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/FarmersDance/blob/develop/src/main/resources/config.yml)
+Une fois l'addon correctement installé, il créera un fichier config.yml. Chaque option dans ce fichier est accompagnée de commentaires. Vérifie le fichier pour plus d'infos.
+Le dernier fichier config est ici : [config.yml](https://github.com/BentoBoxWorld/FarmersDance/blob/develop/src/main/resources/config.yml)
 
 ## Permissions
 
 !!! tip
-    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que vous exécutez.
-    Le préfixe est le nom du mode de jeu en minuscules, c'est-à-dire que si vous utilisez BSkyBlock, le préfixe est `bskyblock`.
-    De même, si vous utilisez AcidIsland, le préfixe est `acidisland`.
+    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que tu utilises.
+    Le préfixe est le nom du mode de jeu en minuscules, c'est-à-dire que si tu utilises BSkyBlock, le préfixe est `bskyblock`.
+    De même, si tu utilises AcidIsland, le préfixe est `acidisland`.
 
 === "Permissions du joueur"
     - `[gamemode].farmersdance` - Permet au joueur d'utiliser la danse pour cultiver les plantes.
 
 
 ??? question "Quelque chose manque-t-il?"
-    Vous pouvez trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/FarmersDance/blob/develop/src/main/resources/addon.yml) de cet addon.
-    Si quelque chose manque vraiment de la liste ci-dessous, veuillez nous le faire savoir!
+    Tu trouveras la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/FarmersDance/blob/develop/src/main/resources/addon.yml) de cet addon.
+    Si quelque chose manque vraiment de la liste ci-dessous, dis-nous !
 
 ## FAQ
 
-??? question "Pouvez-vous ajouter une fonctionnalité X?"
-    Veuillez l'ajouter à la liste [ici](https://github.com/BentoBoxWorld/FarmersDance/issues).
+??? question "Peux-tu ajouter une fonctionnalité X?"
+    Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/FarmersDance/issues).
 
 ## Compatibilité
 

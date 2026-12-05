@@ -9,29 +9,29 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 ## Installation
 
-1. Placez le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
-2. Redémarrez le serveur
-3. Exécutez la commande `/[admin_cmd] visit` pour configurer l'addon
+1. Place le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
+2. Redémarre le serveur
+3. Exécute la commande `/[admin_cmd] visit` pour configurer l'addon
 
 ## Configuration
 
-De nombreux paramètres du addon sont exposés dans l'interface graphique Admin, cependant, certains ne le sont pas.
+De nombreux paramètres de l'addon sont exposés dans l'interface graphique Admin, cependant, certains ne le sont pas.
 Modifier les étiquettes des commandes nécessite un redémarrage du serveur.
 
 ### config.yml
 
-Une fois l'addon correctement installé, il créera un fichier config.yml. Chaque option dans ce fichier est accompagnée de commentaires. Veuillez vérifier le fichier pour plus d'informations.
-Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/Visit/blob/develop/src/main/resources/config.yml)
+Une fois l'addon correctement installé, il créera un fichier config.yml. Chaque option dans ce fichier est accompagnée de commentaires. Vérifie le fichier pour plus d'informations.
+Tu peux trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/Visit/blob/develop/src/main/resources/config.yml)
 
 ### Interfaces graphiques personnalisables
 
 Cet addon utilise les modèles d'interfaces graphiques personnalisables de BentoBox. Nous avons essayé d'être aussi simples que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
-Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Interfaces graphiques personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
+Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Interfaces graphiques personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "Comment puis-je personnaliser les interfaces graphiques"
     L'addon crée un nouveau répertoire sous `/plugins/BentoBox/addons/Visit` portant le nom `panels`
 
-    Actuellement, vous pouvez personnaliser 2 interfaces graphiques :
+    Actuellement, tu peux personnaliser 2 interfaces graphiques :
 
     - Panneau principal : `main_panel` - panneau qui contient toutes les îles.
     - Panneau de gestion : `manage_panel` - panneau qui contient certaines options de configuration.
@@ -39,7 +39,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     Chaque interface graphique contient des fonctions qui ne sont supportées que par elle-même.
 
 ??? question "Que fait le type de bouton `PREVIOUS`|`NEXT`?"
-    Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, lorsque vous avez plus d'îles que d'espace dans l'interface graphique.
+    Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, lorsque tu as plus d'îles que d'espace dans l'interface graphique.
     Ces types ont des paramètres supplémentaires sous les données :
 
     - `indexing` - indique si le bouton affichera le numéro de page.
@@ -188,10 +188,10 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 ## Commandes
 
 !!! tip
-    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que vous utilisez.
-    Le fichier `config.yml` des modes de jeu contient des options qui vous permettent de modifier ces valeurs.
+    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que tu utilises.
+    Le fichier `config.yml` des modes de jeu contient des options qui te permettent de modifier ces valeurs.
     Par exemple, sur BSkyBlock, la commande `[player_command]` par défaut est `island`, et la commande `[admin_command]` par défaut est `bsbadmin`.
-    Soyez conscient que cet addon permet de modifier les alias de commandes du joueur dans le fichier de configuration de l'addon `config.yml`.
+    Sois conscient que cet addon permet de modifier les alias de commandes du joueur dans le fichier de configuration de l'addon `config.yml`.
 
 === "Commandes du joueur"
     - `/[player_command] visit <player>`: ouvre l'interface graphique ou visite l'île du joueur ciblé.
@@ -204,9 +204,9 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 ## Permissions
 
 !!! tip
-    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que vous utilisez.
-    Le préfixe est le nom du mode de jeu en minuscules, c'est-à-dire que si vous utilisez BSkyBlock, le préfixe est `bskyblock`.
-    De même, si vous utilisez AcidIsland, le préfixe est `acidisland`.
+    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que tu utilises.
+    Le préfixe est le nom du mode de jeu en minuscules, c'est-à-dire que si tu utilises BSkyBlock, le préfixe est `bskyblock`.
+    De même, si tu utilises AcidIsland, le préfixe est `acidisland`.
 
 === "Permissions des joueurs"
     - `[gamemode].visit` - Permet au joueur d'utiliser la commande '/[player_command] visit'.
@@ -218,8 +218,8 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     - `[gamemode].admin.visit` - Permet au joueur d'utiliser la commande '/[admin_command] visit' et ses sous-commandes.
     
 ??? question "Quelque chose manque-t-il?"
-    Vous pouvez trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Visit/blob/develop/src/main/resources/addon.yml) de cet addon.
-    Si quelque chose manque effectivement de la liste ci-dessous, s'il vous plaît, dites-le-nous !
+    Tu peux trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Visit/blob/develop/src/main/resources/addon.yml) de cet addon.
+    Si quelque chose manque effectivement de la liste ci-dessous, dis-le-nous !
    
 ## Drapeaux
 
@@ -231,20 +231,20 @@ L'addon introduit 2 drapeaux de protection BentoBox :
 
 ## FAQ
 
-??? question "Pouvez-vous ajouter la fonctionnalité X?"
-    S'il vous plaît, ajoutez-la à la liste [ici](https://github.com/BentoBoxWorld/Visit/issues).
+??? question "Peux-tu ajouter la fonctionnalité X?"
+    Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/Visit/issues).
 
 ??? question "Les joueurs peuvent-ils changer le lieu où les visiteurs sont téléportés?"
-    Oui, les joueurs peuvent le définir avec la commande : `/[player_cmd] visit setlocation`. Cependant, soyez conscient que les visiteurs ne seront pas téléportés dans des endroits "dangereux", et si le lieu n'est pas sûr, ils seront téléportés dans un lieu plus sûr.
+    Oui, les joueurs peuvent le définir avec la commande : `/[player_cmd] visit setlocation`. Cependant, sois conscient que les visiteurs ne seront pas téléportés dans des endroits "dangereux", et si le lieu n'est pas sûr, ils seront téléportés dans un lieu plus sûr.
 
 ??? question "Les administrateurs peuvent-ils changer le lieu où les visiteurs sont téléportés?"
-    Oui, les administrateurs peuvent le définir avec la commande : `/[admin_cmd] setspawnpoint`. Cependant, soyez conscient que les visiteurs ne seront pas téléportés dans des endroits "dangereux", et si le lieu n'est pas sûr, ils seront téléportés dans un lieu plus sûr.
+    Oui, les administrateurs peuvent le définir avec la commande : `/[admin_cmd] setspawnpoint`. Cependant, sois conscient que les visiteurs ne seront pas téléportés dans des endroits "dangereux", et si le lieu n'est pas sûr, ils seront téléportés dans un lieu plus sûr.
 
 ??? question "Les joueurs peuvent-ils avoir des icônes personnalisées?"
     Oui, l'icône de l'île dans le panneau Visit peut être changée en ajoutant les permissions `visit.icon.[material]` au propriétaire de l'île.
 
 ??? question "Je ne veux pas utiliser l'économie. Puis-je la désactiver complètement?"
-    Oui, l'option de configuration `disable-economy` désactiva complètement toutes les parties de l'économie.
+    Oui, l'option de configuration `disable-economy` désactive complètement toutes les parties de l'économie.
 
 ??? question "Comment puis-je autoriser ou interdire aux membres de l'île de modifier les valeurs de visite?"
     Les propriétaires d'île (et les membres avec l'allowance `CHANGE_SETTINGS`) peuvent modifier l'accès `RANKED_COMMANDS` via le panneau Paramètres. Il y aura une commande `/[player_cmd] visit configure` dans la liste.
@@ -265,7 +265,7 @@ D'autres plugins peuvent accéder directement aux données de l'addon Visit.
 Visit fournit une API pour les autres plugins. Cela couvre la version 1.5.0 et au-delà.
 
 !!! note
-    Ajoutez la dépendance Visit à votre POM.xml Maven :
+    Ajoute la dépendance Visit à ton POM.xml Maven :
 
     ```xml
         <repositories>
@@ -285,7 +285,7 @@ Visit fournit une API pour les autres plugins. Cela couvre la version 1.5.0 et a
         </dependencies>
     ```
 
-Utilisez la dernière version de Visit.
+Utilise la dernière version de Visit.
 
 La documentation JavaDoc pour Visit peut être trouvée [ici](https://ci.codemc.io/job/BentoBoxWorld/job/Visit/ws/target/apidocs/index.html).
 

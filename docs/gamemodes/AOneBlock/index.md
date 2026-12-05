@@ -1,8 +1,8 @@
 # AOneBlock
 
-Un bloc. C'est tout. C'est par là que vous commencez.
+Un bloc. C'est tout. C'est par là que tu commences.
 
-Cassez-le et il réapparaît en tant que quelque chose d'autre — un bloc d'herbe, un arbre, un coffre, un mob. Cassez-le à nouveau. Continuez. Lentement, péniblement, vous construisez une île à partir de rien, en débloquant de nouvelles phases à mesure que vous progressez : Plaines, Souterrain, Océan, Jungle, Nether, et au-delà. Chaque phase apporte de nouveaux blocs, de nouveaux mobs et de nouvelles surprises. Certaines très hostiles.
+Casse-le et il réapparaît en tant que quelque chose d'autre — un bloc d'herbe, un arbre, un coffre, un mob. Casse-le à nouveau. Continue. Lentement, péniblement, tu construis une île à partir de rien, en débloquant de nouvelles phases à mesure que tu progresses : Plaines, Souterrain, Océan, Jungle, Nether, et au-delà. Chaque phase apporte de nouveaux blocs, de nouveaux mobs et de nouvelles surprises. Certaines très hostiles.
 
 **AOneBlock** est l'interprétation de BentoBox de la célèbre carte OneBlock d'**IJAminecraft** — reconstruite comme une expérience serveur multijoueur complète avec 20 phases thématiques, 15 000+ blocs de contenu, des coffres de butin de rareté variable, et suffisamment de profondeur pour que les joueurs reviennent pendant des semaines.
 
@@ -12,27 +12,27 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
-0. Installez BentoBox et exécutez-le sur le serveur au moins une fois pour créer ses dossiers de données.
-1. Placez ce jar dans le dossier addons du plugin BentoBox.
-2. Redémarrez le serveur.
+0. Installe BentoBox et exécute-le sur le serveur au moins une fois pour créer ses dossiers de données.
+1. Place ce jar dans le dossier addons du plugin BentoBox.
+2. Redémarre le serveur.
 3. L'addon créera des mondes et un dossier de données contenant un fichier config.yml et des fichiers de configuration dans le dossier phases.
-4. Arrêtez le serveur.
-5. Modifiez le fichier config.yml et les fichiers .yml du dossier phases selon vos préférences.
-6. Supprimez tous les mondes créés par défaut si vous avez apporté des modifications qui les affecteraient.
-7. Redémarrez le serveur.
+4. Arrête le serveur.
+5. Modifie le fichier config.yml et les fichiers .yml du dossier phases selon tes préférences.
+6. Supprime tous les mondes créés par défaut si tu as apporté des modifications qui les affecteraient.
+7. Redémarre le serveur.
 
 ## Configuration
 
 Le fichier `config.yml` principal contient les informations de base sur la configuration de l'addon du mode de jeu.
 
-`phases` contient toutes les informations sur les phases qui seront présentes dans votre monde AOneBlock.
+`phases` contient toutes les informations sur les phases qui seront présentes dans ton monde AOneBlock.
 
-`panels` vous permet de personnaliser certains panneaux accessibles aux utilisateurs.
+`panels` te permet de personnaliser certains panneaux accessibles aux utilisateurs.
 
 ### config.yml
 
-Après que l'addon soit installé avec succès, il créera un fichier config.yml. Chaque option de ce fichier est accompagnée de commentaires les expliquant. Veuillez vérifier le fichier pour plus d'informations.
-Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/AOneBlock/blob/develop/src/main/resources/config.yml)
+Après que l'addon soit installé avec succès, il créera un fichier config.yml. Chaque option de ce fichier est accompagnée de commentaires les expliquant. Vérifie le fichier pour plus d'informations.
+Tu peux trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/AOneBlock/blob/develop/src/main/resources/config.yml)
 
 !!! info "`island.save-every`"
     À quelle fréquence la progression de l'île est écrite dans la base de données, en blocs cassés. La progression est aussi sauvegardée à chaque changement de phase, quand un joueur se déconnecte, et à l'arrêt, donc cela ne décide que combien peut être perdu si le serveur meurt *sans* s'arrêter proprement (un crash, un `kill -9`, un forçage de redémarrage du panneau d'hébergement). Plus bas est plus sûr mais écrit plus souvent ; le minimum est `1`.
@@ -40,17 +40,17 @@ Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/
     Défaut: `10`. Les configs existantes récupèrent le défaut automatiquement.
 
 !!! info "`island.phase-finales`"
-    Indique si les phases se terminent par un combat de boss. Une phase dont le fichier comporte une section `finale:` se termine par un boss qui doit être vaincu avant que le bloc magique ne passe à la phase suivante. Réglez-le sur `false` pour désactiver toutes les finales. Voir [Finales de phase](Phases.md#phase-finales-the-boss-that-ends-a-phase).
+    Indique si les phases se terminent par un combat de boss. Une phase dont le fichier comporte une section `finale:` se termine par un boss qui doit être vaincu avant que le bloc magique ne passe à la phase suivante. Règle-le sur `false` pour désactiver toutes les finales. Voir [Finales de phase](Phases.md#phase-finales-the-boss-that-ends-a-phase).
 
     Par défaut : `true`. Il est ajouté automatiquement aux configs existantes.
 
 !!! info "`island.teams-disabled`"
-    Désactive le système d'équipe dans les mondes AOneBlock. Les joueurs ne peuvent pas inviter, accepter d'invitations, expulser, quitter l'équipe, promouvoir, rétrograder ni changer le propriétaire de l'île. La confiance et la coopération fonctionnent toujours. Après l'avoir activé, exécutez une fois `/obadmin team disbandall` pour retirer les membres d'équipe existants.
+    Désactive le système d'équipe dans les mondes AOneBlock. Les joueurs ne peuvent pas inviter, accepter d'invitations, expulser, quitter l'équipe, promouvoir, rétrograder ni changer le propriétaire de l'île. La confiance et la coopération fonctionnent toujours. Après l'avoir activé, exécute une fois `/obadmin team disbandall` pour retirer les membres d'équipe existants.
 
     Par défaut : `false`. Il est ajouté automatiquement aux configs existantes.
 
 !!! info "`world.structure-settings`"
-    Active ou désactive individuellement des structures vanilla dans les mondes AOneBlock, en remplaçant la liste globale `world.disabled-structures` du `config.yml` de BentoBox. La clé est l'identifiant vanilla de la structure ; `false` la désactive et `true` la force. Les structures que vous ne listez pas suivent le paramètre de BentoBox. Le générateur de vide propre à AOneBlock ne place aucune structure : cela ne compte donc qu'avec `use-own-generator: true`.
+    Active ou désactive individuellement des structures vanilla dans les mondes AOneBlock, en remplaçant la liste globale `world.disabled-structures` du `config.yml` de BentoBox. La clé est l'identifiant vanilla de la structure ; `false` la désactive et `true` la force. Les structures que tu ne listes pas suivent le paramètre de BentoBox. Le générateur de vide propre à AOneBlock ne place aucune structure : cela ne compte donc qu'avec `use-own-generator: true`.
 
     ```yaml
     world:
@@ -74,30 +74,30 @@ Chaque entrée de la liste `phases:` accepte ces champs :
 | `section` | La clé de premier niveau dans le fichier de phase (historiquement le bloc de départ). |
 | `name` | Nom d'affichage, utilisé dans les journaux et dans le panneau `/[admin_command] phases`. |
 | `length` | Nombre de blocs dans la phase. |
-| `enabled` | Facultatif, `true` par défaut. Mettez `false` pour exclure une phase. |
+| `enabled` | Facultatif, `true` par défaut. Mets `false` pour exclure une phase. |
 | `requiredMinecraftVersion` | Facultatif. La phase est ignorée — sans occuper le moindre bloc — sur les serveurs antérieurs à cette version. |
 | `addedIn` | Facultatif, répertoire livré uniquement. La version du addon qui a expédié en premier la phase. Utilisée une fois, lors de la mise à niveau d'un index écrit avant `shippedPhases`, pour distinguer les nouvelles phases de celles qu'un administrateur a supprimées. |
 
 Les blocs de départ sont **calculés** : ils correspondent à la somme cumulée des longueurs des phases activées situées au-dessus, en partant de 0. Cela signifie que les phases peuvent être réordonnées librement et qu'une phase ignorée disparaît de la progression. Après la dernière phase, le décompte de blocs revient à `gotoAtEnd`.
 
-Un `adminLengths: true` de premier niveau est écrit automatiquement la première fois que vous modifiez une longueur dans `/[admin_command] phases`. À partir de ce moment, la réconciliation ne recalcule plus jamais les longueurs, donc vos valeurs survivent aux ajouts de fichiers, renommages et mises à niveau ultérieurs.
+Un `adminLengths: true` de premier niveau est écrit automatiquement la première fois que tu modifies une longueur dans `/[admin_command] phases`. À partir de ce moment, la réconciliation ne recalcule plus jamais les longueurs, donc tes valeurs survivent aux ajouts de fichiers, renommages et mises à niveau ultérieurs.
 
-Une liste `shippedPhases` de premier niveau est également écrite automatiquement (depuis 1.28.0). Elle enregistre chaque phase que ce serveur a eu l'occasion d'être proposée par le jar du addon. Laissez-la en place : c'est comment AOneBlock fait la différence entre une phase que vous avez supprimée exprès d'une nouvelle expédiée lors d'une mise à niveau.
+Une liste `shippedPhases` de premier niveau est également écrite automatiquement (depuis 1.28.0). Elle enregistre chaque phase que ce serveur a eu l'occasion d'être proposée par le jar du addon. Laisse-la en place : c'est comment AOneBlock fait la différence entre une phase que tu as supprimée exprès d'une nouvelle expédiée lors d'une mise à niveau.
 
 #### Réconciliation { #reconciliation }
 
 !!! note "Depuis la 1.26.1, le dossier phases fait autorité"
-    L'index est réconcilié avec les fichiers réellement présents sur le disque à chaque chargement, et à chaque enregistrement depuis le panneau admin, donc ce que `/[admin_command] phases` affiche correspond à ce que votre serveur exécute réellement. Surveillez dans le journal de démarrage les lignes commençant par `Phase index:` — elles indiquent exactement ce qui a été modifié.
+    L'index est réconcilié avec les fichiers réellement présents sur le disque à chaque chargement, et à chaque enregistrement depuis le panneau admin, donc ce que `/[admin_command] phases` affiche correspond à ce que ton serveur exécute réellement. Surveille dans le journal de démarrage les lignes commençant par `Phase index:` — elles indiquent exactement ce qui a été modifié.
 
-- Une entrée dont le fichier a été **renommé d'une version de l'addon à l'autre** est repointée vers votre fichier d'après le nom de la phase, afin que la phase se charge à nouveau.
+- Une entrée dont le fichier a été **renommé d'une version de l'addon à l'autre** est repointée vers ton fichier d'après le nom de la phase, afin que la phase se charge à nouveau.
 - Une entrée dont le fichier est **absent mais fourni dans le jar** est restaurée automatiquement, puisque les fichiers de `phases/` ne sont jamais écrasés.
-- *(1.28.0)* Une **phase expédiée dans une version de l'addon plus récente** est ajoutée une fois, au premier démarrage après la mise à niveau, si elle n'est pas dans l'index et pas encore dans `shippedPhases`. Elle va directement après la phase qui la précède dans l'ordre expédié, même si vous avez déplacé cette phase, et ses fichiers de phase et de coffre sont copiés dans `phases/`. Le journal affiche `Phase index: added new phase <name>`.
-- Les **fichiers de phase personnalisés** déposés dans le dossier sont ajoutés automatiquement. Une clé numérique s'insère à son bloc de départ historique ; tout autre nom est ajouté à la fin pour que vous l'organisiez dans le panneau.
+- *(1.28.0)* Une **phase expédiée dans une version de l'addon plus récente** est ajoutée une fois, au premier démarrage après la mise à niveau, si elle n'est pas dans l'index et pas encore dans `shippedPhases`. Elle va directement après la phase qui la précède dans l'ordre expédié, même si tu as déplacé cette phase, et ses fichiers de phase et de coffre sont copiés dans `phases/`. Le journal affiche `Phase index: added new phase <name>`.
+- Les **fichiers de phase personnalisés** déposés dans le dossier sont ajoutés automatiquement. Une clé numérique s'insère à son bloc de départ historique ; tout autre nom est ajouté à la fin pour que tu l'organises dans le panneau.
 - Les entrées dont les fichiers ont définitivement disparu sont retirées avec un avertissement, afin que le panneau ne liste jamais des phases inexistantes.
-- Quand une réparation a été nécessaire, les longueurs sont recalculées d'après les clés de bloc de départ historiques de vos fichiers, ce qui préserve la disposition que votre serveur exécutait réellement avant l'existence de l'index — sauf si `adminLengths` est défini.
+- Quand une réparation a été nécessaire, les longueurs sont recalculées d'après les clés de bloc de départ historiques de tes fichiers, ce qui préserve la disposition que ton serveur exécutait réellement avant l'existence de l'index — sauf si `adminLengths` est défini.
 
 !!! warning "Supprimer une phase"
-    Pour retirer une phase définitivement, supprimez son entrée d'index **et** ses fichiers ; parce qu'elle est déjà listée dans `shippedPhases`, elle ne reviendra pas lors de mises à niveau ultérieures. Pour simplement désactiver une phase, désactivez-la dans `/[admin_command] phases`. Supprimer uniquement son entrée d'index ne fonctionne pas — la réconciliation réajoute tout fichier de phase qu'elle trouve dans le dossier.
+    Pour retirer une phase définitivement, supprime son entrée d'index **et** ses fichiers ; parce qu'elle est déjà listée dans `shippedPhases`, elle ne reviendra pas lors de mises à niveau ultérieures. Pour simplement désactiver une phase, désactive-la dans `/[admin_command] phases`. Supprimer uniquement son entrée d'index ne fonctionne pas — la réconciliation réajoute tout fichier de phase qu'elle trouve dans le dossier.
 
     Un index mal formé retombe sur l'ancien chargement direct des fichiers, donc une mauvaise modification ne peut pas bloquer l'addon.
 
@@ -129,9 +129,9 @@ Le premier nombre de tout fichier est le nombre de blocs qui doivent être miné
     !!! summary "Description"
         La section fixedBlocks permet de forcer certains blocs lorsqu'un joueur les casse. Le premier est le numéro du bloc dans la phase, puis il est suivi d'un matériau Bukkit. Le premier bloc de la phase a l'index 0, tandis que l'ajout d'un nombre plus grand que le temps d'exécution de la phase signifie qu'il ne sera pas atteint.
 
-        Les valeurs disponibles que vous pouvez trouver ici : [Materials](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
+        Les valeurs disponibles que tu peux trouver ici : [Materials](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
 
-        Nous recommandons d'utiliser des blocs qui ne nécessitent pas de bloc de support (comme une torche, des rails, des plantes).
+        On te recommande d'utiliser des blocs qui ne nécessitent pas de bloc de support (comme une torche, des rails, des plantes).
 
     !!! example "Exemple"
         ```yaml
@@ -161,8 +161,8 @@ Le premier nombre de tout fichier est le nombre de blocs qui doivent être miné
 === "biome"
     !!! summary "Description"
         `biome` est une option expérimentale. Cependant, elle change le biome uniquement pour l'emplacement du bloc « magique ».
-        Nous vous suggérons donc d'utiliser l'addon Biomes qui a une option pour changer le biome sur l'île entière.
-        Vous pouvez le faire avec les commandes de démarrage de phase qui déclencheraient le changement de biome.
+        On te suggère donc d'utiliser l'addon Biomes qui a une option pour changer le biome sur l'île entière.
+        Tu peux le faire avec les commandes de démarrage de phase qui déclencheraient le changement de biome.
 
 === "requiredMinecraftVersion"
     !!! summary "Description"
@@ -170,7 +170,7 @@ Le premier nombre de tout fichier est le nombre de blocs qui doivent être miné
 
         Au niveau de la phase, la valeur va également dans `phases_index.yml`, afin que la phase puisse être ignorée avant même que son fichier ne soit analysé. Définie au niveau de la phase, celle-ci n'occupe aucun bloc sur un serveur plus ancien et les phases suivantes se décalent vers le haut.
 
-        Les entrées individuelles de `blocks` et de `mobs` acceptent une forme d'objet avec `weight` plus leur propre `requiredMinecraftVersion`. Les fichiers de coffres sont lus objet par objet, donc un objet que votre version de serveur ne connaît pas est ignoré individuellement et le reste du coffre se charge quand même.
+        Les entrées individuelles de `blocks` et de `mobs` acceptent une forme d'objet avec `weight` plus leur propre `requiredMinecraftVersion`. Les fichiers de coffres sont lus objet par objet, donc un objet que ta version de serveur ne connaît pas est ignoré individuellement et le reste du coffre se charge quand même.
 
     !!! example "Exemple"
         ```yaml
@@ -194,8 +194,8 @@ Le premier nombre de tout fichier est le nombre de blocs qui doivent être miné
         - `[player]` - Le nom du joueur qui a cassé le bloc déclenchant les commandes
         - `[phase]` - le nom de cette phase
         - `[blocks]` - le nombre de blocs cassés
-        - `[level]` - le niveau de votre île (Nécessite l'addon Levels)
-        - `[bank-balance]` - le solde de la banque de votre île (Nécessite l'addon Bank)
+        - `[level]` - le niveau de ton île (Nécessite l'addon Levels)
+        - `[bank-balance]` - le solde de la banque de ton île (Nécessite l'addon Bank)
         - `[eco-balance]` - solde économique du joueur (Nécessite Vault et un plugin d'économie)
 
     !!! example "Exemple"
@@ -219,8 +219,8 @@ Le premier nombre de tout fichier est le nombre de blocs qui doivent être miné
         - `[player]` - Le nom du joueur qui a cassé le bloc déclenchant les commandes
         - `[phase]` - le nom de cette phase
         - `[blocks]` - le nombre de blocs cassés
-        - `[level]` - le niveau de votre île (Nécessite l'addon Levels)
-        - `[bank-balance]` - le solde de la banque de votre île (Nécessite l'addon Bank)
+        - `[level]` - le niveau de ton île (Nécessite l'addon Levels)
+        - `[bank-balance]` - le solde de la banque de ton île (Nécessite l'addon Bank)
         - `[eco-balance]` - solde économique du joueur (Nécessite Vault et un plugin d'économie)
 
     !!! example "Exemple"
@@ -242,8 +242,8 @@ Le premier nombre de tout fichier est le nombre de blocs qui doivent être miné
         - `[player]` - Le nom du joueur qui a cassé le bloc déclenchant les commandes
         - `[phase]` - le nom de cette phase
         - `[blocks]` - le nombre de blocs cassés
-        - `[level]` - le niveau de votre île (Nécessite l'addon Levels)
-        - `[bank-balance]` - le solde de la banque de votre île (Nécessite l'addon Bank)
+        - `[level]` - le niveau de ton île (Nécessite l'addon Levels)
+        - `[bank-balance]` - le solde de la banque de ton île (Nécessite l'addon Bank)
         - `[eco-balance]` - solde économique du joueur (Nécessite Vault et un plugin d'économie)
 
     !!! example "Exemple"
@@ -276,7 +276,7 @@ Le premier nombre de tout fichier est le nombre de blocs qui doivent être miné
     !!! summary "Description"
         La section blocs répertorie les matériaux Bukkit suivis d'une probabilité relative.
 
-        Les valeurs disponibles que vous pouvez trouver ici : [Materials](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
+        Les valeurs disponibles que tu peux trouver ici : [Materials](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
 
         Toutes les valeurs de probabilité sont additionnées pour l'ensemble de la phase et la chance du bloc à placer est la probabilité relative divisée par le total de toutes les probabilités.
 
@@ -292,7 +292,7 @@ Le premier nombre de tout fichier est le nombre de blocs qui doivent être miné
 === "mobs"
     !!! summary "Description"
         La section mob répertorie les mobs qui peuvent apparaître et leur probabilité relative ainsi que les blocs.
-        Vous ne pouvez énumérer que les entités vivantes qui peuvent apparaître dans cette liste. [EntityTypes](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html)
+        Tu ne peux énumérer que les entités vivantes qui peuvent apparaître dans cette liste. [EntityTypes](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html)
 
     !!! example "Exemple"
         ```yaml
@@ -303,10 +303,10 @@ Le premier nombre de tout fichier est le nombre de blocs qui doivent être miné
 
 === "Custom Blocks"
     !!! summary "Description"
-        Vous pouvez spécifier des blocs personnalisés (grâce à [@HSGamer](https://github.com/HSGamer)).
-        Vous pouvez le faire dans les deux endroits : blocs et blocs fixes.
+        Tu peux spécifier des blocs personnalisés (grâce à [@HSGamer](https://github.com/HSGamer)).
+        Tu peux le faire dans les deux endroits : blocs et blocs fixes.
 
-        Pour définir des blocs personnalisés dans la section `blocks`, vous devez ajouter un `-` avant chaque élément.
+        Pour définir des blocs personnalisés dans la section `blocks`, tu dois ajouter un `-` avant chaque élément.
         De plus, les blocs doivent être définis avec les champs type, data et probability values.
         Les types supportés sont :
 
@@ -348,9 +348,9 @@ Le premier nombre de tout fichier est le nombre de blocs qui doivent être miné
         ```
 
     !!! tip "ItemsAdder, Nexo et CraftEngine"
-        Pour utiliser des blocs personnalisés d'ItemsAdder, Nexo ou CraftEngine, le plugin respectif doit être installé sur votre serveur.
+        Pour utiliser des blocs personnalisés d'ItemsAdder, Nexo ou CraftEngine, le plugin respectif doit être installé sur ton serveur.
         AOneBlock détecte automatiquement ces plugins au démarrage et enregistre les gestionnaires de blocs appropriés.
-        Si vous configurez un bloc `itemsadder`, `nexo` ou `craftengine` mais que le plugin n'est pas installé, le bloc reviendra à STONE.
+        Si tu configures un bloc `itemsadder`, `nexo` ou `craftengine` mais que le plugin n'est pas installé, le bloc reviendra à STONE.
 
 
 Dans le fichier de coffres, il y a simplement le numéro de phase et une section coffres.
@@ -358,26 +358,26 @@ Dans le fichier de coffres, il y a simplement le numéro de phase et une section
 === "chests"
     !!! summary "Description"
         Si CHEST est listé dans la section blocs, il sera rempli aléatoirement selon cette section.
-        Vous pouvez définir autant de coffres que vous le souhaitez. Le premier nombre est un numéro de coffre unique.
+        Tu peux définir autant de coffres que tu le souhaites. Le premier nombre est un numéro de coffre unique.
         Puis suit le contenu du coffre qui inclut le numéro d'emplacement et le contenu de la pile d'articles.
         Enfin, il y a la rareté du coffre, qui peut être COMMON, UNCOMMON, RARE ou EPIC. Les chances sont codées en dur avec les valeurs : 62%, 25%, 9% et 4%.
 
         Le meilleur moyen de définir des coffres est de le faire en jeu.
-        Remplissez un coffre avec le contenu que vous souhaitez, puis en le regardant, entrez la commande `/[admin_cmd] setchest <phase> <rarity>` où <phase> est le nom de la phase et rarity est la rareté. Utilisez Tab Complete pour voir les options. Le coffre sera automatiquement ajouté au fichier oneblocks.yml et prêt à être utilisé. La suppression des coffres doit être effectuée en modifiant le fichier oneblocks.yml pour l'instant et en rechargeant l'addon.
+        Remplis un coffre avec le contenu que tu souhaites, puis en le regardant, entre la commande `/[admin_cmd] setchest <phase> <rarity>` où <phase> est le nom de la phase et rarity est la rareté. Utilise Tab Complete pour voir les options. Le coffre sera automatiquement ajouté au fichier oneblocks.yml et prêt à être utilisé. La suppression des coffres doit être effectuée en modifiant le fichier oneblocks.yml pour l'instant et en rechargeant l'addon.
 
-        Soyez très prudent lors de la modification des éléments du coffre et vérifiez que le matériel est un véritable matériau Bukkit et épelé correctement.
+        Sois très prudent lors de la modification des éléments du coffre et vérifie que le matériel est un véritable matériau Bukkit et épelé correctement.
 
 
 ### Interfaces utilisateur personnalisables
 
 AOneBlock utilise les modèles de GUI personnalisables de BentoBox. Nous avons essayé d'être aussi simple que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
-Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces utilisateur personnalisées BentoBox ici : [Interfaces utilisateur personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
+Tu peux trouver plus d'informations sur le fonctionnement des interfaces utilisateur personnalisées BentoBox ici : [Interfaces utilisateur personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "Comment puis-je personnaliser les interfaces utilisateur"
-    Pour personnaliser les interfaces utilisateur d'Addon, vous devez avoir la version 1.10. C'est la première version qui les a implémentées. L'addon créera un nouveau répertoire sous `/plugins/BentoBox/addons/AOneBlock` avec le nom `panels`
+    Pour personnaliser les interfaces utilisateur d'Addon, tu dois avoir la version 1.10. C'est la première version qui les a implémentées. L'addon créera un nouveau répertoire sous `/plugins/BentoBox/addons/AOneBlock` avec le nom `panels`
 
 ??? question "Que fait le type de bouton `PREVIOUS`|`NEXT` ?"
-    Les types de boutons PREVIOUS et NEXT permettent de créer une pagination automatique lorsque vous avez plus d'îles que d'espaces dans l'interface utilisateur.
+    Les types de boutons PREVIOUS et NEXT permettent de créer une pagination automatique lorsque tu as plus d'îles que d'espaces dans l'interface utilisateur.
     Ces types ont des paramètres supplémentaires sous data :
 
     - `indexing` - indique si le bouton affichera le numéro de page.
@@ -399,7 +399,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces uti
 ??? question "Qu'est-ce que le type de bouton `PHASE` ?"
     Ce bouton permet aux joueurs de visualiser le nom de la phase et les exigences. Si les utilisateurs ont accès au changement de phase et qu'ils ont déjà atteint une phase, ils peuvent la sélectionner à nouveau et la rejouer.
 
-    icon, title et description sont générés dynamiquement en fonction des propriétés de la phase. Cependant, vous pouvez le modifier manuellement.
+    icon, title et description sont générés dynamiquement en fonction des propriétés de la phase. Cependant, tu peux le modifier manuellement.
 
     Exemple :
     ```yaml
@@ -418,13 +418,13 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces uti
 ## Commandes
 
 !!! tip
-    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que vous exécutez.
+    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que tu exécutes.
 
-    Le fichier `config.yml` des modes de jeu contient des options qui vous permettent de modifier ces valeurs.
+    Le fichier `config.yml` des modes de jeu contient des options qui te permettent de modifier ces valeurs.
 
     Par exemple, sur AOneBlock, la commande `[player_command]` par défaut est `ob`, et la commande `[admin_command]` par défaut est `oba`.
 
-    Sachez que cet addon permet de modifier les alias de commandes des joueurs dans le fichier `config.yml` de l'addon.
+    Sache que cet addon permet de modifier les alias de commandes des joueurs dans le fichier `config.yml` de l'addon.
 
 === "Commandes uniques pour joueur AOneBlock"
     - `/[player_command] count` : envoie un message dans le chat sur la progression actuelle de la phase.
@@ -443,9 +443,9 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces uti
     ??? tip "Utiliser l'éditeur d'ordre des phases"
         `/[admin_command] phases` affiche chaque phase dans l'ordre avec son bloc de départ calculé, sa longueur et son état. Il modifie `phases_index.yml`, et les dépôts et bascules enregistrent l'index et rechargent les phases immédiatement.
 
-        - **Clic gauche** sur une phase pour la prendre — les autres se resserrent vers la gauche. Cliquez là où elle doit aller pour pousser les autres vers la droite et la déposer, ou utilisez l'emplacement de dépôt en fin de liste. Cliquez n'importe où ailleurs, ou fermez le panneau, pour la remettre en place sans enregistrer.
+        - **Clic gauche** sur une phase pour la prendre — les autres se resserrent vers la gauche. Clique là où elle doit aller pour pousser les autres vers la droite et la déposer, ou utilise l'emplacement de dépôt en fin de liste. Clique n'importe où ailleurs, ou ferme le panneau, pour la remettre en place sans enregistrer.
         - **Clic droit** active ou désactive une phase.
-        - **Maj + clic gauche** définit la longueur d'une phase (depuis la 1.26.1). Le panneau se ferme et une invite dans le chat affiche la longueur actuelle ; saisissez un nombre entier pour l'appliquer, ou `cancel` pour la conserver. Une saisie invalide relance l'invite, et l'invite expire après 60 secondes. La première modification de longueur écrit `adminLengths: true` dans l'index afin que vos valeurs ne soient plus jamais recalculées.
+        - **Maj + clic gauche** définit la longueur d'une phase (depuis la 1.26.1). Le panneau se ferme et une invite dans le chat affiche la longueur actuelle ; saisis un nombre entier pour l'appliquer, ou `cancel` pour la conserver. Une saisie invalide relance l'invite, et l'invite expire après 60 secondes. La première modification de longueur écrit `adminLengths: true` dans l'index afin que tes valeurs ne soient plus jamais recalculées.
 
         Les phases désactivées apparaissent en verre gris et celles verrouillées par version en barrières — les deux peuvent toujours être réordonnées. Une phase sans icône configurée utilise son premier bloc.
 
@@ -497,20 +497,20 @@ L'addon AOneBlock a ses propres placeholders uniques. Ces placeholders se rappor
 
 |Placeholder|Description|Version AOneBlock|
 |--- |--- |--- |
-|%aoneblock_my_island_phase%|la phase de votre île|1.1.2|
-|%aoneblock_my_island_count%|le nombre de blocs de votre île|1.1.2|
-|%aoneblock_visited_island_phase%|la phase de l'île sur laquelle vous vous tenez|1.1.2|
-|%aoneblock_visited_island_count%|le nombre de blocs de l'île sur laquelle vous vous tenez|1.1.2|
-|%aoneblock_my_island_next_phase%|la prochaine phase de votre île|1.1.2|
-|%aoneblock_visited_island_next_phase%|la prochaine phase de l'île sur laquelle vous vous tenez|1.1.2|
+|%aoneblock_my_island_phase%|la phase de ton île|1.1.2|
+|%aoneblock_my_island_count%|le nombre de blocs de ton île|1.1.2|
+|%aoneblock_visited_island_phase%|la phase de l'île sur laquelle tu te tiens|1.1.2|
+|%aoneblock_visited_island_count%|le nombre de blocs de l'île sur laquelle tu te tiens|1.1.2|
+|%aoneblock_my_island_next_phase%|la prochaine phase de ton île|1.1.2|
+|%aoneblock_visited_island_next_phase%|la prochaine phase de l'île sur laquelle tu te tiens|1.1.2|
 |%aoneblock_my_island_blocks_to_next_phase%|blocs à miner jusqu'à la prochaine phase, ou "infini" s'il n'y a pas de prochaine phase|1.5.2|
-|%aoneblock_visited_island_blocks_to_next_phase%|blocs jusqu'à la prochaine phase pour l'île sur laquelle vous vous tenez|1.5.2|
+|%aoneblock_visited_island_blocks_to_next_phase%|blocs jusqu'à la prochaine phase pour l'île sur laquelle tu te tiens|1.5.2|
 |%aoneblock_my_island_percent_done%|pourcentage de complétion de la phase|1.5.2|
-|%aoneblock_visited_island_percent_done%|pourcentage de complétion de la phase de l'île sur laquelle vous vous tenez|1.5.2|
-|%aoneblock_my_island_done_scale%|échelle de complétion de la phase de votre île|1.5.2|
-|%aoneblock_visited_island_done_scale%|échelle de complétion de la phase de l'île sur laquelle vous vous tenez|1.5.2|
-|%aoneblock_my_island_lifetime_count%|le nombre de blocs de vie pour votre île|1.10.0|
-|%aoneblock_visited_island_lifetime_count%|le nombre de blocs de vie de l'île sur laquelle vous vous tenez|1.10.0|
+|%aoneblock_visited_island_percent_done%|pourcentage de complétion de la phase de l'île sur laquelle tu te tiens|1.5.2|
+|%aoneblock_my_island_done_scale%|échelle de complétion de la phase de ton île|1.5.2|
+|%aoneblock_visited_island_done_scale%|échelle de complétion de la phase de l'île sur laquelle tu te tiens|1.5.2|
+|%aoneblock_my_island_lifetime_count%|le nombre de blocs de vie pour ton île|1.10.0|
+|%aoneblock_visited_island_lifetime_count%|le nombre de blocs de vie de l'île sur laquelle tu te tiens|1.10.0|
 
 Par défaut, les addons du mode de jeu BentoBox sont livrés avec [l'ensemble de placeholders par défaut](../../BentoBox/Placeholders), cependant, chaque addon peut introduire encore plus de placeholders.
 
@@ -518,18 +518,18 @@ Par défaut, les addons du mode de jeu BentoBox sont livrés avec [l'ensemble de
 
 ## FAQ
 
-??? question "Pouvez-vous ajouter une fonctionnalité X ?"
-    Veuillez l'ajouter à la liste [ici](https://github.com/BentoBoxWorld/AOneBlock/issues).
+??? question "Peux-tu ajouter une fonctionnalité X ?"
+    Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/AOneBlock/issues).
 
 ??? question "J'ai un bug, où dois-je le signaler ?"
-    Veuillez l'ajouter à la liste [ici](https://github.com/BentoBoxWorld/AOneBlock/issues).
+    Ajoute-le à la liste [ici](https://github.com/BentoBoxWorld/AOneBlock/issues).
 
 ??? question "Quelles phases y a-t-il ?"
     Il y a 21 phases fournies, dans cet ordre : Plains, Underground, Winter, Ocean, Jungle, Swamp, Dungeon, Desert, The Nether, Plenty, Desolation, Deep Dark, The End, Lush Caves, Dripstone Caves, Mangrove Swamp, Meadow, Cherry Grove, Jagged Peaks, Sulfur Caves et Dappled Forest.
 
     Chaque phase propose un ensemble de blocs, d'articles et de mobs appropriés pour l'environnement. Depuis la 1.29.0, chaque phase fournie se termine aussi par son propre boss ; voir [Finales de phase](Phases.md#phase-finales-the-boss-that-ends-a-phase).
 
-    Sulfur Caves nécessite Minecraft 26.2 ou une version ultérieure, et Dappled Forest nécessite Minecraft 26.3 ou une version ultérieure. Sur les serveurs plus anciens, ils sont ignorés et ne prennent pas de blocs, donc la phase précédente s'étend jusqu'au point de bouclage à la place. Vous pouvez réordonner, désactiver et redimensionner les phases vous-même avec `/[admin_command] phases`, et ajouter vos propres fichiers de phase dans le dossier `phases`.
+    Sulfur Caves nécessite Minecraft 26.2 ou une version ultérieure, et Dappled Forest nécessite Minecraft 26.3 ou une version ultérieure. Sur les serveurs plus anciens, ils sont ignorés et ne prennent pas de blocs, donc la phase précédente s'étend jusqu'au point de bouclage à la place. Tu peux réordonner, désactiver et redimensionner les phases toi-même avec `/[admin_command] phases`, et ajouter tes propres fichiers de phase dans le dossier `phases`.
 
 ??? question "Combien de blocs y a-t-il dans toutes les phases ?"
     16 000 blocs avec les phases fournies sur un serveur Minecraft 26.3+, 15 500 sur 26.2 (pas de Dappled Forest), ou 15 000 sur les serveurs plus anciens (pas de Sulfur Caves non plus).
@@ -538,32 +538,32 @@ Par défaut, les addons du mode de jeu BentoBox sont livrés avec [l'ensemble de
     Les phases se répètent — le décompte de blocs revient à la valeur `gotoAtEnd` de `phases_index.yml`, qui est 0 par défaut.
 
 ??? question "Pourquoi je ne cesse de tomber et de mourir !"
-    Il y a des astuces pour survivre, mais c'est peut-être difficile ! Vous devez construire des défenses.
+    Il y a des astuces pour survivre, mais c'est peut-être difficile ! Tu dois construire des défenses.
 
 ??? question "Pourquoi certains blocs s'apparaissent plus fréquemment que d'autres ?"
-    C'est comme ça ! Vous pouvez définir la probabilité relative dans les fichiers de configuration du dossier phases.
+    C'est comme ça ! Tu peux définir la probabilité relative dans les fichiers de configuration du dossier phases.
 
 ??? question "Comment sais-je quel est le bloc magique ?"
-    Frappez-le et il libérera des particules vertes.
+    Frappe-le et il libérera des particules vertes.
 
 ??? question "Mon bloc magique n'est plus là ! Comment en obtenir un autre ?"
-    Vous devrez placer un bloc là. Dans le pire des cas, tuez-vous et un sera généré.
+    Tu devras placer un bloc là. Dans le pire des cas, tue-toi et un sera généré.
 
 ??? question "Mon bloc magique est liquide ! Comment puis-je le miner ?"
-    Utilisez un seau.
+    Utilise un seau.
 
 ??? question "Comment empêcher les visiteurs de miner les blocs magiques d'autres joueurs ?"
-    Cette option existe déjà — vous n'avez pas besoin d'un nouveau paramètre de configuration. Si les visiteurs minent le bloc de quelqu'un d'autre, le propriétaire de cette île a défini les paramètres de protection `Casser des blocs` et `Bloc magique` pour le permettre. La correction est de réinitialiser ces paramètres dans le monde, puis de masquer les icônes afin que les propriétaires ne puissent pas les réactiver.
+    Cette option existe déjà — tu n'as pas besoin d'un nouveau paramètre de configuration. Si les visiteurs minent le bloc de quelqu'un d'autre, le propriétaire de cette île a défini les paramètres de protection `Casser des blocs` et `Bloc magique` pour le permettre. La correction est de réinitialiser ces paramètres dans le monde, puis de masquer les icônes afin que les propriétaires ne puissent pas les réactiver.
 
-    Faites ces étapes **dans cet ordre**, sinon l'étape 3 annulera l'étape 1.
+    Fais ces étapes **dans cet ordre**, sinon l'étape 3 annulera l'étape 1.
 
     **1. Définir les valeurs par défaut pour les nouvelles îles**
 
-    Exécutez `/oba settings` et ouvrez l'onglet **Paramètres par défaut de l'île** (l'icône de briques en pierre craquelée). Clic gauche `Casser des blocs` et `Bloc magique` jusqu'à ce que les deux lisent **Membre**. Cela sauvegarde automatiquement dans le `config.yml` d'AOneBlock.
+    Exécute `/oba settings` et ouvre l'onglet **Paramètres par défaut de l'île** (l'icône de briques en pierre craquelée). Clic gauche `Casser des blocs` et `Bloc magique` jusqu'à ce que les deux lisent **Membre**. Cela sauvegarde automatiquement dans le `config.yml` d'AOneBlock.
 
     **2. Recharger**
 
-    Exécutez `/bbox reload`, ou redémarrez le serveur.
+    Exécute `/bbox reload`, ou redémarre le serveur.
 
     **3. Appliquer ces valeurs par défaut à toutes les îles existantes**
 
@@ -572,11 +572,11 @@ Par défaut, les addons du mode de jeu BentoBox sont livrés avec [l'ensemble de
     /oba resetflags MAGIC_BLOCK
     ```
 
-    Confirmez chacune. Cela réécrit ce que chaque île a actuellement avec le défaut que vous avez défini à l'étape 1, donc cela doit venir après l'étape 1.
+    Confirme chacune. Cela réécrit ce que chaque île a actuellement avec le défaut que tu as défini à l'étape 1, donc cela doit venir après l'étape 1.
 
     **4. Masquer les paramètres afin que les propriétaires ne puissent pas les changer en arrière**
 
-    Comme un Op, tenez-vous sur une île, exécutez `/ob settings`, et SHIFT-CLIC GAUCHE `Casser des blocs` et `Bloc magique`. Chacune gagne un Malédiction du Vanissement luisant, ce qui signifie qu'elle est maintenant cachée. Les Ops la voient toujours ; tous les autres n'ont plus l'icône dans leur panneau du tout.
+    Comme un Op, tiens-toi sur une île, exécute `/ob settings`, et SHIFT-CLIC GAUCHE `Casser des blocs` et `Bloc magique`. Chacune gagne un Malédiction du Vanissement luisant, ce qui signifie qu'elle est maintenant cachée. Les Ops la voient toujours ; tous les autres n'ont plus l'icône dans leur panneau du tout.
 
     Chaque île refusera maintenant à quiconque en dessous du rang Membre de casser des blocs, y compris le bloc magique, et les joueurs ne peuvent pas le changer.
 
@@ -584,13 +584,13 @@ Par défaut, les addons du mode de jeu BentoBox sont livrés avec [l'ensemble de
         SHIFT-CLIC GAUCHE masque *n'importe quel* paramètre de protection de cette manière, par monde, et la liste cachée est sauvegardée dans la configuration du mode de jeu. SHIFT-CLIC GAUCHE un paramètre caché à nouveau pour le ramener.
 
 ??? question "Quels mobs peuvent apparaître ?"
-    Chaque phase a un ensemble différent de mobs qui peuvent apparaître. Soyez prudent car ils pourraient vous faire tomber ! Si vous écoutez attentivement, vous pouvez entendre des mobs hostiles arriver.
+    Chaque phase a un ensemble différent de mobs qui peuvent apparaître. Sois prudent car ils pourraient te faire tomber ! Si tu écoutes attentivement, tu peux entendre des mobs hostiles arriver.
 
 ??? question "Je n'ai aucune chance de réagir à l'apparition de mobs hostiles !"
-    Soyez préparé. Écoutez attentivement quand vous minez un bloc et vous entendrez les mobs hostiles arriver avant qu'ils n'apparaissent. Si vous êtes dans une phase hostile, attendez-vous à des mobs et construisez des défenses pour vous protéger. Vous pouvez miner un bloc à une distance assez éloignée.
+    Sois préparé. Écoute attentivement quand tu mines un bloc et tu entendras les mobs hostiles arriver avant qu'ils n'apparaissent. Si tu es dans une phase hostile, attends-toi à des mobs et construis des défenses pour te protéger. Tu peux miner un bloc à une distance assez éloignée.
 
 ??? question "Quand les mobs apparaissent, mes défenses sont détruites ! Pourquoi ?"
-    Les mobs font de la place pour apparaître. S'il y a quelque chose en travers, il sera cassé et lâché. Vous devrez construire en conséquence.
+    Les mobs font de la place pour apparaître. S'il y a quelque chose en travers, il sera cassé et lâché. Tu devras construire en conséquence.
 
 ??? question "Les coffres apparaissent-ils ?"
     Oui. Les coffres apparaissent avec des articles aléatoires de la phase actuelle. Il existe des coffres common, uncommon, rare et epic. Les coffres avec des paillettes sont bons.
@@ -598,28 +598,28 @@ Par défaut, les addons du mode de jeu BentoBox sont livrés avec [l'ensemble de
 ??? question "Est-il possible d'atteindre le Nether ou l'End sur cette carte ?"
     Le Nether vanilla existe par défaut mais il n'y a pas de monde End.
 
-    Cependant, BentoBox est personnalisable, et vous pouvez activer les îles du nether et le monde de fin dans le fichier de configuration d'AOneBlock.
+    Cependant, BentoBox est personnalisable, et tu peux activer les îles du nether et le monde de fin dans le fichier de configuration d'AOneBlock.
 
-    Sachez que le bloc magique est situé uniquement dans le monde principal.
+    Sache que le bloc magique est situé uniquement dans le monde principal.
 
 ??? question "Que se passe-t-il à la fin d'une phase ?"
-    Depuis AOneBlock 1.29.0, quand le dernier bloc d'une phase est miné, le bloc magique se scelle et un boss surgit dessus. La phase suivante ne commence pas tant que le boss n'est pas mort. Si tout le monde meurt ou s'en va, le boss se retire, et frapper le bloc magique l'invoque de nouveau.
+    Depuis AOneBlock 1.29.0, quand le dernier bloc d'une phase est miné, le bloc magique se scelle et un boss surgit dessus. La phase suivante ne commence pas tant que le boss n'est pas mort. Si tout le monde meurt ou s'en va, le boss se retire, et frappe le bloc magique l'invoque de nouveau.
 
     Les serveurs mis à niveau depuis une version plus ancienne n'ont pas de boss tant qu'un administrateur n'a pas ajouté de section `finale:` à leurs fichiers de phase. Voir [Finales de phase](Phases.md#phase-finales-the-boss-that-ends-a-phase).
 
 ??? question "Quel est l'objectif final ?"
-    C'est ce que vous voulez que ce soit !
+    C'est ce que tu veux que ce soit !
 
 ??? question "Comment utiliser les hologrammes ?"
-    AOneBlock utilise [Holographic Displays](https://dev.bukkit.org/projects/holographic-displays) pour les hologrammes si vous utilisez la version 1.12.3 et antérieure.
-    Vous devez installer ce plugin pour utiliser les sections d'hologrammes !
+    AOneBlock utilise [Holographic Displays](https://dev.bukkit.org/projects/holographic-displays) pour les hologrammes si tu utilises la version 1.12.3 et antérieure.
+    Tu dois installer ce plugin pour utiliser les sections d'hologrammes !
 
-    Cependant, depuis la version 1.13 et Minecraft 1.19.4, vous n'avez besoin d'aucun plugin supplémentaire pour les hologrammes. Ils seront affichés en utilisant Minecraft Text Entity.
+    Cependant, depuis la version 1.13 et Minecraft 1.19.4, tu n'as besoin d'aucun plugin supplémentaire pour les hologrammes. Ils seront affichés en utilisant Minecraft Text Entity.
 
     Le texte de l'hologramme accepte les codes de couleur hérités `&`, les couleurs hex `&#RRGGBB` et les balises MiniMessage (gradients inclus) — les formes hex et MiniMessage depuis 1.27.0. Voir [Personnalisation des phases](Phases.md#holograms).
 
 ??? question "Dois-je utiliser l'addon Levels ?"
-    C'est à vous de décider, mais si vous le faites, sachez que les niveaux pourraient devenir très élevés car les joueurs ont un bloc infini.
+    C'est à toi de décider, mais si tu le fais, sache que les niveaux pourraient devenir très élevés car les joueurs ont un bloc infini.
     Je préfère ne pas l'utiliser et utiliser à la place l'addon Likes.
 
 
@@ -631,7 +631,7 @@ Par défaut, les addons du mode de jeu BentoBox sont livrés avec [l'ensemble de
 
 Les plugins peuvent utiliser directement l'API d'AOneBlock.
 
-Vous avez juste besoin d'ajouter AOneBlock à votre projet en tant que dépendance. Vous pouvez utiliser Maven pour cela :
+Tu as juste besoin d'ajouter AOneBlock à ton projet en tant que dépendance. Tu peux utiliser Maven pour cela :
 
 ```xml
 <dependency>
@@ -658,7 +658,7 @@ L'addon AOneBlock stocke les données dans un tableau de base de données sépar
         - "hologram": le texte hologramme qui est affiché.
 
     !!! example "Exemple de code"
-        Pour accéder à ces données, vous devez accéder à l'addon AOneBlock. Il peut y avoir plusieurs façons, mais l'exemple ci-dessous montre une manière générique accessible de partout.
+        Pour accéder à ces données, tu dois accéder à l'addon AOneBlock. Il peut y avoir plusieurs façons, mais l'exemple ci-dessous montre une manière générique accessible de partout.
 
         ```java
         public void accessToAOneBlockData(@NonNull Island island) {
@@ -836,14 +836,14 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
 ??? warning "Nouveautés dans v1.23.0 — mise à jour de locale et configuration requise"
     **Publié :** 11 avril 2026
 
-    - **Support des blocs personnalisés Nexo.** AOneBlock supporte maintenant les blocs personnalisés [Nexo](https://github.com/Nexo-MC/Nexo) dans les définitions de phase (en plus du support existant pour ItemsAdder). Définissez-les avec `type: nexo` et un champ `id` dans votre configuration de phases.
+    - **Support des blocs personnalisés Nexo.** AOneBlock supporte maintenant les blocs personnalisés [Nexo](https://github.com/Nexo-MC/Nexo) dans les définitions de phase (en plus du support existant pour ItemsAdder). Définis-les avec `type: nexo` et un champ `id` dans ta configuration de phases.
     - **Support des couleurs HEX / MiniMessage dans la barre d'action.** Le texte de `/ob actionbar` affiche maintenant correctement les couleurs HEX et le formatage MiniMessage complet.
     - 🔡 Locale russe mise à jour au format MiniMessage avec corrections grammaticales.
     - Plusieurs corrections de bugs de locale et traduction pour la barre d'action.
 
-    🔺 **Le support Nexo est une nouvelle option de configuration.** Si vous utilisez Nexo, ajoutez des entrées de type Nexo à vos fichiers de phase `.yml`.
+    🔺 **Le support Nexo est une nouvelle option de configuration.** Si tu utilises Nexo, ajoute des entrées de type Nexo à tes fichiers de phase `.yml`.
 
-    🔡 **Régénérez les fichiers de locale** si vous avez des personnalisations.
+    🔡 **Régénère les fichiers de locale** si tu as des personnalisations.
 
     [Release v1.23.0](https://github.com/BentoBoxWorld/AOneBlock/releases/tag/1.23.0)
 
@@ -851,16 +851,16 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
     **Publié le :** 2026-04-26
 
     - **Support des blocs personnalisés CraftEngine.** Les phases peuvent désormais générer des blocs [CraftEngine](https://github.com/Xiao-MoMi/craft-core) en utilisant `type: craftengine` dans les définitions de phase. Requiert BentoBox 3.15.0+.
-    - **Particules de coffre configurables par rareté.** Le type et la couleur des particules affichées au-dessus des coffres UNCOMMON/RARE/EPIC sont désormais configurables dans `config.yml` sous `world.chest-particles`. Définissez une particule sur `NONE` pour la désactiver.
+    - **Particules de coffre configurables par rareté.** Le type et la couleur des particules affichées au-dessus des coffres UNCOMMON/RARE/EPIC sont désormais configurables dans `config.yml` sous `world.chest-particles`. Définis une particule sur `NONE` pour la désactiver.
     - **Notation `CHEST_WITH_X` pour les blocs fixes.** Les `fixedBlocks` de phase acceptent désormais les entrées `CHEST_WITH_<ITEM>` pour placer un coffre pré-rempli avec cet objet (ex. `CHEST_WITH_WATER_BUCKET`).
     - **`OBSIDIAN_SCOOPING` désactivé par défaut.** Les nouvelles installations ont ce drapeau défini sur `false`. Les serveurs existants avec un paramètre explicite ne sont pas affectés.
     - 🔡 Valeurs par défaut des placeholders pour les joueurs sans île : `%aoneblock_my_island_phase%`, `%aoneblock_my_island_count%` et `%aoneblock_my_island_percent_done%` retournent désormais `Unknown`, `0` et `0%` au lieu de chaînes vides.
 
     🔺 **Requiert BentoBox 3.15.0 ou supérieur** — cette version ne se chargera pas avec des versions antérieures de BentoBox.
 
-    ⚙️ **Nouvelle section de config** `world.chest-particles` — copiez depuis le dernier `config.yml` si vous souhaitez des effets de particules configurables.
+    ⚙️ **Nouvelle section de config** `world.chest-particles` — copie depuis le dernier `config.yml` si tu souhaites des effets de particules configurables.
 
-    🔡 **Régénérez les fichiers de locale** pour récupérer les nouvelles clés.
+    🔡 **Régénère les fichiers de locale** pour récupérer les nouvelles clés.
 
     [Release v1.24.0](https://github.com/BentoBoxWorld/AOneBlock/releases/tag/1.24.0)
 
@@ -873,7 +873,7 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
     - 🐛 **Validation plus stricte de l'ID de bloc CraftEngine au chargement.** Les IDs vides et ceux qui n'ont pas la forme `namespace:key` sont désormais rejetés au chargement de la config au lieu d'être silencieusement acceptés et d'échouer plus tard.
     - 🐛 **Les particules de coffre configurables ne plantent plus sur les types non `DUST`.** Les types de particules dont le type de données n'est pas `Void` (par ex. `ITEM`, `BLOCK`, `ENTITY_EFFECT`) lançaient une `IllegalArgumentException`. Elles sont maintenant détectées, journalisées en avertissement et ignorées. `DUST` et les particules à données void (par ex. `FLAME`) fonctionnent comme avant.
 
-    🔺 Si vous voulez le nouveau nid d'abeilles, copiez la nouvelle entrée dans votre `phases/8500_plenty.yml` (ou supprimez le dossier phases pour qu'il se régénère) — les fichiers de phase personnalisés ne sont pas écrasés à la mise à jour.
+    🔺 Si tu veux le nouveau nid d'abeilles, copie la nouvelle entrée dans ton `phases/8500_plenty.yml` (ou supprime le dossier phases pour qu'il se régénère) — les fichiers de phase personnalisés ne sont pas écrasés à la mise à jour.
 
     [Release v1.25.0](https://github.com/BentoBoxWorld/AOneBlock/releases/tag/1.25.0)
 
@@ -907,11 +907,11 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
     - **Blocs, mobs et objets de coffres soumis à une version.** Les fichiers de coffres sont désormais lus objet par objet, donc un objet que cette version de serveur ne connaît pas est ignoré avec une seule ligne de journal et le reste du coffre se charge. Les entrées de blocs et de mobs acceptent une forme d'objet avec un `requiredMinecraftVersion` propre à chaque entrée.
     - 🔡 **Nouveau panneau `/[admin_command] phases`** (permission `aoneblock.admin.phases`, OP par défaut) pour réordonner, insérer et activer/désactiver les phases en les faisant glisser par clics dans un panneau d'inventaire.
 
-    🔺 **Un `phases_index.yml` est généré au premier démarrage** à partir des fichiers de phase de votre dossier de données, et à partir de là, il contrôle l'ordre et les longueurs des phases. Cela vaut une vérification rapide après le premier démarrage, surtout si vous avez modifié des phases à la main. Un index mal formé retombe sur l'ancien chargement direct des fichiers, donc rien ne peut se bloquer.
+    🔺 **Un `phases_index.yml` est généré au premier démarrage** à partir des fichiers de phase de ton dossier de données, et à partir de là, il contrôle l'ordre et les longueurs des phases. Cela vaut une vérification rapide après le premier démarrage, surtout si tu as modifié des phases à la main. Un index mal formé retombe sur l'ancien chargement direct des fichiers, donc rien ne peut se bloquer.
 
-    🔺 **Les installations existantes ne reçoivent pas automatiquement les nouveaux fichiers de phase.** Les fichiers de `addons/AOneBlock/phases/` ne sont jamais écrasés. En 1.26.0, vous deviez copier vous-même `15000_sulfur_caves.yml` et `15000_sulfur_caves_chests.yml` depuis le jar ; à partir de la 1.26.1, la réconciliation les restaure pour vous.
+    🔺 **Les installations existantes ne reçoivent pas automatiquement les nouveaux fichiers de phase.** Les fichiers de `addons/AOneBlock/phases/` ne sont jamais écrasés. En 1.26.0, tu devais copier toi-même `15000_sulfur_caves.yml` et `15000_sulfur_caves_chests.yml` depuis le jar ; à partir de la 1.26.1, la réconciliation les restaure pour toi.
 
-    🔡 **De nouvelles clés de locale** ont été ajoutées pour l'éditeur d'ordre des phases — régénérez ou mettez à jour les fichiers de locale traduits.
+    🔡 **De nouvelles clés de locale** ont été ajoutées pour l'éditeur d'ordre des phases — régénère ou mets à jour les fichiers de locale traduits.
 
     [Release v1.26.0](https://github.com/BentoBoxWorld/AOneBlock/releases/tag/1.26.0)
 
@@ -920,14 +920,14 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
 
     Une version de correction pour l'index des phases de la 1.26.0. En 1.26.0, les serveurs en cours de mise à niveau recevaient le `phases_index.yml` *d'origine*, qui référence les noms de fichiers du jar actuel — mais les dossiers `phases/` existants contiennent des dispositions plus anciennes ou personnalisées. Des phases échouaient silencieusement à se charger, Sulfur Caves n'apparaissait jamais sur les serveurs mis à niveau, et `/[admin_command] phases` affichait une configuration prédéfinie au lieu de la réalité du serveur.
 
-    - 🔺 **Index des phases auto-réparateur.** L'index est désormais réconcilié avec le dossier `phases/` à chaque chargement et à chaque enregistrement depuis le panneau : les entrées renommées d'une version de l'addon à l'autre sont repointées vers votre fichier d'après le nom de la phase, les entrées absentes mais fournies dans le jar sont restaurées (donc Sulfur Caves apparaît sur les serveurs 26.2 mis à niveau), les fichiers de phase personnalisés sont ajoutés automatiquement, et les entrées dont les fichiers ont définitivement disparu sont retirées avec un avertissement. Là où une réparation a été nécessaire, les longueurs sont recalculées d'après les clés de bloc de départ historiques de vos fichiers, ce qui préserve la disposition que votre serveur exécutait réellement.
+    - 🔺 **Index des phases auto-réparateur.** L'index est désormais réconcilié avec le dossier `phases/` à chaque chargement et à chaque enregistrement depuis le panneau : les entrées renommées d'une version de l'addon à l'autre sont repointées vers ton fichier d'après le nom de la phase, les entrées absentes mais fournies dans le jar sont restaurées (donc Sulfur Caves apparaît sur les serveurs 26.2 mis à niveau), les fichiers de phase personnalisés sont ajoutés automatiquement, et les entrées dont les fichiers ont définitivement disparu sont retirées avec un avertissement. Là où une réparation a été nécessaire, les longueurs sont recalculées d'après les clés de bloc de départ historiques de tes fichiers, ce qui préserve la disposition que ton serveur exécutait réellement.
     - 🔡 **Définir les longueurs de phase dans le panneau.** Maj + clic gauche sur une phase pour définir sa longueur via une invite dans le chat. La première modification de longueur écrit `adminLengths: true` dans `phases_index.yml`, après quoi la réconciliation ne recalcule plus jamais les longueurs.
     - **Les nombres dans les noms de fichiers de phase sont désormais facultatifs.** Un `desert.yml` personnalisé avec une section `desert:` fonctionne ; les fichiers de coffres sont toujours appariés par nom de fichier.
     - 🔡 **Finitions du panneau.** Les icônes de phase retombent sur le premier bloc de la phase au lieu de la pierre, le livre « Comment utiliser » se répartit sur quatre lignes, et la description par phase est plus courte pour les petits écrans.
 
-    🔺 **Votre `phases_index.yml` sera probablement réécrit au premier démarrage** pour correspondre aux fichiers de votre dossier phases. Surveillez dans le journal les lignes commençant par `Phase index:` — elles indiquent exactement ce qui a été repointé, restauré, ajouté ou retiré. Les phases qui avaient disparu après la mise à niveau en 1.26.0 reviennent d'elles-mêmes.
+    🔺 **Ton `phases_index.yml` sera probablement réécrit au premier démarrage** pour correspondre aux fichiers de ton dossier phases. Surveille dans le journal les lignes commençant par `Phase index:` — elles indiquent exactement ce qui a été repointé, restauré, ajouté ou retiré. Les phases qui avaient disparu après la mise à niveau en 1.26.0 reviennent d'elles-mêmes.
 
-    🔺 **Pour retirer une phase définitivement, supprimez ses fichiers,** ou désactivez-la dans le panneau. Supprimer uniquement son entrée d'index ne fonctionne plus — la réconciliation réajoute tout fichier de phase qu'elle trouve.
+    🔺 **Pour retirer une phase définitivement, supprime ses fichiers,** ou désactive-la dans le panneau. Supprimer uniquement son entrée d'index ne fonctionne plus — la réconciliation réajoute tout fichier de phase qu'elle trouve.
 
     🔡 **Clés de locale nouvelles et modifiées** pour l'invite de longueur et le texte remanié du panneau.
 
@@ -936,11 +936,11 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
 ??? note "Nouveautés dans v1.26.2"
     **Publié :** 25 juillet 2026
 
-    Version de correction pour une régression du butin introduite en 1.26.0. **Si vous êtes en 1.26.0 ou 1.26.1, mettez à jour.**
+    Version de correction pour une régression du butin introduite en 1.26.0. **Si tu es en 1.26.0 ou 1.26.1, mets à jour.**
 
-    - 🐛 **Les objets des coffres conservent à nouveau leurs métadonnées.** Depuis la 1.26.0, les fichiers de coffres sont lus avec SnakeYAML brut plutôt qu'avec `YamlConfiguration`, afin qu'un objet inconnu de votre version de serveur puisse être ignoré individuellement au lieu de faire tomber tout le fichier de coffres. L'effet secondaire était que rien n'était désérialisé à l'entrée : la section `meta` d'un objet arrivait sous forme de simple map, et le désérialiseur d'objets de Bukkit ignore silencieusement les métadonnées qui ne sont pas déjà un `ItemMeta`. Enchantements, effets de potion et noms étaient perdus sans une ligne dans le journal — de façon la plus visible pour les livres enchantés des coffres de Plains, mais cela s'appliquait à tous les objets de coffres de toutes les phases, y compris les potions, les flèches à effet, les objets renommés, les bannières, les têtes de joueur et les livres écrits.
+    - 🐛 **Les objets des coffres conservent à nouveau leurs métadonnées.** Depuis la 1.26.0, les fichiers de coffres sont lus avec SnakeYAML brut plutôt qu'avec `YamlConfiguration`, afin qu'un objet inconnu de ta version de serveur puisse être ignoré individuellement au lieu de faire tomber tout le fichier de coffres. L'effet secondaire était que rien n'était désérialisé à l'entrée : la section `meta` d'un objet arrivait sous forme de simple map, et le désérialiseur d'objets de Bukkit ignore silencieusement les métadonnées qui ne sont pas déjà un `ItemMeta`. Enchantements, effets de potion et noms étaient perdus sans une ligne dans le journal — de façon la plus visible pour les livres enchantés des coffres de Plains, mais cela s'appliquait à tous les objets de coffres de toutes les phases, y compris les potions, les flèches à effet, les objets renommés, les bannières, les têtes de joueur et les livres écrits.
 
-        Les définitions d'objets de coffres sont désormais parcourues correctement et leurs métadonnées désérialisées avant la construction de l'objet. Le comportement de la 1.26.0 est inchangé — un objet qui n'existe pas dans votre version de Minecraft est toujours ignoré avec une ligne de journal — et une section de métadonnées illisible ne coûte désormais que ses métadonnées, en le signalant dans le journal, au lieu de faire perdre l'objet.
+        Les définitions d'objets de coffres sont désormais parcourues correctement et leurs métadonnées désérialisées avant la construction de l'objet. Le comportement de la 1.26.0 est inchangé — un objet qui n'existe pas dans ta version de Minecraft est toujours ignoré avec une ligne de journal — et une section de métadonnées illisible ne coûte désormais que ses métadonnées, en le signalant dans le journal, au lieu de faire perdre l'objet.
 
     Aucune modification des fichiers de phase n'est nécessaire : les anciens noms d'enchantements dans le YAML de phase fourni (`PROTECTION_FALL` et compagnie) sont toujours traduits par le serveur, donc les fichiers de coffres personnalisés fonctionnent tels quels. Les objets que les joueurs ont **déjà** récupérés restent en l'état — les métadonnées ont été perdues au moment du remplissage du coffre, il n'y a donc rien à réparer après coup. Tous les coffres générés à partir de maintenant sont corrects.
 
@@ -967,7 +967,7 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
     - 🎨 **MiniMessage et couleurs hex dans le texte de phase.** Les hologrammes ne comprenaient que les seize codes `&` hérités, et la barre d'action utilisait un sérialiseur différent ; tous deux acceptent maintenant les codes hérités, `&#RRGGBB` hex, les balises MiniMessage et les gradients, mélangés librement — le même s'applique aux chaînes de locale. Corrige aussi les codes `§` apparaissant comme texte littéral dans l'hologramme de démarrage et la barre d'action. Les codes `&` existants restent fonctionnels ; rien n'a besoin de changer.
     - 📄 `0_plains.yml` explique maintenant ce que les nombres signifient — les poids dans `blocks:`/`mobs:`/`custom-blocks:`, les positions dans `fixedBlocks:`/`holograms:` — et documente les syntaxes de couleur acceptées.
 
-    🔺 **Mettez à jour BentoBox à 3.22.0 ou plus récent en premier.** `api-version` a été augmenté, donc sur un cœur plus ancien BentoBox refuse de charger l'addon (*"Cannot load AOneBlock because it requires BentoBox version 3.22.0 or greater"*). BentoBox 3.22.0 à son tour a besoin d'un serveur **Java 25** — mettez à niveau la JVM avant n'importe quel jar si vous êtes toujours sur Java 21.
+    🔺 **Mets à jour BentoBox à 3.22.0 ou plus récent en premier.** `api-version` a été augmenté, donc sur un cœur plus ancien BentoBox refuse de charger l'addon (*"Cannot load AOneBlock because it requires BentoBox version 3.22.0 or greater"*). BentoBox 3.22.0 à son tour a besoin d'un serveur **Java 25** — mets à niveau la JVM avant n'importe quel jar si tu es toujours sur Java 21.
 
     [Release v1.27.0](https://github.com/BentoBoxWorld/AOneBlock/releases/tag/1.27.0)
 
@@ -990,11 +990,11 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
     Compatibilité : API BentoBox 3.22.0+ · Minecraft 26.x ou 1.21.5+ (Sulfur Caves a besoin de 26.2+, Dappled Forest a besoin de 26.3+) · Java 25.
 
     - 🍂 **Phase Dappled Forest** pour Minecraft 26.3. Elle suit Sulfur Caves pendant 500 blocs, donc la boucle de retour à Plains se déplace du bloc 15500 au bloc 16000. Bûches de peuplier, feuilles de peuplier jaunes, oranges et rouges (persistantes, donc elles ne pourrissent pas), débris de feuilles, buissons rouges et escaliers en laine dans les 16 couleurs ; moutons, porcs, poules, vaches, lapins et renards plus les mobs hostiles habituels ; coffres avec de jeunes pousses de peuplier, des champignons d'étagère, des coussins, des lits de paille, une hache en cuivre, une pique en fer et plus. Sur les serveurs antérieurs à 26.3, la phase est ignorée et ne prend pas de blocs.
-    - 🔺 **Les nouvelles phases atteignent maintenant les serveurs existants.** `phases_index.yml` gagne une liste `shippedPhases`, et une phase expédiée dans une version ultérieure est ajoutée à l'index une fois, directement après la phase qui la précède dans l'ordre expédié. Les phases que vous avez supprimées restent supprimées. Voir [Réconciliation](#reconciliation).
+    - 🔺 **Les nouvelles phases atteignent maintenant les serveurs existants.** `phases_index.yml` gagne une liste `shippedPhases`, et une phase expédiée dans une version ultérieure est ajoutée à l'index une fois, directement après la phase qui la précède dans l'ordre expédié. Les phases que tu as supprimées restent supprimées. Voir [Réconciliation](#reconciliation).
     - 🐛 Le gestionnaire de cassure de bloc ne lève plus de NullPointerException quand aucune phase ne couvre le décompte de blocs actuel (par exemple un `gotoAtEnd` en dessous de la première phase, ou des fichiers de phase qui n'ont pas pu être chargés). AOneBlock enregistre une erreur avec l'île et le numéro de bloc et annule la cassure, donc le bloc magique n'est pas perdu.
     - ⚙️ Les commentaires sur les paramètres `deaths` dans `config.yml` expliquent maintenant quels paramètres affectent toujours les niveaux d'île sous [Level](../../addons/Level/index.md) 2.29.0. Seuls les commentaires ont changé.
 
-    🔺 **Dappled Forest est ajoutée à votre ordre de phase au premier démarrage** (journal : `Phase index: added new phase Dappled Forest`) et ses fichiers sont copiés dans `phases/`. Votre ordre, vos longueurs et vos drapeaux activés existants ne changent pas. Si vous ne le voulez pas, désactivez-le dans `/[admin_command] phases`.
+    🔺 **Dappled Forest est ajoutée à ton ordre de phase au premier démarrage** (journal : `Phase index: added new phase Dappled Forest`) et ses fichiers sont copiés dans `phases/`. Ton ordre, tes longueurs et tes drapeaux activés existants ne changent pas. Si tu ne le veux pas, désactive-le dans `/[admin_command] phases`.
 
     [Release v1.28.0](https://github.com/BentoBoxWorld/AOneBlock/releases/tag/1.28.0)
 
@@ -1004,12 +1004,12 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
     Compatibilité : API BentoBox 3.22.0+ · Minecraft 26.x ou 1.21.5+ (Sulfur Caves nécessite 26.2+, Dappled Forest nécessite 26.3+) · Java 25.
 
     - ⚔️ **Finales de phase.** Chaque phase fournie se termine désormais par un combat de boss. Quand le dernier bloc d'une phase est miné, le bloc magique se scelle et un boss surgit dessus ; la phase suivante ne commence pas tant que le boss n'est pas mort. Chacune des 21 phases fournies a son propre boss, de The Colossus (un géant) à la fin de Plains jusqu'au Warden à la fin de Deep Dark. Voir [Finales de phase](Phases.md#phase-finales-the-boss-that-ends-a-phase) pour les règles et toutes les options.
-    - ⚙️ **Nouvelle option de config `island.phase-finales`** (`true` par défaut). Réglez-la sur `false` pour désactiver toutes les finales. Elle est ajoutée automatiquement au `config.yml`.
+    - ⚙️ **Nouvelle option de config `island.phase-finales`** (`true` par défaut). Règle-la sur `false` pour désactiver toutes les finales. Elle est ajoutée automatiquement au `config.yml`.
     - 🛠️ **Pour les développeurs :** `PhaseFinaleStartEvent` (annulable ; l'annuler supprime le combat) et `PhaseFinaleEndEvent` sont déclenchés au début et à la fin de chaque combat. Voir [Événements](#events).
 
-    🔺 **Les serveurs existants n'obtiennent pas les boss automatiquement.** Vos fichiers de phase appartiennent à votre serveur et une mise à niveau ne les écrase jamais : ils n'ont donc pas de section `finale:`. Pour ajouter les boss, copiez la section `finale:` de chaque [fichier de phase fourni](https://github.com/BentoBoxWorld/AOneBlock/tree/master/src/main/resources/phases) dans votre propre fichier dans `plugins/BentoBox/addons/AOneBlock/phases/` et redémarrez. Les nouvelles installations les ont dès le départ.
+    🔺 **Les serveurs existants n'obtiennent pas les boss automatiquement.** Tes fichiers de phase appartiennent à ton serveur et une mise à niveau ne les écrase jamais : ils n'ont donc pas de section `finale:`. Pour ajouter les boss, copie la section `finale:` de chaque [fichier de phase fourni](https://github.com/BentoBoxWorld/AOneBlock/tree/master/src/main/resources/phases) dans ton propre fichier dans `plugins/BentoBox/addons/AOneBlock/phases/` et redémarre. Les nouvelles installations les ont dès le départ.
 
-    🔡 **Cinq nouveaux messages** sous `aoneblock.finale` dans `en-US.yml`. Supprimez `plugins/BentoBox/locales/AOneBlock/en-US.yml` pour le régénérer, ou ajoutez les clés à la main si vous l'avez personnalisé. Les autres langues ne sont pas encore traduites et affichent le texte anglais.
+    🔡 **Cinq nouveaux messages** sous `aoneblock.finale` dans `en-US.yml`. Supprime `plugins/BentoBox/locales/AOneBlock/en-US.yml` pour le régénérer, ou ajoute les clés à la main si tu l'as personnalisé. Les autres langues ne sont pas encore traduites et affichent le texte anglais.
 
     Les finales sont ignorées en difficulté Paisible, car le boss ne pourrait pas apparaître. La vie, les dégâts et les récompenses des boss sont des réglages initiaux et seront ajustés au fil des parties.
 
@@ -1023,14 +1023,14 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
     - 💀 **Boss et acolytes MythicMobs pour les finales.** La section `finale:` d'une phase peut désigner un mob MythicMobs avec `mythic-boss:` et ajouter des `mythic-minions:`, au niveau `mythic-level:`. Les règles de combat habituelles s'appliquent, et les compétences, l'IA et les drops propres au mob fonctionnent toujours. `boss:` devient une solution de repli facultative, et `health: 0` signifie désormais « la vie propre au mob ». Rien ne change pour les phases existantes. Voir [Boss et acolytes MythicMobs](Phases.md#mythicmobs-bosses-and-minions).
     - ⚙️ **Nouvelle option de config `island.teams-disabled`** (`false` par défaut) : désactive le système d'équipe dans les mondes AOneBlock. La confiance et la coopération fonctionnent toujours.
     - ⚙️ **Nouvelle option de config `world.structure-settings`** (`{}` par défaut) : active ou désactive individuellement des structures vanilla, en remplaçant la liste globale de BentoBox. Voir [config.yml](#configyml) pour les deux.
-    - 🏠 **Maisons pour tout le monde.** `aoneblock.island.homes`, `aoneblock.island.renamehome` et `aoneblock.island.deletehome` sont désormais accordées par défaut à tous les joueurs au lieu des seuls opérateurs. Renommer et supprimer restent limités par le rang sur l'île. Refusez explicitement ces permissions dans votre plugin de permissions pour les réserver aux opérateurs.
+    - 🏠 **Maisons pour tout le monde.** `aoneblock.island.homes`, `aoneblock.island.renamehome` et `aoneblock.island.deletehome` sont désormais accordées par défaut à tous les joueurs au lieu des seuls opérateurs. Renommer et supprimer restent limités par le rang sur l'île. Refuse explicitement ces permissions dans ton plugin de permissions pour les réserver aux opérateurs.
     - **`/ob phases` pour les opérateurs.** `aoneblock.phases` n'était accordée par défaut à personne, si bien que même les opérateurs devaient se la voir attribuer. Elle est désormais accordée par défaut aux opérateurs.
     - ⚙️ **Nouveaux paramètres par défaut pour les nouvelles installations.** Huit paramètres liés aux dangers sont masqués aux joueurs (`TNT_DAMAGE`, `BLOCK_EXPLODE_DAMAGE`, `FIRE_BURNING`, `FIRE_IGNITE`, `FIRE_SPREAD`, `LEAF_DECAY`, `ENDERMAN_TELEPORT`, `SHULKER_TELEPORT`). Dix actions inoffensives sont autorisées en dehors des îles (`ITEM_DROP`, `ITEM_PICKUP`, `EXPERIENCE_PICKUP`, `HURT_MONSTERS`, `FISHING`, `BOAT`, `RIDING`, `ELYTRA`, `ENDER_PEARL`, `EXPERIENCE_BOTTLE_THROWING`). `EXPERIENCE_PICKUP` sur les îles passe de Membre à Visiteur, et `PISTON_PUSH` est activé : les pistons ne peuvent donc pas pousser de blocs hors d'une île.
     - 🐛 **Les drapeaux d'AOneBlock n'apparaissent plus que dans AOneBlock.** Des drapeaux comme Magic Block Protection apparaissaient dans les panneaux de paramètres de tous les modes de jeu, où ils ne faisaient rien.
 
-    🔺 **Mettez d'abord BentoBox à jour vers la 3.23.0 ou une version ultérieure.** Cette version ne se charge pas sur un BentoBox plus ancien, et le serveur doit tourner sous Java 25.
+    🔺 **Mets d'abord BentoBox à jour vers la 3.23.0 ou une version ultérieure.** Cette version ne se charge pas sur un BentoBox plus ancien, et le serveur doit tourner sous Java 25.
 
-    ⚙️ **Les nouveaux paramètres par défaut ne s'appliquent pas aux serveurs existants.** Votre `config.yml` n'est pas écrasé. Pour les utiliser, copiez les entrées `world.flags`, `world.default-island-flags` et `world.hidden-flags` du [config.yml fourni](https://github.com/BentoBoxWorld/AOneBlock/blob/master/src/main/resources/config.yml) dans le vôtre, ou modifiez-les dans les panneaux de paramètres d'administration. Les deux nouvelles options de config sont ajoutées automatiquement avec des valeurs par défaut qui ne changent rien.
+    ⚙️ **Les nouveaux paramètres par défaut ne s'appliquent pas aux serveurs existants.** Ton `config.yml` n'est pas écrasé. Pour les utiliser, copie les entrées `world.flags`, `world.default-island-flags` et `world.hidden-flags` du [config.yml fourni](https://github.com/BentoBoxWorld/AOneBlock/blob/master/src/main/resources/config.yml) dans le tien, ou modifie-les dans les panneaux de paramètres d'administration. Les deux nouvelles options de config sont ajoutées automatiquement avec des valeurs par défaut qui ne changent rien.
 
     Aucun changement de locale.
 

@@ -8,18 +8,18 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
-1. Placez le fichier jar du addon Warps dans le dossier des addons du plugin BentoBox
-2. Redémarrez le serveur
+1. Place le fichier jar du addon Warps dans le dossier des addons du plugin BentoBox
+2. Redémarre le serveur
 3. L'addon créera un dossier de données et à l'intérieur du dossier se trouvera un config.yml
-4. Modifiez le config.yml comme vous le souhaitez.
-5. Redémarrez le serveur si vous apportez une modification
+4. Modifie le config.yml comme tu le souhaites.
+5. Redémarre le serveur si tu apportes une modification
 
 ## Configuration
 
 ### config.yml
 
-Une fois l'addon correctement installé, il créera un fichier config.yml. Chaque option dans ce fichier est accompagnée de commentaires. Veuillez vérifier le fichier pour plus d'informations.
-Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/Warps/blob/develop/src/main/resources/config.yml)
+Une fois l'addon correctement installé, il créera un fichier config.yml. Chaque option dans ce fichier est accompagnée de commentaires. Vérifie le fichier pour plus d'informations.
+Tu peux trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/Warps/blob/develop/src/main/resources/config.yml)
 
 ??? question "Qu'est-ce que la restriction de téléportation?"
     Cela limite la création de panneau de téléportation aux joueurs qui ont au moins un certain niveau d'île. Cela nécessite le addon Level
@@ -59,7 +59,7 @@ Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/
 ??? question "Qu'est-ce que le warp et les warps?"
     La commande `warp` nécessite `<player>` vers lequel le téléportation devrait se produire, tandis que `warps` ouvre un menu qui permet de choisir un joueur.
 
-    Si vous avez activé `allow in other worlds` alors ce sera une commande principale `/warp`
+    Si tu as activé `allow in other worlds` alors ce sera une commande principale `/warp`
 
     Tandis que pour chaque mode de jeu BentoBox ce sera toujours `/[player_cmd] warp`
 
@@ -67,13 +67,13 @@ Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/
 ### Interfaces graphiques personnalisables
 
 Cet addon utilise les modèles d'interfaces graphiques personnalisables de BentoBox. Nous avons essayé d'être aussi simples que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
-Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Interfaces graphiques personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
+Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Interfaces graphiques personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "Comment puis-je personnaliser les interfaces graphiques"
     L'addon crée un nouveau répertoire sous `/plugins/BentoBox/addons/Warps` portant le nom `panels`
 
 ??? question "Que fait le type de bouton `PREVIOUS`|`NEXT`?"
-    Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, lorsque vous avez plus d'îles que d'espace dans l'interface graphique.
+    Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, lorsque tu as plus d'îles que d'espace dans l'interface graphique.
     Ces types ont des paramètres supplémentaires sous les données :
 
     - `indexing` - indique si le bouton affichera le numéro de page.
@@ -134,8 +134,8 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 ## Commandes
 
 !!! tip
-    `[player_command]` est une commande qui diffère selon le mode de jeu que vous exécutez.
-    Le fichier `config.yml` des modes de jeu contient des options qui vous permettent de modifier cette valeur.
+    `[player_command]` est une commande qui diffère selon le mode de jeu que tu exécutes.
+    Le fichier `config.yml` des modes de jeu contient des options qui te permettent de modifier cette valeur.
     Par exemple, sur BSkyBlock, la `[player_command]` par défaut est `island`.
 
 === "Commandes joueur"
@@ -145,9 +145,9 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 ## Permissions
 
 !!! tip
-    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que vous exécutez.
-    Le préfixe est le nom en minuscules du mode de jeu, c.-à-d. si vous utilisez BSkyBlock, le préfixe est `bskyblock`.
-    De même, si vous utilisez AcidIsland, le préfixe est `acidisland`.
+    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que tu exécutes.
+    Le préfixe est le nom en minuscules du mode de jeu, c.-à-d. si tu utilises BSkyBlock, le préfixe est `bskyblock`.
+    De même, si tu utilises AcidIsland, le préfixe est `acidisland`.
 
 === "Permissions joueur"
     - `[gamemode].island.warp` - Le joueur peut utiliser les commandes `/[player_command] warp` et `/[player_command] warps`. Activé par défaut.
@@ -156,16 +156,16 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     - `welcomewarpsigns.addwarp` - Les joueurs peuvent créer des panneaux de téléportation. Désactivé par défaut. Nécessite `allow-in-other-worlds`.
 
 ??? question "Quelque chose manque-t-il ?"
-    Vous pouvez trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Warps/blob/develop/src/main/resources/addon.yml) de ce module.
-    Si quelque chose manque effectivement de la liste ci-dessous, veuillez nous le faire savoir !
+    Tu peux trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Warps/blob/develop/src/main/resources/addon.yml) de ce module.
+    Si quelque chose manque effectivement de la liste ci-dessous, dis-le-nous !
 
 ## FAQ
 
-??? question "Pouvez-vous ajouter la fonctionnalité X ?"
-    Veuillez l'ajouter à la liste [ici](https://github.com/BentoBoxWorld/Warps/issues).
+??? question "Tu peux ajouter la fonctionnalité X ?"
+    Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/Warps/issues).
 
 ??? question "J'ai un bug, où dois-je le signaler ?"
-    Veuillez l'ajouter à la liste [ici](https://github.com/BentoBoxWorld/Warps/issues).
+    Ajoute-le à la liste [ici](https://github.com/BentoBoxWorld/Warps/issues).
 
 ## Journal des modifications
 
@@ -178,7 +178,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     - Fichiers de locale supplémentaires ajoutés et mis à jour.
     - Nécessite BentoBox API 3.12.0+.
 
-    🔡 Supprimez `BentoBox/addons/Warps/locales/` pour régénérer les fichiers de locale avec le nouveau format.
+    🔡 Supprime `BentoBox/addons/Warps/locales/` pour régénérer les fichiers de locale avec le nouveau format.
 
     [Release v1.18.0](https://github.com/BentoBoxWorld/Warps/releases/tag/1.18.0)
 
@@ -189,9 +189,9 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     - Nécessite BentoBox API 3.14.0+.
     - Warps est désormais compilé exclusivement contre Paper 1.21.11 (API Spigot supprimée).
 
-    🔺 **BentoBox 3.14.0 requis.** Assurez-vous que votre BentoBox est à jour avant de mettre à jour Warps.
+    🔺 **BentoBox 3.14.0 requis.** Assure-toi que ton BentoBox est à jour avant de mettre à jour Warps.
 
-    🔡 **Régénérez les fichiers de locale** — supprimez `BentoBox/locales/Warps/` et redémarrez le serveur. Les codes couleur `&` dans les fichiers de locale personnalisés ne s'afficheront plus.
+    🔡 **Régénère les fichiers de locale** — supprime `BentoBox/locales/Warps/` et redémarre le serveur. Les codes couleur `&` dans les fichiers de locale personnalisés ne s'afficheront plus.
 
     [Release v1.19.0](https://github.com/BentoBoxWorld/Warps/releases/tag/1.19.0)
 
@@ -218,7 +218,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 Les plugins peuvent utiliser directement les événements de cet addon.
 
-Vous avez juste besoin d'ajouter Warps à votre projet en tant que dépendance. Vous pouvez utiliser Maven pour cela :
+Tu as juste besoin d'ajouter Warps à ton projet en tant que dépendance. Tu peux utiliser Maven pour cela :
 
 ```xml
 <dependency>

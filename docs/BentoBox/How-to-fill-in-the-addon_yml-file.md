@@ -2,9 +2,9 @@
 
 ## Qu'est-ce que ce fichier ?
 
-Le fichier **addon.yml** donne des informations précieuses sur votre complément à BSkyBlock quand il essaie de le charger. Ce fichier se compose d'un ensemble d'attributs, chacun défini sur une nouvelle ligne et sans indentation.
+Le fichier **addon.yml** donne des informations précieuses sur ton add-on à BSkyBlock quand il essaie de le charger. Ce fichier se compose d'un ensemble d'attributs, chacun défini sur une nouvelle ligne et sans indentation.
 
-Sans ce fichier ou s'il n'est pas correctement rempli, BSkyBlock ne chargera pas votre complément et le marquera comme `INVALID_DESCRIPTION`.
+Sans ce fichier ou s'il n'est pas correctement rempli, BSkyBlock ne chargera pas ton add-on et le marquera comme `INVALID_DESCRIPTION`.
 
 ## Attributs Obligatoires
 
@@ -33,11 +33,11 @@ main: fr.poslovitch.myaddon.MySuperAddon
 ```
 
 **Remarques :**
-1. Cela doit contenir l'espace de noms complet y compris le fichier de classe lui-même, comme Bukkit. Par conséquent, si votre espace de noms est `fr.poslovitch.myaddon`, et votre fichier de classe s'appelle `MySuperAddon`, cela doit être `fr.poslovitch.myaddon.MySuperAddon`.
+1. Cela doit contenir l'espace de noms complet y compris le fichier de classe lui-même, comme Bukkit. Par conséquent, si ton espace de noms est `fr.poslovitch.myaddon`, et ton fichier de classe s'appelle `MySuperAddon`, cela doit être `fr.poslovitch.myaddon.MySuperAddon`.
 
 ### version
 
-**Description :** La version de votre complément.
+**Description :** La version de ton add-on.
 
 **Code :**
 ```yaml
@@ -50,13 +50,13 @@ version: 1.0.0
 
 ## Attributs Optionnels
 
-Mis à part les attributs obligatoires, il y a quelques autres attributs qui peuvent être utiles pour donner plus d'informations sur votre complément à BSkyBlock.
+Mis à part les attributs obligatoires, il y a quelques autres attributs qui peuvent être utiles pour donner plus d'informations sur ton add-on à BSkyBlock.
 
 Ces attributs sont optionnels.
 
 ### authors
 
-**Description :** Vous permet de lister tous les développeurs super gentils qui ont créé ce complément, ou juste vous.
+**Description :** Te permet de lister tous les développeurs super gentils qui ont créé ce complément, ou juste toi.
 
 **Code :**
 ```yaml
@@ -70,7 +70,7 @@ authors: ["Poslovitch", "Tastybento", "vous, peut-être ? :P"]
 
 ### description
 
-**Description :** Description conviviale de la fonctionnalité que votre complément fournit.
+**Description :** Description conviviale de la fonctionnalité que ton add-on fournit.
 
 **Code :**
 ```yaml
@@ -78,7 +78,7 @@ description: "Cela vous fait mourir quand vous sautez. Tellement 2017."
 ```
 
 **Remarques :**
-1. La description peut avoir plusieurs lignes (_parce que vous avez besoin d'un lot de place pour expliquer ce qu'il fait votre super complément !_).
+1. La description peut avoir plusieurs lignes (_parce que tu as besoin d'un lot de place pour expliquer ce qu'il fait ton super add-on !_).
 2. Affiché quand l'utilisateur tape `/bsadmin version YourSuperAddon`.
 
 ### website
@@ -91,5 +91,5 @@ website: "https://github.com/tastybento/bskyblock"
 ```
 
 **Remarques :**
-1. Si vous n'avez pas de site web dédié, un lien vers le dépôt GitHub du complément devrait faire l'affaire.
+1. Si tu n.as pas de site web dédié, un lien vers le dépôt GitHub du complément devrait faire l'affaire.
 2. Affiché quand l'utilisateur tape `/bsadmin version YourSuperAddon`.

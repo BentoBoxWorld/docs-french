@@ -11,13 +11,13 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 ## Installation
 
-1. Placez le fichier jar de l'addon dans le dossier des addons du plugin BentoBox.
-2. Redémarrez le serveur.
-3. L'indicateur « Téléportation du monde du vide » est **désactivé par défaut** — activez-le par monde dans le panneau des paramètres d'administration du mode de jeu.
+1. Place le fichier jar de l'addon dans le dossier des addons du plugin BentoBox.
+2. Redémarre le serveur.
+3. L'indicateur « Téléportation du monde du vide » est **désactivé par défaut** — active-le par monde dans le panneau des paramètres d'administration du mode de jeu.
 
 ## Indicateurs
 
-VoidPortals ajoute un unique indicateur de paramètre de monde. Activez-le par monde depuis le panneau des paramètres d'administration du mode de jeu.
+VoidPortals ajoute un unique indicateur de paramètre de monde. Active-le par monde depuis le panneau des paramètres d'administration du mode de jeu.
 
 {{ flags_source("VoidPortals", "WORLD_SETTING") }}
 
@@ -30,7 +30,7 @@ VoidPortals ajoute un unique indicateur de paramètre de monde. Activez-le par m
 
     Une version de correction de bugs. Voir les notes complètes de la [Release v1.6.1](https://github.com/BentoBoxWorld/VoidPortals/releases/tag/1.6.1).
 
-    - La chute dans le vide ne vous tue plus à l'arrivée. Tomber dans le vide accumulait une vélocité vers le bas qui se transmettait à travers la téléportation, vous projetant au sol au moment de votre arrivée dans la dimension suivante. Votre vélocité et votre distance de chute sont désormais réinitialisées à l'arrivée, vous atterrissez donc en toute sécurité.
+    - La chute dans le vide ne te tue plus à l'arrivée. Tomber dans le vide accumulait une vélocité vers le bas qui se transmettait à travers la téléportation, te projetant au sol au moment de ton arrivée dans la dimension suivante. Ta vélocité et ta distance de chute sont désormais réinitialisées à l'arrivée, tu atterriras donc en toute sécurité.
 
 ??? warning "Nouveautés de la v1.6.0 — Changements majeurs"
     **Publié le :** 2026-06-01
@@ -39,5 +39,5 @@ VoidPortals ajoute un unique indicateur de paramètre de monde. Activez-le par m
 
     - 🔺 **Nécessite Java 21, Paper 1.21.11 et BentoBox 3.14.0** (auparavant Spigot 1.13.2 / BentoBox 1.5.0). Cette version ne se chargera pas sur des serveurs plus anciens.
     - Livre désormais un `Pladdon` et un `plugin.yml` afin que le jar se charge correctement sur les serveurs Paper modernes.
-    - 🔡 Ajout de 14 nouvelles langues et conversion de chaque fichier de langue au format **MiniMessage**. Si vous avez personnalisé les fichiers de langue, régénérez-les ou reportez vos modifications — les anciens codes couleur `&` ne sont plus utilisés.
+    - 🔡 Ajout de 14 nouvelles langues et conversion de chaque fichier de langue au format **MiniMessage**. Si tu as personnalisé les fichiers de langue, régénère-les ou reporte tes modifications — les anciens codes couleur `&` ne sont plus utilisés.
     - Ajout d'une suite de tests JUnit 5 / MockBukkit, comprenant un test de régression garantissant que les chutes diagonales dans le vide téléportent toujours.

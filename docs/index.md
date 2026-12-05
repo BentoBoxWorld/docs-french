@@ -10,8 +10,8 @@ hide:
 <!-- ── HERO ───────────────────────────────────────────────────── -->
 <div class="bb-hero">
   <p class="bb-hero__eyebrow">docs.bentobox.world</p>
-  <h1>Vos joueurs vont passer un excellent moment.</h1>
-  <p>BSkyBlock, AOneBlock, ChunkBlock, AcidIsland, CaveBlock, SkyGrid, Boxed, Poseidon, Stranger Realms, TradeWinds — tous tournant côte à côte sur votre serveur Paper, chacun avec son propre monde, ses règles et sa progression. Un seul plugin. Ajoutez les modes de jeu que vous voulez.</p>
+  <h1>Tes joueurs vont passer un excellent moment.</h1>
+  <p>BSkyBlock, AOneBlock, ChunkBlock, AcidIsland, CaveBlock, SkyGrid, Boxed, Poseidon, Stranger Realms, TradeWinds — tous tournant côte à côte sur ton serveur Paper, chacun avec son propre monde, ses règles et sa progression. Un seul plugin. Ajoute les modes de jeu que tu veux.</p>
 
   <div class="bb-cta-row">
     <a href="BentoBox/First-Steps" class="bb-btn bb-btn-primary">Premiers 30 minutes &rarr;</a>
@@ -54,7 +54,7 @@ hide:
         <span class="bb-step-time">5 min</span>
       </div>
       <p class="bb-step-title">Installer BentoBox</p>
-      <p class="bb-step-body">Déposez le plugin dans <code>/plugins</code>, redémarrez Paper, votre serveur est prêt.</p>
+      <p class="bb-step-body">Dépose le plugin dans <code>/plugins</code>, redémarre Paper, ton serveur est prêt.</p>
       <a href="BentoBox/Install-Bentobox" class="bb-step-link">Lire le guide &rarr;</a>
     </div>
     <div class="bb-step-card">
@@ -63,7 +63,7 @@ hide:
         <span class="bb-step-time">5 min</span>
       </div>
       <p class="bb-step-title">Choisir un mode de jeu</p>
-      <p class="bb-step-body">BSkyBlock, AOneBlock, ChunkBlock, AcidIsland, CaveBlock, Boxed, Poseidon, TradeWinds — commencez par un seul.</p>
+      <p class="bb-step-body">BSkyBlock, AOneBlock, ChunkBlock, AcidIsland, CaveBlock, Boxed, Poseidon, TradeWinds — commence par un seul.</p>
       <a href="gamemodes/Comparison" class="bb-step-link">Comparer les modes &rarr;</a>
     </div>
     <div class="bb-step-card">
@@ -82,7 +82,7 @@ hide:
 <div class="bb-section">
   <div class="bb-section-header">
     <h2>Guides Administrateur</h2>
-    <a href="BentoBox/Player-Guide" class="bb-section-link">Guide du Joueur pour vos joueurs &rarr;</a>
+    <a href="BentoBox/Player-Guide" class="bb-section-link">Guide du Joueur pour tes joueurs &rarr;</a>
   </div>
   <div class="bb-steps">
     <div class="bb-step-card">
@@ -114,7 +114,7 @@ hide:
         <span class="bb-step-num">Modèles</span>
       </div>
       <p class="bb-step-title">Îles de démarrage</p>
-      <p class="bb-step-body">Construisez les îles sur lesquelles les joueurs commencent et proposez un choix dans le menu Créer une Île.</p>
+      <p class="bb-step-body">Construis les îles sur lesquelles les joueurs commencent et propose un choix dans le menu Créer une Île.</p>
       <a href="BentoBox/Blueprints" class="bb-step-link">Lire le guide &rarr;</a>
     </div>
     <div class="bb-step-card">
@@ -122,7 +122,7 @@ hide:
         <span class="bb-step-num">Menus</span>
       </div>
       <p class="bb-step-title">Personnaliser les menus</p>
-      <p class="bb-step-body">Changez les titres, les icônes, la mise en page et la taille du menu d'équipe, des paramètres, des maisons et d'autres menus.</p>
+      <p class="bb-step-body">Change les titres, les icônes, la mise en page et la taille du menu d'équipe, des paramètres, des maisons et d'autres menus.</p>
       <a href="Tutorials/generic/Customizable-GUI" class="bb-step-link">Lire le guide &rarr;</a>
     </div>
     <div class="bb-step-card">
@@ -221,6 +221,19 @@ hide:
   </div>
 </div>
 
+<!-- ── STREAMERS ──────────────────────────────────────────────── -->
+<div class="bb-section">
+  <div class="bb-sponsor-card">
+    <p class="bb-card-eyebrow" style="color:oklch(0.78 0.13 220)">Streams et vidéos</p>
+    <p class="bb-card-title">Streamers, bienvenue !</p>
+    <p class="bb-card-body">Streams et vidéos sur les modes de jeu BentoBox : perso ou pro, monétisation et clips compris, c'est OK. Partage ton lien sur Discord et l'équipe BentoBox le mettra en avant !</p>
+    <div class="bb-btn-row">
+      <a href="https://discord.bentobox.world" class="bb-btn bb-btn-sm bb-btn-ink">Partager sur Discord</a>
+      <a href="BentoBox/Player-Guide#streaming" class="bb-btn bb-btn-sm bb-btn-ghost">Voir les règles</a>
+    </div>
+  </div>
+</div>
+
 <!-- ── DEVELOPER / SPONSOR ────────────────────────────────────── -->
 <div class="bb-section bb-section-last">
   <div class="bb-twin">
@@ -238,7 +251,7 @@ hide:
     <div class="bb-sponsor-card">
       <p class="bb-card-eyebrow" style="color:oklch(0.78 0.13 220)">Open source</p>
       <p class="bb-card-title">Sponsoriser BentoBox</p>
-      <p class="bb-card-body">Chaque contribution maintient les jeux en vie et les mises à jour arrivent. Gratuit et open source, utilisé sur 1,600+ serveurs dans le monde.</p>
+      <p class="bb-card-body">Chaque contribution maintient les jeux en vie et les mises à jour arrivent. Gratuit et open source, utilisé sur 1 600+ serveurs dans le monde.</p>
       <div class="bb-btn-row">
         <a href="https://github.com/sponsors/tastybento" class="bb-btn bb-btn-sm bb-btn-ink">&#9829; GitHub Sponsors</a>
         <a href="https://www.paypal.me/BentoBoxWorld" class="bb-btn bb-btn-sm bb-btn-ghost">PayPal</a>

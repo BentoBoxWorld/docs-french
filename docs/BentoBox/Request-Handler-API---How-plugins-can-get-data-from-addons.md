@@ -38,10 +38,10 @@ Carte d'entrée :
             }
         ```
 
-Vous pouvez découvrir quelles données sont exposées par les compléments en regardant leur code ou leur documentation.
+Tu peux découvrir quelles données sont exposées par les compléments en regardant leur code ou leur documentation.
 
 # Exposition des données d'un complément
-Pour exposer les données, créez des classes pour chaque élément qui étendent [AddonRequestHandler](https://bentoboxworld.github.io/BentoBox/world/bentobox/bentobox/api/addons/request/AddonRequestHandler.html). Enregistrez ensuite les gestionnaires de requêtes dans votre complément. Par exemple :
+Pour exposer les données, crée des classes pour chaque élément qui étendent [AddonRequestHandler](https://bentoboxworld.github.io/BentoBox/world/bentobox/bentobox/api/addons/request/AddonRequestHandler.html). Enregistre ensuite les gestionnaires de requêtes dans ton add-on. Par exemple :
 
 ```
         // Enregistrez les gestionnaires de requêtes
@@ -58,18 +58,18 @@ Le gestionnaire doit définir son label dans son constructeur, par exemple :
     }
 ```
 
-Le label doit être unique pour votre complément.
+Le label doit être unique pour ton add-on.
 
-Ensuite, remplacez la méthode `handle` qui prend une carte comme paramètre :
+Ensuite, remplace la méthode `handle` qui prend une carte comme paramètre :
 
 ```
     @Override
     public Object handle(Map<String, Object> map) {
 ```
 
-Vous pouvez définir le contenu de la carte mais l'Object ne doit **JAMAIS** être aucune classe unique dans votre complément. Il ne peut être que les classes qui existent pour tous les plugins. Si vous essayez de référencer une classe cachée, le plugin générera une exception. Donc, les entiers, les longs, les Emplacements Bukkit, les mondes, etc. vont bien.
+Tu peux définir le contenu de la carte mais l'Object ne doit **JAMAIS** être aucune classe unique dans ton add-on. Il ne peut être que les classes qui existent pour tous les plugins. Si tu essaies de référencer une classe cachée, le plugin générera une exception. Donc, les entiers, les longs, les Emplacements Bukkit, les mondes, etc. vont bien.
 
-C'est une bonne pratique de documenter ce que votre carte sera parce que les auteurs de plugins l'utiliseront :
+C'est une bonne pratique de documenter ce que ta carte sera parce que les auteurs de plugins l'utiliseront :
 
 ```
         /*
@@ -82,7 +82,7 @@ C'est une bonne pratique de documenter ce que votre carte sera parce que les aut
          */
 ```
 
-Après cela, traitez la carte et fournissez le résultat :
+Après cela, traite la carte et fournis le résultat :
 
 ```
 
@@ -97,4 +97,4 @@ Après cela, traitez la carte et fournissez le résultat :
     }
 ```
 
-Remarquez que vous retournez un `Object` donc l'auteur du plugin devra le caster à la forme correcte, dans ce cas, une `long`. C'est une bonne pratique de protéger votre complément des formats de carte erronés en effectuant un niveau approprié de vérification des paramètres.
+Remarque que tu retournes un `Object` donc l'auteur du plugin devra le caster à la forme correcte, dans ce cas, une `long`. C'est une bonne pratique de protéger ton complément des formats de carte erronés en effectuant un niveau approprié de vérification des paramètres.

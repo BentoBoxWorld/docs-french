@@ -4,8 +4,8 @@ Chaque permission BentoBox, générée à partir de la source BentoBox. Pour sav
 
 Les permissions du mode de jeu commencent par le préfixe du mode de jeu, écrit `[gamemode].` ici : `bskyblock.`, `aoneblock.`, `acidisland.`, `caveblock.`, etc. Les permissions des addons sont répertoriées sur la page de chaque [addon](../addons/Bank/index.md).
 
-!!! tip "Voir les valeurs par défaut sur votre serveur"
-    Les valeurs par défaut (tout le monde, opérateurs uniquement, ou personne) sont définies par chaque mode de jeu et diffèrent entre eux. Exécutez `/bentobox perms` dans la console pour imprimer chaque permission de commande avec sa valeur par défaut sur votre serveur.
+!!! tip "Voir les valeurs par défaut sur ton serveur"
+    Les valeurs par défaut (tout le monde, opérateurs uniquement, ou personne) sont définies par chaque mode de jeu et diffèrent entre eux. Exécute `/bentobox perms` dans la console pour imprimer chaque permission de commande avec sa valeur par défaut sur ton serveur.
 
 ## BentoBox { #bentobox }
 
@@ -26,7 +26,7 @@ Les permissions du mode de jeu commencent par le préfixe du mode de jeu, écrit
 
 ## Mode de jeu : commandes du joueur { #game-mode-player-commands }
 
-La plupart de celles-ci sont accordées à tout le monde par le mode de jeu. Vérifiez avec `/bentobox perms` ; dans certains modes de jeu, `island.homes`, `island.deletehome` et `island.renamehome` sont opérateurs uniquement par défaut.
+La plupart de celles-ci sont accordées à tout le monde par le mode de jeu. Vérifie avec `/bentobox perms` ; dans certains modes de jeu, `island.homes`, `island.deletehome` et `island.renamehome` sont opérateurs uniquement par défaut.
 
 | Permission | Permet |
 |---|---|

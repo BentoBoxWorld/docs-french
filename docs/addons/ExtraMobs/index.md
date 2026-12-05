@@ -8,9 +8,9 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 ## Installation
 
-1. Placez le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
-2. Redémarrez le serveur
-3. En jeu, vous pouvez modifier les indicateurs qui permettent d'utiliser l'addon actuel.
+1. Place le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
+2. Redémarre le serveur
+3. En jeu, tu peux modifier les indicateurs qui permettent d'utiliser l'addon actuel.
 
 ## Informations
 
@@ -116,7 +116,7 @@ L'addon supporte tous les addons de mode de jeu.
     Compatibilité : API BentoBox 3.14.0+ · Paper Minecraft 1.21.x · Java 21+.
 
     - ⚙️ **Règles de remplacement d'apparition par mode de jeu.** Un nouveau bloc de configuration `gamemode-settings` définit des règles de remplacement pour chaque mode de jeu BentoBox séparément, au lieu de partager un unique paramètre global pour tout le serveur. Il vaut `{}` par défaut et doit être activé explicitement, donc les valeurs de chance globales existantes continuent de fonctionner pour tout mode de jeu non listé. Voir la section Configuration ci-dessus.
-    - 🔺 **Java 21 et BentoBox 3.14.0 sont désormais requis.** Assurez-vous que votre serveur satisfait les deux avant de mettre à niveau.
+    - 🔺 **Java 21 et BentoBox 3.14.0 sont désormais requis.** Assure-toi que ton serveur satisfait les deux avant de mettre à niveau.
     - **Point d'entrée Pladdon et `plugin.yml` ajoutés,** afin que l'addon se charge comme un addon BentoBox moderne.
     - Suite de tests reconstruite sur JUnit 5 et MockBukkit, build GitHub Actions avec analyse SonarCloud ajouté, et divers problèmes de maintenabilité résolus.
 

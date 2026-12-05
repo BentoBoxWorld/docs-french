@@ -1,6 +1,6 @@
 # Personnaliser les phases d'AOneBlock
 
-Tout ce qu'un joueur extrait du bloc magique provient d'un **fichier de phase**. Cette page explique comment ces fichiers fonctionnent, ce que chaque chiffre signifie, et comment créer vos propres phases.
+Tout ce qu'un joueur extrait du bloc magique provient d'un **fichier de phase**. Cette page explique comment ces fichiers fonctionnent, ce que chaque chiffre signifie, et comment créer tes propres phases.
 
 !!! tip "La réponse courte"
     Les chiffres après un matériau ou une entité — `COBBLESTONE: 900` — sont des **poids**, pas des quantités ni des pourcentages. Une phase additionne tous ses poids et en choisit une entrée au hasard proportionnellement à son poids. `blocks:`, `mobs:` et `custom-blocks:` tirent tous du même pool unique.
@@ -21,12 +21,12 @@ plugins/BentoBox/addons/AOneBlock/
     └── ...
 ```
 
-Chaque phase est une paire de fichiers : `<nom>.yml` et `<nom>_chests.yml`. Le fichier coffre est appairé **par nom de fichier**, donc si vous renommez l'un, vous devez renommer l'autre.
+Chaque phase est une paire de fichiers : `<nom>.yml` et `<nom>_chests.yml`. Le fichier coffre est appairé **par nom de fichier**, donc si tu renommes l'un, tu dois renommer l'autre.
 
 !!! info "`0_plains.yml` est le fichier de référence"
-    Le fichier `0_plains.yml` fourni est très commenté et documente chaque option. Si vous ne lisez qu'un seul fichier, lisez celui-ci. Cette page couvre le même terrain avec des exemples concrets.
+    Le fichier `0_plains.yml` fourni est très commenté et documente chaque option. Si tu ne lis qu'un seul fichier, lis celui-ci. Cette page couvre le même terrain avec des exemples concrets.
 
-Après avoir modifié l'un de ces fichiers, rechargez le module (`/bbox reload`) ou redémarrez le serveur.
+Après avoir modifié l'un de ces fichiers, recharge le module (`/bbox reload`) ou redémarre le serveur.
 
 ---
 
@@ -84,7 +84,7 @@ Les poids totalisent `900 + 100 + 200 + 1000 + 500 = 2700`, donc :
 | `DIRT` | 200 | 200 / 2700 = **7,4%** |
 | `SAND` | 100 | 100 / 2700 = **3,7%** |
 
-Sur une phase de 1000 blocs, vous *attendriez* environ 370 pierres, mais chaque casse est un tirage indépendant, donc le compte réel varie autour de ce chiffre.
+Sur une phase de 1000 blocs, tu *attendrais* environ 370 pierres, mais chaque casse est un tirage indépendant, donc le compte réel varie autour de ce chiffre.
 
 ### Seul le ratio importe
 
@@ -102,7 +102,7 @@ blocks:
   DIRT: 2
 ```
 
-Les fichiers fournis utilisent intentionnellement de grands chiffres : avec un total en milliers, vous pouvez ajouter une entrée rare au poids `5` sans avoir à redimensionner tout le reste pour garder les pourcentages sensés.
+Les fichiers fournis utilisent intentionnellement de grands chiffres : avec un total en milliers, tu peux ajouter une entrée rare au poids `5` sans avoir à redimensionner tout le reste pour garder les pourcentages sensés.
 
 ### Les blocs et les mobs partagent un seul pool
 
@@ -124,11 +124,11 @@ La phase Plains fournie le rend concret. Ses poids `blocks:` totalisent 11450 et
 
 ### Recettes d'ajustement
 
-| Vous voulez… | Faites ceci |
+| Tu veux… | Fais ceci |
 |---|---|
 | Rendre quelque chose deux fois plus courant | Doubler son poids |
 | Supprimer quelque chose | Supprimer la ligne (ou la commenter) |
-| Ajouter un bloc à environ *X*% | Poids ≈ `X/100 × total actuel ÷ (1 − X/100)` — ou prenez simplement le total actuel, et pour ~1% ajoutez une entrée de poids ≈ total/100 |
+| Ajouter un bloc à environ *X*% | Poids ≈ `X/100 × total actuel ÷ (1 − X/100)` — ou prends simplement le total actuel, et pour ~1% ajoute une entrée de poids ≈ total/100 |
 | Rééquilibrer une phase entière | Changer un poids à la fois — chaque changement décale tous les autres pourcentages, car le total change |
 | Rendre les mobs moins courants sans toucher aux blocs | Baisser les poids `mobs:` ; les pourcentages des blocs augmentent automatiquement |
 
@@ -137,11 +137,11 @@ La phase Plains fournie le rend concret. Ses poids `blocks:` totalisent 11450 et
 - Un poids doit être un **nombre entier de 1 ou plus**. `0`, une valeur négative ou un nombre décimal est rejeté et enregistré comme `Bad item weight for <phase>: <material>`.
 - Le matériau doit être un vrai Bukkit [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) **qui est un bloc**. Les articles comme `DIAMOND` seront enregistrés comme `Bad block material`.
 - Les mobs doivent être un [EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html) vivant et spawnable. Les noms invalides enregistrent la liste complète des noms valides au démarrage.
-- Si une phase n'a aucun poids valide du tout, elle enregistre `has zero probability of generating blocks` et revient à un seul type de bloc — vérifiez l'orthographe du nom de section.
+- Si une phase n'a aucun poids valide du tout, elle enregistre `has zero probability of generating blocks` et revient à un seul type de bloc — vérifie l'orthographe du nom de section.
 
 ### `CHEST` est un cas particulier
 
-Quand `CHEST` est tiré du pool, AOneBlock la remplit à partir du fichier `_chests.yml` de cette phase. Le poids `CHEST` est donc la chance d'obtenir **un** coffre ; quel coffre vous obtenez est un **deuxième tirage séparé sur la rareté** :
+Quand `CHEST` est tiré du pool, AOneBlock la remplit à partir du fichier `_chests.yml` de cette phase. Le poids `CHEST` est donc la chance d'obtenir **un** coffre ; quel coffre tu obtiens est un **deuxième tirage séparé sur la rareté** :
 
 | Rareté | Chance |
 |---|---:|
@@ -174,7 +174,7 @@ Les clés dans ces deux sections sont des **positions au sein de la phase**, en 
 
 ### `fixedBlocks`
 
-Les blocs fixes sont garantis — ils contournent complètement le pool pondéré. Utilisez-les pour les moments scripted.
+Les blocs fixes sont garantis — ils contournent complètement le pool pondéré. Utilise-les pour les moments scripted.
 
 ```yaml
 fixedBlocks:
@@ -189,7 +189,7 @@ fixedBlocks:
 
 - Définir la position `0` ici remplace `firstBlock`, qui n'est alors plus nécessaire.
 - `CHEST_WITH_<ITEM>` est un raccourci qui place un coffre contenant un seul article de ce matériau — pratique pour donner aux joueurs un seau d'eau avant la phase Océan.
-- Préférez les blocs qui n'ont pas besoin de support. Une torche, un rail ou un semis placé comme bloc magique saute simplement.
+- Préfère les blocs qui n'ont pas besoin de support. Une torche, un rail ou un semis placé comme bloc magique saute simplement.
 - Une entrée de bloc fixe peut aussi être une définition de [bloc personnalisé](#custom-blocks).
 
 ### `holograms`
@@ -231,12 +231,12 @@ gotoAtEnd: 0
 | `section` | La clé de niveau supérieur à l'intérieur de ce fichier de phase. |
 | `name` | Nom d'affichage, utilisé dans les journaux et dans `/[admin_command] phases`. |
 | `length` | Combien de blocs cette phase dure. |
-| `enabled` | Optionnel, par défaut `true`. Définissez sur `false` pour exclure complètement la phase. |
+| `enabled` | Optionnel, par défaut `true`. Définis sur `false` pour exclure complètement la phase. |
 | `requiredMinecraftVersion` | Optionnel. La phase est ignorée sur les serveurs plus anciens, ne prenant pas d'espace du tout. |
 
-Les blocs de départ sont **calculés** : chaque phase commence au total cumulatif des durées des phases activées au-dessus, en commençant par 0. Réorganisez les phases librement ; une phase désactivée ou ignorée s'effondre de la progression. Après la dernière phase, le nombre de blocs saute à `gotoAtEnd`.
+Les blocs de départ sont **calculés** : chaque phase commence au total cumulatif des durées des phases activées au-dessus, en commençant par 0. Réorganise les phases librement ; une phase désactivée ou ignorée s'effondre de la progression. Après la dernière phase, le nombre de blocs saute à `gotoAtEnd`.
 
-Le moyen le plus facile de changer tout cela est en jeu avec `/[admin_command] phases`, qui édite l'index pour vous. Consultez les notes de l'[éditeur d'ordre de phase](index.md#commands). Une fois que vous modifiez une durée là, `adminLengths: true` est écrit dans l'index et vos durées ne sont jamais recalculées.
+Le moyen le plus facile de changer tout cela est en jeu avec `/[admin_command] phases`, qui édite l'index pour toi. Consulte les notes de l'[éditeur d'ordre de phase](index.md#commands). Une fois que tu modifies une durée là, `adminLengths: true` est écrit dans l'index et tes durées ne sont jamais recalculées.
 
 !!! tip "Le chiffre dans un nom de fichier n'est qu'un indice"
     `0_plains`, `2500_winter` et ainsi de suite sont historiques. Une phase personnalisée peut être `my_phase.yml` avec une clé de niveau supérieur `my_phase:` et aucun chiffre nulle part. Les chiffres sont toujours utiles pour un nouveau fichier : ils disent au réconciliateur d'index où la phase appartient dans l'ordre cumulatif.
@@ -277,7 +277,7 @@ Le moyen le plus facile de changer tout cela est en jeu avec `/[admin_command] p
     Le bloc placé à la position 0 de la phase. Optionnel — définir `0:` sous `fixedBlocks` fait le même travail et a la priorité.
 
 === "biome"
-    Change le biome à l'**emplacement du bloc magique uniquement**, pas l'île entière. Pour rébioter une île entière lors d'un changement de phase, appelez le module Biomes à partir d'une entrée `start-commands`. Un nom de biome invalide enregistre la liste complète des biomes valides au démarrage.
+    Change le biome à l'**emplacement du bloc magique uniquement**, pas l'île entière. Pour rébioter une île entière lors d'un changement de phase, appelle le module Biomes à partir d'une entrée `start-commands`. Un nom de biome invalide enregistre la liste complète des biomes valides au démarrage.
 
 === "requirements"
     Limite l'accès à la phase. Jusqu'à ce que tous les critères soient remplis, le joueur est maintenu à la fin de la phase précédente.
@@ -369,11 +369,11 @@ Les finales sont ignorées en difficulté Paisible, car le boss ne pourrait pas 
 | `boss` | `EntityType` du boss. `GIANT` n'a pas d'IA dans le jeu vanilla ; AOneBlock lui en donne une, ce qui nécessite Paper. Avec `mythic-boss`, c'est la solution de repli facultative | Obligatoire, sauf si `mythic-boss` est défini |
 | `mythic-boss` | Un type de mob [MythicMobs](#mythicmobs-bosses-and-minions) à utiliser comme boss à la place | Aucun |
 | `mythic-level` | Niveau du boss MythicMobs et des `mythic-minions` | `1` |
-| `name` | Nom d'affichage. MiniMessage ou anciens codes `&`. Définissez-le aussi pour un `mythic-boss`, sinon la barre de boss affiche son identifiant de type | Le nom du mob |
-| `health` | Vie maximale de base. `0` conserve la vie propre au mob. La limite du serveur est de 1024, sauf si vous augmentez `settings.attribute.maxHealth` dans `spigot.yml` | `100`, ou `0` pour un `mythic-boss` |
+| `name` | Nom d'affichage. MiniMessage ou anciens codes `&`. Définis-le aussi pour un `mythic-boss`, sinon la barre de boss affiche son identifiant de type | Le nom du mob |
+| `health` | Vie maximale de base. `0` conserve la vie propre au mob. La limite du serveur est de 1024, sauf si tu augmentes `settings.attribute.maxHealth` dans `spigot.yml` | `100`, ou `0` pour un `mythic-boss` |
 | `scale` | Multiplicateur de taille. `1` est la taille normale | `1`, ou la taille propre au mob pour un `mythic-boss` |
-| `damage` | Dégâts d'attaque. Omettez-le ou utilisez `0` pour garder ceux du mob | Ceux du mob |
-| `speed` | Vitesse de déplacement. Omettez-le ou utilisez `0` pour garder celle du mob | Celle du mob |
+| `damage` | Dégâts d'attaque. Omets-le ou utilise `0` pour garder ceux du mob | Ceux du mob |
+| `speed` | Vitesse de déplacement. Omets-le ou utilise `0` pour garder celle du mob | Celle du mob |
 | `void-respawn` | `true` : un boss projeté dans le vide revient au bloc magique. `false` : le vide le tue, et cela compte comme une victoire | `true` |
 | `warning` | Nombre de blocs avant la fin auquel l'avertissement commence. `0` pour aucun avertissement | `20` |
 | `minions` | Mobs qui apparaissent avec le boss, sous la forme `TYPE: count` | Aucun |
@@ -382,11 +382,11 @@ Les finales sont ignorées en difficulté Paisible, car le boss ne pourrait pas 
 | `commands` | Commandes exécutées chaque fois que le boss est vaincu. Mêmes préfixes et placeholders que [`end-commands`](#commands-on-phase-change) | Aucun |
 | `first-time-commands` | Commandes exécutées seulement la première fois que l'île vainc le boss | Aucun |
 
-Le fichier [`0_plains.yml`](https://github.com/BentoBoxWorld/AOneBlock/blob/master/src/main/resources/phases/0_plains.yml) fourni documente chaque option dans ses commentaires. La copie de votre serveur conserve les commentaires avec lesquels elle a été créée : consultez donc le fichier fourni pour les options ajoutées dans les versions ultérieures.
+Le fichier [`0_plains.yml`](https://github.com/BentoBoxWorld/AOneBlock/blob/master/src/main/resources/phases/0_plains.yml) fourni documente chaque option dans ses commentaires. La copie de ton serveur conserve les commentaires avec lesquels elle a été créée : consulte donc le fichier fourni pour les options ajoutées dans les versions ultérieures.
 
 ### Boss et acolytes MythicMobs { #mythicmobs-bosses-and-minions }
 
-Si le plugin MythicMobs est installé, une finale peut utiliser l'un de vos mobs MythicMobs comme boss, et des mobs MythicMobs comme acolytes. BentoBox se connecte automatiquement à MythicMobs ; il n'y a rien à activer.
+Si le plugin MythicMobs est installé, une finale peut utiliser l'un de tes mobs MythicMobs comme boss, et des mobs MythicMobs comme acolytes. BentoBox se connecte automatiquement à MythicMobs ; il n'y a rien à activer.
 
 ```yaml
   finale:
@@ -409,11 +409,11 @@ Si le plugin MythicMobs est installé, une finale peut utiliser l'un de vos mobs
 
 ### Activer et désactiver les finales { #turning-finales-on-and-off }
 
-- **Toutes les finales :** réglez `island.phase-finales: false` dans le `config.yml` d'AOneBlock.
-- **Une phase :** supprimez la section `finale:` du fichier de cette phase.
+- **Toutes les finales :** règle `island.phase-finales: false` dans le `config.yml` d'AOneBlock.
+- **Une phase :** supprime la section `finale:` du fichier de cette phase.
 
 !!! warning "Les serveurs mis à niveau depuis une version antérieure à la 1.29.0 n'ont pas de boss"
-    Une mise à niveau n'écrase jamais les fichiers de phase de `plugins/BentoBox/addons/AOneBlock/phases/` : ils n'ont donc pas de section `finale:`. Copiez la section `finale:` de chaque [fichier de phase fourni](https://github.com/BentoBoxWorld/AOneBlock/tree/master/src/main/resources/phases) dans votre propre fichier et redémarrez. Les nouvelles installations les ont dès le départ.
+    Une mise à niveau n'écrase jamais les fichiers de phase de `plugins/BentoBox/addons/AOneBlock/phases/` : ils n'ont donc pas de section `finale:`. Copie la section `finale:` de chaque [fichier de phase fourni](https://github.com/BentoBoxWorld/AOneBlock/tree/master/src/main/resources/phases) dans ton propre fichier et redémarre. Les nouvelles installations les ont dès le départ.
 
 ### Les boss fournis
 
@@ -465,7 +465,7 @@ Les coffres vivent dans le fichier `_chests.yml` de la phase, sous la même clé
 - `rarity` est `COMMON`, `UNCOMMON`, `RARE` ou `EPIC`.
 
 !!! tip "Construire les coffres en jeu, pas à la main"
-    Remplissez un vrai coffre avec ce que vous voulez, regardez-le, et exécutez `/[admin_command] setchest <phase> <rarity>`. Le coffre est sérialisé directement dans le fichier de coffre de la phase, correctement, la première fois. L'édition manuelle du YAML d'objet sérialisé est sujette aux erreurs ; utilisez `/[admin_command] sanity [<phase>]` après pour vérifier vos tables de butin. La suppression d'un coffre signifie toujours éditer le fichier et recharger.
+    Remplis un vrai coffre avec ce que tu veux, regarde-le, et exécute `/[admin_command] setchest <phase> <rarity>`. Le coffre est sérialisé directement dans le fichier de coffre de la phase, correctement, la première fois. L'édition manuelle du YAML d'objet sérialisé est sujette aux erreurs ; utilise `/[admin_command] sanity [<phase>]` après pour vérifier tes tables de butin. La suppression d'un coffre signifie toujours éditer le fichier et recharger.
 
 ---
 
@@ -507,7 +507,7 @@ custom-blocks:
 
 | `type` | Ce qu'il fait | Nécessite |
 |---|---|---|
-| `block` / `block-data` | Exécute `/setblock` avec les données de bloc complètes — états de bloc, NBT, et un mode optionnel `destroy`\|`keep`\|`replace`. Préférez `block` quand vous utilisez NBT. | — |
+| `block` / `block-data` | Exécute `/setblock` avec les données de bloc complètes — états de bloc, NBT, et un mode optionnel `destroy`\|`keep`\|`replace`. Préfère `block` quand tu utilises NBT. | — |
 | `mob` | Génère une entité vanilla en utilisant l'API Spawn Entity. | `mob` ; optionnel `underlying-block` (par défaut `STONE`) |
 | `mob-data` | Exécute `/summon` avec NBT/composants vanilla. Les blocs à l'intérieur de la boîte englobante (mis à l'échelle) du mob sont supprimés une tick après l'apparition pour qu'il s'adapte. | `data` |
 | `mythic-mob` | Génère un MythicMob via le hook de BentoBox. | Plugin MythicMobs |
@@ -525,8 +525,8 @@ fixedBlocks:
   1: GRASS_BLOCK
 ```
 
-!!! warning "Citez vos chaînes de données"
-    Les chaînes `data` de bloc personnalisé contiennent `{`, `}`, `[`, `]` et des guillemets doubles. Enveloppez toute la valeur entre **guillemets simples** pour que les guillemets doubles internes ne s'opposent pas aux délimiteurs de chaîne de YAML.
+!!! warning "Cite tes chaînes de données"
+    Les chaînes `data` de bloc personnalisé contiennent `{`, `}`, `[`, `]` et des guillemets doubles. Enveloppe toute la valeur entre **guillemets simples** pour que les guillemets doubles internes ne s'opposent pas aux délimiteurs de chaîne de YAML.
 
     ```yaml
     - type: mob-data
@@ -536,7 +536,7 @@ fixedBlocks:
     ```
 
 !!! tip "Piège du spawner"
-    Un `spawner` placé sans les champs de timing est inactif dans vanilla 1.21 (`Delay:-1` signifie "ne jamais tick"). Définissez explicitement `Delay`, `MinSpawnDelay`, `MaxSpawnDelay` et autres, ou le spawner apparaît et ne fait rien. `Delay:0` rend le premier spawn à la tick suivante.
+    Un `spawner` placé sans les champs de timing est inactif dans vanilla 1.21 (`Delay:-1` signifie "ne jamais tick"). Définis explicitement `Delay`, `MinSpawnDelay`, `MaxSpawnDelay` et autres, ou le spawner apparaît et ne fait rien. `Delay:0` rend le premier spawn à la tick suivante.
 
 Si le plugin d'un bloc personnalisé n'est pas installé, le bloc revient à `STONE` et une ligne est écrite dans le journal.
 
@@ -546,9 +546,9 @@ Si le plugin d'un bloc personnalisé n'est pas installé, le bloc revient à `ST
 
 Une phase, un bloc individuel ou un mob individuel peut déclarer la version Minecraft minimale dont il a besoin. Tout ce que le serveur est trop vieux pour est ignoré avec une ligne d'information dans le journal au lieu d'une erreur `Tried to load invalid item`.
 
-**Phase entière** — mettez `requiredMinecraftVersion` dans `phases_index.yml` pour que le fichier ne soit pas même analysé sur un ancien serveur. La phase ne prend alors aucun espace et les phases après s'effondrent.
+**Phase entière** — mets `requiredMinecraftVersion` dans `phases_index.yml` pour que le fichier ne soit pas même analysé sur un ancien serveur. La phase ne prend alors aucun espace et les phases après s'effondrent.
 
-**Un bloc ou un mob unique** — utilisez la forme d'objet, qui échange le poids nu pour un champ `weight:`:
+**Un bloc ou un mob unique** — utilise la forme d'objet, qui échange le poids nu pour un champ `weight:`:
 
 ```yaml
 blocks:
@@ -564,22 +564,22 @@ mobs:
     requiredMinecraftVersion: '1.21.6'
 ```
 
-Les fichiers de coffre sont lus élément par élément, donc un article que votre version de serveur ne connaît pas est ignoré de lui-même et le reste du coffre se charge toujours.
+Les fichiers de coffre sont lus élément par élément, donc un article que ta version de serveur ne connaît pas est ignoré de lui-même et le reste du coffre se charge toujours.
 
 ---
 
 ## Construire une nouvelle phase
 
-1. **Copier une paire de fichiers existants** dans le dossier `phases` — par exemple `4000_jungle.yml` et `4000_jungle_chests.yml` — vers `volcano.yml` et `volcano_chests.yml`.
-2. **Changez la clé de niveau supérieur** dans les deux fichiers vers quelque chose d'unique, par ex. `volcano:`. Il doit correspondre dans les deux.
-3. **Définissez `name:` et `icon:`**, puis modifiez `blocks:` et `mobs:` avec les poids que vous voulez. N'oubliez pas que les pourcentages sont relatifs au total de la *phase*.
-4. **Redémarrez ou rechargez.** Le module remarque le nouveau fichier, l'ajoute à `phases_index.yml` à la fin de l'ordre avec la durée par défaut de 500, et enregistre :
+1. **Copie une paire de fichiers existants** dans le dossier `phases` — par exemple `4000_jungle.yml` et `4000_jungle_chests.yml` — vers `volcano.yml` et `volcano_chests.yml`.
+2. **Change la clé de niveau supérieur** dans les deux fichiers vers quelque chose d'unique, par ex. `volcano:`. Il doit correspondre dans les deux.
+3. **Définis `name:` et `icon:`**, puis modifie `blocks:` et `mobs:` avec les poids que tu veux. N'oublie pas que les pourcentages sont relatifs au total de la *phase*.
+4. **Redémarre ou recharge.** Le module remarque le nouveau fichier, l'ajoute à `phases_index.yml` à la fin de l'ordre avec la durée par défaut de 500, et enregistre :
    `Phase index: added Volcano from volcano.yml at the end of the phase order. Move it with the admin phases GUI.`
-5. **Positionnez-le** avec `/[admin_command] phases` — clic gauche pour le prendre, clic où il devrait aller, clic gauche+décalage pour définir sa durée.
-6. **Testez-le** avec `/[admin_command] setcount <player> <number>` pour sauter directement au bloc de départ de la phase.
+5. **Positionne-le** avec `/[admin_command] phases` — clic gauche pour le prendre, clic où il devrait aller, clic gauche+décalage pour définir sa durée.
+6. **Teste-le** avec `/[admin_command] setcount <player> <number>` pour sauter directement au bloc de départ de la phase.
 
-!!! tip "Testez sur une île de travail"
-    Cassez quelques centaines de blocs et voyez ce qui en sort réellement. Les poids se lisent très différemment sur papier qu'ils ne jouent. `/[player_command] count` montre où vous êtes dans la phase.
+!!! tip "Teste sur une île de travail"
+    Casse quelques centaines de blocs et vois ce qui en sort réellement. Les poids se lisent très différemment sur papier qu'ils ne jouent. `/[player_command] count` montre où tu es dans la phase.
 
 ---
 
@@ -593,8 +593,8 @@ Les fichiers de coffre sont lus élément par élément, donc un article que vot
 | `<phase> has zero probability of generating blocks` | La section `blocks:` manque, est vide, ou sous la mauvaise clé de section |
 | `Phase name trying to be set to X but already set to Y. Duplicate phase file?` | Deux fichiers utilisent la même clé de section de niveau supérieur |
 | Une phase ne semble jamais | Elle est `enabled: false` dans `phases_index.yml`, ou son `requiredMinecraftVersion` est plus récent que le serveur |
-| Les coffres sont vides | La clé de niveau supérieur du fichier coffre ne correspond pas à celle du fichier de phase, ou ses articles n'ont pas pu se charger — exécutez `/[admin_command] sanity` |
+| Les coffres sont vides | La clé de niveau supérieur du fichier coffre ne correspond pas à celle du fichier de phase, ou ses articles n'ont pas pu se charger — exécute `/[admin_command] sanity` |
 | Une phase se termine sans boss | Le fichier de phase n'a pas de section `finale:` (les serveurs mis à niveau depuis une version antérieure à la 1.29.0 doivent [les ajouter](#turning-finales-on-and-off)), `island.phase-finales` vaut `false`, ou le monde est en difficulté Paisible. Avec `mythic-boss` et sans repli `boss`, MythicMobs n'est pas installé ou ne connaît pas ce type de mob |
-| Les modifications ne font rien | Le module n'a pas été rechargé, ou vous avez modifié le fichier dans `src/main/resources` dans le jar au lieu de `plugins/BentoBox/addons/AOneBlock/phases/` |
+| Les modifications ne font rien | Le module n'a pas été rechargé, ou tu as modifié le fichier dans `src/main/resources` dans le jar au lieu de `plugins/BentoBox/addons/AOneBlock/phases/` |
 
-Regardez le journal du serveur au démarrage. Chaque fichier de phase chargé est enregistré, tout comme chaque bloc, mob et article rejeté, et chaque changement que le réconciliateur d'index effectue (les lignes commençant par `Phase index:`).
+Regarde le journal du serveur au démarrage. Chaque fichier de phase chargé est enregistré, tout comme chaque bloc, mob et article rejeté, et chaque changement que le réconciliateur d'index effectue (les lignes commençant par `Phase index:`).

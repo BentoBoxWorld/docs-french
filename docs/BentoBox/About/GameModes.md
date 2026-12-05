@@ -1,8 +1,8 @@
 # Modes de Jeu
 
-BentoBox est un cadre — il fournit les outils de base (gestion des îles, protection, équipes) mais ne crée pas de monde par lui-même. Vous ajoutez un ou plusieurs **modes de jeu** pour définir quel type d'expérience les joueurs auront.
+BentoBox est un cadre — il fournit les outils de base (gestion des îles, protection, équipes) mais ne crée pas de monde par lui-même. Tu ajoutes un ou plusieurs **modes de jeu** pour définir quel type d'expérience les joueurs auront.
 
-Un mode de jeu est un complément qui définit les règles : à quoi ressemble le monde, comment les joueurs commencent et quel est l'objectif global. Vous pouvez exécuter plusieurs modes de jeu sur le même serveur en même temps.
+Un mode de jeu est un complément qui définit les règles : à quoi ressemble le monde, comment les joueurs commencent et quel est l'objectif global. Tu peux exécuter plusieurs modes de jeu sur le même serveur en même temps.
 
 !!! tip "Pas sûr lequel choisir ?"
     Voir la page [Comparaison des Modes de Jeu](../../gamemodes/Comparison.md) pour un aperçu côte à côte.
@@ -29,7 +29,7 @@ Les joueurs commencent avec un seul bloc magique flottant dans le vide. Chaque f
 
 ### ChunkBlock — Un Bloc dans un Chunk Muré
 
-Les joueurs commencent sur le même bloc magique qui se régénère qu'AOneBlock, mais le monde est un seul chunk 16×16 avec une bordure que rien ne peut traverser — pas marcher, voler, perler ou creuser. Le niveau d'île est la devise du territoire : construisez le niveau, marchez vers le mur et frappez-le dans la direction où vous voulez, et le prochain chunk s'ouvre. Perdez les niveaux et les derniers chunks se verrouillent à nouveau (les constructions sont intactes) jusqu'à ce que les niveaux reviennent. Nécessite le module [Level](../../addons/Level/index.md).
+Les joueurs commencent sur le même bloc magique qui se régénère qu'AOneBlock, mais le monde est un seul chunk 16×16 avec une bordure que rien ne peut traverser — pas marcher, voler, perler ou creuser. Le niveau d'île est la devise du territoire : construis le niveau, marche vers le mur et frappe-le dans la direction où tu veux, et le prochain chunk s'ouvre. Perds les niveaux et les derniers chunks se verrouillent à nouveau (les constructions sont intactes) jusqu'à ce que les niveaux reviennent. Nécessite le module [Level](../../addons/Level/index.md).
 
 **Meilleur pour :** Les serveurs qui veulent la boucle d'un bloc avec une raison solide de continuer à monter de niveau, et l'expansion que les joueurs gagnent un chunk à la fois.
 
@@ -85,7 +85,7 @@ Les joueurs survivent dans l'Overworld tout en gérant une dimension miroir sini
 
 ### TradeWinds — Commerce Maritime
 
-Les joueurs commencent avec un bateau à rames et un peu de charbon sur un océan infini généré procéduralement parsemé d'îles de commerce PNJ. Le bateau est la cargaison : achetez bon marché à un port, vendez cher à un autre, améliorez la coque, cartographiez les nouvelles îles pour monter les rangs de Marin, et finalement réclamez votre propre îlot. Nécessite Vault et un module d'économie.
+Les joueurs commencent avec un bateau à rames et un peu de charbon sur un océan infini généré procéduralement parsemé d'îles de commerce PNJ. Le bateau est la cargaison : achète bon marché à un port, vends cher à un autre, améliore la coque, cartographie les nouvelles îles pour monter les rangs de Marin, et finalement réclame ton propre îlot. Nécessite Vault et un module d'économie.
 
 **Meilleur pour :** Les serveurs qui veulent un jeu d'économie axé sur le commerce — les eaux sûres près du spawn conviennent aux joueurs occasionnels, tandis que la contrebande, les pirates et les primes PvP attendent plus loin.
 
@@ -98,10 +98,10 @@ Les modes de jeu sont téléchargés en tant que fichiers `.jar` et placés dans
 plugins/BentoBox/addons/
 ```
 
-Ils ne sont **pas** placés dans le dossier principal `plugins/`. Après avoir placé le fichier, redémarrez le serveur et le mode de jeu créera ses propres fichiers de configuration pour vous.
+Ils ne sont **pas** placés dans le dossier principal `plugins/`. Après avoir placé le fichier, redémarre le serveur et le mode de jeu créera ses propres fichiers de configuration pour toi.
 
 Voir [Comment Installer BentoBox](../Install-Bentobox.md) pour le guide de configuration complet.
 
 ## Exécution de Plusieurs Modes de Jeu
 
-Vous pouvez exécuter autant de modes de jeu que vous le souhaitez simultanément. Chaque mode de jeu obtient ses propres mondes distincts et ses propres données de joueur, donc l'île BSkyBlock d'un joueur et son île AcidIsland sont complètement indépendantes.
+Tu peux exécuter autant de modes de jeu que tu le souhaites simultanément. Chaque mode de jeu obtient ses propres mondes distincts et ses propres données de joueur, donc l'île BSkyBlock d'un joueur et son île AcidIsland sont complètement indépendantes.

@@ -1,8 +1,8 @@
 # Choisir un mode de jeu
 
-Vous ne savez pas quel mode de jeu lancer sur votre serveur ? Cette page compare tous les modes de jeu BentoBox officiels pour vous aider à décider.
+Tu ne sais pas quel mode de jeu lancer sur ton serveur ? Cette page compare tous les modes de jeu BentoBox officiels pour t'aider à décider.
 
-Vous pouvez aussi lancer **plusieurs modes à la fois** — de nombreux serveurs proposent deux ou trois modes de jeu afin que les joueurs puissent choisir leur expérience préférée.
+Tu peux aussi lancer **plusieurs modes à la fois** — de nombreux serveurs proposent deux ou trois modes de jeu afin que les joueurs puissent choisir leur expérience préférée.
 
 ---
 
@@ -16,7 +16,7 @@ Vous pouvez aussi lancer **plusieurs modes à la fois** — de nombreux serveurs
 | **AcidIsland** | Mer (océan acide) | Moyen à Difficile | Skyblock avec eau acide dangereuse | Moyen |
 | **CaveBlock** | Souterrain | Moyen | Creuser l'espace dans un monde de pierre solide | Moyen |
 | **SkyGrid** | Ciel (blocs dispersés) | Difficile | Collecter les ressources dans une grille de blocs individuels | Faible |
-| **Boxed** | Monde normal | Facile à Moyen | Compléter les avancements pour agrandir votre espace confiné | Moyen |
+| **Boxed** | Monde normal | Facile à Moyen | Compléter les avancements pour agrandir ton espace confiné | Moyen |
 | **Poseidon** | Océan | Moyen | Survivre entièrement sous l'eau | Moyen |
 | **StrangerRealms** | Monde principal + À l'envers | Moyen à Difficile | Réclamer des terres en gérant une dimension miroir dangereuse | Moyen à Élevé |
 | **TradeWinds** | Mer (océan infini de commerce) | Facile à Difficile (par région) | Naviguer entre les îles de commerce PNJ, acheter bas et vendre haut | Moyen |
@@ -32,7 +32,7 @@ Vous pouvez aussi lancer **plusieurs modes à la fois** — de nombreux serveurs
 **AOneBlock** — Le concept (un bloc magique) est facile à expliquer et immédiatement engageant. La progression des phases intégrée garde les joueurs motivés pendant longtemps.
 
 ### Je veux la boucle d'un bloc avec une raison de continuer à monter de niveau
-**ChunkBlock** — Le même bloc magique qu'AOneBlock (les fichiers de phase sont interchangeables), mais le monde est un chunk 16×16 derrière une bordure que rien ne peut traverser. Le niveau d'île est la devise : construisez votre niveau, marchez vers le mur, et frappez-le dans la direction où vous voulez grandir. Perdez les niveaux et les derniers chunks se verrouillent à nouveau, les constructions intactes, jusqu'à ce que vous les regagniez — ou désactivez cela dans la config si vous voulez que le territoire soit un cliquet. Nécessite le module [Level](../addons/Level/index.md).
+**ChunkBlock** — Le même bloc magique qu'AOneBlock (les fichiers de phase sont interchangeables), mais le monde est un chunk 16×16 derrière une bordure que rien ne peut traverser. Le niveau d'île est la devise : construis ton niveau, marche vers le mur, et frappe-le dans la direction où tu veux grandir. Perde les niveaux et les derniers chunks se verrouillent à nouveau, les constructions intactes, jusqu'à ce que tu les regagnes — ou désactive cela dans la config si tu veux que le territoire soit un cliquet. Nécessite le module [Level](../addons/Level/index.md).
 
 ### Je veux Skyblock mais plus difficile
 **AcidIsland** — La même atmosphère que BSkyBlock mais tomber dans l'océan est vraiment dangereux. Bon pour les joueurs qui trouvaient le Skyblock ordinaire trop facile.
@@ -53,7 +53,7 @@ Vous pouvez aussi lancer **plusieurs modes à la fois** — de nombreux serveurs
 **StrangerRealms** — La dimension miroir À l'envers ajoute une couche de stratégie. Mieux adapté aux joueurs à l'aise avec Minecraft et prêts pour quelque chose de plus complexe.
 
 ### Je veux un jeu d'économie axé sur le commerce
-**TradeWinds** — Achetez bon marché et vendez cher dans un océan infini généré procéduralement composé de ports de commerce PNJ. La difficulté est géographique : les eaux près du spawn sont patrouillées et calmes, tandis que la contrebande, les pirates et l'espace des primes PvP attendent plus loin — donc cela fonctionne pour un serveur familial et un serveur impitoyable à la fois. Nécessite Vault et un module d'économie.
+**TradeWinds** — Achète bon marché et vends cher dans un océan infini généré procéduralement composé de ports de commerce PNJ. La difficulté est géographique : les eaux près du spawn sont patrouillées et calmes, tandis que la contrebande, les pirates et l'espace des primes PvP attendent plus loin — donc cela fonctionne pour un serveur familial et un serveur impitoyable à la fois. Nécessite Vault et un module d'économie.
 
 ---
 
@@ -71,7 +71,7 @@ La plupart des addons BentoBox fonctionnent avec tous les modes de jeu. Quelques
 | Monde Nether | ✅ | ✅ | ⚠️***** | ✅ | ✅ | ✅ | ✅ | ✅ | ❌** | ❌*** |
 | Monde End | ✅ | ✅ | ⚠️***** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌*** |
 
-\* StrangerRealms possède son propre système de bordure intégré — n'utilisez pas l'addon Border avec lui.
+\* StrangerRealms possède son propre système de bordure intégré — n'utilise pas l'addon Border avec lui.
 
 \*\* StrangerRealms remplace le Nether par la dimension À l'envers.
 
@@ -79,7 +79,7 @@ La plupart des addons BentoBox fonctionnent avec tous les modes de jeu. Quelques
 
 \*\*\*\* ChunkBlock **nécessite** le module Level — le niveau d'île est la devise utilisée pour réclamer les chunks, et ChunkBlock se désactive lui-même si Level est manquant.
 
-\*\*\*\*\* ChunkBlock génère le Nether et l'End désactivés par défaut. Activez l'un ou l'autre et il obtient son propre chunk central et les mêmes règles de réclamation basées sur le niveau ; le bloc magique n'existe que dans l'overworld.
+\*\*\*\*\* ChunkBlock génère le Nether et l'End désactivés par défaut. Active l'un ou l'autre et il obtient son propre chunk central et les mêmes règles de réclamation basées sur le niveau ; le bloc magique n'existe que dans l'overworld.
 
 ---
 
@@ -87,4 +87,4 @@ La plupart des addons BentoBox fonctionnent avec tous les modes de jeu. Quelques
 
 Chaque mode de jeu fonctionne complètement indépendamment — mondes séparés, bases de données d'îles séparées, configurations séparées. Les joueurs peuvent avoir une île dans chaque mode de jeu en même temps.
 
-Si vous lancez plusieurs modes de jeu, nous vous recommandons vivement d'installer l'addon **InvSwitcher**. Sans cela, les joueurs partagent le même inventaire, expérience et santé dans tous les mondes des modes de jeu, ce qui peut causer de la confusion et des exploits.
+Si tu lances plusieurs modes de jeu, nous te recommandons vivement d'installer l'addon **InvSwitcher**. Sans cela, les joueurs partagent le même inventaire, expérience et santé dans tous les mondes des modes de jeu, ce qui peut causer de la confusion et des exploits.

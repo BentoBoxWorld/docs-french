@@ -37,6 +37,32 @@ Read the Docs uses Python 3.12 and runs `zensical build` (see `.readthedocs.yml`
 - This repo is the French (`fr`) variant — `theme.language: fr` and `plugins.search.lang: fr` in `mkdocs.yml`. UI strings, nav labels, and page content should all be in French; code identifiers, macro names, CSV column keys, and file paths stay in English.
 - The upstream English docs live at https://github.com/BentoBoxWorld/docs. When syncing new content from upstream, translate the prose but keep macro calls, front matter, links, and file names identical so cross-references and the macro system keep working.
 
+## French style guide (tone and terminology)
+
+The goal is French that sounds like it was written by a French-speaking Minecraft player — relaxed, direct and fun, the kind of docs a streamer is happy to show on screen. Never a translated manual, never administrative French.
+
+**Register**
+
+- **Tutoiement everywhere** (decided with the project owner): *tu / ton / ta / tes*, imperatives in the *tu* form (*Tape*, *Ouvre*, *Invite-les*). This includes admin and developer pages — the audience is a gaming community. Never *vous* (except plural "you all" where it is genuinely plural).
+- **Player-facing pages** (Player Guide, game modes, FAQ, player sections of addons): casual and punchy — *c'est tout*, *et voilà*, *direct*, *un truc*, *tes potes* are fine. Keep it friendly, not vulgar; no verlan or heavy slang.
+- **Admin / developer pages** (install, config, permissions, API): still *tu*, but plain and precise — clear instructions, no jokes in the middle of technical steps.
+- Command tables: column header *Ce qu'elle fait*, entries as short infinitive or 3rd-person phrases (*Donner un nom à ton île*, *Te téléporte sur ton île*).
+
+**Terminology** (match the in-game BentoBox `fr` locale and what French Minecraft players say)
+
+- Island = *île*; home = *maison* (as in-game); spawn = *spawn*; warp = *warp*; coop = *coop*; addon = *add-on*; owner = *propriétaire*; team = *équipe*; rank = *rang*; flag = *flag* (or *paramètre de protection* when explaining).
+- Use official French Minecraft names for blocks/items/mobs (*pancarte*, *coffre*, *perle de l'Ender*, *noyé*).
+
+**Avoid translationese (calques)**
+
+- *Cette page couvre…* (→ *Ici, tu trouves…*), *C'est tout. Tout le reste est optionnel.* (→ *Et voilà. Le reste, c'est comme tu veux.*), *Veuillez…*, *Notez que…*, stacked *permet de…*, *en tant que*, passive voice copied from English, *Ce qu'il fait est…*.
+- Rewrite the sentence the way a French writer would say it; don't keep English word order.
+- Intros: short and punchy, matching the mode's mood — upbeat for SkyBlock/OneBlock, darker and quieter for dark modes.
+
+**French-only content — keep it when syncing from upstream:** the *Streams et vidéos* section (`{ #streaming }`) at the end of `docs/BentoBox/Player-Guide.md` and the STREAMERS card on `docs/index.md`.
+
+**Never change** heading anchors (`{ #player-guide }`), macro calls, links, code spans, code blocks, commands, permissions, placeholders, file names, or the text of headings that have no explicit `{ #id }` (other pages may link to their auto-generated anchors). Never add, drop or change facts.
+
 ## Dependency Source Lookup
 
 When you need to inspect source code for a dependency (e.g., BentoBox, addons):

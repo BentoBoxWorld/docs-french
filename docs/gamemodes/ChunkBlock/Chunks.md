@@ -25,7 +25,7 @@ Le chunk central est gratuit et ne compte pas comme une dépense. Avec le `level
 | 7 | 3 | 2 | 5 | Oui, cinq chunks de plus |
 | 4 | 6 | 5 | −1 | **Dépensé en trop** — un chunk se reverrouille |
 
-Parce que le crédit est dérivé plutôt que stocké, il n'y a rien à désynchroniser : changez `levels-per-chunk` dans la config et chaque île est repricée lors du prochain calcul de niveau.
+Parce que le crédit est dérivé plutôt que stocké, il n'y a rien à désynchroniser : change `levels-per-chunk` dans la config et chaque île est repricée lors du prochain calcul de niveau.
 
 !!! tip "Régler le rythme"
     `levels-per-chunk` est le cadran unique le plus important sur la sensation du jeu.
@@ -34,11 +34,11 @@ Parce que le crédit est dérivé plutôt que stocké, il n'y a rien à désynch
     - `5`–`10` — délibéré. Les joueurs choisissent les directions avec soin et un chunk est un événement.
     - `50`+ — un jeu long. Convient aux serveurs où le niveau d'île s'élève déjà aux milliers.
 
-    N'oubliez pas qu'il interagit avec les valeurs de bloc du plugin Level : doubler la valeur des blocs que vos joueurs cultivent réduit de moitié le coût réel d'un chunk.
+    N'oublie pas qu'il interagit avec les valeurs de bloc du plugin Level : doubler la valeur des blocs que tes joueurs cultivent réduit de moitié le coût réel d'un chunk.
 
 ---
 
-## Réclamer : frappez la bordure
+## Réclamer : frappe la bordure { #reclamer-frappez-la-bordure }
 
 L'expansion est un geste, pas un menu.
 
@@ -56,9 +56,9 @@ Si tout est en ordre, le chunk s'ouvre avec un son, une vague de particules vert
 | Vérification | Échec | Ce que le joueur voit |
 |---|---|---|
 | Déjà le tien ? | `ALREADY_UNLOCKED` | Rien — c'est juste un clic normal |
-| À l'intérieur de la plage de protection et en dessous de `max-chunks` ? | `BEYOND_LIMIT` | *« Ce chunk dépasse la zone de protection de votre île. »* |
-| Partage une face avec un chunk que vous possédez ? | `NOT_ADJACENT` | Rien — les visées diagonales sont silencieusement ignorées |
-| Assez de crédit ? | `NO_CREDIT` | *« Vous avez besoin de N niveaux) de crédit supplémentaires pour réclamer ce chunk. »* |
+| À l'intérieur de la plage de protection et en dessous de `max-chunks` ? | `BEYOND_LIMIT` | *« Ce chunk dépasse la zone de protection de ton île. »* |
+| Partage une face avec un chunk que tu possèdes ? | `NOT_ADJACENT` | Rien — les visées diagonales sont silencieusement ignorées |
+| Assez de crédit ? | `NO_CREDIT` | *« Tu as besoin de N niveaux) de crédit supplémentaires pour réclamer ce chunk. »* |
 
 L'adjacence est par **face, pas coin** : un chunk diagonal a besoin d'un de ses deux voisins orthogonaux réclamés d'abord. Le territoire reste donc toujours un seul blob connecté.
 
@@ -66,13 +66,13 @@ L'adjacence est par **face, pas coin** : un chunk diagonal a besoin d'un de ses 
 
 L'écouteur fait attention à ne pas transformer l'exploitation minière ordinaire en tentatives de réclamation accidentelles :
 
-- Cliquer sur un bloc qui est à l'intérieur de votre propre territoire n'est jamais une réclamation, peu importe ce qui est derrière. L'exploitation minière d'un générateur de pavé à deux blocs du mur ne fait rien.
+- Cliquer sur un bloc qui est à l'intérieur de ton propre territoire n'est jamais une réclamation, peu importe ce qui est derrière. L'exploitation minière d'un générateur de pavé à deux blocs du mur ne fait rien.
 - Cliquer sur un bloc qui est lui-même dans un chunk verrouillé cible ce chunk directement.
-- Cliquer sur l'air trace un court rayon (5 blocs) le long de votre ligne de mire et prend le premier chunk verrouillé qu'il entre — s'arrêtant au premier bloc solide, donc vous ne pouvez pas réclamer à travers vos propres murs.
+- Cliquer sur l'air trace un court rayon (5 blocs) le long de ta ligne de mire et prend le premier chunk verrouillé qu'il entre — s'arrêtant au premier bloc solide, donc tu ne peux pas réclamer à travers tes propres murs.
 - Regarder droit vers le haut ou vers le bas ne réclame jamais.
 - Les messages d'échec sont limités à un taux d'un tous les deux secondes par joueur, donc un coup d'exploitation minière ne peut pas spammer le chat.
 
-!!! tip "Frapper le mur vous dit quoi faire"
+!!! tip "Frapper le mur te dit quoi faire"
     Entrer dans un chunk verrouillé donne au propriétaire un indice contextuel plutôt qu'un refus plat : *« Frappez la bordure pour réclamer ce chunk pour N niveaux) ! »* s'ils peuvent se le permettre, ou combien de niveaux il leur faut encore s'ils ne peuvent pas. Tout le monde d'autre obtient juste *« Ce chunk est verrouillé. »*
 
 ---
@@ -85,7 +85,7 @@ Rien à l'intérieur d'un chunk reverrouillé n'est touché. Les constructions, 
 
 La perte de niveau provient généralement de trois endroits :
 
-- **Morts**, si la pénalité de mort du plugin Level est activée — dans ChunkBlock, cette pénalité est un paramètre de *territoire*, donc examinez-la délibérément.
+- **Morts**, si la pénalité de mort du plugin Level est activée — dans ChunkBlock, cette pénalité est un paramètre de *territoire*, donc examine-la délibérément.
 - **Supprimer des blocs** — extraire une grande tour de pavé peut genuinely réduire l'île.
 - **Administrateurs** recalculant ou ajustant un niveau.
 
@@ -107,11 +107,11 @@ chunkblock:
   relock-on-level-loss: false
 ```
 
-Le territoire ne rétrécit jamais. Les chunks coûtent des niveaux à réclamer, mais une fois réclamés, ils sont permanents. Bon pour les serveurs familiaux, ou si vous préférez ne pas avoir à expliquer la pénalité de mort à tout le monde.
+Le territoire ne rétrécit jamais. Les chunks coûtent des niveaux à réclamer, mais une fois réclamés, ils sont permanents. Bon pour les serveurs familiaux, ou si tu préfères ne pas avoir à expliquer la pénalité de mort à tout le monde.
 
 ---
 
-## La bordure que vous ne pouvez pas franchir
+## La bordure que tu ne peux pas franchir { #la-bordure-que-vous-ne-pouvez-pas-franchir }
 
 Un chunk verrouillé est verrouillé à **chaque y**, du dessous du vide au-dessus de la limite de construction. Il n'y a pas de couloir de survol et pas de creusement en dessous par construction — la vérification est 2D à dessein.
 
@@ -140,13 +140,13 @@ Un chunk verrouillé est verrouillé à **chaque y**, du dessous du vide au-dess
 === "Mobs et objets"
     L'apparition naturelle de mobs à l'intérieur des chunks verrouillés est annulée quand `deny-mob-spawns-in-locked: true` (la valeur par défaut), donc la zone interdite ne s'emplit pas silencieusement de mobs hostiles attendant le jour où elle s'ouvre.
 
-    Les objets tombés sont suivis pendant 20 secondes et rebondissent le moment où ils franchissent la ligne, donc un lancer mal chronométré ou une mort près du mur ne nourrit pas votre équipement au vide. Désactivez-le avec `bounce-back-items: false`.
+    Les objets tombés sont suivis pendant 20 secondes et rebondissent le moment où ils franchissent la ligne, donc un lancer mal chronométré ou une mort près du mur ne nourrit pas ton équipement au vide. Désactive-le avec `bounce-back-items: false`.
 
 ---
 
 ## Voir la frontière
 
-`border.show-particles: true` dessine un rideau de poussière sur chaque face entre votre territoire et un chunk verrouillé, pour tout joueur à moins de 5 blocs de celui-ci, redessiné quelques fois par seconde pour être visible même en se tenant immobile. La couleur est configurable ; la section du rideau au-dessus de la limite de hauteur du monde est dessinée en orange afin que les planeur puissent voir où le mur continue.
+`border.show-particles: true` dessine un rideau de poussière sur chaque face entre ton territoire et un chunk verrouillé, pour tout joueur à moins de 5 blocs de celui-ci, redessiné quelques fois par seconde pour être visible même en se tenant immobile. La couleur est configurable ; la section du rideau au-dessus de la limite de hauteur du monde est dessinée en orange afin que les planeur puissent voir où le mur continue.
 
 `border.client-side-barrier-blocks: true` ajoute une couche de blocs de barrière sur ces mêmes faces. Ils sont envoyés par joueur avec `sendBlockChange` — **le monde n'est jamais modifié**, et les vrais blocs sont restaurés quand le joueur s'éloigne, se téléporte, change de monde ou se déconnecte.
 
@@ -165,12 +165,12 @@ Votre territoire d'île (9/441 chunks) :
 ■ les vôtres  ▣ réclaimable (1 niveaux) chacun)  □ verrouillé
 ```
 
-- **`■` vert** — un chunk que vous possédez.
+- **`■` vert** — un chunk que tu possèdes.
 - **`▣` jaune** — réclaimable maintenant : adjacent, dans la plage, en dessous de la limite.
 - **`□` gris** — verrouillé et pas encore réclaimable.
-- **`◆` bleu** — le chunk dans lequel vous vous tenez.
+- **`◆` bleu** — le chunk dans lequel tu te tiens.
 
-La carte grandit avec votre île jusqu'à une vue de 15 × 15, qui est aussi large que le chat le permet confortablement.
+La carte grandit avec ton île jusqu'à une vue de 15 × 15, qui est aussi large que le chat le permet confortablement.
 
 ---
 
@@ -189,10 +189,10 @@ Deux plafonds s'appliquent et le plus petit gagne.
 | 240 (par défaut) | 14 | 841 |
 | 400 | 24 | 2401 |
 
-Avec les valeurs par défaut expédiées (`protection-range: 240`, `max-chunks: 441`), le plafond plat est celui qui mord, et une île culmine à un carré 21 × 21. Quand une île atteint sa taille maximale, la dernière réclamation est annoncée avec *« Votre île a atteint sa taille maximale ! »*
+Avec les valeurs par défaut expédiées (`protection-range: 240`, `max-chunks: 441`), le plafond plat est celui qui mord, et une île culmine à un carré 21 × 21. Quand une île atteint sa taille maximale, la dernière réclamation est annoncée avec *« Ton île a atteint sa taille maximale ! »*
 
 !!! warning "Relever le plafond"
-    `protection-range` ne peut jamais dépasser `distance-between-islands`, et ni l'un ni l'autre ne peut être changé en jeu sans réinitialiser les mondes et les bases de données. Décidez du plafond avant d'ouvrir le serveur.
+    `protection-range` ne peut jamais dépasser `distance-between-islands`, et ni l'un ni l'autre ne peut être changé en jeu sans réinitialiser les mondes et les bases de données. Décide du plafond avant d'ouvrir le serveur.
 
 !!! note "Pourquoi les centres d'îles sont centrés sur les chunks"
     Les centres d'îles atterrissent toujours à x ≡ 8, z ≡ 8 dans un chunk pour que le bloc magique se tienne au milieu de son chunk plutôt que sur une couture. ChunkBlock calcule les décalages mondiaux pour cela lui-même et aligne `distance-between-islands` à un multiple de 8 au chargement — c'est pourquoi il n'y a pas de paramètres `offset-x`/`offset-z` à mal faire.
@@ -208,7 +208,7 @@ Avec les valeurs par défaut expédiées (`protection-range: 240`, `max-chunks: 
     Reverrouille tout de retour au chunk central et efface le dossier de dépenses. Leurs constructions sont intactes — ils doivent simplement regagner le territoire. Utile pour les tests et pour nettoyer après un accident de calcul de niveau.
 
 === "/chadmin bypass"
-    Bascule l'application du verrouillage des chunks pour vous-même. Nécessite `chunkblock.mod.bypasschunks`, qui n'est **pas** accordé à ops par défaut — vous devez l'accorder explicitement. Lors du contournement, vous pouvez vous déplacer librement à travers les chunks verrouillés et le rideau de bordure est caché pour vous, ce qui facilite l'inspection d'une construction signalée.
+    Bascule l'application du verrouillage des chunks pour toi-même. Nécessite `chunkblock.mod.bypasschunks`, qui n'est **pas** accordé à ops par défaut — tu dois l'accorder explicitement. Lors du contournement, tu peux te déplacer librement à travers les chunks verrouillés et le rideau de bordure est caché pour toi, ce qui facilite l'inspection d'une construction signalée.
 
     Le mode spectateur est toujours exempté, permission ou pas.
 

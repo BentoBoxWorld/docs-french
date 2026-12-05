@@ -1,98 +1,111 @@
 # Guide du Joueur { #player-guide }
 
-Nouveau sur un serveur BentoBox ? Cette page couvre les bases : obtenir votre île, inviter des amis, sécuriser votre île et vous déplacer.
+Nouveau sur un serveur BentoBox ? Ici, tu trouves l'essentiel : récupérer ton île, inviter tes potes, la protéger et te déplacer.
 
-!!! info "La commande de votre serveur"
-    Cette page utilise `/island`, la commande pour SkyBlock (BSkyBlock). Les autres modes de jeu ont les leurs : par exemple `/ob` pour OneBlock, `/ai` pour AcidIsland, `/cave` pour CaveBlock. Remplacez-la partout où vous voyez `/island`. Votre serveur a peut-être aussi désactivé certaines fonctionnalités ou modifié les valeurs par défaut.
+!!! info "Chaque serveur a sa commande"
+    Cette page utilise `/island`, la commande de SkyBlock (BSkyBlock). Les autres modes de jeu ont la leur : `/ob` pour OneBlock, `/ai` pour AcidIsland, `/cave` pour CaveBlock, par exemple. Remplace simplement `/island` par celle de ton mode. Ton serveur a peut-être aussi désactivé certaines fonctionnalités ou changé les réglages par défaut.
 
 ## Commencer { #get-started }
 
-Tapez **`/island`**.
+Tape **`/island`**, c'est tout.
 
-- Si vous n'avez pas encore d'île, on vous demandera d'en choisir une (s'il y a un choix) puis vous serez téléporté dessus.
-- Si vous en avez déjà une, `/island` vous ramène à la maison.
+- Pas encore d'île ? Choisis-en une (s'il y a le choix) et tu y es téléporté direct.
+- Tu as déjà une île ? `/island` te ramène à la maison.
 
-C'est tout. Tout le reste est optionnel.
+Et voilà. Le reste, c'est comme tu veux.
 
 ## Se déplacer { #getting-around }
 
 | Commande | Ce qu'elle fait |
 |---|---|
-| `/island` ou `/island go` | Vous téléporte à votre île |
-| `/island sethome` | Définit votre point de départ où vous vous tenez |
-| `/island sethome <name>` | Définit une maison supplémentaire nommée, si votre serveur permet plus d'une |
-| `/island go <name>` | Téléporte à une maison nommée |
-| `/island homes` | Liste vos maisons |
-| `/island spawn` | Vous téléporte au spawn du mode de jeu |
-| `/island info` | Affiche les détails de l'île sur laquelle vous vous trouvez |
-| `/island near` | Affiche les noms des îles à proximité |
+| `/island` ou `/island go` | Te téléporte sur ton île |
+| `/island sethome` | Place ta maison là où tu te trouves |
+| `/island sethome <name>` | Ajoute une maison nommée, si ton serveur en autorise plusieurs |
+| `/island go <name>` | Te téléporte à une maison nommée |
+| `/island homes` | Liste tes maisons |
+| `/island spawn` | Te téléporte au spawn du mode de jeu |
+| `/island info` | Affiche les infos de l'île où tu te trouves |
+| `/island near` | Affiche le nom des îles autour |
 
 ## Jouer avec des amis { #playing-with-friends }
 
-Vous avez deux façons de laisser les amis vous aider.
+Tes amis peuvent t'aider de deux façons.
 
-**Rejoindre en tant qu'équipe.** Les membres de l'équipe partagent l'île de manière permanente.
+**Rejoindre ton équipe.** Les membres de l'équipe partagent l'île pour de bon.
 
-1. Invitez-les : `/island team invite <name>`. Ils doivent être en ligne.
-2. Ils acceptent avec `/island team accept` (ou cliquez sur **Accepter** si une fenêtre pop-up apparaît).
+1. Invite-les : `/island team invite <name>`. Ils doivent être en ligne.
+2. Ils acceptent avec `/island team accept` (ou en cliquant sur **Accepter** si une fenêtre s'ouvre).
 
-Vous avez changé d'avis ? `/island team uninvite <name>` annule l'invitation. Une invitation restée sans réponse expire d'elle-même, au bout d'un jour sur la plupart des serveurs.
+Tu as changé d'avis ? `/island team uninvite <name>` annule l'invitation. Une invitation sans réponse expire toute seule, au bout d'un jour sur la plupart des serveurs.
 
 !!! warning "Rejoindre l'île de quelqu'un d'autre"
-    Quand vous acceptez une invitation d'équipe, vous **perdez généralement votre propre île**. On vous demandera de confirmer d'abord. Selon le serveur, votre inventaire peut aussi être vidé.
+    Si tu acceptes une invitation d'équipe, tu **perds généralement ta propre île**. Le jeu te demande de confirmer avant. Selon le serveur, ton inventaire peut aussi être vidé.
 
-**Laissez-les vous aider sans rejoindre.** Ils gardent leur propre île.
+**Te filer un coup de main sans rejoindre.** Ils gardent leur propre île.
 
-- `/island team trust <name>` : ils peuvent vous aider jusqu'à ce que vous les retiriez avec `/island team untrust <name>`.
-- `/island team coop <name>` : ils peuvent vous aider jusqu'à ce que tout le monde dans votre équipe se déconnecte.
+- `/island team trust <name>` : ils peuvent t'aider jusqu'à ce que tu les retires avec `/island team untrust <name>`.
+- `/island team coop <name>` : ils peuvent t'aider jusqu'à ce que tout le monde dans ton équipe se déconnecte.
 
-Ouvrez **`/island team`** pour voir votre équipe, inviter des joueurs et gérer les rangs à partir d'un menu.
+Ouvre **`/island team`** pour voir ton équipe, inviter des joueurs et gérer les rangs depuis un menu.
 
 | Commande | Ce qu'elle fait |
 |---|---|
-| `/island team leave` | Quitter l'équipe. Le propriétaire ne peut pas partir sans donner l'île d'abord |
-| `/island team kick <name>` | Retirer un membre |
+| `/island team leave` | Quitter l'équipe. Le propriétaire doit d'abord donner l'île à quelqu'un |
+| `/island team kick <name>` | Virer un membre |
 | `/island team promote <name>` | Donner plus de droits à un membre |
-| `/island team demote <name>` | Retirer les droits |
-| `/island team setowner <name>` | Donner votre île à un autre membre |
+| `/island team demote <name>` | Retirer des droits à un membre |
+| `/island team setowner <name>` | Donner ton île à un autre membre |
 
-## Sécuriser votre île { #keeping-your-island-safe }
+## Sécuriser ton île { #keeping-your-island-safe }
 
-Votre île est protégée. Les visiteurs peuvent regarder autour d'eux mais ne peuvent pas casser des blocs, ouvrir des coffres ni faire du mal à vos animaux sauf si vous le permettez.
+Ton île est protégée d'office. Les visiteurs peuvent se balader, mais pas casser de blocs, ouvrir tes coffres ni toucher à tes animaux, sauf si tu les y autorises.
 
-Ouvrez **`/island settings`** pour choisir ce que les visiteurs, les joueurs en coopération, les joueurs de confiance et les membres de l'équipe peuvent faire. Cliquez sur un paramètre pour parcourir les rangs autorisés.
+Ouvre **`/island settings`** pour choisir ce que les visiteurs, les joueurs en coop, les joueurs de confiance et les membres de l'équipe ont le droit de faire. Clique sur un réglage pour faire défiler les rangs autorisés.
 
 | Commande | Ce qu'elle fait |
 |---|---|
 | `/island settings` | Choisir ce que chaque rang peut faire |
-| `/island lock` | Verrouiller votre île pour que les visiteurs ne puissent pas entrer (exécutez à nouveau pour déverrouiller) |
-| `/island expel <name>` | Renvoyer un visiteur de votre île |
-| `/island ban <name>` | Bannir un joueur de votre île |
+| `/island lock` | Verrouiller ton île pour bloquer les visiteurs (relance la commande pour déverrouiller) |
+| `/island expel <name>` | Expulser un visiteur de ton île |
+| `/island ban <name>` | Bannir un joueur de ton île |
 | `/island unban <name>` | Lever un bannissement |
 | `/island banlist` | Voir qui est banni |
 
-Quelque chose est bloqué et vous ne savez pas pourquoi ? Le message le dit généralement. Demandez au propriétaire de votre île, ou vérifiez `/island settings`.
+Un truc est bloqué et tu ne sais pas pourquoi ? Le message te le dit en général. Demande au propriétaire de l'île, ou jette un œil à `/island settings`.
 
-## Votre île { #your-island }
+## Ton île { #your-island }
 
 | Commande | Ce qu'elle fait |
 |---|---|
-| `/island setname <name>` | Nommer votre île |
+| `/island setname <name>` | Donner un nom à ton île |
 | `/island resetname` | Supprimer le nom |
-| `/island language` | Changer la langue des messages de BentoBox |
-| `/island reset` | Recommencer avec une nouvelle île. **Votre ancienne île est supprimée.** Votre serveur peut limiter le nombre de réinitialisations |
+| `/island language` | Changer la langue des messages BentoBox |
+| `/island reset` | Repartir de zéro avec une nouvelle île. **Ton ancienne île est supprimée !** Ton serveur peut limiter le nombre de resets |
 
-## Extras que votre serveur peut avoir { #extras-your-server-may-have }
+## Les extras de ton serveur { #extras-your-server-may-have }
 
-Les serveurs ajoutent des fonctionnalités avec des add-ons. Voici quelques-uns courants :
+Les serveurs ajoutent des fonctionnalités avec des add-ons. Voici les plus courants :
 
 | Commande | Add-on | Ce qu'elle fait |
 |---|---|---|
-| `/island level` | [Level](../addons/Level/index.md) | Calcule le niveau de votre île |
-| `/island top` | [Level](../addons/Level/index.md) | Affiche les meilleures îles |
+| `/island level` | [Level](../addons/Level/index.md) | Calcule le niveau de ton île |
+| `/island top` | [Level](../addons/Level/index.md) | Affiche le classement des îles |
 | `/island challenges` | [Challenges](../addons/Challenges/index.md) | Ouvre le menu des défis |
-| `/island warps` | [Warps](../addons/Warps/index.md) | Liste les warps des joueurs ; écrivez `[Welcome]` sur la première ligne d'une pancarte pour ajouter la vôtre |
-| `/island bank` | [Bank](../addons/Bank/index.md) | La banque partagée de votre île |
-| `/island fly` | [IslandFly](../addons/IslandFly/index.md) | Voler sur votre île |
+| `/island warps` | [Warps](../addons/Warps/index.md) | Liste les warps des joueurs ; écris `[Welcome]` sur la première ligne d'une pancarte pour ajouter le tien |
+| `/island bank` | [Bank](../addons/Bank/index.md) | La banque partagée de ton île |
+| `/island fly` | [IslandFly](../addons/IslandFly/index.md) | Voler sur ton île |
 
-Tapez `/island help` pour voir chaque commande disponible pour vous.
+Tape `/island help` pour voir toutes les commandes dispo.
+
+## Streams et vidéos { #streaming }
+
+!!! tip "Streamers, bienvenue !"
+    Tu streames ou tu fais des vidéos sur un mode de jeu BentoBox ? Fonce ! Partage le lien de ton live ou de ta vidéo sur le [Discord BentoBox](https://discord.bentobox.world) et l'équipe BentoBox le mettra en avant.
+
+**Règles pour les streams et vidéos**
+
+- Streamers perso ou chaînes pro, avec ou sans structure : c'est OK
+- Monétisation, rediffusions et clips : OK aussi
+- Un lien vers [docs.bentobox.world](https://docs.bentobox.world) dans la description, ça nous fait toujours plaisir
+
+Pour Minecraft lui-même, respecte les [règles d'utilisation de Mojang](https://www.minecraft.net/usage-guidelines). Et quand tu joues sur un serveur, pense à vérifier ses règles à lui aussi.

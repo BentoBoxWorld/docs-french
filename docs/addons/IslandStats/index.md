@@ -8,11 +8,11 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
-1. Placez le fichier jar de l'addon IslandStats dans le dossier addons du plugin BentoBox.
-2. Redémarrez le serveur.
+1. Place le fichier jar de l'addon IslandStats dans le dossier addons du plugin BentoBox.
+2. Redémarre le serveur.
 3. L'addon créera un dossier de données et dans ce dossier se trouvera un config.yml.
-4. Modifiez le config.yml comme vous le souhaitez.
-5. Redémarrez le serveur si vous apportez une modification.
+4. Modifie le config.yml comme tu le souhaites.
+5. Redémarre le serveur si tu apportes une modification.
 
 IslandStats nécessite BentoBox 3.23.0 ou version ultérieure, Minecraft 26.2 ou version ultérieure et Java 25.
 
@@ -64,7 +64,7 @@ Le dernier `config.yml` se trouve [ici](https://github.com/BentoBoxWorld/IslandS
     Défaut : `true`
 
 ??? note "ignored-entities"
-    Les types d'entités qui ne sont jamais comptés. Utilisez les noms de type d'entité Bukkit. Les porte-armures sont des entités vivantes pour le serveur, ils sont donc ignorés par défaut.
+    Les types d'entités qui ne sont jamais comptés. Utilise les noms de type d'entité Bukkit. Les porte-armures sont des entités vivantes pour le serveur, ils sont donc ignorés par défaut.
 
     Défaut : `ARMOR_STAND`
 
@@ -81,28 +81,28 @@ Le dernier `config.yml` se trouve [ici](https://github.com/BentoBoxWorld/IslandS
 ## Commandes
 
 !!! tip
-    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que vous exécutez.
-    Le fichier `config.yml` des modes de jeu contient des options qui vous permettent de modifier ces valeurs.
+    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que tu exécutes.
+    Le fichier `config.yml` des modes de jeu contient des options qui te permettent de modifier ces valeurs.
     Par exemple, sur BSkyBlock, le `[player_command]` par défaut est `island`, et le `[admin_command]` par défaut est `bsbadmin`.
 
 === "Commandes joueur"
-    - `/[player_command] stats` : ouvre la boîte de dialogue des statistiques de votre île.
+    - `/[player_command] stats` : ouvre la boîte de dialogue des statistiques de ton île.
 
 === "Commandes Admin"
     - `/[admin_command] stats <player>` : affiche les statistiques de l'île de ce joueur. Un joueur voit la boîte de dialogue, et la console reçoit les statistiques sous forme de lignes de chat.
     - `/[admin_command] stats <player> reset` : efface les statistiques de l'île après confirmation.
 
-!!! warning "Utilisez la commande du monde dans lequel vous êtes"
-    `/[player_command] stats` ne fonctionne que dans le monde de ce mode de jeu. Par exemple, dans le monde OneBlock, utilisez la commande OneBlock, pas `/is`, afin que les joueurs qui ont des îles dans plusieurs modes de jeu voient la bonne.
+!!! warning "Utilise la commande du monde dans lequel tu es"
+    `/[player_command] stats` ne fonctionne que dans le monde de ce mode de jeu. Par exemple, dans le monde OneBlock, utilise la commande OneBlock, pas `/is`, afin que les joueurs qui ont des îles dans plusieurs modes de jeu voient la bonne.
 
 ## Permissions
 
 !!! tip
-    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que vous exécutez.
+    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que tu exécutes.
 
 | Permission | Défaut | Ce qu'elle autorise |
 |---|---|---|
-| `[gamemode].island.stats` | true | `/[player_command] stats`, qui ouvre les statistiques de votre île |
+| `[gamemode].island.stats` | true | `/[player_command] stats`, qui ouvre les statistiques de ton île |
 | `[gamemode].admin.stats` | op | `/[admin_command] stats <player> [reset]` |
 
 ## Placeholders

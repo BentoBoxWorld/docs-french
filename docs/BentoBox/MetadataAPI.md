@@ -8,21 +8,21 @@ pour l'utilisateur. Ce serait excessif de l'enregistrer dans une table de base d
 ## Exemple Rapide
 
 ### Définition des métadonnées
-Définissez les métadonnées en fournissant une clé chaîne et une nouvelle `MetaDataValue` avec l'objet que vous voulez enregistrer.
+Définis les métadonnées en fournissant une clé chaîne et une nouvelle `MetaDataValue` avec l'objet que tu veux enregistrer.
 ```
 // Placez une étiquette booléenne sur l'utilisateur avec la valeur true et nommez-la Border_state
 user.putMetaData("Border_state", new MetaDataValue(true));
 ```
 
 ### Vérification des métadonnées
-Les métadonnées sont lues en fournissant une clé chaîne. Le retour est un `Optional` que vous pouvez vérifier pour voir s'il existe ou non
+Les métadonnées sont lues en fournissant une clé chaîne. Retourné est un `Optional` que tu peux vérifier pour voir s'il existe ou non
 ```
 // Vérifiez si l'utilisateur a les métadonnées appelées Border_state
 boolean on = user.getMetaData("Border_state").map(md -> md.asBoolean()).orElse(false);
 ```
 
-Souvenez-vous, `getMetaData` retourne un `Optional` donc si vous vérifiez une clé de métadonnées et qu'elle n'existe pas, vous obtiendrez un `Optional.empty()`.
-Donc si vous souhaitez vérifier explicitement si une étiquette existe ou non, utilisez `isPresent()`:
+Rappelle-toi, `getMetaData` retourne un `Optional` donc si tu vérifies une clé de métadonnées et qu'elle n'existe pas, tu obtiendras un `Optional.empty()`.
+Donc si tu souhaites vérifier explicitement si une étiquette existe ou non, utilise `isPresent()`:
 
 ```
 if (user.getMetaData("My_key").isPresent()) {
@@ -32,13 +32,13 @@ if (user.getMetaData("My_key").isPresent()) {
 }
 ```
 
-Bien sûr, vous pouvez également utiliser la méthode `ifPresent()` pour effectuer une action comme ceci :
+Bien sûr, tu peux aussi utiliser la méthode `ifPresent()` pour effectuer une action comme ceci :
 
 ```
 user.getMetaData("My_key").ifPresent(key -> System.out.println("La valeur de votre clé est " + key.asInt()));
 ```
 
-Cependant, généralement, vous voulez grabber la valeur et faire quelque chose avec, donc la syntaxe `map()` et `orElse()` est la plus utile.
+Cependant, généralement, tu veux récupérer la valeur et faire quelque chose avec, donc la syntaxe `map()` et `orElse()` est la plus utile.
 
 ### Suppression des métadonnées
 Les métadonnées peuvent être supprimées d'une Île ou d'un Utilisateur par clé.
@@ -47,10 +47,10 @@ Exemple:
 ```
 island.removeMetaData("Bank_balance");
 ```
-Si vous souhaitez vérifier que les données ont été réellement supprimées, alors `removeMetaData` retourne une `MetaDataValue` qui sera les données qui ont été supprimées ou `Optional.empty()` / `null` si cela n'existait pas.
+Si tu souhaites vérifier que les données ont été réellement supprimées, alors `removeMetaData` retourne une `MetaDataValue` qui sera les données qui ont été supprimées ou `Optional.empty()` / `null` si cela n'existait pas.
 
 ## Valeurs Supportées
-Vous pouvez enregistrer les types de métadonnées suivants :
+Tu peux enregistrer les types de métadonnées suivants :
 
 * String
 * Integer
@@ -62,8 +62,8 @@ Vous pouvez enregistrer les types de métadonnées suivants :
 * Boolean
 
 ## Getters
-Bien que vous puissiez enregistrer les données sans avoir à spécifier le type de données, quand vous recevez les données vous devez utiliser le getter correct.
-Si vous ne le faites pas, vos données seront `null`. Les getters sont comme suit :
+Bien que tu puisses enregistrer les données sans avoir à spécifier le type de données, quand tu reçois les données tu dois utiliser le getter correct.
+Si tu ne le fais pas, tes données seront `null`. Les getters sont comme suit :
 
 * `asInt()`
 * `asFloat()`
@@ -80,7 +80,7 @@ String nameTag = user.getMetaData("Level_nametag").map(MetaData::asString).orEls
 ```
 
 ## Convention de Nommage des Clés
-Bien que les clés puissent être nommées n'importe quoi, vous devriez éviter le choc avec d'autres compléments, donc la convention est de préfixer la clé avec le nom de votre complément. Exemples :
+Bien que les clés puissent être nommées n'importe quoi, tu devrais éviter le choc avec d'autres compléments, donc la convention est de préfixer la clé avec le nom de ton add-on. Exemples :
 
 * Level_name
 * Challenges_latestChallenge

@@ -9,13 +9,13 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
-0. Installez BentoBox et exécutez-le sur le serveur au moins une fois pour créer ses dossiers de données.
-1. Placez ce fichier jar dans le dossier des addons du plugin BentoBox.
-2. Redémarrez le serveur.
+0. Installe BentoBox et lance-le sur le serveur au moins une fois pour créer ses dossiers de données.
+1. Place ce fichier jar dans le dossier des addons du plugin BentoBox.
+2. Redémarre le serveur.
 3. L'addon créera un dossier de données et à l'intérieur du dossier se trouvera un config.yml.
-4. Arrêtez le serveur.
-5. Modifiez config.yml comme vous le souhaitez.
-7. Redémarrez le serveur.
+4. Arrête le serveur.
+5. Modifie config.yml comme tu le souhaites.
+7. Redémarre le serveur.
 
 ## Configuration
 
@@ -26,23 +26,23 @@ Le fichier `config.yml` principal contient les informations de base sur la confi
 
 ### config.yml
 
-Une fois l'addon correctement installé, il créera un fichier config.yml. Chaque option dans ce fichier est accompagnée de commentaires. Veuillez vérifier le fichier pour plus d'informations.
-Vous pouvez trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/CheckMeOut/blob/develop/src/main/resources/config.yml)
+Une fois l'addon correctement installé, il créera un fichier config.yml. Chaque option dans ce fichier est accompagnée de commentaires. Vérifie le fichier pour plus d'infos.
+Le dernier fichier config est ici : [config.yml](https://github.com/BentoBoxWorld/CheckMeOut/blob/develop/src/main/resources/config.yml)
 
 ### Interfaces graphiques personnalisables
 
-Cet addon utilise les modèles d'interfaces graphiques personnalisables de BentoBox. Nous avons essayé d'être aussi simples que possible pour la personnalisation, cependant, certaines fonctionnalités nécessitent une explication.
-Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces graphiques personnalisées de BentoBox ici : [Interfaces graphiques personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
+Cet addon utilise les modèles d'interfaces graphiques personnalisables de BentoBox. On a essayé de garder ça simple, mais certaines fonctionnalités demandent une explication.
+Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de BentoBox ici : [Interfaces graphiques personnalisées](/en/latest/Tutorials/generic/Customizable-GUI/)
 
-??? question "Comment puis-je personnaliser les interfaces graphiques"
+??? question "Comment je personnalise les interfaces graphiques"
     L'addon crée un nouveau répertoire sous `/plugins/BentoBox/addons/CheckMeOut` portant le nom `panels`
 
-    Actuellement, vous pouvez personnaliser 1 interface graphique :
+    Actuellement, tu peux personnaliser 1 interface graphique :
 
     - Panneau principal : `view_panel` - panneau qui contient les îles soumises.
 
 ??? question "Que fait le type de bouton `PREVIOUS`|`NEXT`?"
-    Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, lorsque vous avez plus d'îles que d'espace dans l'interface graphique.
+    Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, lorsque tu as plus d'îles que d'espace dans l'interface graphique.
     Ces types ont des paramètres supplémentaires sous les données :
 
     - `indexing` - indique si le bouton affichera le numéro de page.
@@ -64,8 +64,8 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 ??? question "Qu'est-ce que le type de bouton `RANDOM`?"
     Ce bouton permet aux joueurs de se téléporter à une soumission aléatoire.
 
-    - l'action warp n'est disponible que si vous avez installé le addon Warps et que le joueur a un panneau de téléportation existant.
-    - l'action visit n'est disponible que si vous avez installé le addon Visits.
+    - l'action warp n'est disponible que si tu as installé le addon Warps et que le joueur a un panneau de téléportation existant.
+    - l'action visit n'est disponible que si tu as installé le addon Visits.
     - l'action check est le mécanisme de téléportation de l'addon par défaut.
 
     Exemple :
@@ -97,8 +97,8 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     Spécifier le titre, la description et l'icône remplacera la génération dynamique basée sur les données de la base de données. Par défaut, ces valeurs seront générées à partir des entrées de la base de données.
     Ce bouton supporte 3 types d'actions différentes :
 
-    - l'action warp n'est disponible que si vous avez installé le addon Warps et que le joueur a un panneau de téléportation existant.
-    - l'action visit n'est disponible que si vous avez installé le addon Visits.
+    - l'action warp n'est disponible que si tu as installé le addon Warps et que le joueur a un panneau de téléportation existant.
+    - l'action visit n'est disponible que si tu as installé le addon Visits.
     - l'action check est le mécanisme de téléportation de l'addon par défaut.
 
     Exemple :
@@ -129,10 +129,10 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 ## Commandes
 
 !!! tip
-    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que vous exécutez.
-    Le fichier `config.yml` des modes de jeu contient des options qui vous permettent de modifier ces valeurs.
+    `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que tu utilises.
+    Le fichier `config.yml` des modes de jeu contient des options qui te permettent de modifier ces valeurs.
     Par exemple, sur BSkyBlock, la `[player_command]` par défaut est `island`, et la `[admin_command]` par défaut est `bsbadmin`.
-    Soyez conscient que cet addon permet de modifier les alias des commandes du joueur dans le fichier `config.yml` du addon.
+    Attention : cet addon te permet aussi de modifier les alias des commandes du joueur dans le fichier `config.yml` du addon.
 
 === "Commandes du joueur"
     - `/[player_command] checkmeout`: soumet l'île pour révision.
@@ -149,9 +149,9 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 ## Permissions
 
 !!! tip
-    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que vous exécutez.
-    Le préfixe est le nom du mode de jeu en minuscules, c'est-à-dire que si vous utilisez BSkyBlock, le préfixe est `bskyblock`.
-    De même, si vous utilisez AcidIsland, le préfixe est `acidisland`.
+    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que tu utilises.
+    Le préfixe est le nom du mode de jeu en minuscules, c'est-à-dire que si tu utilises BSkyBlock, le préfixe est `bskyblock`.
+    De même, si tu utilises AcidIsland, le préfixe est `acidisland`.
 
 === "Permissions du joueur"
     - `[gamemode].checkmeout` - Permet au joueur d'utiliser la commande '/[player_command] checkmeout' pour soumettre l'île. Par défaut, true.
@@ -165,13 +165,13 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
     - `[gamemode].checkmeout.admin.seesubs` - Permet au joueur d'utiliser la commande '/[admin_command] checkmeout seesubs'. Par défaut, OP.
 
 ??? question "Quelque chose manque-t-il?"
-    Vous pouvez trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Visit/blob/develop/src/main/resources/addon.yml) de cet addon.
-    Si quelque chose manque vraiment de la liste ci-dessous, veuillez nous le faire savoir!
+    Tu trouveras la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Visit/blob/develop/src/main/resources/addon.yml) de cet addon.
+    Si quelque chose manque vraiment de la liste ci-dessous, dis-nous !
 
 ## FAQ
 
-??? question "Pouvez-vous ajouter une fonctionnalité X?"
-    Veuillez l'ajouter à la liste [ici](https://github.com/BentoBoxWorld/CheckMeOut/issues).
+??? question "Peux-tu ajouter une fonctionnalité X?"
+    Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/CheckMeOut/issues).
 
 ## Api
 
@@ -179,7 +179,7 @@ Vous pouvez trouver plus d'informations sur le fonctionnement des interfaces gra
 
 Les plugins peuvent utiliser directement les événements de cet addon.
 
-Vous devez juste ajouter CheckMeOut à votre projet en tant que dépendance. Vous pouvez utiliser Maven pour cela :
+Tu dois juste ajouter CheckMeOut à ton projet en tant que dépendance. Tu peux utiliser Maven pour cela :
 
 ```xml
 <dependency>

@@ -5,7 +5,7 @@
 | Players | `/po` | `poseidon.` |
 | Admins | `/padmin` | `poseidon.` |
 
-Vous pouvez renommer les deux commandes dans le `config.yml` du du mode de jeu.
+Tu peux renommer les deux commandes dans le `config.yml` du du mode de jeu.
 
 ## Commandes standard { #standard-commands }
 
@@ -19,7 +19,7 @@ Poseidon utilise les commandes standard du joueur et administrateur de BentoBox.
 /padmin why <player>
 ```
 
-Pour voir ce qu'elles font, consultez le [Guide du Joueur](../../BentoBox/Player-Guide.md) et les Guides Administrateur, tels que [Équipes et Rangs](../../BentoBox/About/Teams.md) et [Îles](../../BentoBox/About/IslandManagement.md).
+Pour voir ce qu'elles font, consulte le [Guide du Joueur](../../BentoBox/Player-Guide.md) et les Guides Administrateur, tels que [Équipes et Rangs](../../BentoBox/About/Teams.md) et [Îles](../../BentoBox/About/IslandManagement.md).
 
 ## Commandes uniquement dans Poseidon { #commands-only-in-poseidon }
 

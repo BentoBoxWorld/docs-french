@@ -2,24 +2,24 @@
 
 **Question :** « Est-il possible d'avoir un menu *Créer une île* plus grand — jusqu'à 5 ou 6 lignes au lieu des 3 par défaut ? »
 
-**Réponse :** Oui. Le menu de création d'île est une [interface utilisateur entièrement personnalisable](Customizable-GUI.md). Vous contrôlez le nombre de lignes et le nombre de lots de blueprints qui apparaissent sur chaque page en modifiant le modèle `island_creation_panel.yml`. Cette page vous montre exactement comment.
+**Réponse :** Oui. Le menu de création d'île est une [interface utilisateur entièrement personnalisable](Customizable-GUI.md). Tu contrôles le nombre de lignes et le nombre de lots de blueprints qui apparaissent sur chaque page en modifiant le modèle `island_creation_panel.yml`. Cette page te montre exactement comment.
 
-Décidez d'abord lequel de ces cas vous concerne vraiment, car ils nécessitent des modifications différentes :
+Décide d'abord lequel de ces cas te concerne vraiment, car ils nécessitent des modifications différentes :
 
-- **Vous voulez juste que le menu *paraisse* plus grand** (plus de lignes d'espace, par exemple pour un look encadré/spacieux) → utilisez le raccourci d'une seule ligne [`force-shown`](#vous-voulez-juste-un-menu-plus-grand-force-shown) ci-dessous. Les rangées supplémentaires seront remplies de fond vide.
-- **Vous voulez plus d'îles visibles à la fois / moins de pages** → vous devez [ajouter plus de boutons de lot](#exemple-un-menu-6-lignes). `force-shown` seul ne fera pas cela.
+- **Tu veux juste que le menu *paraisse* plus grand** (plus de lignes d'espace, par exemple pour un look encadré/spacieux) → utilise le raccourci d'une seule ligne [`force-shown`](#vous-voulez-juste-un-menu-plus-grand-force-shown) ci-dessous. Les rangées supplémentaires seront remplies de fond vide.
+- **Tu veux plus d'îles visibles à la fois / moins de pages** → tu dois [ajouter plus de boutons de lot](#exemple-un-menu-6-lignes). `force-shown` seul ne fera pas cela.
 
-## Vous voulez juste un menu plus grand ? (`force-shown`)
+## Tu veux juste un menu plus grand ? (`force-shown`) { #vous-voulez-juste-un-menu-plus-grand-force-shown }
 
-Si vous voulez juste un menu plus grand — plus de lignes visibles, sans forcément montrer plus d'îles — c'est une modification en une seule ligne. Ajoutez (ou modifiez) la ligne `force-shown` dans `island_creation_panel.yml` :
+Si tu veux juste un menu plus grand — plus de lignes visibles, sans forcément montrer plus d'îles — c'est une modification en une seule ligne. Ajoute (ou modifie) la ligne `force-shown` dans `island_creation_panel.yml` :
 
 ```yaml
 force-shown: 6
 ```
 
-`force-shown: 6` force les lignes 1 à 6 à toujours s'afficher, ce qui vous donne un panneau complet de **6 lignes (54 emplacements)**. Utilisez `5` pour 5 lignes, et ainsi de suite.
+`force-shown: 6` force les lignes 1 à 6 à toujours s'afficher, ce qui te donne un panneau complet de **6 lignes (54 emplacements)**. Utilise `5` pour 5 lignes, et ainsi de suite.
 
-**Important :** `force-shown` contrôle uniquement la **hauteur du panneau**. Les rangées supplémentaires qu'il ouvre sont remplies de votre élément `background`/`border` — elles ne **contiennent pas plus de lots d'îles**. Les lots n'apparaissent que là où les entrées `blueprint_bundle_button` existent dans la section `content`. Donc si votre objectif est de montrer *plus d'îles à la fois* (pas juste agrandir la boîte), passez à [l'exemple 6-lignes](#exemple-un-menu-6-lignes), qui ajoute également les boutons de lot supplémentaires.
+**Important :** `force-shown` contrôle uniquement la **hauteur du panneau**. Les rangées supplémentaires qu'il ouvre sont remplies de ton élément `background`/`border` — elles ne **contiennent pas plus de lots d'îles**. Les lots n'apparaissent que là où les entrées `blueprint_bundle_button` existent dans la section `content`. Donc si ton objectif est de montrer *plus d'îles à la fois* (pas juste agrandir la boîte), passe à [l'exemple 6-lignes](#exemple-un-menu-6-lignes), qui ajoute également les boutons de lot supplémentaires.
 
 ## Contexte : comment le menu est construit
 
@@ -28,9 +28,9 @@ Le menu de création d'île (et le menu identique affiché quand un joueur réin
 Deux règles décident du nombre de lignes que le joueur voit réellement :
 
 1. **Le panneau grandit pour s'adapter à son contenu.** Une ligne s'affiche si elle contient au moins un bouton. En interne, la grille est toujours de 6 lignes, mais les lignes vides sont supprimées, donc le modèle par défaut ne *ressemble* qu'à 3 lignes parce que les lignes 1, 5 et 6 sont vides.
-2. **`force-shown` peut épingler les lignes ouvertes** même quand elles sont vides (utile pour maintenir une mise en page fixe pendant que votre liste de lots grandit).
+2. **`force-shown` peut épingler les lignes ouvertes** même quand elles sont vides (utile pour maintenir une mise en page fixe pendant que ta liste de lots grandit).
 
-Donc, pour obtenir un menu plus grand, vous ajoutez simplement plus d'entrées `blueprint_bundle_button` sur plus de lignes. Il y a une limite dure maximale de **6 lignes** (54 emplacements) parce que c'est la plus grande taille qu'un inventaire de coffre Minecraft peut avoir.
+Donc, pour obtenir un menu plus grand, tu ajoutes simplement plus d'entrées `blueprint_bundle_button` sur plus de lignes. Il y a une limite dure maximale de **6 lignes** (54 emplacements) parce que c'est la plus grande taille qu'un inventaire de coffre Minecraft peut avoir.
 
 ## Où placer le fichier
 
@@ -44,7 +44,7 @@ Le menu peut être écrasé à deux niveaux. BentoBox cherche le fichier dans ce
 
 Si aucun fichier n'existe, la valeur par défaut intégrée (dans le jar de BentoBox) est utilisée.
 
-> **Conseil :** Copiez le fichier par défaut plutôt que d'en écrire un de zéro. Démarrez le serveur une fois pour que BentoBox écrive ses valeurs par défaut, puis copiez `plugins/BentoBox/panels/island_creation_panel.yml` dans le dossier `panels/` de votre mode de jeu et éditez-le là. Rechargez avec `/bentobox reload` (ou redémarrez) après avoir enregistré.
+> **Conseil :** Copie le fichier par défaut plutôt que d'en écrire un de zéro. Démarre le serveur une fois pour que BentoBox écrive ses valeurs par défaut, puis copie `plugins/BentoBox/panels/island_creation_panel.yml` dans le dossier `panels/` de ton mode de jeu et édite-le là. Recharge avec `/bentobox reload` (ou redémarre) après avoir enregistré.
 
 ## Exemple : un menu 6-lignes
 
@@ -133,16 +133,16 @@ island_creation_panel:
           tooltip: panels.tips.click-to-choose
 ```
 
-### Vous voulez un menu 5-lignes à la place ?
+### Tu préfères un menu de 5 lignes ? { #vous-voulez-un-menu-5-lignes-a-la-place }
 
-Supprimez la ligne `5` de `content` et changez `force-shown: 6` à `force-shown: 5`. Déplacez les flèches de pagination jusqu'à la ligne `5` si vous le souhaitez. N'importe quel nombre de lignes de 1 à 6 fonctionne de la même manière — ajoutez ou supprimez simplement des lignes d'entrées `blueprint_bundle_button`.
+Supprime la ligne `5` de `content` et change `force-shown: 6` à `force-shown: 5`. Déplace les flèches de pagination jusqu'à la ligne `5` si tu le souhaites. N'importe quel nombre de lignes de 1 à 6 fonctionne de la même manière — ajoute ou supprime simplement des lignes d'entrées `blueprint_bundle_button`.
 
 ## Comment les pièces fonctionnent
 
 | Paramètre | Ce qu'il fait |
 |---|---|
 | lignes `content` `1`–`6` | Chaque clé `1`–`6` est une ligne ; chaque clé imbriquée `1`–`9` est une colonne. Une ligne n'est affichée que si elle a du contenu (ou est forcée). |
-| `blueprint_bundle_button` | Un bouton réutilisable de `type: BUNDLE`. **Le nombre de ces boutons dans le modèle = le nombre de lots affichés par page.** Ajoutez-en plus pour afficher plus de lots à la fois. |
+| `blueprint_bundle_button` | Un bouton réutilisable de `type: BUNDLE`. **Le nombre de ces boutons dans le modèle = le nombre de lots affichés par page.** Ajoute-en plus pour afficher plus de lots à la fois. |
 | `force-shown` | `force-shown: 6` force les lignes 1 à 6 à toujours s'afficher (hauteur fixe). `force-shown: [2,4]` force uniquement les lignes 2 et 4. `force-shown: []` (ou l'omettre) laisse le panneau s'adapter automatiquement à son contenu. |
 | `type: PREVIOUS` / `type: NEXT` | Les flèches de pagination. Elles n'apparaissent que quand il y a plus de lots que la place sur une page, donc il est sûr de toujours les inclure. |
 | `unique_id` (facultatif) | Ajouter `unique_id: <bundleId>` sous `data:` d'un bouton épingle un lot spécifique à cet emplacement exact au lieu de remplir les emplacements dans l'ordre. |
@@ -150,13 +150,13 @@ Supprimez la ligne `5` de `content` et changez `force-shown: 6` à `force-shown:
 ## Questions courantes
 
 **« J'ai ajouté des lignes mais le menu est toujours petit. »**
-Une ligne ne s'affiche que si elle a un bouton *ou* est listée dans `force-shown`. Assurez-vous que chaque nouvelle ligne contient réellement des entrées `blueprint_bundle_button`, et vérifiez l'indentation YAML (les lignes et colonnes sont des clés numériques imbriquées sous `content`).
+Une ligne ne s'affiche que si elle a un bouton *ou* est listée dans `force-shown`. Assure-toi que chaque nouvelle ligne contient réellement des entrées `blueprint_bundle_button`, et vérifie l'indentation YAML (les lignes et colonnes sont des clés numériques imbriquées sous `content`).
 
 **« Puis-je aller au-delà de 6 lignes ? »**
 Non. 6 lignes / 54 emplacements est la taille maximale d'une interface utilisateur de coffre Minecraft, donc c'est la limite stricte pour un panneau de type `INVENTORY`.
 
 **« Mes changements n'ont rien fait. »**
-Confirmez que le fichier est dans le dossier correct pour le mode de jeu que vous testez (le dossier par mode gagne sur le dossier global de BentoBox), le fichier s'appelle exactement `island_creation_panel.yml`, et vous avez exécuté `/bentobox reload` ou redémarré le serveur après édition. Une erreur de syntaxe YAML fera que BentoBox revient à la valeur par défaut intégrée — vérifiez la console du serveur pour les avertissements au démarrage.
+Confirme que le fichier est dans le dossier correct pour le mode de jeu que tu testes (le dossier par mode gagne sur le dossier global de BentoBox), le fichier s'appelle exactement `island_creation_panel.yml`, et tu as exécuté `/bentobox reload` ou redémarré le serveur après édition. Une erreur de syntaxe YAML fera que BentoBox revient à la valeur par défaut intégrée — vérifie la console du serveur pour les avertissements au démarrage.
 
 **« Est-ce que cela change aussi le menu quand les joueurs *réinitialisent* leur île ? »**
 Oui. Le menu de réinitialisation d'île utilise le même modèle `island_creation_panel.yml`.

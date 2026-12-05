@@ -7,11 +7,11 @@ Une expérience de survie frissonnante où le monde familier est ombragé par un
 
 ## 🌌 Concept du jeu : Bienvenue au pays À l'envers
 
-Plongez dans un monde où la réalité est tordue. Inspirée par la dimension frissonnante d'une émission télévisée populaire, la dimension À l'envers est un monde de pénombre constante et de danger.
+Plonge dans un monde où la réalité est tordue. Inspirée par la dimension frissonnante d'une émission télévisée populaire, la dimension À l'envers est un monde de pénombre constante et de danger.
 
   * **L'inversion :** Le À l'envers est une copie sombre et déformée du monde principal, bloc par bloc. Elle est générée dynamiquement quand un joueur entre pour la première fois dans un endroit de la dimension.
   * **Mobs corrompus :** La faune du monde principal a été corrompue. La plupart des mobs du monde principal sont transformés en leurs équivalents du Nether, créant des rencontres uniques et dangereuses.
-  * **Le scintillement (Lien dimensionnel) :** Attention à ce avec quoi vous interagissez\! Activer un levier ou appuyer sur un bouton au pays À l'envers peut déclencher la même action dans le bloc correspondant du monde principal. Cette connexion dangereuse peut être utilisée pour une automatisation cachée ou peut exposer votre position aux maux qui rodent de l'autre côté.
+  * **Le scintillement (Lien dimensionnel) :** Attention à ce avec quoi tu interagis\! Activer un levier ou appuyer sur un bouton au pays À l'envers peut déclencher la même action dans le bloc correspondant du monde principal. Cette connexion dangereuse peut être utilisée pour une automatisation cachée ou peut exposer ta position aux maux qui rodent de l'autre côté.
 
 ## ✨ Fonctionnalités clés
 
@@ -20,19 +20,19 @@ Plongez dans un monde où la réalité est tordue. Inspirée par la dimension fr
 En tant que mode de jeu BentoBox, la survie dépend de la revendication d'une partie du monde.
 
   * **Sécurité :** Les revendications sont des zones carrées protégées, avec une taille par défaut de 64 blocs de chaque côté.
-  * **Personnalisation :** Utilisez l'interface graphique puissante de BentoBox pour affiner les permissions de votre revendication — autorisez les visiteurs à casser des blocs, utiliser les conteneurs, ou restreindre complètement l'accès.
-  * **Portée dimensionnelle :** Vos revendications sont protégées **à la fois** dans le monde principal et à l'envers, et The End\!
-  * **Croissance coopérative :** Les revendications peuvent grandir\! Ajoutez d'autres joueurs comme membres à votre revendication pour augmenter sa taille. Le montant spécifique de croissance de revendication par membre est configurable.
+  * **Personnalisation :** Utilise l'interface graphique puissante de BentoBox pour affiner les permissions de ta revendication — autorise les visiteurs à casser des blocs, utiliser les conteneurs, ou restreindre complètement l'accès.
+  * **Portée dimensionnelle :** Tes revendications sont protégées **à la fois** dans le monde principal et à l'envers, et The End\!
+  * **Croissance coopérative :** Les revendications peuvent grandir\! Ajoute d'autres joueurs comme membres à ta revendication pour augmenter sa taille. Le montant spécifique de croissance de revendication par membre est configurable.
 
 ### La boussole déformée
 
-  * **Régénération de chunks :** Découvrez la recette personnalisée de la **Boussole déformée**. Quand un joueur tient cet objet puissant en traversant un portail du Nether, cela force la régénération des chunks dans toutes les directions, garantissant que vous disposez toujours d'un nouveau territoire à explorer basé sur le monde principal.
+  * **Régénération de chunks :** Découvre la recette personnalisée de la **Boussole déformée**. Quand un joueur tient cet objet puissant en traversant un portail du Nether, cela force la régénération des chunks dans toutes les directions, garantissant que tu disposes toujours d'un nouveau territoire à explorer basé sur le monde principal.
 
 ### Bordure du monde dynamique (Fonctionnalité Admin)
 
-Encouragez les joueurs à rejoindre et à développer votre serveur avec l'option Bordure du monde dynamique.
+Encourage les joueurs à rejoindre et à développer ton serveur avec l'option Bordure du monde dynamique.
 
-  * **Taille adaptative :** Les administrateurs peuvent définir une bordure du monde qui grandit ou rétrécit automatiquement en fonction du nombre actuel de joueurs en ligne. Envahissez le serveur et élargissez votre zone de jeu\!
+  * **Taille adaptative :** Les administrateurs peuvent définir une bordure du monde qui grandit ou rétrécit automatiquement en fonction du nombre actuel de joueurs en ligne. Envahis le serveur et élargis ta zone de jeu\!
   * **Rétention de revendication :** Si la bordure du monde se rétrécit, les joueurs conservent leurs revendications même si elles sortent des limites de la nouvelle bordure. Cependant, une fois sortie de la bordure, ils ne peuvent opérer que dans les limites protégées de leurs frontières de revendication préexistantes, encourageant la possession stratégique de terres.
 
 ## 🔨 Commandes
@@ -43,14 +43,14 @@ La commande joueur principale est `/strange` ou `/st` et la commande admin est `
 
 | Commande       | Description                                                                                                                |
 |:---------------|:---------------------------------------------------------------------------------------------------------------------------|
-| `/st claim`    | Crée une revendication à votre emplacement actuel (si vous avez de la place).                                              |
-| `/st info`     | Affiche les informations sur la revendication dans laquelle vous vous trouvez actuellement.                                |
+| `/st claim`    | Crée une revendication à ton emplacement actuel (si tu as de la place).                                              |
+| `/st info`     | Affiche les informations sur la revendication dans laquelle tu te trouves actuellement.                                |
 | `/st settings` | Ouvre l'interface graphique pour gérer les permissions de revendication (par exemple, casse de blocs visiteurs, accès aux coffres). |
-| `/st team`     | Va à l'interface graphique d'équipe où vous pouvez inviter des joueurs à devenir membre de votre revendication, ce qui augmente également la taille de la revendication. |
+| `/st team`     | Va à l'interface graphique d'équipe où tu peux inviter des joueurs à devenir membre de ta revendication, ce qui augmente également la taille de la revendication. |
 
 ## Utiliser avec d'autres addons
 
-Comme tous les modes de jeu BentoBox, vous pouvez charger d'autres addons. Ceux-ci sont recommandés :
+Comme tous les modes de jeu BentoBox, tu peux charger d'autres addons. Ceux-ci sont recommandés :
 
 * Warps - permet aux joueurs de placer un panneau de warp dans une revendication afin que d'autres puissent se téléporter là
 * InvSwitcher - garde les inventaires et autres aspects des joueurs séparés entre les modes de jeu
@@ -81,12 +81,12 @@ Les permissions peuvent être trouvées [ici](Permissions).
 
     Correctif pour un bug pouvant corrompre les îles d'autres modes de jeu partageant le même serveur. Voir les notes complètes : [Release 1.0.5](https://github.com/BentoBoxWorld/StrangerRealms/releases/tag/1.0.5)
 
-    - 🔺 **Correction de `TeamListener` corrompant la plage des îles d'autres modes de jeu.** Quand un joueur quittait une équipe ou était expulsé, le code de réinitialisation de revendication affectait les îles appartenant à d'autres modes de jeu (par ex. AOneBlock) sur le même serveur. Mettez à niveau immédiatement si vous exécutez StrangerRealms aux côtés d'un autre mode de jeu.
+    - 🔺 **Correction de `TeamListener` corrompant la plage des îles d'autres modes de jeu.** Quand un joueur quittait une équipe ou était expulsé, le code de réinitialisation de revendication affectait les îles appartenant à d'autres modes de jeu (par ex. AOneBlock) sur le même serveur. Mets à niveau immédiatement si tu exécutes StrangerRealms aux côtés d'un autre mode de jeu.
 
-    **Récupération pour les serveurs affectés.** Si une version précédente de StrangerRealms a corrompu les îles d'autres modes de jeu, ces îles échoueront toujours à charger au démarrage avec une erreur `Island distance mismatch`. Pour récupérer, choisissez l'une des options suivantes :
+    **Récupération pour les serveurs affectés.** Si une version précédente de StrangerRealms a corrompu les îles d'autres modes de jeu, ces îles échoueront toujours à charger au démarrage avec une erreur `Island distance mismatch`. Pour récupérer, choisis l'une des options suivantes :
 
-    - Éditez `plugins/BentoBox/database/Island/*.json` et restaurez `range` à la `distance-between-islands` configurée du mode de jeu affecté (par ex. `400` pour AOneBlock / BSkyBlock, `320` pour Boxed), **ou**
-    - Supprimez les fichiers JSON d'île concernés si vous acceptez de les perdre.
+    - Édite `plugins/BentoBox/database/Island/*.json` et restaure `range` à la `distance-between-islands` configurée du mode de jeu affecté (par ex. `400` pour AOneBlock / BSkyBlock, `320` pour Boxed), **ou**
+    - Supprime les fichiers JSON d'île concernés si tu acceptes de les perdre.
 
     **Compatibilité :** BentoBox API 3.9.0+, Minecraft 1.21.10+, Java 21.
 

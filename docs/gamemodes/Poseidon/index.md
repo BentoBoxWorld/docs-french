@@ -2,42 +2,42 @@
 
 Créé et maintenu par [tastybento](https://github.com/tastybento).
 
-**Poseidon** est une expérience de survie immersive sous-marine pour Minecraft. Échoué après un naufrage mystérieux, vous vous réveillez avec l'étrange capacité de respirer sous l'eau — mais il y a une prise. Comme un requin, vous devez continuer à vous déplacer pour survivre.
+**Poseidon** est une expérience de survie immersive sous-marine pour Minecraft. Échoué après un naufrage mystérieux, tu te réveilles avec l'étrange capacité de respirer sous l'eau — mais il y a une prise. Comme un requin, tu dois continuer à te déplacer pour survivre.
 
-Bienvenue dans un monde où l'océan est à la fois votre sanctuaire et votre plus grande menace. Des ruines des profondeurs aux villes de corail fluorescent, Poseidon vous met au défi de survivre, construire et explorer dans un royaume où la mer est votre seule constante — jusqu'à ce que vous osiez mettre un pied sur la terre redoutée et brûlante au-dessus.
+Bienvenue dans un monde où l'océan est à la fois ton sanctuaire et ta plus grande menace. Des ruines des profondeurs aux villes de corail fluorescent, Poseidon te met au défi de survivre, construire et explorer dans un royaume où la mer est ta seule constante — jusqu'à ce que tu oses mettre un pied sur la terre redoutée et brûlante au-dessus.
 
 ## 🐚 Fonctionnalités
 
-- 🧭 **Survie réimaginée** : Continuez à vous déplacer pour rester en vie. L'immobilité invite le danger.
-- 🏰 **Construction du royaume sous-marin** : Construisez des châteaux couverts de corail et des villes aquatiques dans les profondeurs.
-- ⚔️ **Rencontres défiant** : Affrontez les noyés impitoyables, les monstres marins et les secrets enfouis.
-- 🌋 **Le Nether rempli d'eau** : Découvrez une version immergée de l'enfer.
-- 📖 **Défis inspirés par une histoire** : Complétez des quêtes multi-niveaux et débloquez des livres mystérieux qui élargissent l'univers de Poseidon.
-- 🏝️ **Royaumes de démarrage personnalisés** : Choisissez votre début — épave simple, petit monument, ou un grand domaine couvert de corail.
+- 🧭 **Survie réimaginée** : Continue à te déplacer pour rester en vie. L'immobilité invite le danger.
+- 🏰 **Construction du royaume sous-marin** : Construis des châteaux couverts de corail et des villes aquatiques dans les profondeurs.
+- ⚔️ **Rencontres défiant** : Affronte les noyés impitoyables, les monstres marins et les secrets enfouis.
+- 🌋 **Le Nether rempli d'eau** : Découvre une version immergée de l'enfer.
+- 📖 **Défis inspirés par une histoire** : Complète des quêtes multi-niveaux et débloque des livres mystérieux qui élargissent l'univers de Poseidon.
+- 🏝️ **Royaumes de démarrage personnalisés** : Choisis ton début — épave simple, petit monument, ou un grand domaine couvert de corail.
 
 ## 🔧 Instructions de configuration
 
 > Recommandé : Installer aux côtés de l'[addon BentoBox Challenges](https://github.com/BentoBoxWorld/Challenges) pour la pleine fonctionnalité de Poseidon.
 
-1. **Téléchargez et installez l'addon Poseidon.**
-2. **Placez-le dans votre dossier `/plugins/BentoBox/addons/`.**
-3. **Démarrez votre serveur** – les nouveaux mondes pour Poseidon seront générés automatiquement.
-4. **Laissez la pré-génération s'exécuter.** Elle ne fonctionne que lorsqu'aucun joueur n'est en ligne. Plus de chunks sont pré-générés, meilleure est la performance.
-5. **Connectez-vous et configurez les défis** :
-    - Utilisez `/padmin challenges`
-    - Cliquez sur l'icône 🕸️ web pour télécharger les **Défis Poseidon**
-6. **Choisissez un royaume de démarrage** :
+1. **Télécharge et installe l'addon Poseidon.**
+2. **Place-le dans ton dossier `/plugins/BentoBox/addons/`.**
+3. **Démarre ton serveur** – les nouveaux mondes pour Poseidon seront générés automatiquement.
+4. **Laisse la pré-génération s'exécuter.** Elle ne fonctionne que lorsqu'aucun joueur n'est en ligne. Plus de chunks sont pré-générés, meilleure est la performance.
+5. **Connecte-toi et configure les défis** :
+    - Utilise `/padmin challenges`
+    - Clique sur l'icône 🕸️ web pour télécharger les **Défis Poseidon**
+6. **Choisis un royaume de démarrage** :
     - Épave avec corail
     - Épave avec un petit monument
     - Épave avec les petits et grands monuments
-    - Personnalisez les royaumes en utilisant `/padmin bp`
-7. **(Optionnel)** Modifiez `config.yml` ou utilisez l'interface graphique des paramètres admin.
+    - Personnalise les royaumes en utilisant `/padmin bp`
+7. **(Optionnel)** Modifie `config.yml` ou utilise l'interface graphique des paramètres admin.
     - Les modifications majeures peuvent nécessiter la suppression de la base de données et la réinitialisation des mondes.
 
 ## ⚠️ Notes
 
 - Le monde du End est actuellement **sous-développé**.
-- Des ralentissements peuvent survenir si les royaumes ne sont pas pré-générés. Attendez la fin de la pré-génération avant d'inviter des joueurs.
+- Des ralentissements peuvent survenir si les royaumes ne sont pas pré-générés. Attends la fin de la pré-génération avant d'inviter des joueurs.
 
 ## ✅ Compatibilité
 

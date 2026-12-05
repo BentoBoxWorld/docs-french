@@ -18,18 +18,18 @@ Ce qui suit est commuté par monde :
 
 ## Comment l'utiliser
 
-1. Placez le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
-2. Redémarrez le serveur
+1. Place le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
+2. Redémarre le serveur
 3. Fait!
 
 ## Compatibilité avec d'autres plugins d'inventaire
 
 !!! warning "Ne pas exécuter deux gestionnaires d'inventaire"
-    InvSwitcher doit être le seul plugin gérant les inventaires par monde. L'exécuter aux côtés de Multiverse-Inventories, PerWorldInventory, MultiInv ou similaire fait que les deux plugins enregistrent et restaurent le joueur à chaque changement de monde, et ils écrasent les données de l'autre.
+    InvSwitcher doit être le seul plugin gérant les inventaires par monde. L'exécuter aux côtés de Multiverse-Inventories, PerWorldInventory, MultiInv ou similaire fait que les deux plugins enregistrent et restaurent ton inventaire à chaque changement de monde, et ils écrasent les données de l'autre.
 
-Le symptôme habituel est la disparition d'objets : ramassez un objet sur votre île, allez au hall d'entrée, revenez, et l'inventaire de l'île est vide. Rien n'apparaît dans la console, car aucun plugin n'échoue — chacun enregistre fidèlement un état de joueur que l'autre a déjà réécrit. En test, l'inventaire de l'île s'est avéré être archivé sous la clé de stockage du *hall d'entrée*, et un inventaire vide sous celui de l'île.
+Le symptôme habituel est la disparition d'objets : ramasse un objet sur ton île, va au hall d'entrée, reviens, et l'inventaire de l'île est vide. Rien n'apparaît dans la console, car aucun plugin n'échoue — chacun enregistre fidèlement un état de joueur que l'autre a déjà réécrit. En test, l'inventaire de l'île s'est avéré être archivé sous la clé de stockage du *hall d'entrée*, et un inventaire vide sous celui de l'île.
 
-La version d'InvSwitcher ne fait aucune différence. Si vous voyez cela, cherchez un second plugin d'inventaire avant toute autre chose.
+La version d'InvSwitcher ne fait aucune différence. Si tu vois cela, cherche un second plugin d'inventaire avant toute autre chose.
 
 ### Multiverse-Inventories
 
@@ -38,14 +38,14 @@ Deux choses trompent couramment les administrateurs ici :
 - **Laisser les mondes BentoBox en dehors de tous les groupes d'inventaire n'aide pas.** Les groupes contrôlent les mondes *partagent* un inventaire, non les mondes que Multiverse-Inventories gère. Il écrit toujours un profil par monde pour un monde qui n'est dans aucun groupe.
 - **`/mv remove <world>` n'aide pas non plus.** Multiverse-Core réenregistre les mondes BentoBox à mesure qu'ils sont créés, donc la suppression est silencieusement annulée au redémarrage suivant. La définition de `auto-import-3rd-party-worlds: false` ne l'aide pas — cela supprime uniquement le balayage d'importation qui s'exécute au démarrage de Multiverse-Core, qui se produit avant que BentoBox ait créé ses mondes.
 
-Multiverse-Inventories n'a pas d'option de configuration pour ignorer un monde, mais il a une permission de contournement. Activez-le d'abord dans le `config.yml` de Multiverse-Inventories (il est fourni avec `false`) :
+Multiverse-Inventories n'a pas d'option de configuration pour ignorer un monde, mais il a une permission de contournement. Active-le d'abord dans le `config.yml` de Multiverse-Inventories (il est fourni avec `false`) :
 
 ```yml
 share-handling:
   enable-bypass-permissions: true
 ```
 
-Puis accordez `mvinv.bypass.world.<world>` pour chaque monde BentoBox — y compris son nether et son end — à chaque joueur. Avec [LuckPerms](https://luckperms.net/) :
+Puis accorde `mvinv.bypass.world.<world>` pour chaque monde BentoBox — y compris son nether et son end — à chaque joueur. Avec [LuckPerms](https://luckperms.net/) :
 
 ```
 lp group default permission set mvinv.bypass.world.bskyblock_world true
@@ -53,12 +53,12 @@ lp group default permission set mvinv.bypass.world.bskyblock_world_nether true
 lp group default permission set mvinv.bypass.world.bskyblock_world_the_end true
 ```
 
-Définir les nœuds sur un groupe que chaque joueur hérite (comme `default`) couvre automatiquement les nouveaux joueurs. Répétez pour chaque monde de mode de jeu que vous exécutez.
+Définis les nœuds sur un groupe que chaque joueur hérite (comme `default`) couvre automatiquement les nouveaux joueurs. Répète pour chaque monde de mode de jeu que tu exécutes.
 
 !!! tip "Les opérateurs n'obtiennent pas cette permission automatiquement"
-    Donner l'accès op n'est pas suffisant — le nœud doit être accordé explicitement. Tester en tant qu'op sans l'accès semble exactement comme si le correctif ne fonctionnait pas.
+    Donner l'accès op n'est pas suffisant — le nœud doit être accordé explicitement. Te tester en tant qu'op sans l'accès semble exactement comme si le correctif ne fonctionnait pas.
 
-Utilisez un nœud par monde. Évitez `mvinv.bypass.world.*`, qui désactive Multiverse-Inventories pour tous les mondes, y compris ceux pour lesquels vous voulez toujours l'utiliser.
+Utilise un nœud par monde. Évite `mvinv.bypass.world.*`, qui désactive Multiverse-Inventories pour tous les mondes, y compris ceux pour lesquels tu veux toujours l'utiliser.
 
 ## Config.yml
 
@@ -86,7 +86,7 @@ worlds:
 ```
 
 !!! warning "Les configs existantes ne sont pas réécrites"
-    Les nouveaux mondes par défaut n'apparaissent qu'à la première installation. Si votre `config.yml` précède 1.19.2 et que vous utilisez SkyGrid, Raft, Brix, Parkour ou TradeWinds, ajoutez ces entrées à la liste `worlds:` à la main et redémarrez. Un monde qui n'est pas listé n'est pas géré en silence — InvSwitcher enregistre les mondes sur lesquels il se branche au démarrage, donc vérifiez cette liste pour confirmer.
+    Les nouveaux mondes par défaut n'apparaissent qu'à la première installation. Si ton `config.yml` précède 1.19.2 et que tu utilises SkyGrid, Raft, Brix, Parkour ou TradeWinds, ajoute ces entrées à la liste `worlds:` à la main et redémarre. Un monde qui n'est pas listé n'est pas géré en silence — InvSwitcher enregistre les mondes sur lesquels il se branche au démarrage, donc vérifie cette liste pour confirmer.
 
 ### Options
 
@@ -118,14 +118,14 @@ options:
     money: false       # Portefeuilles par île. False = argent par monde uniquement.
 ```
 
-Définissez `islands.active: true` pour permettre aux joueurs qui possèdent plus d'une île d'avoir des inventaires séparés (et autres aspects) par île, pas seulement par monde de mode de jeu.
+Définis `islands.active: true` pour permettre aux joueurs qui possèdent plus d'une île d'avoir des inventaires séparés (et autres aspects) par île, pas seulement par monde de mode de jeu.
 
 ### Économie
 
-**Désactivé par défaut** — InvSwitcher s'enregistre uniquement en tant qu'économie Vault si vous optez pour `options.money: true`. Une fois activé, InvSwitcher s'enregistre comme fournisseur d'économie Vault et garde un **solde distinct pour chaque monde commuté**. Les transactions (ventes en boutique, `/pay`, jobs, etc.) sont dirigées vers le solde du monde auquel elles appartiennent — même quand le joueur ciblé est hors ligne ou dans un autre monde. Les mondes qu'InvSwitcher ne gère pas sont transmis à votre plugin d'économie existant (par ex. EssentialsX) ; si aucune autre économie n'est présente, InvSwitcher gère tous les mondes lui-même.
+**Désactivé par défaut** — InvSwitcher s'enregistre uniquement en tant qu'économie Vault si tu optes pour `options.money: true`. Une fois activé, InvSwitcher s'enregistre comme fournisseur d'économie Vault et garde un **solde distinct pour chaque monde commuté**. Les transactions (ventes en boutique, `/pay`, jobs, etc.) sont dirigées vers le solde du monde auquel elles appartiennent — même quand le joueur ciblé est hors ligne ou dans un autre monde. Les mondes qu'InvSwitcher ne gère pas sont transmis à ton plugin d'économie existant (par ex. EssentialsX) ; si aucune autre économie n'est présente, InvSwitcher gère tous les mondes lui-même.
 
 !!! warning "Nécessite Vault"
-    L'argent par monde nécessite le plugin [Vault](https://www.spigotmc.org/resources/vault.34315/). Un plugin d'économie séparé est optionnel — InvSwitcher peut être la seule économie. Si vous utilisez l'addon **Bank**, les portefeuilles d'île deviennent eux aussi par monde.
+    L'argent par monde nécessite le plugin [Vault](https://www.spigotmc.org/resources/vault.34315/). Un plugin d'économie séparé est optionnel — InvSwitcher peut être la seule économie. Si tu utilises l'addon **Bank**, les portefeuilles d'île deviennent eux aussi par monde.
 
 Le bloc `economy:` n'est utilisé que lorsque `options.money` vaut `true` :
 
@@ -142,16 +142,16 @@ economy:
 
 ## Commandes
 
-Lorsque l'économie par monde est activée, chaque mode de jeu géré obtient ses propres commandes d'économie, limitées au monde de ce mode de jeu, donc `/bsb balance` affiche votre solde BSkyBlock et `/ai balance` votre solde AcidIsland, où que vous vous trouviez.
+Lorsque l'économie par monde est activée, chaque mode de jeu géré obtient ses propres commandes d'économie, limitées au monde de ce mode de jeu, donc `/bsb balance` affiche ton solde BSkyBlock et `/ai balance` ton solde AcidIsland, où que tu te trouves.
 
 !!! tip
-    `[player_command]` et `[admin_command]` sont les commandes qui diffèrent selon le mode de jeu que vous utilisez.
+    `[player_command]` et `[admin_command]` sont les commandes qui diffèrent selon le mode de jeu que tu utilises.
 
 === "Commandes joueur"
 
     | Commande | Description |
     |---|---|
-    | `/[player_command] balance` | Afficher votre solde d'argent pour ce monde |
+    | `/[player_command] balance` | Affiche ton solde d'argent pour ce monde |
     | `/[player_command] pay <joueur> <montant>` | Payer un autre joueur |
 
 === "Commandes admin"
@@ -166,7 +166,7 @@ Lorsque l'économie par monde est activée, chaque mode de jeu géré obtient se
 ## Permissions
 
 !!! tip
-    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que vous exécutez — par exemple `bskyblock.invswitcher.balance`.
+    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que tu exécutes — par exemple `bskyblock.invswitcher.balance`.
 
 Les commandes d'économie ne sont enregistrées que lorsque `options.money` est activé et que Vault est installé, donc ces permissions n'ont d'importance que sur les serveurs exécutant l'économie par monde.
 
@@ -182,10 +182,10 @@ Les commandes d'économie ne sont enregistrées que lorsque `options.money` est 
     - `[gamemode].invswitcher.admin.eco.set` - (par défaut : `op`) - Le joueur peut utiliser la commande admin `eco set`.
 
 !!! note
-    Les nœuds joueur sont par défaut à `true`, donc la plupart des serveurs n'ont rien à faire. Si votre plugin de permissions refuse les nœuds non listés, accordez-les à votre groupe par défaut.
+    Les nœuds joueur sont par défaut à `true`, donc la plupart des serveurs n'ont rien à faire. Si ton plugin de permissions refuse les nœuds non listés, accorde-les à ton groupe par défaut.
 
 ## Ce qu'il fait
-Cet addon donnera aux joueurs un inventaire, une santé, un niveau de nourriture, des avancées et une expérience séparés pour chaque mode de jeu installé et leurs mondes correspondants. Il permet aux joueurs de jouer à chaque mode de jeu indépendamment l'un de l'autre.
+Cet addon te donne un inventaire, une santé, un niveau de nourriture, des avancées et une expérience séparés pour chaque mode de jeu installé et leurs mondes correspondants. Il te permet de jouer à chaque mode de jeu indépendamment l'un de l'autre.
 
 ## Un exemple
 L'inventaire, la santé, le niveau de nourriture, les avancées et l'expérience de **BSkyBlock** sont partagés uniquement entre ses mondes correspondants :
@@ -193,7 +193,7 @@ L'inventaire, la santé, le niveau de nourriture, les avancées et l'expérience
 - BSkyBlock_world_nether
 - BSkyBlock_world_the_end
 
-**Veuillez noter :**
+**À noter :**
 - Ce n'est pas limité aux mondes BentoBox. Cela s'applique à tous les mondes du serveur (pour l'instant).
 
 ## Journal des modifications
@@ -201,9 +201,9 @@ L'inventaire, la santé, le niveau de nourriture, les avancées et l'expérience
 ??? note "Nouveautés dans v1.19.3"
     **Publié :** 4 août 2026
 
-    - ⚙️ **L'argent par monde est maintenant désactivé par défaut.** InvSwitcher ne s'enregistre plus en tant qu'économie Vault sauf si vous optez pour `options.money: true` dans `config.yml`. Rien d'autre à propos de la fonctionnalité n'a changé.
+    - ⚙️ **L'argent par monde est maintenant désactivé par défaut.** InvSwitcher ne s'enregistre plus en tant qu'économie Vault sauf si tu optes pour `options.money: true` dans `config.yml`. Rien d'autre à propos de la fonctionnalité n'a changé.
 
-    ⚙️ **Les configs existantes ne sont pas réécrites** — le nouveau défaut s'applique uniquement aux nouvelles installations. Si votre `config.yml` contient déjà `options.money: true` et que vous ne voulez pas qu'InvSwitcher gère l'argent, réglez-le à `false` et redémarrez.
+    ⚙️ **Les configs existantes ne sont pas réécrites** — le nouveau défaut s'applique uniquement aux nouvelles installations. Si ton `config.yml` contient déjà `options.money: true` et que tu ne veux pas qu'InvSwitcher gère l'argent, règle-le à `false` et redémarrage.
 
     [Release v1.19.3](https://github.com/BentoBoxWorld/InvSwitcher/releases/tag/1.19.3)
 
@@ -213,8 +213,8 @@ L'inventaire, la santé, le niveau de nourriture, les avancées et l'expérience
     Compatibilité : BentoBox 3.17.0 · Paper Minecraft 1.21.5 – 26.1.2 · Java 21.
 
     - 🐛 **Les inventaires ne font plus un retour en arrière pour les joueurs en ligne à l'arrêt.** BentoBox ferme sa base de données immédiatement après la désactivation des addons, donc la sauvegarde d'arrêt asynchrone a perdu la course et a été silencieusement abandonnée — tout ce qu'un joueur a fait depuis son dernier changement de monde a été perdu, et l'instantané périmé a ensuite été réécrit sur son inventaire réel à la connexion. Les sauvegardes d'arrêt sont maintenant synchrones ; les sauvegardes en jeu normales restent asynchrones. Les joueurs qui se sont déconnectés avant l'arrêt n'étaient jamais affectés, et les données déjà perdues ne peuvent pas être récupérées.
-    - 🔺 **Les commandes d'économie fonctionnent pour les joueurs normaux.** `/[player_command] balance` et `pay` ont échoué avec une erreur de permission pour tous les non-op car `addon.yml` n'a déclaré aucune permission. Les nœuds sont maintenant enregistrés — `[gamemode].invswitcher.balance` et `.pay` sont par défaut à `true`, les nœuds admin `eco` à `op`. Voir la section Permissions ci-dessus. Si votre plugin de permissions refuse les nœuds non listés, accordez les nœuds joueur à votre groupe par défaut.
-    - ⚙️ **Les mondes de mode de jeu manquants ajoutés à la config par défaut.** `skygrid-world`, `raft_world`, `brix_world` et `parkour_world` étaient absents de la liste `worlds:` expédiée, donc une installation fraîche ne les gérait pas en silence. **Les configs existantes ne sont pas réécrites** — ajoutez les entrées à la main si vous utilisez ces modes de jeu.
+    - 🔺 **Les commandes d'économie fonctionnent pour les joueurs normaux.** `/[player_command] balance` et `pay` ont échoué avec une erreur de permission pour tous les non-op car `addon.yml` n'a déclaré aucune permission. Les nœuds sont maintenant enregistrés — `[gamemode].invswitcher.balance` et `.pay` sont par défaut à `true`, les nœuds admin `eco` à `op`. Voir la section Permissions ci-dessus. Si ton plugin de permissions refuse les nœuds non listés, accorde les nœuds joueur à ton groupe par défaut.
+    - ⚙️ **Les mondes de mode de jeu manquants ajoutés à la config par défaut.** `skygrid-world`, `raft_world`, `brix_world` et `parkour_world` étaient absents de la liste `worlds:` expédiée, donc une installation fraîche ne les gérait pas en silence. **Les configs existantes ne sont pas réécrites** — ajoute les entrées à la main si tu utilises ces modes de jeu.
     - 📄 Nouvelle section sur la non-exécution d'un deuxième gestionnaire d'inventaire (Multiverse-Inventories, PerWorldInventory, MultiInv) — voir [Compatibilité avec d'autres plugins d'inventaire](#compatibility-with-other-inventory-plugins).
 
     [Release v1.19.2](https://github.com/BentoBoxWorld/InvSwitcher/releases/tag/1.19.2)
@@ -241,7 +241,7 @@ L'inventaire, la santé, le niveau de nourriture, les avancées et l'expérience
 ??? note "Nouveautés dans v1.17.0"
     **Publié :** 31 mars 2026
 
-    - **Commutation d'inventaire par île.** Les joueurs qui possèdent plus d'une île peuvent maintenant avoir des inventaires séparés (et optionnellement santé, nourriture, expérience, coffre de l'end, statistiques) par île dans le même mode de jeu. Activez avec `options.islands.active: true` et configurez chaque sous-option. L'option au niveau du monde doit aussi être `true` pour que son équivalent île prenne effet.
+    - **Commutation d'inventaire par île.** Les joueurs qui possèdent plus d'une île peuvent maintenant avoir des inventaires séparés (et optionnellement santé, nourriture, expérience, coffre de l'end, statistiques) par île dans le même mode de jeu. Active `options.islands.active: true` et configure chaque sous-option. L'option au niveau du monde doit aussi être `true` pour que son équivalent île prenne effet.
     - ⚙️ Nouvelle section `options.islands` dans `config.yml`.
     - Correction : l'inventaire était perdu lors du retour à l'île d'origine.
 
@@ -265,7 +265,7 @@ L'inventaire, la santé, le niveau de nourriture, les avancées et l'expérience
 
     🔺 **Nécessite BentoBox 3.17.0 :** InvSwitcher écoute désormais les événements de réinitialisation de joueur de BentoBox (dont le nouvel événement de réinitialisation d'argent), introduits dans la 3.17.0. Il ne se chargera pas sur les versions antérieures de BentoBox.
 
-    🔺 **Changement de comportement de l'économie :** quand `options.money` est activé, InvSwitcher devient le fournisseur d'économie Vault du serveur. Les mondes qu'il ne gère pas sont transmis à votre économie existante (par ex. EssentialsX) ; les mondes gérés obtiennent leur propre solde par monde. Nécessite le plugin Vault.
+    🔺 **Changement de comportement de l'économie :** quand `options.money` est activé, InvSwitcher devient le fournisseur d'économie Vault du serveur. Les mondes qu'il ne gère pas sont transmis à ton économie existante (par ex. EssentialsX) ; les mondes gérés obtiennent leur propre solde par monde. Nécessite le plugin Vault.
 
     [Release v1.18.0](https://github.com/BentoBoxWorld/InvSwitcher/releases/tag/1.18.0)
 

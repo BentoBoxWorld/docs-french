@@ -1,10 +1,10 @@
 # ChunkBlock
 
-Un bloc magique. Un chunk. Un mur que vous ne pouvez pas traverser.
+Un bloc magique. Un chunk. Un mur que tu ne peux pas traverser.
 
-**ChunkBlock** reprend la boucle OneBlock que tout le monde connaît — miner le bloc magique, il revient sous une autre forme, les phases se succèdent — et ajoute une bordure dure à 16 blocs de distance. Tout ce qui se trouve en dehors de votre chunk de départ est une zone interdite : vous ne pouvez pas marcher, voler, planer, jeter de perles, monter ou creuser pour y accéder. La seule façon de s'échapper est de devenir *plus riche*.
+**ChunkBlock** reprend la boucle OneBlock que tout le monde connaît — miner le bloc magique, il revient sous une autre forme, les phases se succèdent — et ajoute une bordure dure à 16 blocs de distance. Tout ce qui se trouve en dehors de ton chunk de départ est une zone interdite : tu ne peux pas marcher, voler, planer, jeter de perles, monter ou creuser pour y accéder. La seule façon de s'échapper est de devenir *plus riche*.
 
-Les niveaux d'île sont la monnaie. Augmentez votre niveau, allez à la bordure et **frappez-la dans la direction où vous voulez vous étendre**. Le chunk de l'autre côté s'ouvre et la bordure recule d'un pas. Perdez des niveaux et la bordure revient — les chunks les plus récents d'abord — et votre ferme se retrouve derrière jusqu'à ce que vous les regagniez.
+Les niveaux d'île sont la monnaie. Augmente ton niveau, va à la bordure et **frappe-la dans la direction où tu veux t'étendre**. Le chunk de l'autre côté s'ouvre et la bordure recule d'un pas. Perds des niveaux et la bordure revient — les chunks les plus récents d'abord — et ta ferme se retrouve derrière jusqu'à ce que tu les regagnes.
 
 Créé et maintenu par [tastybento](https://github.com/tastybento). Le moteur du bloc magique provient de [AOneBlock](../AOneBlock/index.md), donc les fichiers de phases sont interchangeables ; le verrouillage des chunks est original à ChunkBlock.
 
@@ -12,38 +12,38 @@ Créé et maintenu par [tastybento](https://github.com/tastybento). Le moteur du
 
 ## Pourquoi les joueurs sont accrochés
 
-- 🔒 **Une bordure que vous ne pouvez vraiment pas franchir.** La marche, le sprint-saut, l'élytre, les tridents de courant violent, les perles de l'Ender (remboursées), le fruit du choeur, les chevaux, les bateaux, les minecarts et le vol créatif sont tous bloqués — à *chaque* hauteur, du vide au-dessus de la limite de construction. Il n'y a pas de couloir de survol et pas de creusement sous.
-- 💰 **Les niveaux sont le territoire.** Pas une boutique, pas un rang, pas un minuteur. La chose que vos joueurs optimisent déjà — le niveau d'île — est la chose qui achète de l'espace. Chaque bloc placé est un acompte sur le prochain chunk.
+- 🔒 **Une bordure que tu ne peux vraiment pas franchir.** La marche, le sprint-saut, l'élytre, les tridents de courant violent, les perles de l'Ender (remboursées), le fruit du choeur, les chevaux, les bateaux, les minecarts et le vol créatif sont tous bloqués — à *chaque* hauteur, du vide au-dessus de la limite de construction. Il n'y a pas de couloir de survol et pas de creusement sous.
+- 💰 **Les niveaux sont le territoire.** Pas une boutique, pas un rang, pas un minuteur. La chose que tes joueurs optimisent déjà — le niveau d'île — est la chose qui achète de l'espace. Chaque bloc placé est un acompte sur le prochain chunk.
 - 👊 **L'expansion est un geste physique.** Pas de GUI, pas de `/buy chunk`. Le propriétaire se tient à la bordure, la frappe et le monde s'ouvre avec un son et une vague de particules vertes. Ils choisissent la direction, donc pas deux îles ne se développent de la même manière.
-- ⚠️ **La perte a des conséquences — sans être cruelle.** Les baisses de niveau reverrouillent les chunks les plus récemment réclamés dans l'ordre inverse exact. Rien à l'intérieur n'est touché : les constructions, les coffres, les mobs sont tous toujours là quand les niveaux reviennent. Préférez un jeu plus doux ? Une seule ligne de configuration rend le territoire une cliquette qui ne rétrécit jamais.
-- 🗺️ **Vous pouvez voir la frontière.** Un rideau de particules par joueur marque chaque face verrouillée près de vous (éventuellement avec des blocs de barrière côté client) et `/ch chunks` affiche une carte colorée de ce que vous possédez, ce que vous pouvez réclamer ensuite et ce que cela coûte.
+- ⚠️ **La perte a des conséquences — sans être cruelle.** Les baisses de niveau reverrouillent les chunks les plus récemment réclamés dans l'ordre inverse exact. Rien à l'intérieur n'est touché : les constructions, les coffres, les mobs sont tous toujours là quand les niveaux reviennent. Préfère un jeu plus doux ? Une seule ligne de configuration rend le territoire une cliquette qui ne rétrécit jamais.
+- 🗺️ **Tu peux voir la frontière.** Un rideau de particules par joueur marque chaque face verrouillée près de toi (éventuellement avec des blocs de barrière côté client) et `/ch chunks` affiche une carte colorée de ce que tu possèdes, ce que tu peux réclamer ensuite et ce que cela coûte.
 - 🧱 **Rien ne fuit à travers.** Les pistons, les liquides qui coulent, les distributeurs, la croissance des arbres, la propagation du feu et de l'herbe, les explosions et les apparitions naturelles de mobs s'arrêtent tous à la ligne, et les objets tombés rebondissent plutôt que d'être perdus dans la zone interdite.
 - ⛏️ **Le jeu complet OneBlock en dessous.** 20 phases thématisées, 15 500 blocs de contenu, pools de blocs et de mobs pondérés, coffres de rareté, hologrammes, barre de boss et progression de la barre d'action — tout cela, dans une boîte qui s'agrandit.
 
 ## Comment se déroule une session
 
-Vous apparaissez sur un bloc d'herbe au milieu de nulle part avec un mur rouge dans toutes les directions. Minez. Minez encore. Du pavé, de la terre, un poulet qui descend immédiatement. Vers le cinquantième bloc, le chat dit que vous avez du crédit, alors vous vous tournez vers le côté du lever du soleil, frappez le mur et il *disparaît* — deux fois le monde que vous aviez il y a une seconde, et maintenant vous pouvez vraiment construire une ferme de blé sans renverser votre propre tour.
+Tu apparais sur un bloc d'herbe au milieu de nulle part avec un mur rouge dans toutes les directions. Mine. Mine encore. Du pavé, de la terre, un poulet qui descend immédiatement. Vers le cinquantième bloc, le chat dit que tu as du crédit, alors tu te tournes vers le côté du lever du soleil, tu frappes le mur et il *disparaît* — deux fois le monde que tu avais il y a une seconde, et maintenant tu peux vraiment construire une ferme de blé sans renverser ta propre tour.
 
-Cinquante niveaux plus tard, votre île est un carré de 3×3 chunks et vous choisissez délibérément les directions : la phase océan arrive, et vous voulez de la place pour elle du côté est où la pente est. Puis vous mourez mal dans la phase Donjon, perdez un chunk de niveaux, et le chunk le plus récent se referme avec votre banque de fourneaux dedans. Ce n'est pas parti. C'est juste *derrière le mur* jusqu'à ce que vous regagniez ces niveaux.
+Cinquante niveaux plus tard, ton île est un carré de 3×3 chunks et tu choisis délibérément les directions : la phase océan arrive, et tu veux de la place pour elle du côté est où la pente est. Puis tu meurs mal dans la phase Donjon, tu perds un chunk de niveaux, et le chunk le plus récent se referme avec ta banque de fourneaux dedans. Ce n'est pas parti. C'est juste *derrière le mur* jusqu'à ce que tu regagnes ces niveaux.
 
 ## Configuration
 
 !!! warning "L'addon Level est requis"
     Le niveau d'île est la seule monnaie de chunk, donc ChunkBlock ne fonctionnera pas sans [Level](../../addons/Level/index.md). Si Level est absent, ChunkBlock se désactive avec un message clair dans la console plutôt que de démarrer partiellement.
 
-0. Installez BentoBox et exécutez le serveur une fois pour que ses dossiers existent.
-1. Installez l'addon **Level** dans `plugins/BentoBox/addons/`.
-2. Déposez le jar **ChunkBlock** dans `plugins/BentoBox/addons/` et redémarrez.
+0. Installe BentoBox et exécute le serveur une fois pour que ses dossiers existent.
+1. Installe l'addon **Level** dans `plugins/BentoBox/addons/`.
+2. Dépose le jar **ChunkBlock** dans `plugins/BentoBox/addons/` et redémarre.
 3. ChunkBlock crée `chunkblock_world`, un dossier de données, un `config.yml`, un dossier `phases` et `phases_index.yml`.
-4. Arrêtez le serveur, modifiez `config.yml` selon vos préférences et supprimez n'importe quel monde qu'il a créé si vos modifications affectent la génération.
-5. Redémarrez.
+4. Arrête le serveur, modifie `config.yml` selon tes préférences et supprime n'importe quel monde qu'il a créé si tes modifications affectent la génération.
+5. Redémarre.
 
 ChunkBlock fonctionne bien à côté d'AOneBlock, CaveBlock et des autres — son propre monde, ses commandes (`/ch`, `/chadmin`), ses permissions (`chunkblock.*`), ses drapeaux et sa table de base de données.
 
 !!! tip "Compagnons recommandés"
     - **Level** — requis et vaut la peine d'être accordé : sa pénalité de mort et ses valeurs de blocs sont, dans ChunkBlock, des *paramètres de territoire*.
     - **Border** — compatible. Il dessine la limite de protection globale de l'île ; la frontière des chunks à l'intérieur est le rideau propre à ChunkBlock.
-    - **InvSwitcher** — garde les inventaires séparés de vos autres modes de jeu.
+    - **InvSwitcher** — garde les inventaires séparés de tes autres modes de jeu.
     - Les défis, les warps, les j'aimes, les biomes, les serres et les amis fonctionnent tous comme d'habitude dans les chunks déverrouillés.
 
 ## Compatibilité
@@ -104,7 +104,7 @@ chunkblock:
     !!! summary "Un second plafond dur"
         Les chunks réclamés doivent tenir entièrement dans la plage de protection de l'île, donc la plage plafonne le territoire peu importe ce que dit `max-chunks`. Le plus grand rayon d'anneau qui rentre est `(protection-range − 8) ÷ 16`, arrondi vers le bas, donnant `(2r + 1)²` chunks.
 
-        Avec les valeurs par défaut — `protection-range: 240` — c'est un rayon de 14, ou 841 chunks, donc `max-chunks: 441` est le paramètre qui mord réellement. Si vous relevez `max-chunks`, vérifiez que la plage le contient, et n'oubliez pas que la plage ne peut jamais dépasser `distance-between-islands`.
+        Avec les valeurs par défaut — `protection-range: 240` — c'est un rayon de 14, ou 841 chunks, donc `max-chunks: 441` est le paramètre qui mord réellement. Si tu relèves `max-chunks`, vérifie que la plage le contient, et n'oublie pas que la plage ne peut jamais dépasser `distance-between-islands`.
 
 === "offset-x / offset-z"
     !!! summary "Délibérément absent"
@@ -112,7 +112,7 @@ chunkblock:
 
 === "nether and end"
     !!! summary "Désactivés par défaut"
-        `nether.generate` et `end.generate` sont tous deux définis par défaut à `false`. Activez l'un ou l'autre et cette dimension obtient son propre chunk central et les mêmes règles de réclamation, pilotées par le même niveau d'île. Le bloc magique n'existe que dans le monde normal.
+        `nether.generate` et `end.generate` sont tous deux définis par défaut à `false`. Active l'un ou l'autre et cette dimension obtient son propre chunk central et les mêmes règles de réclamation, pilotées par le même niveau d'île. Le bloc magique n'existe que dans le monde normal.
 
 ### Phases
 
@@ -131,19 +131,19 @@ ChunkBlock utilise l'API de panneau à modèle BentoBox pour son interface graph
     La commande du joueur par défaut est `/ch` (alias `/chunkblock`) et la commande administrateur par défaut est `/chadmin` (alias `/chunkblockadmin`, `/cha`). Les deux sont configurables sous `chunkblock.command` dans `config.yml`.
 
 === "Commandes uniques de joueur ChunkBlock"
-    - `/ch chunks` — votre nombre de chunks, crédit dépensable et une carte de chat de votre territoire.
+    - `/ch chunks` — ton nombre de chunks, crédit dépensable et une carte de chat de ton territoire.
     - `/ch count` — le comptage actuel du bloc magique et la phase.
     - `/ch phases` — l'interface graphique des phases.
-    - `/ch setcount <number>` — rejouez une phase que vous avez déjà atteinte.
+    - `/ch setcount <number>` — rejoue une phase que tu as déjà atteinte.
     - `/ch check` — réapparaître le bloc magique ou afficher ses particules.
-    - `/ch bossbar` / `/ch actionbar` — basculez les affichages de progression de phase.
+    - `/ch bossbar` / `/ch actionbar` — bascule les affichages de progression de phase.
 
 === "Commandes uniques d'administrateur ChunkBlock"
-    - `/chadmin chunks <player> [reset]` — inspectez les chunks, les dépenses et le crédit d'un joueur, ou reverrouillezles de retour au chunk central.
-    - `/chadmin bypass` — basculez l'application du verrouillage des chunks pour vous-même.
+    - `/chadmin chunks <player> [reset]` — inspecte les chunks, les dépenses et le crédit d'un joueur, ou reverrouille-les de retour au chunk central.
+    - `/chadmin bypass` — bascule l'application du verrouillage des chunks pour toi-même.
     - `/chadmin setcount <player> <number> [lifetime]` — définis le compteur de blocs d'un joueur.
-    - `/chadmin setchest <phase> <rarity>` — enregistrez le coffre que vous regardez dans une phase.
-    - `/chadmin sanity [<phase>]` — vérifiez les probabilités de phase dans la console.
+    - `/chadmin setchest <phase> <rarity>` — enregistre le coffre auquel tu regardes dans une phase.
+    - `/chadmin sanity [<phase>]` — vérifie les probabilités de phase dans la console.
     - `/chadmin phases` — l'éditeur d'ordre de phase.
 
 [Liste complète des commandes ChunkBlock](Commands.md)
@@ -154,19 +154,19 @@ ChunkBlock utilise l'API de panneau à modèle BentoBox pour son interface graph
     Chaque permission ChunkBlock est préfixée par `chunkblock.`.
 
 !!! warning "`chunkblock.mod.bypasschunks` ne sont pas donnés aux ops"
-    Le contournement du verrouillage des chunks est défini par défaut à `false` — **pas** `op` — donc le personnel joue selon les mêmes règles que tout le monde jusqu'à ce que vous l'accordiez explicitement dans votre plugin de permissions. C'est délibérément un nœud séparé de `chunkblock.mod.bypasslock` du BentoBox, qui contourne le *verrouillage* de l'île et est une fonction différente.
+    Le contournement du verrouillage des chunks est défini par défaut à `false` — **pas** `op` — donc le personnel joue selon les mêmes règles que tout le monde jusqu'à ce que tu l'accordes explicitement dans ton plugin de permissions. C'est délibérément un nœud séparé de `chunkblock.mod.bypasslock` du BentoBox, qui contourne le *verrouillage* de l'île et est une fonction différente.
 
 === "Permissions des joueurs"
-    - `chunkblock.island.chunks` — utilisez `/ch chunks`. Par défaut `true`.
-    - `chunkblock.count` — utilisez `/ch count`. Par défaut `true`.
-    - `chunkblock.phases` — utilisez `/ch phases`. Par défaut `false`.
-    - `chunkblock.island.setcount` — utilisez `/ch setcount`. Par défaut OP.
-    - `chunkblock.respawn-block` — utilisez `/ch check`. Par défaut `true`.
-    - `chunkblock.island.bossbar` / `chunkblock.island.actionbar` — basculez les affichages de progression. Par défaut `true`.
+    - `chunkblock.island.chunks` — utilise `/ch chunks`. Par défaut `true`.
+    - `chunkblock.count` — utilise `/ch count`. Par défaut `true`.
+    - `chunkblock.phases` — utilise `/ch phases`. Par défaut `false`.
+    - `chunkblock.island.setcount` — utilise `/ch setcount`. Par défaut OP.
+    - `chunkblock.respawn-block` — utilise `/ch check`. Par défaut `true`.
+    - `chunkblock.island.bossbar` / `chunkblock.island.actionbar` — bascule les affichages de progression. Par défaut `true`.
 
 === "Permissions administrateur"
-    - `chunkblock.admin.chunks` — utilisez `/chadmin chunks`. Par défaut OP.
-    - `chunkblock.mod.bypasschunks` — exempté du verrouillage des chunks et utilisez `/chadmin bypass`. **Par défaut `false`.**
+    - `chunkblock.admin.chunks` — utilise `/chadmin chunks`. Par défaut OP.
+    - `chunkblock.mod.bypasschunks` — exempté du verrouillage des chunks et utilise `/chadmin bypass`. **Par défaut `false`.**
     - `chunkblock.admin.setcount`, `chunkblock.admin.setchest`, `chunkblock.admin.sanity`, `chunkblock.admin.phases` — par défaut OP.
 
 [Liste complète des permissions ChunkBlock](Permissions.md)
@@ -183,7 +183,7 @@ ChunkBlock enregistre ses propres ID de drapeaux pour pouvoir s'exécuter à cô
 | `MAGIC_BLOCK` | Protection | Rang d'île minimum requis pour casser le bloc magique. | COOP |
 
 !!! warning "Mise à niveau à partir de 1.0.0"
-    Ces drapeaux s'appelaient `START_SAFETY`, `ONEBLOCK_BOSSBAR` et `ONEBLOCK_ACTIONBAR` en 1.0.0. Si vous en avez modifié par rapport à la valeur par défaut, réappliquez le paramètre une fois après la mise à niveau — les anciennes valeurs ne sont plus lues.
+    Ces drapeaux s'appelaient `START_SAFETY`, `ONEBLOCK_BOSSBAR` et `ONEBLOCK_ACTIONBAR` en 1.0.0. Si tu en as modifié par rapport à la valeur par défaut, réapplique le paramètre une fois après la mise à niveau — les anciennes valeurs ne sont plus lues.
 
 ## Espaces réservés
 
@@ -202,37 +202,37 @@ En plus des espaces réservés de phase hérités du moteur du bloc magique, Chu
 ## FAQ
 
 ??? question "Pourquoi ne puis-je pas passer le mur rouge brillant ?"
-    Ce chunk est toujours verrouillé. Si vous êtes le propriétaire de l'île et que vous avez du crédit de niveau, frappez le mur et il s'ouvre. `/ch chunks` affiche votre crédit et ce qui est réclaimable.
+    Ce chunk est toujours verrouillé. Si tu es le propriétaire de l'île et que tu as du crédit de niveau, frappe le mur et il s'ouvre. `/ch chunks` affiche ton crédit et ce qui est réclaimable.
 
 ??? question "Les membres de l'équipe peuvent-ils réclamer des chunks ?"
     Non — réclamer est la décision du propriétaire de l'île. Tous les membres de l'équipe bénéficient de l'espace, voient les annonces de crédit et peuvent utiliser `/ch chunks`, mais seul le coup du propriétaire à la bordure dépense les niveaux.
 
 ??? question "J'ai perdu des niveaux et ma ferme est maintenant derrière le mur. Est-elle partie ?"
-    Non. Rien à l'intérieur d'un chunk reverrouillé n'est touché — les blocs, coffres et mobs sont exactement comme vous les avez laissés. Récupérez les niveaux et réclamez-le ; le reverrouillage prend toujours les chunks les plus récents en premier, vous les récupérez donc dans l'ordre où vous les avez perdus. Les administrateurs peuvent désactiver complètement le reverrouillage avec `relock-on-level-loss: false`.
+    Non. Rien à l'intérieur d'un chunk reverrouillé n'est touché — les blocs, coffres et mobs sont exactement comme tu les as laissés. Récupère les niveaux et réclame-le ; le reverrouillage prend toujours les chunks les plus récents en premier, tu les récupères donc dans l'ordre où tu les as perdus. Les administrateurs peuvent désactiver complètement le reverrouillage avec `relock-on-level-loss: false`.
 
 ??? question "Un chunk s'est reverrouillé pendant que j'y étais. Qu'est-ce qui m'arrive ?"
-    Vous êtes déplacé vers le spot le plus proche déverrouillé à l'intérieur de votre propre île — l'état du vol est préservé, les dégâts de chute annulés et un bloc d'atterrissage créé sous vous si le spot n'était pas sûr. Personne n'est jamais abandonné ou jeté dans le vide. Les joueurs qui n'appartiennent pas à cette île sont envoyés à la maison de leur propre île à la place.
+    Tu es déplacé vers le spot le plus proche déverrouillé à l'intérieur de ta propre île — l'état du vol est préservé, les dégâts de chute annulés et un bloc d'atterrissage créé sous toi si le spot n'était pas sûr. Personne n'est jamais abandonné ou jeté dans le vide. Les joueurs qui n'appartiennent pas à cette île sont envoyés à la maison de leur propre île à la place.
 
 ??? question "Comment puis-je obtenir plus de chunks plus rapidement ?"
-    Augmentez votre niveau d'île : placez davantage et des blocs plus précieux. Réduisez `levels-per-chunk` si vous voulez que l'expansion semble généreuse, ou relevez-le si vous voulez que la carte s'ouvre lentement.
+    Augmente ton niveau d'île : place davantage et des blocs plus précieux. Réduis `levels-per-chunk` si tu veux que l'expansion semble généreuse, ou relève-le si tu veux que la carte s'ouvre lentement.
 
 ??? question "Puis-je réclamer en diagonale ?"
-    Pas directement. Un nouveau chunk doit partager une **face** avec le territoire que vous possédez déjà, donc un chunk de coin a besoin d'un de ses deux voisins orthogonaux reclamés d'abord.
+    Pas directement. Un nouveau chunk doit partager une **face** avec le territoire que tu possèdes déjà, donc un chunk de coin a besoin d'un de ses deux voisins orthogonaux reclamés d'abord.
 
 ??? question "Quelle taille peut atteindre une île ?"
     Lequel est le plus petit : `max-chunks` (par défaut 441, un carré 21×21) ou le plus grand carré de chunks qui rentre dans la plage de protection de l'île. `/ch chunks` affiche le maximum effectif.
 
 ??? question "Pourquoi ne cesse-t-je de tomber et de mourir ?"
-    Un chunk n'est pas beaucoup d'espace au début. Construisez d'abord avant de construire vers le haut — et n'oubliez pas que les morts peuvent coûter des niveaux, et les niveaux sont le territoire.
+    Un chunk n'est pas beaucoup d'espace au début. Construis d'abord avant de construire vers le haut — et n'oublie pas que les morts peuvent coûter des niveaux, et les niveaux sont le territoire.
 
 ??? question "Quelles phases y a-t-il ?"
     La même progression qu'AOneBlock : Plaines, Sous-sol, Hiver, Océan, Jungle, Marais, Donjon, Désert, Le Nether, Pléthore, Désolation, Deep Dark, L'End, Grottes luxuriantes, Grottes de stalactite, Marais de palétuvier, Prairie, Bosquet de cerisier, Pics dentelés et Grottes de soufre. Voir [Phases](Phases.md).
 
 ??? question "Y a-t-il un Nether ou un End ?"
-    Les deux sont désactivés par défaut. Activez-les dans `config.yml` et chacun obtient son propre chunk central et les mêmes règles de réclamation. Le bloc magique n'existe que dans le monde normal.
+    Les deux sont désactivés par défaut. Active-les dans `config.yml` et chacun obtient son propre chunk central et les mêmes règles de réclamation. Le bloc magique n'existe que dans le monde normal.
 
 ??? question "Ai-je besoin de l'addon Border ?"
-    Non, et vous n'avez pas non plus besoin de l'enlever. Border dessine la limite de protection extérieure de l'île ; ChunkBlock dessine la frontière des chunks à l'intérieur. Ils montrent des choses différentes et coexistent bien.
+    Non, et tu n'as pas non plus besoin de l'enlever. Border dessine la limite de protection extérieure de l'île ; ChunkBlock dessine la frontière des chunks à l'intérieur. Ils montrent des choses différentes et coexistent bien.
 
 ??? question "J'ai un bug ou une idée de fonctionnalité. Où est-ce que je le mets ?"
     Sur le [suivi des problèmes](https://github.com/BentoBoxWorld/ChunkBlock/issues).
@@ -245,7 +245,7 @@ En plus des espaces réservés de phase hérités du moteur du bloc magique, Chu
 
 ChunkBlock stocke ses données dans sa propre table de base de données, `ChunkBlockIslands`, et expose son état de territoire via des événements, un gestionnaire de requête et la classe addon.
 
-Ajoutez-le à votre projet en tant que dépendance fournie :
+Ajoute-le à ton projet en tant que dépendance fournie :
 
 ```xml
 <dependency>
@@ -343,7 +343,7 @@ Les plugins qui ne veulent pas de dépendance au moment de la compilation peuven
 
 === "unlocked-chunks"
     !!! summary "Description"
-        Informations de territoire pour l'île d'un joueur. Soumettez `"player"` → `UUID`. Retourne une carte vide si le joueur n'a pas d'île dans le monde ChunkBlock.
+        Informations de territoire pour l'île d'un joueur. Soumet `"player"` → `UUID`. Retourne une carte vide si le joueur n'a pas d'île dans le monde ChunkBlock.
 
     !!! question "Carte retournée"
         - `count` — `Integer`, chunks déverrouillés y compris le central.
@@ -370,13 +370,13 @@ Les plugins qui ne veulent pas de dépendance au moment de la compilation peuven
 ??? note "Quoi de neuf dans la v1.0.0"
     **Libéré :** 2026-07-28
 
-    La première version. La boucle OneBlock, dans un chunk qui s'agrandit quand vous payez pour cela.
+    La première version. La boucle OneBlock, dans un chunk qui s'agrandit quand tu payes pour cela.
 
-    - **Réclamez des chunks en frappant la bordure.** Les niveaux d'île sont du crédit dépensable (`levels-per-chunk` par réclamation, par défaut 1). Le propriétaire vise le mur et frappe ou clique à droite pour ouvrir le prochain chunk, dans n'importe quelle direction.
+    - **Réclame des chunks en frappant la bordure.** Les niveaux d'île sont du crédit dépensable (`levels-per-chunk` par réclamation, par défaut 1). Le propriétaire vise le mur et frappe ou clique à droite pour ouvrir le prochain chunk, dans n'importe quelle direction.
     - **Le territoire a des conséquences.** Chaque réclamation est enregistrée dans l'ordre ; si le niveau d'île chute en dessous de ce qui a été dépensé, les chunks les plus récemment réclamés se reverrouillent, les plus récents d'abord. Les constructions à l'intérieur sont intactes. `relock-on-level-loss: false` donne le mode cliquet.
-    - **Une bordure que vous ne pouvez vraiment pas franchir.** La marche, le sprint-saut, l'élytre, le courant violent, les perles de l'Ender (remboursées), le fruit du choeur, les montures, les bateaux et le vol sont bloqués à n'importe quelle hauteur. Les pistons, les liquides, les distributeurs, la croissance des arbres, la propagation et les explosions ne peuvent pas atteindre au-delà, et les objets tombés rebondissent.
-    - **Une frontière que vous pouvez voir.** Un rideau de particules par joueur marque les faces des chunks verrouillés, avec des blocs de barrière côté client optionnels, plus des effets de célébration quand le crédit est gagné et les chunks sont réclamés. Le monde lui-même n'est jamais modifié.
-    - **`/ch chunks`** — une carte de chat colorée de votre territoire, ce que vous pouvez réclamer ensuite et votre crédit.
+    - **Une bordure que tu ne peux vraiment pas franchir.** La marche, le sprint-saut, l'élytre, le courant violent, les perles de l'Ender (remboursées), le fruit du choeur, les montures, les bateaux et le vol sont bloqués à n'importe quelle hauteur. Les pistons, les liquides, les distributeurs, la croissance des arbres, la propagation et les explosions ne peuvent pas atteindre au-delà, et les objets tombés rebondissent.
+    - **Une frontière que tu peux voir.** Un rideau de particules par joueur marque les faces des chunks verrouillés, avec des blocs de barrière côté client optionnels, plus des effets de célébration quand le crédit est gagné et les chunks sont réclamés. Le monde lui-même n'est jamais modifié.
+    - **`/ch chunks`** — une carte de chat colorée de ton territoire, ce que tu peux réclamer ensuite et ton crédit.
     - **Sûr par design.** Les joueurs pris dans un chunk qui se reverrouille sont déplacés vers le spot déverrouillé le plus proche avec le vol préservé et aucun dégât de chute.
     - **Nécessite l'addon Level** — le niveau d'île est la seule et unique monnaie des chunks.
 
@@ -387,16 +387,16 @@ Les plugins qui ne veulent pas de dépendance au moment de la compilation peuven
 
     Patch libérant tous les bugs signalés contre 1.0.0, plus deux problèmes de compatibilité qui n'apparaissent que lors de l'exécution de ChunkBlock aux côtés d'autres modes de jeu.
 
-    - 🐛 **L'exploitation minière près de la bordure ne spamme plus les messages de réclamation.** La détection de réclamation ignorait le bloc sur lequel vous avez réellement cliqué et passait à travers les murs, donc l'exploitation minière d'un générateur à quelques blocs d'un chunk verrouillé vous ennuyait *« Vous avez besoin de X autres niveaux) de crédit »* à chaque coup. Les réclamations ne se déclenchent maintenant que sur un visage vrai de la bordure, et les commentaires d'échec sont limités en taux. Corrige [#14](https://github.com/BentoBoxWorld/ChunkBlock/issues/14).
+    - 🐛 **L'exploitation minière près de la bordure ne spamme plus les messages de réclamation.** La détection de réclamation ignorait le bloc sur lequel tu avais réellement cliqué et passait à travers les murs, donc l'exploitation minière d'un générateur à quelques blocs d'un chunk verrouillé t'ennuyait *« Tu as besoin de X autres niveaux) de crédit »* à chaque coup. Les réclamations ne se déclenchent maintenant que sur un visage vrai de la bordure, et les commentaires d'échec sont limités en taux. Corrige [#14](https://github.com/BentoBoxWorld/ChunkBlock/issues/14).
     - 🐛 **Les réapparitions ne peuvent plus abandonner les joueurs sur l'île d'un étranger.** Une réapparition atterrissant dans un chunk verrouillé d'une île ancienne ou abandonnée utilisée pour relocaliser le joueur *dans cette île*, en générant un bloc d'atterrissage. Les joueurs qui n'appartiennent pas à l'île sont maintenant envoyés à la maison de leur propre île. Corrige [#13](https://github.com/BentoBoxWorld/ChunkBlock/issues/13).
-    - 🔡 **L'interface graphique des phases respecte la permission de défini du compte.** *« Cliquez pour modifier »* n'est plus proposé aux joueurs sans `chunkblock.island.setcount`, et le titre de l'interface graphique dit *Phases ChunkBlock*. Corrige [#11](https://github.com/BentoBoxWorld/ChunkBlock/issues/11).
+    - 🔡 **L'interface graphique des phases respecte la permission de défini du compte.** *« Clique pour modifier »* n'est plus proposé aux joueurs sans `chunkblock.island.setcount`, et le titre de l'interface graphique dit *Phases ChunkBlock*. Corrige [#11](https://github.com/BentoBoxWorld/ChunkBlock/issues/11).
     - 🔺 ⚙️ **ID de drapeau propre, pas plus de collision AOneBlock.** Les drapeaux de la barre de boss, de la barre d'action et de sécurité de démarrage sont maintenant `CHUNKBLOCK_BOSSBAR`, `CHUNKBLOCK_ACTIONBAR` et `CHUNKBLOCK_START_SAFETY`. Ils partageaient auparavant les ID d'AOneBlock, et BentoBox rejette les enregistrements de drapeaux dupliqués — donc sur les serveurs exécutant les deux, le plugin qui s'est chargé en second a silencieusement perdu ses drapeaux.
     - 🔺 ⚙️ **Les commandes par défaut sont passées de `/cb` à `/ch`.** CaveBlock utilise déjà `/cb` et `/cbadmin`, donc les valeurs par défaut sont maintenant `ch chunkblock` (joueur) et `chadmin chunkblockadmin cha` (admin). Les serveurs existants conservent tous les alias qui se trouvent dans leur `config.yml` ; seules les nouvelles installations obtiennent les nouvelles valeurs par défaut.
     - **Arrêt propre quand Level est absent.** ChunkBlock se désactive maintenant avec un message clair au lieu de laisser des écouteurs semi-enregistrés qui ont spammé les erreurs à chaque jointure et déplacement.
 
-    🔺 **Après la mise à niveau :** si vous avez changé les paramètres mondiaux de la barre de boss, de la barre d'action ou de sécurité de démarrage à partir de leurs valeurs par défaut, réappliquez-les une fois — les anciennes valeurs `ONEBLOCK_*` / `START_SAFETY` ne sont plus lues.
+    🔺 **Après la mise à niveau :** si tu as changé les paramètres mondiaux de la barre de boss, de la barre d'action ou de sécurité de démarrage à partir de leurs valeurs par défaut, réapplique-les une fois — les anciennes valeurs `ONEBLOCK_*` / `START_SAFETY` ne sont plus lues.
 
-    🔡 **Remarque de localisation :** les clés ont été renommées (`protection.flags.CHUNKBLOCK_*`, titres de l'interface graphique des phases). Régénérez ou mettez à jour les fichiers de paramètres régionaux personnalisés.
+    🔡 **Remarque de localisation :** les clés ont été renommées (`protection.flags.CHUNKBLOCK_*`, titres de l'interface graphique des phases). Régénère ou mets à jour les fichiers de paramètres régionaux personnalisés.
 
     **Compatibilité :** API BentoBox 3.13.0+, Minecraft 1.21+, Java 21.
 
