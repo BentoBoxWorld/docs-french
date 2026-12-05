@@ -22,7 +22,7 @@ chunkblock:
 Un `/ch` nu crée une île la première fois et téléporte le joueur à la maison par la suite.
 
 !!! note "Pourquoi `/ch` et pas `/cb`"
-    `/cb` et `/cbadmin` sont réservés par CaveBlock, donc ChunkBlock utilise `/ch` et `/chadmin`. Les alias proviennent de `config.yml`, de sorte qu'un serveur qui a d'abord installé ChunkBlock 1.0.0 conserve cette version `/cb` et `/cbadmin` jusqu'à ce que vous les changiez.
+    `/cb` et `/cbadmin` sont réservés par CaveBlock, donc ChunkBlock utilise `/ch` et `/chadmin`. Les alias proviennent de `config.yml`, de sorte qu'un serveur qui a d'abord installé ChunkBlock 1.0.0 conserve cette version `/cb` et `/cbadmin` jusqu'à ce que tu les changes.
 
 ## Commandes de joueur uniques ChunkBlock
 
@@ -30,7 +30,7 @@ Il s'agit des sous-commandes uniques à ChunkBlock. Tout le reste — `go`, `cre
 
 | Commande | Description | Permission |
 |---------|-------------|------------|
-| `/ch chunks` | Votre nombre de chunks déverrouillés, maximum, crédit de niveau dépensable et une carte de chat colorée de votre territoire montrant les chunks que vous pouvez réclamer ensuite. | `chunkblock.island.chunks` |
+| `/ch chunks` | Ton nombre de chunks déverrouillés, maximum, crédit de niveau dépensable et une carte de chat colorée de ton territoire montrant les chunks que tu peux réclamer ensuite. | `chunkblock.island.chunks` |
 | `/ch count` | Le comptage actuel du bloc magique de l'île et la phase. | `chunkblock.count` |
 | `/ch phases` | Ouvrir le GUI des phases — parcourir les phases et, avec permission, en rejouez une déjà atteinte. Désactivé par défaut. | `chunkblock.phases` |
 | `/ch setcount <number>` | Sauter le compteur de blocs à la valeur de démarrage d'une phase précédemment complétée. Soumis à `set-count-cooldown` (5 minutes par défaut). | `chunkblock.island.setcount` |
@@ -46,9 +46,9 @@ Il s'agit des sous-commandes uniques à ChunkBlock. Tout le reste — `go`, `cre
 |---------|-------------|------------|
 | `/chadmin chunks <player>` | Afficher le nombre de chunks déverrouillés d'un joueur, son maximum effectif, les niveaux qu'il a dépensés et son crédit restant. | `chunkblock.admin.chunks` |
 | `/chadmin chunks <player> reset` | Reverrouiller tout de retour au chunk central et effacer le dossier de dépenses. Les constructions sont intactes — le territoire doit simplement être regagné. | `chunkblock.admin.chunks` |
-| `/chadmin bypass` | Basculez l'application du verrouillage des chunks pour vous-même. Lors du contournement, vous pouvez vous déplacer à travers les chunks verrouillés et le rideau de bordure est caché pour vous. | `chunkblock.mod.bypasschunks` |
-| `/chadmin setcount <player> <number> [lifetime]` | Définissez le compteur de blocs magiques d'un joueur ou leur compteur de vie. | `chunkblock.admin.setcount` |
-| `/chadmin setchest <phase> <rarity>` | Enregistrez le coffre que vous regardez dans un fichier de coffre de phase avec la rareté donnée (`COMMON`, `UNCOMMON`, `RARE`, `EPIC`). Le coffre doit être un coffre unique rempli. | `chunkblock.admin.setchest` |
+| `/chadmin bypass` | Bascule l'application du verrouillage des chunks pour toi-même. Lors du contournement, tu peux te déplacer à travers les chunks verrouillés et le rideau de bordure est caché pour toi. | `chunkblock.mod.bypasschunks` |
+| `/chadmin setcount <player> <number> [lifetime]` | Définis le compteur de blocs magiques d'un joueur ou leur compteur de vie. | `chunkblock.admin.setcount` |
+| `/chadmin setchest <phase> <rarity>` | Enregistre le coffre que tu regardes dans un fichier de coffre de phase avec la rareté donnée (`COMMON`, `UNCOMMON`, `RARE`, `EPIC`). Le coffre doit être un coffre unique rempli. | `chunkblock.admin.setchest` |
 | `/chadmin sanity [<phase>]` | Imprimer une vérification de santé des probabilités de phase à la console. | `chunkblock.admin.sanity` |
 | `/chadmin phases` | Ouvrir l'éditeur d'ordre de phase — réorganiser, redimensionner, activer et désactiver les phases. | `chunkblock.admin.phases` |
 
@@ -58,9 +58,9 @@ Il s'agit des sous-commandes uniques à ChunkBlock. Tout le reste — `go`, `cre
 !!! tip "Utilisation de l'éditeur d'ordre de phase"
     `/chadmin phases` répertorie chaque phase dans l'ordre avec son bloc de démarrage calculé, sa longueur et son état, et écrit `phases_index.yml`.
 
-    - **Clic gauche** prend une phase ; cliquez où elle devrait aller, ou l'emplacement de dépôt à la fin, pour la placer. Cliquez n'importe où ailleurs ou fermez le panneau pour la remettre inchangée.
+    - **Clic gauche** prend une phase ; clique où elle devrait aller, ou l'emplacement de dépôt à la fin, pour la placer. Clique n'importe où ailleurs ou ferme le panneau pour la remettre inchangée.
     - **Clic droit** bascule une phase activée ou désactivée.
-    - **Maj-clic gauche** définit la longueur d'une phase via une invite de chat. La première édition de longueur écrit `adminLengths: true` dans l'index pour que vos longueurs ne soient jamais recalculées.
+    - **Maj-clic gauche** définit la longueur d'une phase via une invite de chat. La première édition de longueur écrit `adminLengths: true` dans l'index pour que tes longueurs ne soient jamais recalculées.
 
     Les phases désactivées apparaissent en gris de verre et celles verrouillées par version en tant que barrières ; les deux peuvent toujours être réordonnées. Voir [Phases](Phases.md) pour l'image complète.
 
@@ -79,9 +79,9 @@ Votre territoire d'île (9/441 chunks) :
 
 | Glyphe | Signification |
 |---|---|
-| `■` vert | Un chunk que vous possédez |
+| `■` vert | Un chunk que tu possèdes |
 | `▣` jaune | Réclaimable maintenant — adjacent, dans la plage, en dessous de la limite |
 | `□` gris | Verrouillé et pas encore réclaimable |
-| `◆` bleu | Le chunk dans lequel vous vous tenez |
+| `◆` bleu | Le chunk dans lequel tu te tiens |
 
 La carte s'élargit au fur et à mesure que l'île grandit, jusqu'à une vue de 15 × 15.

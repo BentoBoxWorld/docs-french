@@ -112,7 +112,7 @@ chunkblock:
 
 === "nether and end"
     !!! summary "Désactivés par défaut"
-        `nether.generate` et `end.generate` sont tous deux définis par défaut à `false`. Activez l'un ou l'autre et cette dimension obtient son propre chunk central et les mêmes règles de réclamation, pilotées par le même niveau d'île. Le bloc magique n'existe que dans le monde normal.
+        `nether.generate` et `end.generate` sont tous deux définis par défaut à `false`. Active l'un ou l'autre et cette dimension obtient son propre chunk central et les mêmes règles de réclamation, pilotées par le même niveau d'île. Le bloc magique n'existe que dans le monde normal.
 
 ### Phases
 
@@ -370,13 +370,13 @@ Les plugins qui ne veulent pas de dépendance au moment de la compilation peuven
 ??? note "Quoi de neuf dans la v1.0.0"
     **Libéré :** 2026-07-28
 
-    La première version. La boucle OneBlock, dans un chunk qui s'agrandit quand vous payez pour cela.
+    La première version. La boucle OneBlock, dans un chunk qui s'agrandit quand tu payes pour cela.
 
     - **Réclamez des chunks en frappant la bordure.** Les niveaux d'île sont du crédit dépensable (`levels-per-chunk` par réclamation, par défaut 1). Le propriétaire vise le mur et frappe ou clique à droite pour ouvrir le prochain chunk, dans n'importe quelle direction.
     - **Le territoire a des conséquences.** Chaque réclamation est enregistrée dans l'ordre ; si le niveau d'île chute en dessous de ce qui a été dépensé, les chunks les plus récemment réclamés se reverrouillent, les plus récents d'abord. Les constructions à l'intérieur sont intactes. `relock-on-level-loss: false` donne le mode cliquet.
-    - **Une bordure que vous ne pouvez vraiment pas franchir.** La marche, le sprint-saut, l'élytre, le courant violent, les perles de l'Ender (remboursées), le fruit du choeur, les montures, les bateaux et le vol sont bloqués à n'importe quelle hauteur. Les pistons, les liquides, les distributeurs, la croissance des arbres, la propagation et les explosions ne peuvent pas atteindre au-delà, et les objets tombés rebondissent.
-    - **Une frontière que vous pouvez voir.** Un rideau de particules par joueur marque les faces des chunks verrouillés, avec des blocs de barrière côté client optionnels, plus des effets de célébration quand le crédit est gagné et les chunks sont réclamés. Le monde lui-même n'est jamais modifié.
-    - **`/ch chunks`** — une carte de chat colorée de votre territoire, ce que vous pouvez réclamer ensuite et votre crédit.
+    - **Une bordure que tu ne peux vraiment pas franchir.** La marche, le sprint-saut, l'élytre, le courant violent, les perles de l'Ender (remboursées), le fruit du choeur, les montures, les bateaux et le vol sont bloqués à n'importe quelle hauteur. Les pistons, les liquides, les distributeurs, la croissance des arbres, la propagation et les explosions ne peuvent pas atteindre au-delà, et les objets tombés rebondissent.
+    - **Une frontière que tu peux voir.** Un rideau de particules par joueur marque les faces des chunks verrouillés, avec des blocs de barrière côté client optionnels, plus des effets de célébration quand le crédit est gagné et les chunks sont réclamés. Le monde lui-même n'est jamais modifié.
+    - **`/ch chunks`** — une carte de chat colorée de ton territoire, ce que tu peux réclamer ensuite et ton crédit.
     - **Sûr par design.** Les joueurs pris dans un chunk qui se reverrouille sont déplacés vers le spot déverrouillé le plus proche avec le vol préservé et aucun dégât de chute.
     - **Nécessite l'addon Level** — le niveau d'île est la seule et unique monnaie des chunks.
 
@@ -387,14 +387,14 @@ Les plugins qui ne veulent pas de dépendance au moment de la compilation peuven
 
     Patch libérant tous les bugs signalés contre 1.0.0, plus deux problèmes de compatibilité qui n'apparaissent que lors de l'exécution de ChunkBlock aux côtés d'autres modes de jeu.
 
-    - 🐛 **L'exploitation minière près de la bordure ne spamme plus les messages de réclamation.** La détection de réclamation ignorait le bloc sur lequel vous avez réellement cliqué et passait à travers les murs, donc l'exploitation minière d'un générateur à quelques blocs d'un chunk verrouillé vous ennuyait *« Vous avez besoin de X autres niveaux) de crédit »* à chaque coup. Les réclamations ne se déclenchent maintenant que sur un visage vrai de la bordure, et les commentaires d'échec sont limités en taux. Corrige [#14](https://github.com/BentoBoxWorld/ChunkBlock/issues/14).
+    - 🐛 **L'exploitation minière près de la bordure ne spamme plus les messages de réclamation.** La détection de réclamation ignorait le bloc sur lequel tu avais réellement cliqué et passait à travers les murs, donc l'exploitation minière d'un générateur à quelques blocs d'un chunk verrouillé t'ennuyait *« Tu as besoin de X autres niveaux) de crédit »* à chaque coup. Les réclamations ne se déclenchent maintenant que sur un visage vrai de la bordure, et les commentaires d'échec sont limités en taux. Corrige [#14](https://github.com/BentoBoxWorld/ChunkBlock/issues/14).
     - 🐛 **Les réapparitions ne peuvent plus abandonner les joueurs sur l'île d'un étranger.** Une réapparition atterrissant dans un chunk verrouillé d'une île ancienne ou abandonnée utilisée pour relocaliser le joueur *dans cette île*, en générant un bloc d'atterrissage. Les joueurs qui n'appartiennent pas à l'île sont maintenant envoyés à la maison de leur propre île. Corrige [#13](https://github.com/BentoBoxWorld/ChunkBlock/issues/13).
-    - 🔡 **L'interface graphique des phases respecte la permission de défini du compte.** *« Cliquez pour modifier »* n'est plus proposé aux joueurs sans `chunkblock.island.setcount`, et le titre de l'interface graphique dit *Phases ChunkBlock*. Corrige [#11](https://github.com/BentoBoxWorld/ChunkBlock/issues/11).
+    - 🔡 **L'interface graphique des phases respecte la permission de défini du compte.** *« Clique pour modifier »* n'est plus proposé aux joueurs sans `chunkblock.island.setcount`, et le titre de l'interface graphique dit *Phases ChunkBlock*. Corrige [#11](https://github.com/BentoBoxWorld/ChunkBlock/issues/11).
     - 🔺 ⚙️ **ID de drapeau propre, pas plus de collision AOneBlock.** Les drapeaux de la barre de boss, de la barre d'action et de sécurité de démarrage sont maintenant `CHUNKBLOCK_BOSSBAR`, `CHUNKBLOCK_ACTIONBAR` et `CHUNKBLOCK_START_SAFETY`. Ils partageaient auparavant les ID d'AOneBlock, et BentoBox rejette les enregistrements de drapeaux dupliqués — donc sur les serveurs exécutant les deux, le plugin qui s'est chargé en second a silencieusement perdu ses drapeaux.
     - 🔺 ⚙️ **Les commandes par défaut sont passées de `/cb` à `/ch`.** CaveBlock utilise déjà `/cb` et `/cbadmin`, donc les valeurs par défaut sont maintenant `ch chunkblock` (joueur) et `chadmin chunkblockadmin cha` (admin). Les serveurs existants conservent tous les alias qui se trouvent dans leur `config.yml` ; seules les nouvelles installations obtiennent les nouvelles valeurs par défaut.
     - **Arrêt propre quand Level est absent.** ChunkBlock se désactive maintenant avec un message clair au lieu de laisser des écouteurs semi-enregistrés qui ont spammé les erreurs à chaque jointure et déplacement.
 
-    🔺 **Après la mise à niveau :** si vous avez changé les paramètres mondiaux de la barre de boss, de la barre d'action ou de sécurité de démarrage à partir de leurs valeurs par défaut, réappliquez-les une fois — les anciennes valeurs `ONEBLOCK_*` / `START_SAFETY` ne sont plus lues.
+    🔺 **Après la mise à niveau :** si tu as changé les paramètres mondiaux de la barre de boss, de la barre d'action ou de sécurité de démarrage à partir de leurs valeurs par défaut, réapplique-les une fois — les anciennes valeurs `ONEBLOCK_*` / `START_SAFETY` ne sont plus lues.
 
     🔡 **Remarque de localisation :** les clés ont été renommées (`protection.flags.CHUNKBLOCK_*`, titres de l'interface graphique des phases). Régénérez ou mettez à jour les fichiers de paramètres régionaux personnalisés.
 

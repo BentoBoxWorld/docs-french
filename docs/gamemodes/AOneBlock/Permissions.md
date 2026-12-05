@@ -4,7 +4,7 @@ Les autorisations d'AOneBlock commencent par `aoneblock.`. Chaque autorisation e
 
 ## Commandes du joueur : qui les a par défaut { #player-commands-who-has-them-by-default }
 
-Ces valeurs par défaut proviennent d'AOneBlock `addon.yml`. **Tout le monde** signifie que tous les joueurs ont l'autorisation à moins que vous la leur retiriez; **Opérateurs** signifie que vous devez la donner aux joueurs avec votre plugin d'autorisations. Exécutez `/bentobox perms` dans la console pour voir les valeurs par défaut de votre serveur.
+Ces valeurs par défaut proviennent d'AOneBlock `addon.yml`. **Tout le monde** signifie que tous les joueurs ont l'autorisation à moins que tu la leur retires; **Opérateurs** signifie que tu dois la donner aux joueurs avec ton plugin d'autorisations. Exécute `/bentobox perms` dans la console pour voir les valeurs par défaut de ton serveur.
 
 | Autorisation | Commandes | Par défaut |
 |---|---|---|

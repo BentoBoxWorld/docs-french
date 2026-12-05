@@ -443,7 +443,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces utilisa
     ??? tip "Utiliser l'éditeur d'ordre des phases"
         `/[admin_command] phases` affiche chaque phase dans l'ordre avec son bloc de départ calculé, sa longueur et son état. Il modifie `phases_index.yml`, et les dépôts et bascules enregistrent l'index et rechargent les phases immédiatement.
 
-        - **Clic gauche** sur une phase pour la prendre — les autres se resserrent vers la gauche. Cliquez là où elle doit aller pour pousser les autres vers la droite et la déposer, ou utilisez l'emplacement de dépôt en fin de liste. Cliquez n'importe où ailleurs, ou fermez le panneau, pour la remettre en place sans enregistrer.
+        - **Clic gauche** sur une phase pour la prendre — les autres se resserrent vers la gauche. Clique là où elle doit aller pour pousser les autres vers la droite et la déposer, ou utilise l'emplacement de dépôt en fin de liste. Clique n'importe où ailleurs, ou ferme le panneau, pour la remettre en place sans enregistrer.
         - **Clic droit** active ou désactive une phase.
         - **Maj + clic gauche** définit la longueur d'une phase (depuis la 1.26.1). Le panneau se ferme et une invite dans le chat affiche la longueur actuelle ; saisis un nombre entier pour l'appliquer, ou `cancel` pour la conserver. Une saisie invalide relance l'invite, et l'invite expire après 60 secondes. La première modification de longueur écrit `adminLengths: true` dans l'index afin que tes valeurs ne soient plus jamais recalculées.
 
@@ -836,14 +836,14 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
 ??? warning "Nouveautés dans v1.23.0 — mise à jour de locale et configuration requise"
     **Publié :** 11 avril 2026
 
-    - **Support des blocs personnalisés Nexo.** AOneBlock supporte maintenant les blocs personnalisés [Nexo](https://github.com/Nexo-MC/Nexo) dans les définitions de phase (en plus du support existant pour ItemsAdder). Définissez-les avec `type: nexo` et un champ `id` dans votre configuration de phases.
+    - **Support des blocs personnalisés Nexo.** AOneBlock supporte maintenant les blocs personnalisés [Nexo](https://github.com/Nexo-MC/Nexo) dans les définitions de phase (en plus du support existant pour ItemsAdder). Définis-les avec `type: nexo` et un champ `id` dans ta configuration de phases.
     - **Support des couleurs HEX / MiniMessage dans la barre d'action.** Le texte de `/ob actionbar` affiche maintenant correctement les couleurs HEX et le formatage MiniMessage complet.
     - 🔡 Locale russe mise à jour au format MiniMessage avec corrections grammaticales.
     - Plusieurs corrections de bugs de locale et traduction pour la barre d'action.
 
-    🔺 **Le support Nexo est une nouvelle option de configuration.** Si vous utilisez Nexo, ajoutez des entrées de type Nexo à vos fichiers de phase `.yml`.
+    🔺 **Le support Nexo est une nouvelle option de configuration.** Si tu utilises Nexo, ajoute des entrées de type Nexo à tes fichiers de phase `.yml`.
 
-    🔡 **Régénérez les fichiers de locale** si vous avez des personnalisations.
+    🔡 **Régénère les fichiers de locale** si tu as des personnalisations.
 
     [Release v1.23.0](https://github.com/BentoBoxWorld/AOneBlock/releases/tag/1.23.0)
 
@@ -851,16 +851,16 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
     **Publié le :** 2026-04-26
 
     - **Support des blocs personnalisés CraftEngine.** Les phases peuvent désormais générer des blocs [CraftEngine](https://github.com/Xiao-MoMi/craft-core) en utilisant `type: craftengine` dans les définitions de phase. Requiert BentoBox 3.15.0+.
-    - **Particules de coffre configurables par rareté.** Le type et la couleur des particules affichées au-dessus des coffres UNCOMMON/RARE/EPIC sont désormais configurables dans `config.yml` sous `world.chest-particles`. Définissez une particule sur `NONE` pour la désactiver.
+    - **Particules de coffre configurables par rareté.** Le type et la couleur des particules affichées au-dessus des coffres UNCOMMON/RARE/EPIC sont désormais configurables dans `config.yml` sous `world.chest-particles`. Définis une particule sur `NONE` pour la désactiver.
     - **Notation `CHEST_WITH_X` pour les blocs fixes.** Les `fixedBlocks` de phase acceptent désormais les entrées `CHEST_WITH_<ITEM>` pour placer un coffre pré-rempli avec cet objet (ex. `CHEST_WITH_WATER_BUCKET`).
     - **`OBSIDIAN_SCOOPING` désactivé par défaut.** Les nouvelles installations ont ce drapeau défini sur `false`. Les serveurs existants avec un paramètre explicite ne sont pas affectés.
     - 🔡 Valeurs par défaut des placeholders pour les joueurs sans île : `%aoneblock_my_island_phase%`, `%aoneblock_my_island_count%` et `%aoneblock_my_island_percent_done%` retournent désormais `Unknown`, `0` et `0%` au lieu de chaînes vides.
 
     🔺 **Requiert BentoBox 3.15.0 ou supérieur** — cette version ne se chargera pas avec des versions antérieures de BentoBox.
 
-    ⚙️ **Nouvelle section de config** `world.chest-particles` — copiez depuis le dernier `config.yml` si vous souhaitez des effets de particules configurables.
+    ⚙️ **Nouvelle section de config** `world.chest-particles` — copie depuis le dernier `config.yml` si tu souhaites des effets de particules configurables.
 
-    🔡 **Régénérez les fichiers de locale** pour récupérer les nouvelles clés.
+    🔡 **Régénère les fichiers de locale** pour récupérer les nouvelles clés.
 
     [Release v1.24.0](https://github.com/BentoBoxWorld/AOneBlock/releases/tag/1.24.0)
 
@@ -873,7 +873,7 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
     - 🐛 **Validation plus stricte de l'ID de bloc CraftEngine au chargement.** Les IDs vides et ceux qui n'ont pas la forme `namespace:key` sont désormais rejetés au chargement de la config au lieu d'être silencieusement acceptés et d'échouer plus tard.
     - 🐛 **Les particules de coffre configurables ne plantent plus sur les types non `DUST`.** Les types de particules dont le type de données n'est pas `Void` (par ex. `ITEM`, `BLOCK`, `ENTITY_EFFECT`) lançaient une `IllegalArgumentException`. Elles sont maintenant détectées, journalisées en avertissement et ignorées. `DUST` et les particules à données void (par ex. `FLAME`) fonctionnent comme avant.
 
-    🔺 Si vous voulez le nouveau nid d'abeilles, copiez la nouvelle entrée dans votre `phases/8500_plenty.yml` (ou supprimez le dossier phases pour qu'il se régénère) — les fichiers de phase personnalisés ne sont pas écrasés à la mise à jour.
+    🔺 Si tu veux le nouveau nid d'abeilles, copie la nouvelle entrée dans ton `phases/8500_plenty.yml` (ou supprime le dossier phases pour qu'il se régénère) — les fichiers de phase personnalisés ne sont pas écrasés à la mise à jour.
 
     [Release v1.25.0](https://github.com/BentoBoxWorld/AOneBlock/releases/tag/1.25.0)
 
@@ -907,9 +907,9 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
     - **Blocs, mobs et objets de coffres soumis à une version.** Les fichiers de coffres sont désormais lus objet par objet, donc un objet que cette version de serveur ne connaît pas est ignoré avec une seule ligne de journal et le reste du coffre se charge. Les entrées de blocs et de mobs acceptent une forme d'objet avec un `requiredMinecraftVersion` propre à chaque entrée.
     - 🔡 **Nouveau panneau `/[admin_command] phases`** (permission `aoneblock.admin.phases`, OP par défaut) pour réordonner, insérer et activer/désactiver les phases en les faisant glisser par clics dans un panneau d'inventaire.
 
-    🔺 **Un `phases_index.yml` est généré au premier démarrage** à partir des fichiers de phase de votre dossier de données, et à partir de là, il contrôle l'ordre et les longueurs des phases. Cela vaut une vérification rapide après le premier démarrage, surtout si vous avez modifié des phases à la main. Un index mal formé retombe sur l'ancien chargement direct des fichiers, donc rien ne peut se bloquer.
+    🔺 **Un `phases_index.yml` est généré au premier démarrage** à partir des fichiers de phase de ton dossier de données, et à partir de là, il contrôle l'ordre et les longueurs des phases. Cela vaut une vérification rapide après le premier démarrage, surtout si tu as modifié des phases à la main. Un index mal formé retombe sur l'ancien chargement direct des fichiers, donc rien ne peut se bloquer.
 
-    🔺 **Les installations existantes ne reçoivent pas automatiquement les nouveaux fichiers de phase.** Les fichiers de `addons/AOneBlock/phases/` ne sont jamais écrasés. En 1.26.0, vous deviez copier vous-même `15000_sulfur_caves.yml` et `15000_sulfur_caves_chests.yml` depuis le jar ; à partir de la 1.26.1, la réconciliation les restaure pour vous.
+    🔺 **Les installations existantes ne reçoivent pas automatiquement les nouveaux fichiers de phase.** Les fichiers de `addons/AOneBlock/phases/` ne sont jamais écrasés. En 1.26.0, tu devais copier toi-même `15000_sulfur_caves.yml` et `15000_sulfur_caves_chests.yml` depuis le jar ; à partir de la 1.26.1, la réconciliation les restaure pour toi.
 
     🔡 **De nouvelles clés de locale** ont été ajoutées pour l'éditeur d'ordre des phases — régénérez ou mettez à jour les fichiers de locale traduits.
 
@@ -920,12 +920,12 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
 
     Une version de correction pour l'index des phases de la 1.26.0. En 1.26.0, les serveurs en cours de mise à niveau recevaient le `phases_index.yml` *d'origine*, qui référence les noms de fichiers du jar actuel — mais les dossiers `phases/` existants contiennent des dispositions plus anciennes ou personnalisées. Des phases échouaient silencieusement à se charger, Sulfur Caves n'apparaissait jamais sur les serveurs mis à niveau, et `/[admin_command] phases` affichait une configuration prédéfinie au lieu de la réalité du serveur.
 
-    - 🔺 **Index des phases auto-réparateur.** L'index est désormais réconcilié avec le dossier `phases/` à chaque chargement et à chaque enregistrement depuis le panneau : les entrées renommées d'une version de l'addon à l'autre sont repointées vers votre fichier d'après le nom de la phase, les entrées absentes mais fournies dans le jar sont restaurées (donc Sulfur Caves apparaît sur les serveurs 26.2 mis à niveau), les fichiers de phase personnalisés sont ajoutés automatiquement, et les entrées dont les fichiers ont définitivement disparu sont retirées avec un avertissement. Là où une réparation a été nécessaire, les longueurs sont recalculées d'après les clés de bloc de départ historiques de vos fichiers, ce qui préserve la disposition que votre serveur exécutait réellement.
+    - 🔺 **Index des phases auto-réparateur.** L'index est désormais réconcilié avec le dossier `phases/` à chaque chargement et à chaque enregistrement depuis le panneau : les entrées renommées d'une version de l'addon à l'autre sont repointées vers ton fichier d'après le nom de la phase, les entrées absentes mais fournies dans le jar sont restaurées (donc Sulfur Caves apparaît sur les serveurs 26.2 mis à niveau), les fichiers de phase personnalisés sont ajoutés automatiquement, et les entrées dont les fichiers ont définitivement disparu sont retirées avec un avertissement. Là où une réparation a été nécessaire, les longueurs sont recalculées d'après les clés de bloc de départ historiques de tes fichiers, ce qui préserve la disposition que ton serveur exécutait réellement.
     - 🔡 **Définir les longueurs de phase dans le panneau.** Maj + clic gauche sur une phase pour définir sa longueur via une invite dans le chat. La première modification de longueur écrit `adminLengths: true` dans `phases_index.yml`, après quoi la réconciliation ne recalcule plus jamais les longueurs.
     - **Les nombres dans les noms de fichiers de phase sont désormais facultatifs.** Un `desert.yml` personnalisé avec une section `desert:` fonctionne ; les fichiers de coffres sont toujours appariés par nom de fichier.
     - 🔡 **Finitions du panneau.** Les icônes de phase retombent sur le premier bloc de la phase au lieu de la pierre, le livre « Comment utiliser » se répartit sur quatre lignes, et la description par phase est plus courte pour les petits écrans.
 
-    🔺 **Votre `phases_index.yml` sera probablement réécrit au premier démarrage** pour correspondre aux fichiers de votre dossier phases. Surveillez dans le journal les lignes commençant par `Phase index:` — elles indiquent exactement ce qui a été repointé, restauré, ajouté ou retiré. Les phases qui avaient disparu après la mise à niveau en 1.26.0 reviennent d'elles-mêmes.
+    🔺 **Ton `phases_index.yml` sera probablement réécrit au premier démarrage** pour correspondre aux fichiers de ton dossier phases. Surveille dans le journal les lignes commençant par `Phase index:` — elles indiquent exactement ce qui a été repointé, restauré, ajouté ou retiré. Les phases qui avaient disparu après la mise à niveau en 1.26.0 reviennent d'elles-mêmes.
 
     🔺 **Pour retirer une phase définitivement, supprimez ses fichiers,** ou désactivez-la dans le panneau. Supprimer uniquement son entrée d'index ne fonctionne plus — la réconciliation réajoute tout fichier de phase qu'elle trouve.
 
@@ -936,11 +936,11 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
 ??? note "Nouveautés dans v1.26.2"
     **Publié :** 25 juillet 2026
 
-    Version de correction pour une régression du butin introduite en 1.26.0. **Si vous êtes en 1.26.0 ou 1.26.1, mettez à jour.**
+    Version de correction pour une régression du butin introduite en 1.26.0. **Si tu es en 1.26.0 ou 1.26.1, mets à jour.**
 
-    - 🐛 **Les objets des coffres conservent à nouveau leurs métadonnées.** Depuis la 1.26.0, les fichiers de coffres sont lus avec SnakeYAML brut plutôt qu'avec `YamlConfiguration`, afin qu'un objet inconnu de votre version de serveur puisse être ignoré individuellement au lieu de faire tomber tout le fichier de coffres. L'effet secondaire était que rien n'était désérialisé à l'entrée : la section `meta` d'un objet arrivait sous forme de simple map, et le désérialiseur d'objets de Bukkit ignore silencieusement les métadonnées qui ne sont pas déjà un `ItemMeta`. Enchantements, effets de potion et noms étaient perdus sans une ligne dans le journal — de façon la plus visible pour les livres enchantés des coffres de Plains, mais cela s'appliquait à tous les objets de coffres de toutes les phases, y compris les potions, les flèches à effet, les objets renommés, les bannières, les têtes de joueur et les livres écrits.
+    - 🐛 **Les objets des coffres conservent à nouveau leurs métadonnées.** Depuis la 1.26.0, les fichiers de coffres sont lus avec SnakeYAML brut plutôt qu'avec `YamlConfiguration`, afin qu'un objet inconnu de ta version de serveur puisse être ignoré individuellement au lieu de faire tomber tout le fichier de coffres. L'effet secondaire était que rien n'était désérialisé à l'entrée : la section `meta` d'un objet arrivait sous forme de simple map, et le désérialiseur d'objets de Bukkit ignore silencieusement les métadonnées qui ne sont pas déjà un `ItemMeta`. Enchantements, effets de potion et noms étaient perdus sans une ligne dans le journal — de façon la plus visible pour les livres enchantés des coffres de Plains, mais cela s'appliquait à tous les objets de coffres de toutes les phases, y compris les potions, les flèches à effet, les objets renommés, les bannières, les têtes de joueur et les livres écrits.
 
-        Les définitions d'objets de coffres sont désormais parcourues correctement et leurs métadonnées désérialisées avant la construction de l'objet. Le comportement de la 1.26.0 est inchangé — un objet qui n'existe pas dans votre version de Minecraft est toujours ignoré avec une ligne de journal — et une section de métadonnées illisible ne coûte désormais que ses métadonnées, en le signalant dans le journal, au lieu de faire perdre l'objet.
+        Les définitions d'objets de coffres sont désormais parcourues correctement et leurs métadonnées désérialisées avant la construction de l'objet. Le comportement de la 1.26.0 est inchangé — un objet qui n'existe pas dans ta version de Minecraft est toujours ignoré avec une ligne de journal — et une section de métadonnées illisible ne coûte désormais que ses métadonnées, en le signalant dans le journal, au lieu de faire perdre l'objet.
 
     Aucune modification des fichiers de phase n'est nécessaire : les anciens noms d'enchantements dans le YAML de phase fourni (`PROTECTION_FALL` et compagnie) sont toujours traduits par le serveur, donc les fichiers de coffres personnalisés fonctionnent tels quels. Les objets que les joueurs ont **déjà** récupérés restent en l'état — les métadonnées ont été perdues au moment du remplissage du coffre, il n'y a donc rien à réparer après coup. Tous les coffres générés à partir de maintenant sont corrects.
 
@@ -967,7 +967,7 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
     - 🎨 **MiniMessage et couleurs hex dans le texte de phase.** Les hologrammes ne comprenaient que les seize codes `&` hérités, et la barre d'action utilisait un sérialiseur différent ; tous deux acceptent maintenant les codes hérités, `&#RRGGBB` hex, les balises MiniMessage et les gradients, mélangés librement — le même s'applique aux chaînes de locale. Corrige aussi les codes `§` apparaissant comme texte littéral dans l'hologramme de démarrage et la barre d'action. Les codes `&` existants restent fonctionnels ; rien n'a besoin de changer.
     - 📄 `0_plains.yml` explique maintenant ce que les nombres signifient — les poids dans `blocks:`/`mobs:`/`custom-blocks:`, les positions dans `fixedBlocks:`/`holograms:` — et documente les syntaxes de couleur acceptées.
 
-    🔺 **Mettez à jour BentoBox à 3.22.0 ou plus récent en premier.** `api-version` a été augmenté, donc sur un cœur plus ancien BentoBox refuse de charger l'addon (*"Cannot load AOneBlock because it requires BentoBox version 3.22.0 or greater"*). BentoBox 3.22.0 à son tour a besoin d'un serveur **Java 25** — mettez à niveau la JVM avant n'importe quel jar si vous êtes toujours sur Java 21.
+    🔺 **Mets à jour BentoBox à 3.22.0 ou plus récent en premier.** `api-version` a été augmenté, donc sur un cœur plus ancien BentoBox refuse de charger l'addon (*"Cannot load AOneBlock because it requires BentoBox version 3.22.0 or greater"*). BentoBox 3.22.0 à son tour a besoin d'un serveur **Java 25** — mets à niveau la JVM avant n'importe quel jar si tu es toujours sur Java 21.
 
     [Release v1.27.0](https://github.com/BentoBoxWorld/AOneBlock/releases/tag/1.27.0)
 
@@ -990,11 +990,11 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
     Compatibilité : API BentoBox 3.22.0+ · Minecraft 26.x ou 1.21.5+ (Sulfur Caves a besoin de 26.2+, Dappled Forest a besoin de 26.3+) · Java 25.
 
     - 🍂 **Phase Dappled Forest** pour Minecraft 26.3. Elle suit Sulfur Caves pendant 500 blocs, donc la boucle de retour à Plains se déplace du bloc 15500 au bloc 16000. Bûches de peuplier, feuilles de peuplier jaunes, oranges et rouges (persistantes, donc elles ne pourrissent pas), débris de feuilles, buissons rouges et escaliers en laine dans les 16 couleurs ; moutons, porcs, poules, vaches, lapins et renards plus les mobs hostiles habituels ; coffres avec de jeunes pousses de peuplier, des champignons d'étagère, des coussins, des lits de paille, une hache en cuivre, une pique en fer et plus. Sur les serveurs antérieurs à 26.3, la phase est ignorée et ne prend pas de blocs.
-    - 🔺 **Les nouvelles phases atteignent maintenant les serveurs existants.** `phases_index.yml` gagne une liste `shippedPhases`, et une phase expédiée dans une version ultérieure est ajoutée à l'index une fois, directement après la phase qui la précède dans l'ordre expédié. Les phases que vous avez supprimées restent supprimées. Voir [Réconciliation](#reconciliation).
+    - 🔺 **Les nouvelles phases atteignent maintenant les serveurs existants.** `phases_index.yml` gagne une liste `shippedPhases`, et une phase expédiée dans une version ultérieure est ajoutée à l'index une fois, directement après la phase qui la précède dans l'ordre expédié. Les phases que tu as supprimées restent supprimées. Voir [Réconciliation](#reconciliation).
     - 🐛 Le gestionnaire de cassure de bloc ne lève plus de NullPointerException quand aucune phase ne couvre le décompte de blocs actuel (par exemple un `gotoAtEnd` en dessous de la première phase, ou des fichiers de phase qui n'ont pas pu être chargés). AOneBlock enregistre une erreur avec l'île et le numéro de bloc et annule la cassure, donc le bloc magique n'est pas perdu.
     - ⚙️ Les commentaires sur les paramètres `deaths` dans `config.yml` expliquent maintenant quels paramètres affectent toujours les niveaux d'île sous [Level](../../addons/Level/index.md) 2.29.0. Seuls les commentaires ont changé.
 
-    🔺 **Dappled Forest est ajoutée à votre ordre de phase au premier démarrage** (journal : `Phase index: added new phase Dappled Forest`) et ses fichiers sont copiés dans `phases/`. Votre ordre, vos longueurs et vos drapeaux activés existants ne changent pas. Si vous ne le voulez pas, désactivez-le dans `/[admin_command] phases`.
+    🔺 **Dappled Forest est ajoutée à ton ordre de phase au premier démarrage** (journal : `Phase index: added new phase Dappled Forest`) et ses fichiers sont copiés dans `phases/`. Ton ordre, tes longueurs et tes drapeaux activés existants ne changent pas. Si tu ne le veux pas, désactive-le dans `/[admin_command] phases`.
 
     [Release v1.28.0](https://github.com/BentoBoxWorld/AOneBlock/releases/tag/1.28.0)
 
@@ -1007,9 +1007,9 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
     - ⚙️ **Nouvelle option de config `island.phase-finales`** (`true` par défaut). Réglez-la sur `false` pour désactiver toutes les finales. Elle est ajoutée automatiquement au `config.yml`.
     - 🛠️ **Pour les développeurs :** `PhaseFinaleStartEvent` (annulable ; l'annuler supprime le combat) et `PhaseFinaleEndEvent` sont déclenchés au début et à la fin de chaque combat. Voir [Événements](#events).
 
-    🔺 **Les serveurs existants n'obtiennent pas les boss automatiquement.** Vos fichiers de phase appartiennent à votre serveur et une mise à niveau ne les écrase jamais : ils n'ont donc pas de section `finale:`. Pour ajouter les boss, copiez la section `finale:` de chaque [fichier de phase fourni](https://github.com/BentoBoxWorld/AOneBlock/tree/master/src/main/resources/phases) dans votre propre fichier dans `plugins/BentoBox/addons/AOneBlock/phases/` et redémarrez. Les nouvelles installations les ont dès le départ.
+    🔺 **Les serveurs existants n'obtiennent pas les boss automatiquement.** Tes fichiers de phase appartiennent à ton serveur et une mise à niveau ne les écrase jamais : ils n'ont donc pas de section `finale:`. Pour ajouter les boss, copie la section `finale:` de chaque [fichier de phase fourni](https://github.com/BentoBoxWorld/AOneBlock/tree/master/src/main/resources/phases) dans ton propre fichier dans `plugins/BentoBox/addons/AOneBlock/phases/` et redémarre. Les nouvelles installations les ont dès le départ.
 
-    🔡 **Cinq nouveaux messages** sous `aoneblock.finale` dans `en-US.yml`. Supprimez `plugins/BentoBox/locales/AOneBlock/en-US.yml` pour le régénérer, ou ajoutez les clés à la main si vous l'avez personnalisé. Les autres langues ne sont pas encore traduites et affichent le texte anglais.
+    🔡 **Cinq nouveaux messages** sous `aoneblock.finale` dans `en-US.yml`. Supprime `plugins/BentoBox/locales/AOneBlock/en-US.yml` pour le régénérer, ou ajoute les clés à la main si tu l'as personnalisé. Les autres langues ne sont pas encore traduites et affichent le texte anglais.
 
     Les finales sont ignorées en difficulté Paisible, car le boss ne pourrait pas apparaître. La vie, les dégâts et les récompenses des boss sont des réglages initiaux et seront ajustés au fil des parties.
 
@@ -1023,14 +1023,14 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
     - 💀 **Boss et acolytes MythicMobs pour les finales.** La section `finale:` d'une phase peut désigner un mob MythicMobs avec `mythic-boss:` et ajouter des `mythic-minions:`, au niveau `mythic-level:`. Les règles de combat habituelles s'appliquent, et les compétences, l'IA et les drops propres au mob fonctionnent toujours. `boss:` devient une solution de repli facultative, et `health: 0` signifie désormais « la vie propre au mob ». Rien ne change pour les phases existantes. Voir [Boss et acolytes MythicMobs](Phases.md#mythicmobs-bosses-and-minions).
     - ⚙️ **Nouvelle option de config `island.teams-disabled`** (`false` par défaut) : désactive le système d'équipe dans les mondes AOneBlock. La confiance et la coopération fonctionnent toujours.
     - ⚙️ **Nouvelle option de config `world.structure-settings`** (`{}` par défaut) : active ou désactive individuellement des structures vanilla, en remplaçant la liste globale de BentoBox. Voir [config.yml](#configyml) pour les deux.
-    - 🏠 **Maisons pour tout le monde.** `aoneblock.island.homes`, `aoneblock.island.renamehome` et `aoneblock.island.deletehome` sont désormais accordées par défaut à tous les joueurs au lieu des seuls opérateurs. Renommer et supprimer restent limités par le rang sur l'île. Refusez explicitement ces permissions dans votre plugin de permissions pour les réserver aux opérateurs.
+    - 🏠 **Maisons pour tout le monde.** `aoneblock.island.homes`, `aoneblock.island.renamehome` et `aoneblock.island.deletehome` sont désormais accordées par défaut à tous les joueurs au lieu des seuls opérateurs. Renommer et supprimer restent limités par le rang sur l'île. Refuse explicitement ces permissions dans ton plugin de permissions pour les réserver aux opérateurs.
     - **`/ob phases` pour les opérateurs.** `aoneblock.phases` n'était accordée par défaut à personne, si bien que même les opérateurs devaient se la voir attribuer. Elle est désormais accordée par défaut aux opérateurs.
     - ⚙️ **Nouveaux paramètres par défaut pour les nouvelles installations.** Huit paramètres liés aux dangers sont masqués aux joueurs (`TNT_DAMAGE`, `BLOCK_EXPLODE_DAMAGE`, `FIRE_BURNING`, `FIRE_IGNITE`, `FIRE_SPREAD`, `LEAF_DECAY`, `ENDERMAN_TELEPORT`, `SHULKER_TELEPORT`). Dix actions inoffensives sont autorisées en dehors des îles (`ITEM_DROP`, `ITEM_PICKUP`, `EXPERIENCE_PICKUP`, `HURT_MONSTERS`, `FISHING`, `BOAT`, `RIDING`, `ELYTRA`, `ENDER_PEARL`, `EXPERIENCE_BOTTLE_THROWING`). `EXPERIENCE_PICKUP` sur les îles passe de Membre à Visiteur, et `PISTON_PUSH` est activé : les pistons ne peuvent donc pas pousser de blocs hors d'une île.
     - 🐛 **Les drapeaux d'AOneBlock n'apparaissent plus que dans AOneBlock.** Des drapeaux comme Magic Block Protection apparaissaient dans les panneaux de paramètres de tous les modes de jeu, où ils ne faisaient rien.
 
-    🔺 **Mettez d'abord BentoBox à jour vers la 3.23.0 ou une version ultérieure.** Cette version ne se charge pas sur un BentoBox plus ancien, et le serveur doit tourner sous Java 25.
+    🔺 **Mets d'abord BentoBox à jour vers la 3.23.0 ou une version ultérieure.** Cette version ne se charge pas sur un BentoBox plus ancien, et le serveur doit tourner sous Java 25.
 
-    ⚙️ **Les nouveaux paramètres par défaut ne s'appliquent pas aux serveurs existants.** Votre `config.yml` n'est pas écrasé. Pour les utiliser, copiez les entrées `world.flags`, `world.default-island-flags` et `world.hidden-flags` du [config.yml fourni](https://github.com/BentoBoxWorld/AOneBlock/blob/master/src/main/resources/config.yml) dans le vôtre, ou modifiez-les dans les panneaux de paramètres d'administration. Les deux nouvelles options de config sont ajoutées automatiquement avec des valeurs par défaut qui ne changent rien.
+    ⚙️ **Les nouveaux paramètres par défaut ne s'appliquent pas aux serveurs existants.** Ton `config.yml` n'est pas écrasé. Pour les utiliser, copie les entrées `world.flags`, `world.default-island-flags` et `world.hidden-flags` du [config.yml fourni](https://github.com/BentoBoxWorld/AOneBlock/blob/master/src/main/resources/config.yml) dans le tien, ou modifie-les dans les panneaux de paramètres d'administration. Les deux nouvelles options de config sont ajoutées automatiquement avec des valeurs par défaut qui ne changent rien.
 
     Aucun changement de locale.
 

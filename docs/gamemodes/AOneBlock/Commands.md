@@ -40,4 +40,4 @@ The Les étiquettes des commandes du joueur AOneBlock (`count`, `phases`, `setCo
 
 ## Commandes des addons { #addon-commands }
 
-Les addons ajoutent des sous-commandes à `/ob` et `/obadmin`, par exemple `/ob level` de [Level](../../addons/Level/index.md) ou `/ob challenges` de [Challenges](../../addons/Challenges/index.md). Consultez la page de chaque addon.
+Les addons ajoutent des sous-commandes à `/ob` et `/obadmin`, par exemple `/ob level` de [Level](../../addons/Level/index.md) ou `/ob challenges` de [Challenges](../../addons/Challenges/index.md). Consulte la page de chaque addon.

@@ -2,7 +2,7 @@
 
 ChunkBlock enregistre les espaces réservés du bloc magique hérités du moteur AOneBlock, tous préfixés `chunkblock_`, plus cinq espaces réservés de territoire des siens.
 
-!!! tip "Les cinq que vous voulez probablement sur votre tableau de bord"
+!!! tip "Les cinq que tu veux probablement sur ton tableau de bord"
     - `%chunkblock_island_chunks%` — chunks possédés
     - `%chunkblock_island_max_chunks%` — le plafond
     - `%chunkblock_island_chunk_credit%` — niveaux disponibles à dépenser maintenant
