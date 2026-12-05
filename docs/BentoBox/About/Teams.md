@@ -89,7 +89,7 @@ island:
 
 ### Équipes plus grandes pour les VIP ou les rangs { #bigger-teams-for-vips-or-ranks }
 
-Donnez au **propriétaire de l'île** une permission avec la taille à la fin :
+Donne au **propriétaire de l'île** une permission avec la taille à la fin :
 
 | Permission | Effet |
 |---|---|
@@ -192,13 +192,13 @@ Si tu permets plusieurs îles par joueur (`concurrent-islands` au-dessus de 1), 
 | Casser une équipe | `/bsbadmin team disband <owner>` |
 | Casser toute équipe dans ce monde | `/bsbadmin team disbandall` |
 | Permettre à une île d'avoir une équipe plus grande | `/bsbadmin team maxsize <player> <size>` |
-| Permettre à un rang de joueurs d'avoir des équipes plus grandes | Donnez-leur `bskyblock.team.maxsize.<number>` |
+| Permettre à un rang de joueurs d'avoir des équipes plus grandes | Donne-leur `bskyblock.team.maxsize.<number>` |
 | Permettre aux membres d'inviter d'autres joueurs | Le propriétaire ouvre `/island settings` → Rangs de Commande |
 | Changer ce que les membres peuvent faire sur l'île | Le propriétaire ouvre `/island settings` ; les administrateurs définissent les valeurs par défaut dans la configuration du mode de jeu. Voir [Protection, Drapeaux et Rangs](../Island-Protection,-Flags-&-Ranks.md) |
 
 ## Rangs personnalisés { #custom-ranks }
 
-Vous pouvez ajouter des rangs entre les rangs intégrés avec la commande `/bentobox rank` :
+Tu peux ajouter des rangs entre les rangs intégrés avec la commande `/bentobox rank` :
 
 ```
 /bentobox rank list
@@ -211,19 +211,19 @@ La valeur décide où le rang s'assied. `700` est entre Membre (500) et Sous-pro
 ## Dépannage { #troubleshooting }
 
 **« L'île est pleine » mais l'équipe semble petite.**
-La limite inclut le propriétaire. Vérifiez `max-team-size` et si le propriétaire a une permission `team.maxsize`. Le propriétaire doit se connecter une fois pour qu'une nouvelle autorisation s'applique.
+La limite inclut le propriétaire. Vérifie `max-team-size` et si le propriétaire a une permission `team.maxsize`. Le propriétaire doit se connecter une fois pour qu'une nouvelle autorisation s'applique.
 
 **Un joueur ne peut pas être invité.**
-Il peut déjà être dans une équipe (il doit d'abord partir), avoir déjà une invitation en attente, ou être dans le refroidissement d'invitation après avoir quitté ou été expulsé de cette île. Une invitation en attente de votre île peut être retirée avec `/island team uninvite <player>` ; sinon elle expire après `invite-expiry-hours`.
+Il peut déjà être dans une équipe (il doit d'abord partir), avoir déjà une invitation en attente, ou être dans le refroidissement d'invitation après avoir quitté ou été expulsé de cette île. Une invitation en attente de ton île peut être retirée avec `/island team uninvite <player>` ; sinon elle expire après `invite-expiry-hours`.
 
 **Les joueurs en coopération perdent continuellement leur rang.**
-C'est ainsi que fonctionne la coopération : elle se termine quand aucun membre d'équipe n'est en ligne. Utilisez la confiance à la place pour les joueurs qui doivent conserver l'accès.
+C'est ainsi que fonctionne la coopération : elle se termine quand aucun membre d'équipe n'est en ligne. Utilise la confiance à la place pour les joueurs qui doivent conserver l'accès.
 
 **Le propriétaire veut partir.**
 Les propriétaires ne peuvent pas partir. Ils doivent d'abord donner l'île à quelqu'un avec `/island team setowner <player>`, ou un administrateur peut le faire avec `/bsbadmin team setowner`.
 
 **Les joueurs exploitent la participation/départ d'équipe pour dupliquer des objets ou des récompenses.**
-Activez les réinitialisations `on-join` et `on-leave`, définissez `leavers-lose-reset: true`, et conservez le refroidissement d'invitation.
+Active les réinitialisations `on-join` et `on-leave`, définis `leavers-lose-reset: true`, et conserve le refroidissement d'invitation.
 
 ## Voir aussi { #see-also }
 

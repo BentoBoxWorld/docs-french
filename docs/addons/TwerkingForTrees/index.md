@@ -1,6 +1,6 @@
 # TwerkingForTrees
 
-**TwerkingForTrees** permet à vos joueurs de cultiver les arbres plus rapidement en twerking.
+**TwerkingForTrees** permet à tes joueurs de cultiver les arbres plus rapidement en twerking.
 
 Créé et maintenu par [tastybento](https://github.com/tastybento).
 
@@ -11,9 +11,9 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
-1. Placez le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
-2. Redémarrez le serveur
-3. Plantez des arbres sur votre île
+1. Place le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
+2. Redémarre le serveur
+3. Plante des arbres sur ton île
 4. Twerk, twerk, twerk...
 5. Les arbres poussent!
 
@@ -81,7 +81,7 @@ effects:
 
     - 🔺 **Nécessite BentoBox 3.14.0** (Java 21, Paper 1.21.11, Minecraft 1.21.3 – 1.21.4). L'addon ne se chargera pas sur des serveurs plus anciens.
     - 🌳 Ajout de la prise en charge du **Chêne pâle**, y compris sa variante géante 2x2. Comme le Chêne noir, le Chêne pâle est un arbre uniquement en 2x2 — une seule pousse ne poussera pas.
-    - ⚙️ **Le format de configuration des sons a changé.** Les identifiants de son dans config.yml utilisent désormais la forme en minuscules avec points (par exemple `block.note_block.bass`). Rafraîchissez votre config.yml si vous en conservez un depuis la 1.5.2 pour que les sons de twerk et de croissance continuent de fonctionner.
+    - ⚙️ **Le format de configuration des sons a changé.** Les identifiants de son dans config.yml utilisent désormais la forme en minuscules avec points (par exemple `block.note_block.bass`). Rafraîchis ton config.yml si tu en conserves un depuis la 1.5.2 pour que les sons de twerk et de croissance continuent de fonctionner.
     - Ajout de nouvelles options de configuration : `hold-for-twerk` (accessibilité — maintenir l'accroupissement au lieu de tapoter), `sprint-to-grow` (faire pousser les arbres en sprintant) et `range` (rayon de recherche des pousses).
     - Livre désormais un `Pladdon` et un `plugin.yml` pour un chargement moderne et tenant compte des dépendances sur Paper.
     - Correction des pousses de Chêne noir poussant à partir d'une seule pousse, restauration de l'application de la limite d'île bloc par bloc (les bûches et les feuilles ne peuvent plus déborder du bord de l'île), et correction d'une fuite de ressources lors de la croissance des arbres.

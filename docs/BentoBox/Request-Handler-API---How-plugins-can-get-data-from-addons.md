@@ -41,7 +41,7 @@ Carte d'entrée :
 Tu peux découvrir quelles données sont exposées par les compléments en regardant leur code ou leur documentation.
 
 # Exposition des données d'un complément
-Pour exposer les données, créez des classes pour chaque élément qui étendent [AddonRequestHandler](https://bentoboxworld.github.io/BentoBox/world/bentobox/bentobox/api/addons/request/AddonRequestHandler.html). Enregistrez ensuite les gestionnaires de requêtes dans ton add-on. Par exemple :
+Pour exposer les données, crée des classes pour chaque élément qui étendent [AddonRequestHandler](https://bentoboxworld.github.io/BentoBox/world/bentobox/bentobox/api/addons/request/AddonRequestHandler.html). Enregistre ensuite les gestionnaires de requêtes dans ton add-on. Par exemple :
 
 ```
         // Enregistrez les gestionnaires de requêtes
@@ -60,7 +60,7 @@ Le gestionnaire doit définir son label dans son constructeur, par exemple :
 
 Le label doit être unique pour ton add-on.
 
-Ensuite, remplacez la méthode `handle` qui prend une carte comme paramètre :
+Ensuite, remplace la méthode `handle` qui prend une carte comme paramètre :
 
 ```
     @Override
@@ -97,4 +97,4 @@ Après cela, traitez la carte et fournissez le résultat :
     }
 ```
 
-Remarquez que vous retournez un `Object` donc l'auteur du plugin devra le caster à la forme correcte, dans ce cas, une `long`. C'est une bonne pratique de protéger votre complément des formats de carte erronés en effectuant un niveau approprié de vérification des paramètres.
+Remarque que tu retournes un `Object` donc l'auteur du plugin devra le caster à la forme correcte, dans ce cas, une `long`. C'est une bonne pratique de protéger ton complément des formats de carte erronés en effectuant un niveau approprié de vérification des paramètres.

@@ -1,6 +1,6 @@
 ## **Limits** (addon.yml)
 
-Remplacez [gamemode] par le nom du mode de jeu, par exemple bskyblock, acidisland, etc.
+Remplace [gamemode] par le nom du mode de jeu, par exemple bskyblock, acidisland, etc.
 
 | **Permission**                     | **Activer pour** | **Description**                        |
 |-------------------------------------|----------------|----------------------------------------|

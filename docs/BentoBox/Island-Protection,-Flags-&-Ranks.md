@@ -6,7 +6,7 @@
 
 Tout ce qu'un joueur (ou l'environnement : pistons, créatures, feu, explosions…) peut faire dans un monde BentoBox est contrôlé par des **Drapeaux**. Chaque drapeau couvre un type d'action, comme casser des blocs, ouvrir des coffres ou faire du mal à des animaux. La plupart des drapeaux viennent de BentoBox. Des addons comme [Greenhouses](https://github.com/BentoBoxWorld/Greenhouses) peuvent en ajouter d'autres.
 
-Consultez la [liste des drapeaux](Flags.md) pour chaque drapeau, son icône et sa valeur par défaut.
+Consulte la [liste des drapeaux](Flags.md) pour chaque drapeau, son icône et sa valeur par défaut.
 
 Il existe trois types de drapeau :
 
@@ -84,7 +84,7 @@ Une nouvelle île commence avec les rangs définis sur l'onglet [Défauts de l'�
 
 ### Onglet Paramètres { #settings-tab }
 
-L'onglet **Paramètres** répertorie les **drapeaux de paramètres** de l'île : des interrupteurs activés/désactivés pour l'île dans son ensemble, comme PVP, propagation du feu, décadence des feuilles et génération de créatures. Cliquez sur un paramètre pour le basculer.
+L'onglet **Paramètres** répertorie les **drapeaux de paramètres** de l'île : des interrupteurs activés/désactivés pour l'île dans son ensemble, comme PVP, propagation du feu, décadence des feuilles et génération de créatures. Clique sur un paramètre pour le basculer.
 
 Chaque paramètre a également besoin de la permission `[gamemode].settings.<FLAG_ID>` (ou `[gamemode].settings.*`). Cela permet à un serveur de retirer complètement un paramètre aux joueurs, par exemple pour les empêcher de désactiver le PVP. Certains paramètres, comme le PVP, ont un refroidissement entre les changements.
 
@@ -98,7 +98,7 @@ Un joueur qui n'a pas d'île dans le monde et ne se tient pas dans la zone d'une
 
 ### Mode d'affichage { #display-mode }
 
-Selon le **mode d'affichage**, le Panneau des Paramètres affiche plus ou moins de drapeaux. Le mode est `BASIC`, `ADVANCED` ou `EXPERT`. Changez-le en cliquant sur le lingot dans le coin supérieur droit du panneau.
+Selon le **mode d'affichage**, le Panneau des Paramètres affiche plus ou moins de drapeaux. Le mode est `BASIC`, `ADVANCED` ou `EXPERT`. Change-le en cliquant sur le lingot dans le coin supérieur droit du panneau.
 
 ![Modification du mode d'affichage](https://user-images.githubusercontent.com/20014332/80592558-f0652080-8a1f-11ea-9b7a-eaf3d585b753.png)
 
@@ -118,7 +118,7 @@ Le Panneau des Paramètres se souvient du mode d'affichage que chaque joueur a c
 
 ### Masquer les Drapeaux { #hide-flags }
 
-Les opérateurs peuvent masquer un drapeau aux joueurs : ouvrez le Panneau des Paramètres et ++shift+left-button++ l'icône du drapeau. L'icône reçoit une lueur "Malédiction de Disparition", et les joueurs ne voient plus le drapeau. Faites la même chose à nouveau pour le montrer. Les drapeaux masqués sont stockés dans `world.hidden-flags` dans le `config.yml` du mode de jeu.
+Les opérateurs peuvent masquer un drapeau aux joueurs : ouvre le Panneau des Paramètres et ++shift+left-button++ l'icône du drapeau. L'icône reçoit une lueur "Malédiction de Disparition", et les joueurs ne voient plus le drapeau. Fais la même chose à nouveau pour le montrer. Les drapeaux masqués sont stockés dans `world.hidden-flags` dans le `config.yml` du mode de jeu.
 
 Masquer un drapeau ne le supprime que du panneau. Le drapeau garde sa valeur actuelle et est toujours appliqué. Pour s'assurer que les joueurs ne peuvent pas modifier un drapeau, définissez d'abord sa valeur, puis masquez-le.
 
@@ -203,7 +203,7 @@ command_ranks_panel:
 
 ## Panneau des Paramètres Administrateur { #admin-settings-panel }
 
-Exécutez `/[admin_command] settings` **sans arguments** tout en jouant dans le monde du jeu pour ouvrir le **Panneau des Paramètres Administrateur** (permission `[gamemode].admin.settings`). Il a trois onglets. Ils contrôlent le monde et les nouvelles îles, pas une île existante.
+Exécute `/[admin_command] settings` **sans arguments** tout en jouant dans le monde du jeu pour ouvrir le **Panneau des Paramètres Administrateur** (permission `[gamemode].admin.settings`). Il a trois onglets. Ils contrôlent le monde et les nouvelles îles, pas une île existante.
 
 !!! tip
     Chaque mode de jeu a sa propre commande administrative et ses propres paramètres. Exécute la commande du mode de jeu que tu veux modifier, par exemple `/bsbadmin settings` pour BSkyBlock ou `/acid settings` pour AcidIsland.
@@ -214,7 +214,7 @@ Les modifications apportées dans ces onglets sont enregistrées dans le `config
 
 ### Paramètres Mondiaux { #world-settings }
 
-Le premier onglet répertorie les drapeaux de **paramètre mondial** : des interrupteurs qui s'appliquent au monde entier du jeu, sur les îles et en dehors, comme *Dégâts des Creepers*, *Redstone hors ligne* ou *Les visiteurs gardent l'inventaire*. Cliquez sur un drapeau pour l'activer ou le désactiver. Chacun a besoin de la permission `[gamemode].admin.world.settings.<FLAG_ID>`, que les opérateurs ont.
+Le premier onglet répertorie les drapeaux de **paramètre mondial** : des interrupteurs qui s'appliquent au monde entier du jeu, sur les îles et en dehors, comme *Dégâts des Creepers*, *Redstone hors ligne* ou *Les visiteurs gardent l'inventaire*. Clique sur un drapeau pour l'activer ou le désactiver. Chacun a besoin de la permission `[gamemode].admin.world.settings.<FLAG_ID>`, que les opérateurs ont.
 
 Les paramètres mondiaux peuvent également être définis à partir de la console ou du chat :
 
@@ -230,7 +230,7 @@ Ce sont les paramètres mondiaux que la plupart des serveurs voudront examiner. 
 
 | Paramètre | Ce qu'il fait | Défaut |
 |---|---|---|
-| **Types d'entité toujours autorisés** | Entités qui apparaissent indépendamment de ce que disent les drapeaux de génération d'animaux et de monstres, sur les îles et dans le monde. Utilisez-le pour laisser fonctionner les fermes de fer du village sur un serveur ou une île qui a la génération d'animaux désactivée. Golem de Fer est autorisé par défaut. La liste de blocage (*Génération de créatures mondiale*) gagne toujours. Voir [Précédence de la génération de créatures](#mob-spawning-precedence). | Golem de Fer |
+| **Types d'entité toujours autorisés** | Entités qui apparaissent indépendamment de ce que disent les drapeaux de génération d'animaux et de monstres, sur les îles et dans le monde. Utilise-le pour laisser fonctionner les fermes de fer du village sur un serveur ou une île qui a la génération d'animaux désactivée. Golem de Fer est autorisé par défaut. La liste de blocage (*Génération de créatures mondiale*) gagne toujours. Voir [Précédence de la génération de créatures](#mob-spawning-precedence). | Golem de Fer |
 | **Dégâts des explosions des coffres** | Protège les coffres d'être détruits par des explosions (Creepers, TNT, Withers, Ghasts). Prévient les dégâts mais signifie que les coffres peuvent être utilisés pour faire des pièces à l'épreuve des explosions. | Activé |
 | **Nettoyage du terrain plat super** | Si le générateur de monde cesse de fonctionner, les nouveaux chunks se génèrent comme de l'herbe plate. Ce paramètre détecte et répare ces chunks. Laisse-le désactivé à moins que tu aies ce problème — c'est gourmand en ressources. | Désactivé |
 | **Labour de la terre grossière** | Empêche les joueurs de convertir la terre grossière en terre régulière à l'aide d'une houe. La terre est rare et précieuse dans la plupart des modes de jeu ; le labour de terre grossière peut être exploité pour la générer bon marché si le gravier est facile à obtenir. | Désactivé (prévention activée) |
@@ -241,7 +241,7 @@ Ce sont les paramètres mondiaux que la plupart des serveurs voudront examiner. 
 | **Limitation géographique des créatures** | Empêcher certaines créatures (par exemple le Wither, les créatures volantes) de quitter l'île sur laquelle elles ont été générées. S'ils traversent la limite, ils sont supprimés. | Activé |
 | **Protection des visiteurs** | Protéger les visiteurs de la plupart des types de dégâts tout en étant sur l'île d'un autre joueur. Téléporte également les visiteurs en sécurité s'ils tombent dans le vide. | Activé |
 | **Protection des cadres d'objets** | Empêcher les cadres d'objets d'être cassés ou d'avoir leurs objets frappés par des non-membres. | Activé |
-| **Génération de créatures mondiale** | Définissez quels types de créatures peuvent apparaître n'importe où dans le monde, en remplaçant tous les autres paramètres de génération. Par exemple, désactiver les Fantômes au niveau du serveur. | Varie |
+| **Génération de créatures mondiale** | Définis quels types de créatures peuvent apparaître n'importe où dans le monde, en remplaçant tous les autres paramètres de génération. Par exemple, désactiver les Fantômes au niveau du serveur. | Varie |
 | **Flux de liquide en dehors des îles** | Arrêter la lave et l'eau de s'écouler au-delà des limites de protection de l'île, en prévenant la formation de pavé de cobblestone entre les îles ou les inondations. | Activé |
 | **Génération de créatures en dehors des îles** | Empêcher les créatures de générer dans les zones entre les îles, en concentrant la génération dans les zones de l'île. Non recommandé pour AcidIsland car cela semble non naturel. | Désactivé |
 | **Récupération d'obsidienne** | Permettre aux joueurs de clic droit sur un bloc d'obsidienne isolé unique avec un seau vide pour récupérer la lave. Aide les nouveaux joueurs qui créent accidentellement de l'obsidienne lors de la configuration du générateur de pavé de cobblestone. | Activé |
@@ -271,7 +271,7 @@ Les générations causées directement par un joueur, comme l'élevage, les œuf
 
 Le deuxième onglet, **Protections Mondiales**, décide ce que les joueurs peuvent faire **en dehors de la plage de protection de toute île**. Cela inclut le vide entre les îles, la zone de spawn si ce n'est pas une île, et la nature sauvage. Voir [Où une île finit](#where-an-island-ends).
 
-En dehors d'une île, il n'y a pas d'équipe et pas de rangs, donc chaque drapeau de protection ici est juste **activé ou désactivé pour tout le monde**. Cliquez sur un drapeau pour le basculer :
+En dehors d'une île, il n'y a pas d'équipe et pas de rangs, donc chaque drapeau de protection ici est juste **activé ou désactivé pour tout le monde**. Clique sur un drapeau pour le basculer :
 
 - **Autorisé** : n'importe qui peut faire l'action en dehors de l'île.
 - **Non autorisé** : personne ne peut, à part les opérateurs et les joueurs avec une [permission de contournement](#bypass-the-protection).
@@ -281,9 +281,9 @@ La plupart des drapeaux de protection sont **non autorisés** en dehors de l'îl
 !!! example "Permettre aux joueurs de construire des ponts entre les îles"
     Les joueurs ne peuvent construire que sur leur propre île, donc ils ne peuvent pas faire de pont vers un voisin. Pour leur permettre de construire en dehors de l'île :
 
-    1. Tenez-vous dans le monde du jeu et exécutez `/[admin_command] settings` sans nom de joueur.
-    2. Ouvrez l'onglet **Protections Mondiales**. Ce n'est ni le premier onglet ni **Défauts de l'Île**.
-    3. Activez **Placer des blocs** et **Casser des blocs**, plus n'importe quoi d'autre dont les joueurs ont besoin là-bas, comme les seaux, les portes ou les plaques de pression.
+    1. Tiens-toi dans le monde du jeu et exécute `/[admin_command] settings` sans nom de joueur.
+    2. Ouvre l'onglet **Protections Mondiales**. Ce n'est ni le premier onglet ni **Défauts de l'Île**.
+    3. Active **Placer des blocs** et **Casser des blocs**, plus n'importe quoi d'autre dont les joueurs ont besoin là-bas, comme les seaux, les portes ou les plaques de pression.
 
     Les îles elles-mêmes restent protégées par leurs propres paramètres. Pour permettre aux visiteurs de prendre des choses d'autres îles aussi, définissez les [Défauts de l'Île](#island-defaults) pour les nouvelles îles, ou modifiez les îles existantes avec `/[admin_command] settings <player>`.
 
@@ -294,7 +294,7 @@ Les joueurs sans île peuvent voir ces valeurs (lecture seule) dans `/[player_co
 Le troisième onglet définit la valeur de départ de chaque drapeau pour les **nouvelles îles** :
 
 - Chaque **drapeau de protection** affiche son rang par défaut. Clic gauche ou clic droit pour parcourir les rangs.
-- Chaque **drapeau de paramètre** affiche son état d'activation/désactivation par défaut. Cliquez pour le basculer.
+- Chaque **drapeau de paramètre** affiche son état d'activation/désactivation par défaut. Clique pour le basculer.
 
 Ces valeurs sont stockées dans `world.default-island-flags` et `world.default-island-settings` dans le `config.yml` du mode de jeu. Un drapeau qui n'est pas répertorié là utilise la valeur par défaut intégrée du drapeau.
 
@@ -384,7 +384,7 @@ Les refroidissements de commande et les délais de préparation de téléportati
 Cette zone est en dehors de l'île, donc l'onglet [Protections Mondiales](#world-protections) s'applique. Active les drapeaux dont tu as besoin là-bas. Modifier les Défauts de l'Île ne servira à rien.
 
 **J'ai modifié les Défauts de l'Île mais les îles existantes n'ont pas changé.**
-Les Défauts de l'Île ne s'appliquent qu'aux îles créées après. Utilisez `/[admin_command] resetflags` pour les appliquer aux îles existantes, ou modifiez une seule île avec `/[admin_command] settings <player>`.
+Les Défauts de l'Île ne s'appliquent qu'aux îles créées après. Utilise `/[admin_command] resetflags` pour les appliquer aux îles existantes, ou modifie une seule île avec `/[admin_command] settings <player>`.
 
 **Un joueur ne peut pas modifier un paramètre bien qu'il possède l'île.**
 Le paramètre a probablement besoin de la permission `[gamemode].settings.<FLAG_ID>`, ou le paramètre est en refroidissement.
@@ -393,7 +393,7 @@ Le paramètre a probablement besoin de la permission `[gamemode].settings.<FLAG_
 Les opérateurs contournent chaque drapeau de protection. Testez avec un compte non-op. `/[admin_command] switch` désactive uniquement les permissions de contournement du modérateur, pas le statut d'opérateur.
 
 **Je ne sais pas quel drapeau bloque une action.**
-Exécutez `/[admin_command] why <player>` pour enregistrer chaque vérification de protection pour ce joueur dans la console, puis faites l'action. Le journal nomme le drapeau, l'emplacement et le résultat. Exécutez la commande à nouveau pour arrêter.
+Exécute `/[admin_command] why <player>` pour enregistrer chaque vérification de protection pour ce joueur dans la console, puis fais l'action. Le journal nomme le drapeau, l'emplacement et le résultat. Exécute la commande à nouveau pour arrêter.
 
 **`why` dit que l'action est autorisée, mais le joueur est toujours bloqué.**
 Quelque chose d'autre que BentoBox le bloque : un autre plugin, ou le serveur lui-même (par exemple la protection de spawn dans `server.properties`).

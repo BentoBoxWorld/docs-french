@@ -342,7 +342,7 @@ panel-list:
 ??? question "Un seul bouton peut-il faire différentes choses selon la façon dont je le clique?"
     Oui. Chaque bouton supporte jusqu'à trois commandes différentes : `command` pour le clic gauche, `right_click_command` pour le clic droit, et `shift_click_command` pour shift+clic gauche. Si une commande de clic spécifique n'est pas définie, elle revient à la `command` régulière.
 
-??? question "Pouvez-vous ajouter une fonctionnalité X?"
+??? question "Tu peux ajouter une fonctionnalité X ?"
     Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/ControlPanel/issues).
 
 ## Journal des modifications

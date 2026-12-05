@@ -59,7 +59,7 @@ Tu peux trouver le dernier fichier config : [config.yml](https://github.com/Bent
 ??? question "Qu'est-ce que le warp et les warps?"
     La commande `warp` nécessite `<player>` vers lequel le téléportation devrait se produire, tandis que `warps` ouvre un menu qui permet de choisir un joueur.
 
-    Si vous avez activé `allow in other worlds` alors ce sera une commande principale `/warp`
+    Si tu as activé `allow in other worlds` alors ce sera une commande principale `/warp`
 
     Tandis que pour chaque mode de jeu BentoBox ce sera toujours `/[player_cmd] warp`
 
@@ -156,12 +156,12 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     - `welcomewarpsigns.addwarp` - Les joueurs peuvent créer des panneaux de téléportation. Désactivé par défaut. Nécessite `allow-in-other-worlds`.
 
 ??? question "Quelque chose manque-t-il ?"
-    Vous pouvez trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Warps/blob/develop/src/main/resources/addon.yml) de ce module.
-    Si quelque chose manque effectivement de la liste ci-dessous, veuillez nous le faire savoir !
+    Tu peux trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Warps/blob/develop/src/main/resources/addon.yml) de ce module.
+    Si quelque chose manque effectivement de la liste ci-dessous, dis-le-nous !
 
 ## FAQ
 
-??? question "Pouvez-vous ajouter la fonctionnalité X ?"
+??? question "Tu peux ajouter la fonctionnalité X ?"
     Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/Warps/issues).
 
 ??? question "J'ai un bug, où dois-je le signaler ?"

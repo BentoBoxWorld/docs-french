@@ -5,17 +5,17 @@ La TemplatedPanel de BentoBox est un outil puissant pour les développeurs Minec
 ## Définition du panneau
 
 ### Identification du panneau
-- `detail_panel` : Définissez le nom unique du panneau pour la référence dans le code.
+- `detail_panel` : Définis le nom unique du panneau pour la référence dans le code.
 
 ### Titre du panneau
-- `title` : Définissez le titre d'affichage du panneau. Ce titre peut être localisé via une référence dans le fichier de locale.
+- `title` : Définis le titre d'affichage du panneau. Ce titre peut être localisé via une référence dans le fichier de locale.
 
 ### Type de panneau
-- `type` : Choisissez le type d'inventaire à afficher. Les options incluent `INVENTORY`, `HOPPER` et `DROPPER`.
+- `type` : Choisis le type d'inventaire à afficher. Les options incluent `INVENTORY`, `HOPPER` et `DROPPER`.
 
 ### Arrière-plan et bordure
-- `background` : Personnalisez l'arrière-plan du panneau à l'aide d'objets Minecraft. Par exemple, `BLACK_STAINED_GLASS_PANE` peut être utilisé pour un effet esthétique.
-- `border` : Définissez l'apparence de la bordure du panneau, à nouveau en utilisant des objets Minecraft. Cela aide à contraster les éléments du panneau.
+- `background` : Personnalise l'arrière-plan du panneau à l'aide d'objets Minecraft. Par exemple, `BLACK_STAINED_GLASS_PANE` peut être utilisé pour un effet esthétique.
+- `border` : Définis l'apparence de la bordure du panneau, à nouveau en utilisant des objets Minecraft. Cela aide à contraster les éléments du panneau.
 
 ### Configuration de l'affichage
 - `force-shown` : Spécifiez les lignes du panneau qui doivent être affichées, affectant la taille verticale du panneau.
@@ -23,15 +23,15 @@ La TemplatedPanel de BentoBox est un outil puissant pour les développeurs Minec
 ## Configuration du contenu
 
 ### Disposition et fonctionnalité des boutons
-- `content` : Dans cette section, détaillez chaque élément ou bouton du panneau. Utilisez les numéros de ligne et de colonne pour positionner chaque élément.
-  - `icon` : Définissez l'objet Minecraft à utiliser comme icône du bouton.
-  - `title` : Fournissez un titre pour le bouton, qui peut être localisé.
-  - `description` : Ajoutez une description pour le bouton, également localisable.
-  - `data` : Incluez les données pertinentes à la fonction du bouton, telles que le type d'action qu'il déclenche.
-  - `actions` : Définissez les actions qui se produisent lors de l'interaction avec le bouton, en spécifiant le type de clic et les infobulles.
+- `content` : Dans cette section, détaille chaque élément ou bouton du panneau. Utilise les numéros de ligne et de colonne pour positionner chaque élément.
+  - `icon` : Définis l'objet Minecraft à utiliser comme icône du bouton.
+  - `title` : Fournis un titre pour le bouton, qui peut être localisé.
+  - `description` : Ajoute une description pour le bouton, également localisable.
+  - `data` : Inclus les données pertinentes à la fonction du bouton, telles que le type d'action qu'il déclenche.
+  - `actions` : Définis les actions qui se produisent lors de l'interaction avec le bouton, en spécifiant le type de clic et les infobulles.
 
 ### Boutons réutilisables
-- `reusable` : Définissez des modèles pour les boutons qui sont utilisés plusieurs fois dans le panneau.
+- `reusable` : Définis des modèles pour les boutons qui sont utilisés plusieurs fois dans le panneau.
   - Dans cette section, spécifiez les détails tels que l'icône du bouton, le titre, la description et les données associées.
 
 ## Configuration des boutons exemple
@@ -95,7 +95,7 @@ La classe `TemplatedPanelBuilder` fait partie de l'API BentoBox, conçue pour fa
 
 - `listener(PanelListener listener)` : Ajoute un `PanelListener` au panneau pour gérer les interactions utilisateur. Retourne l'instance `TemplatedPanelBuilder` pour le chaînage.
 - Les écouteurs ne sont pas obligatoires car la fonctionnalité de passage à un autre onglet, ou la réaction à un clic est gérée dans l'API.
-- Vous n'aurez peut-être besoin d'un écouteur que si vous avez besoin d'une fonctionnalité personnalisée.
+- Tu n'auras peut-être besoin d'un écouteur que si tu as besoin d'une fonctionnalité personnalisée.
 - Par défaut, un panneau doté d'un écouteur annule chaque clic dans l'inventaire du joueur et le transmet à `onInventoryClick`, ce qui permet au panneau de réagir à ces clics, par exemple pour choisir une icône. Redéfinissez `allowsPlayerInventoryClicks()` pour qu'elle retourne `true` afin de permettre aux joueurs de prendre, poser, échanger et jeter des objets et d'utiliser des sacs dans leur propre inventaire pendant que le panneau est ouvert. Ces clics sont alors laissés au comportement vanilla et ne sont pas transmis à `onInventoryClick`. Les clics avec Maj, la collecte par double-clic et les glissements sur les emplacements du panneau sont toujours bloqués. Les panneaux sans écouteur autorisent toujours l'utilisation de l'inventaire.
 
 ### Enregistrement du générateur de type
@@ -133,7 +133,7 @@ La classe `TemplatedPanelBuilder` fait partie de l'API BentoBox, conçue pour fa
 
 ## Utilisation
 
-Pour utiliser le `TemplatedPanelBuilder`, instanciez-le et chaînez ses méthodes pour configurer le panneau selon vos besoins. Une fois toutes les configurations définies, appelez la méthode `build()` pour créer une instance `TemplatedPanel`.
+Pour utiliser le `TemplatedPanelBuilder`, instancie-le et chaîne ses méthodes pour configurer le panneau selon tes besoins. Une fois toutes les configurations définies, appelle la méthode `build()` pour créer une instance `TemplatedPanel`.
 
 Exemple :
 
