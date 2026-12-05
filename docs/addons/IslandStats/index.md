@@ -93,7 +93,7 @@ Le dernier `config.yml` se trouve [ici](https://github.com/BentoBoxWorld/IslandS
     - `/[admin_command] stats <player> reset` : efface les statistiques de l'île après confirmation.
 
 !!! warning "Utilise la commande du monde dans lequel tu es"
-    `/[player_command] stats` ne fonctionne que dans le monde de ce mode de jeu. Par exemple, dans le monde OneBlock, utilisez la commande OneBlock, pas `/is`, afin que les joueurs qui ont des îles dans plusieurs modes de jeu voient la bonne.
+    `/[player_command] stats` ne fonctionne que dans le monde de ce mode de jeu. Par exemple, dans le monde OneBlock, utilise la commande OneBlock, pas `/is`, afin que les joueurs qui ont des îles dans plusieurs modes de jeu voient la bonne.
 
 ## Permissions
 

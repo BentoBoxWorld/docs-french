@@ -11,7 +11,7 @@ Cela signifie :
 !!! abstract "Référence de champ complète : [Personnalisation des phases AOneBlock](../AOneBlock/Phases.md)"
     Ce guide est la procédure complète — ce que chaque nombre signifie, comment la raffle pondérée fonctionne avec des exemples travaillés, coffres, blocs personnalisés, gating de version et comment construire une phase à partir de zéro. Tout cela s'applique ici inchangé.
 
-    Seuls les **noms de commande** diffèrent : lisez `/oba` comme `/chadmin` et `/ob` comme `/ch` partout.
+    Seuls les **noms de commande** diffèrent : lis `/oba` comme `/chadmin` et `/ob` comme `/ch` partout.
 
 Cette page couvre ce qui est spécifique à ChunkBlock.
 
@@ -98,7 +98,7 @@ L'index est réconcilié contre les fichiers réellement sur disque à chaque ch
 - Les entrées dont les fichiers sont partis pour de bon sont supprimées avec un avertissement.
 
 !!! warning "Suppression d'une phase"
-    Pour supprimer une phase de manière permanente, supprimez ses fichiers ou basculez-la dans `/chadmin phases`. Supprimer seulement son entrée d'index ne fonctionne pas — la réconciliation re-ajoute tout fichier de phase qu'elle trouve dans le dossier.
+    Pour supprimer une phase de manière permanente, supprime ses fichiers ou bascule-la dans `/chadmin phases`. Supprimer seulement son entrée d'index ne fonctionne pas — la réconciliation re-ajoute tout fichier de phase qu'elle trouve dans le dossier.
 
     Un index malformé tombe en arrière sur le chargement de fichier direct, donc une mauvaise édition ne peut pas laisser le plugin bloqué.
 
@@ -123,7 +123,7 @@ Les phases désactivées apparaissent en gris de verre et celles verrouillées p
 
 - `/ch count` — le comptage de blocs actuel et la phase, en chat.
 - `/ch phases` — le GUI des phases. Nécessite `chunkblock.phases`, qui est **désactivé par défaut**.
-- `/ch setcount <number>` — rejouez une phase déjà atteinte. Nécessite `chunkblock.island.setcount` (OP par défaut) et obéit à la valeur `set-count-cooldown` config, 5 minutes par défaut.
+- `/ch setcount <number>` — rejoue une phase déjà atteinte. Nécessite `chunkblock.island.setcount` (OP par défaut) et obéit à la valeur `set-count-cooldown` config, 5 minutes par défaut.
 - `/ch check` — réapparaître le bloc magique s'il a disparu, ou afficher ses particules pour pouvoir le trouver.
 - `/ch bossbar` / `/ch actionbar` — bascule les affichages de progression, si `bossbar` / `actionbar` sont activés dans `config.yml`.
 

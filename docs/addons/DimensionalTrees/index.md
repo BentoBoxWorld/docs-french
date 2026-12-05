@@ -44,7 +44,7 @@ Ordre de résolution quand un arbre pousse : **surcharge par espèce d'arbre →
 ??? note "Nouveautés dans v1.9.0 — Surcharges par arbre, par mode de jeu et matériaux pondérés"
     **Publié :** 14 avril 2026
 
-    - ⚙️ **Surcharges par espèce d'arbre** — configurez des remplacements de rondins/feuilles distincts pour chacune des six espèces d'arbres dans le Nether et l'End (`per-tree.logs`, `per-tree.leaves`).
+    - ⚙️ **Surcharges par espèce d'arbre** — configure des remplacements de rondins/feuilles distincts pour chacune des six espèces d'arbres dans le Nether et l'End (`per-tree.logs`, `per-tree.leaves`).
     - ⚙️ **Surcharges par mode de jeu** — les serveurs faisant tourner plusieurs modes de jeu BentoBox peuvent désormais configurer des remplacements différents par mode (`per-gamemode.logs`, `per-gamemode.leaves`).
     - ⚙️ 🔺 **Mélange pondéré de plusieurs matériaux** — chaque emplacement de matériau accepte une carte `material: weight` pour mélanger plusieurs types de blocs.
     - ⚙️ **Migration automatique de la configuration** — les anciennes valeurs en chaîne unique de 1.8.0 sont converties en silence vers la nouvelle carte pondérée au premier démarrage.

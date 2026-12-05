@@ -7,7 +7,7 @@ Une expérience de survie frissonnante où le monde familier est ombragé par un
 
 ## 🌌 Concept du jeu : Bienvenue au pays À l'envers
 
-Plongez dans un monde où la réalité est tordue. Inspirée par la dimension frissonnante d'une émission télévisée populaire, la dimension À l'envers est un monde de pénombre constante et de danger.
+Plonge dans un monde où la réalité est tordue. Inspirée par la dimension frissonnante d'une émission télévisée populaire, la dimension À l'envers est un monde de pénombre constante et de danger.
 
   * **L'inversion :** Le À l'envers est une copie sombre et déformée du monde principal, bloc par bloc. Elle est générée dynamiquement quand un joueur entre pour la première fois dans un endroit de la dimension.
   * **Mobs corrompus :** La faune du monde principal a été corrompue. La plupart des mobs du monde principal sont transformés en leurs équivalents du Nether, créant des rencontres uniques et dangereuses.
@@ -83,9 +83,9 @@ Les permissions peuvent être trouvées [ici](Permissions).
 
     - 🔺 **Correction de `TeamListener` corrompant la plage des îles d'autres modes de jeu.** Quand un joueur quittait une équipe ou était expulsé, le code de réinitialisation de revendication affectait les îles appartenant à d'autres modes de jeu (par ex. AOneBlock) sur le même serveur. Mets à niveau immédiatement si tu exécutes StrangerRealms aux côtés d'un autre mode de jeu.
 
-    **Récupération pour les serveurs affectés.** Si une version précédente de StrangerRealms a corrompu les îles d'autres modes de jeu, ces îles échoueront toujours à charger au démarrage avec une erreur `Island distance mismatch`. Pour récupérer, choisissez l'une des options suivantes :
+    **Récupération pour les serveurs affectés.** Si une version précédente de StrangerRealms a corrompu les îles d'autres modes de jeu, ces îles échoueront toujours à charger au démarrage avec une erreur `Island distance mismatch`. Pour récupérer, choisis l'une des options suivantes :
 
-    - Éditez `plugins/BentoBox/database/Island/*.json` et restaurez `range` à la `distance-between-islands` configurée du mode de jeu affecté (par ex. `400` pour AOneBlock / BSkyBlock, `320` pour Boxed), **ou**
+    - Édite `plugins/BentoBox/database/Island/*.json` et restaure `range` à la `distance-between-islands` configurée du mode de jeu affecté (par ex. `400` pour AOneBlock / BSkyBlock, `320` pour Boxed), **ou**
     - Supprime les fichiers JSON d'île concernés si tu acceptes de les perdre.
 
     **Compatibilité :** BentoBox API 3.9.0+, Minecraft 1.21.10+, Java 21.

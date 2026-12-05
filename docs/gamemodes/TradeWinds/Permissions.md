@@ -31,10 +31,10 @@ Les paramètres par défaut sont choisis pour qu'une installation vanilla joue l
 | `tradewinds.admin` | Permettre l'utilisation de la commande d'administrateur TradeWinds | `op` |
 | `tradewinds.admin.islands` | Permettre de répertorier les îles commerciales les plus proches | `op` |
 | `tradewinds.admin.tpisland` | Permettre de se téléporter aux îles commerciales | `op` |
-| `tradewinds.admin.boat` | Inspectez les records de bateau d'un joueur — cargaison, carburant, dernière position observée, si une coque est réellement chargée là — et restaurez un bateau actif perdu depuis la base de données en tant qu'article dans son pack. | `op` |
-| `tradewinds.admin.rank` | Inspectez ou définissez le rang de Marin d'un joueur — stocke un ajustement au-dessus de leur vrai nombre cartographié, donc la promotion, la rétrogradation et la réinitialisation fonctionnent tous et la porte de réclamation et le classement suivent. | `op` |
+| `tradewinds.admin.boat` | Inspecter les records de bateau d'un joueur — cargaison, carburant, dernière position observée, si une coque est réellement chargée là — et restaurer un bateau actif perdu depuis la base de données en tant qu'article dans son pack. | `op` |
+| `tradewinds.admin.rank` | Inspecter ou définir le rang de Marin d'un joueur — stocke un ajustement au-dessus de leur vrai nombre cartographié, donc la promotion, la rétrogradation et la réinitialisation fonctionnent tous et la porte de réclamation et le classement suivent. | `op` |
 | `tradewinds.admin.customs` | Montre l'état des douanes à ta position (contrebande, probabilités de scan, patrouille) | `op` |
-| `tradewinds.admin.priceaudit` | Auditez la couverture des prix et écrivez le rapport dans `price-audit.txt` | `op` |
+| `tradewinds.admin.priceaudit` | Auditer la couverture des prix et écrire le rapport dans `price-audit.txt` | `op` |
 | `tradewinds.admin.warpfail` | Pirater le prochain téléportation d'un joueur pour échouer, le jeter dans l'interstice | `op` |
 | `tradewinds.admin.reflag` | Permettre de ré-appliquer les drapeaux de bande de sécurité à toutes les îles | `op` |
 | `tradewinds.admin.*` | Toutes les permissions d'administrateur TradeWinds | `op` |

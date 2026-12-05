@@ -126,7 +126,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     1. En utilisant l'interface graphique Admin, tu peux choisir l'île et le bloc qui sera affiché pour elle.
     2. En ajoutant une permission au propriétaire de l'île : `[gamemode].likes.icon.[MATERIAL]`
         
-    Sachez que PLAYER_HEAD sera converti à la tête du propriétaire de l'île.
+    Sache que PLAYER_HEAD sera converti à la tête du propriétaire de l'île.
 
 ## Traductions
 

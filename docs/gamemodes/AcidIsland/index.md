@@ -80,7 +80,7 @@ L'océan reste acide et dangereux, mais il est désormais possible de **purifier
 
 ### Offrandes aux geysers
 
-Jette des objets dans l'eau autour d'une cheminée de soufre et le geyser les engloutit en guise d'offrandes. Lors de sa prochaine éruption, la cheminée recrache des récompenses hors du panache — transmutées, et non restituées. Ce que tu lui donnes détermine ce qui en ressort : sacrifie des minerais et elle penchera vers les gemmes, sacrifie du bois et elle penchera vers les êtres vivants. Ce mécanisme nécessite Minecraft 26.2 ou une version ultérieure (là où les cheminées de soufre existent) et se désactive discrètement sur les serveurs plus anciens.
+Jette des objets dans l'eau autour d'une cheminée de soufre et le geyser les engloutit en guise d'offrandes. Lors de sa prochaine éruption, la cheminée recrache des récompenses hors du panache — transmutées, et non restituées. Ce que tu offres à la cheminée détermine ce qui en ressort : sacrifie des minerais et elle penchera vers les gemmes, sacrifie du bois et elle penchera vers les êtres vivants. Ce mécanisme nécessite Minecraft 26.2 ou une version ultérieure (là où les cheminées de soufre existent) et se désactive discrètement sur les serveurs plus anciens.
 
 Une cheminée **commerce au lieu de jouer aux dés** : elle calcule ce que valait ton offrande et rend des récompenses d'une valeur à peu près équivalente, si bien qu'un diamant revient en gemmes et qu'une pile de pierre taillée revient en babioles de la même trempe. Les objets qui flottent près d'une cheminée dérivent vers son bassin, une offrande n'a donc pas besoin d'être précise, et une cheminée nourrie est provoquée pour entrer en éruption quelques secondes plus tard, afin que la récompense arrive pendant que le joueur regarde encore.
 
@@ -102,7 +102,7 @@ Seuls les objets lancés par un joueur comptent — les objets tombés à la mor
     Par défaut : `true`
 
 ??? note "world.geyser-offerings.exchange-rate"
-    Fraction de la valeur offerte qu'une cheminée rembourse lorsqu'elle aligne les valeurs. `1.0` correspond à un échange équitable, en dessous de `1.0` la cheminée prend une commission, au-dessus de `1.0` faire une offrande devient rentable en soi — ce que les joueurs ne manqueront pas d'exploiter, augmentez donc cette valeur avec prudence.
+    Fraction de la valeur offerte qu'une cheminée rembourse lorsqu'elle aligne les valeurs. `1.0` correspond à un échange équitable, en dessous de `1.0` la cheminée prend une commission, au-dessus de `1.0` faire une offrande devient rentable en soi — ce que les joueurs ne manqueront pas d'exploiter, augmente donc cette valeur avec prudence.
 
     Par défaut : `1.0`
 
@@ -133,9 +133,9 @@ loot:
 | `item` / `command` | La récompense. Les commandes sont exécutées depuis la console ; `%player%` est remplacé par le nom du joueur. |
 | `weight` | Probabilité relative que l'entrée soit tirée — plus la valeur est élevée, plus elle est fréquente. |
 | `channel` | Facultatif. L'un de `gems`, `nether`, `mineral`, `forestry`, `husbandry`. Les offrandes attirent la table vers leur propre canal, à hauteur de la part de la *valeur* de l'offrande qui y a été versée. |
-| `from` | Liste facultative de matériaux qui se transmutent en cette récompense. Offrez l'un d'entre eux et l'entrée devient huit fois plus probable — et elle ignore `reward-ceiling`, ce qui en fait le seul moyen pour une cheminée de rendre quelque chose de bien plus précieux que ce qui y est entré. |
+| `from` | Liste facultative de matériaux qui se transmutent en cette récompense. Offre l'un d'entre eux et l'entrée devient huit fois plus probable — et elle ignore `reward-ceiling`, ce qui en fait le seul moyen pour une cheminée de rendre quelque chose de bien plus précieux que ce qui y est entré. |
 | `amount` | Quantité facultative, fixe ou sous forme d'intervalle `{min, max}`. `1` par défaut. |
-| `value` | Valeur facultative d'une unité de cette récompense, qui remplace la valeur du matériau. Les récompenses de type commande sont gratuites tant qu'elles ne définissent pas cette valeur : donnez donc une valeur aux commandes payantes, sinon elles apparaîtront à chaque paiement. |
+| `value` | Valeur facultative d'une unité de cette récompense, qui remplace la valeur du matériau. Les récompenses de type commande sont gratuites tant qu'elles ne définissent pas cette valeur : donne donc une valeur aux commandes payantes, sinon elles apparaîtront à chaque paiement. |
 
 !!! warning "Mise à niveau depuis la 2.1.0"
     `geyser-loot.yml` n'est écrit que lorsqu'il est absent : un exemplaire laissé par la 2.1.0 n'obtiendra donc ni les transmutations `from:` ni les champs `value:`, et aucune des transmutations nommées ne fonctionnera. Supprime le fichier pour qu'il soit régénéré, puis réapplique tes modifications.
@@ -187,14 +187,14 @@ Les autres addons peuvent se greffer sur le mécanisme d'offrandes aux geysers g
 
     [Release v2.1.2](https://github.com/BentoBoxWorld/AcidIsland/releases/tag/2.1.2)
 
-!!! warning "Nouveautés dans v2.1.1 — les cheminées commercent au lieu de jouer aux dés (supprimez `geyser-loot.yml`)"
+!!! warning "Nouveautés dans v2.1.1 — les cheminées commercent au lieu de jouer aux dés (supprime `geyser-loot.yml`)"
     **Publié :** 26 juillet 2026
 
     La 2.1.0 a livré le mécanisme d'offrandes aux geysers, mais pas l'économie qui devait l'accompagner : une cheminée tirait une récompense par objet jeté, si bien qu'une pile de pierre taillée et un diamant achetaient le même tirage, et le mécanisme ne disait jamais un mot au joueur. La 2.1.1 le complète. Compatibilité : BentoBox API 3.14.0 · Minecraft 1.21.5 – 26.2 (les fonctionnalités liées aux geysers nécessitent 26.2+) · Java 21.
 
     - ⚙️ 🔺 **Alignement des valeurs.** Un nouveau fichier `geyser-values.yml` indique ce qu'un matériau vaut aux yeux d'une cheminée, calé sur le lingot de fer 6, le lingot d'or 12, l'émeraude 15 et le diamant 45. Une cheminée additionne ce dont elle a été nourrie et continue de tirer des récompenses qu'elle peut encore s'offrir jusqu'à ce que cette valeur soit épuisée. Quatre nouvelles options sous `world.geyser-offerings` : `match-value`, `exchange-rate`, `reward-ceiling` et `erupt-on-offering` (voir la Configuration ci-dessus). Là où le fichier reste muet, la valeur peut se rabattre sur les valeurs de blocs de l'**addon Level** via `use-level-addon: true`.
     - ⚙️ **Transmutations nommées.** Les entrées de butin de `geyser-loot.yml` acceptent désormais une liste `from:` des matériaux qui se transmutent en elles — les blocs de magma donnent de l'obsidienne, le fer donne de l'or, les os avec de la poudre à canon donnent des disques de musique. Une entrée `from:` est huit fois plus probable et ignore `reward-ceiling`, ce qui en fait l'endroit idéal pour les récompenses qui nécessiteraient autrement une ferme à monstres.
-    - 🔡 **La cheminée prend enfin la parole.** Une nouvelle section de langue `acidisland.geyser` ajoute les messages d'offrande, de bouillonnement et de paiement ainsi que les noms d'affichage des cinq canaux de récompense, dans les 24 langues. Ce sont des messages de barre d'action par défaut — retirez la balise `[actionbar]` pour les envoyer dans le chat.
+    - 🔡 **La cheminée prend enfin la parole.** Une nouvelle section de langue `acidisland.geyser` ajoute les messages d'offrande, de bouillonnement et de paiement ainsi que les noms d'affichage des cinq canaux de récompense, dans les 24 langues. Ce sont des messages de barre d'action par défaut — retire la balise `[actionbar]` pour les envoyer dans le chat.
     - **Les lancers n'ont plus besoin d'être précis.** Les objets qui flottent près d'une cheminée dérivent vers son bassin, et une cheminée nourrie est provoquée pour entrer en éruption quelques secondes plus tard, afin que le paiement arrive pendant que le joueur regarde encore.
     - **Orientation des canaux par la valeur.** Les offrandes attirent toujours la table des récompenses vers leur propre canal, mais cette attraction est désormais pondérée par la valeur plutôt que par le nombre d'objets — un diamant oriente aussi fermement que la pile de pierre taillée qu'il vaut.
 
@@ -236,7 +236,7 @@ Les autres addons peuvent se greffer sur le mécanisme d'offrandes aux geysers g
 
     ⚙️ **Les configurations existantes ne sont pas modifiées.** Ton `config.yml` conserve ses valeurs enregistrées. Pour adopter les nouvelles valeurs par défaut sur une installation existante, mets `default-biome: SULFUR_CAVES` et `make-structures: true`, ajoute `sulfur-vent-chance: 10`, ou supprime la configuration pour la régénérer.
 
-    🔺 **Nouveaux blueprints sur les installations existantes.** BentoBox n'extrait les blueprints fournis que dans un dossier de blueprints *absent*. Pour voir la nouvelle option d'île sur une installation existante, copiez `sulfur-spring.blueprint` et `sulfur_spring.json` depuis le jar vers `plugins/BentoBox/addons/AcidIsland/blueprints/`.
+    🔺 **Nouveaux blueprints sur les installations existantes.** BentoBox n'extrait les blueprints fournis que dans un dossier de blueprints *absent*. Pour voir la nouvelle option d'île sur une installation existante, copie `sulfur-spring.blueprint` et `sulfur_spring.json` depuis le jar vers `plugins/BentoBox/addons/AcidIsland/blueprints/`.
 
     [Release v2.0.0](https://github.com/BentoBoxWorld/AcidIsland/releases/tag/2.0.0)
 
@@ -267,7 +267,7 @@ Les autres addons peuvent se greffer sur le mécanisme d'offrandes aux geysers g
 ??? warning "Nouveautés dans v1.21.0 — BentoBox 3.14.0 requis, migration des locales"
     **Publié :** 12 avril 2026
 
-    - **Île de départ Sanctuaire Grove de Cerisiers.** Un nouveau blueprint d'île de départ sur le thème du biome Grove de Cerisiers est inclus pour les serveurs Minecraft 1.21+. Pour l'activer, supprimez `BentoBox/addons/AcidIsland/blueprints/` pour que les blueprints se régénèrent au prochain démarrage.
+    - **Île de départ Sanctuaire Grove de Cerisiers.** Un nouveau blueprint d'île de départ sur le thème du biome Grove de Cerisiers est inclus pour les serveurs Minecraft 1.21+. Pour l'activer, supprime `BentoBox/addons/AcidIsland/blueprints/` pour que les blueprints se régénèrent au prochain démarrage.
     - 🔺 **BentoBox API 3.14.0 est maintenant requis.** Mets à jour BentoBox avant d'installer cette version.
     - 🔡 **Les 24 fichiers de locale migrés des codes `&` vers MiniMessage.** Supprime `BentoBox/locales/AcidIsland/` et redémarre pour régénérer. Les codes `&` restants dans les fichiers personnalisés s'afficheront en texte brut.
     - Correction : NullPointerException dans la vérification du mode dieu EssentialsX quand EssentialsX échoue à se charger au démarrage.

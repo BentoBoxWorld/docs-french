@@ -296,7 +296,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 
     🔡 **Note locale :** les fichiers de locale personnalisés doivent être mis à jour — convertis `&c`/`&l`/etc. en balises MiniMessage (`<red>`, `<bold>`), ou supprime tes personnalisations pour récupérer les valeurs par défaut.
 
-    ⚙️ **Note config :** vérifiez `config.yml` pour la nouvelle option `change-ocean-biomes` (défaut `false`).
+    ⚙️ **Note config :** vérifie `config.yml` pour la nouvelle option `change-ocean-biomes` (défaut `false`).
 
     [Release v2.3.0](https://github.com/BentoBoxWorld/Biomes/releases/tag/2.3.0)
 

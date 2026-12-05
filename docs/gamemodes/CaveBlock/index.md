@@ -216,7 +216,7 @@ L'addon introduit 1 drapeau de paramètres BentoBox :
     - 🌿 **Décorations tenant compte des biomes.** Nylium cramoisi/déformé, racines, champignons et vignes ; vallées de sable de l'âme avec feu de l'âme et os ; deltas de basalte avec colonnes et feu de magma ; taches de plafond de pierre lumineuse ; tiges de fin et chorus dans l'End.
     - ⚡ **Plus de feu flottant qui cause des ralentissements.** Le feu est maintenant clairsemé et enraciné sur la netherrack/magma.
 
-    🔺 **Génération du monde changée :** Le nouveau générateur n'affecte que les chunks **nouvellement générés**. Les chunks Nether/End existants conservent l'ancien apparence, vous pouvez donc voir une couture où l'ancien rencontre le nouveau. Régénérez ces dimensions (ou commencez de nouveaux mondes) si vous voulez un apparence cohérente.
+    🔺 **Génération du monde changée :** Le nouveau générateur n'affecte que les chunks **nouvellement générés**. Les chunks Nether/End existants conservent l'ancien apparence, tu peux donc voir une couture où l'ancien rencontre le nouveau. Régénère ces dimensions (ou commence de nouveaux mondes) si tu veux un apparence cohérente.
 
     [Release v1.22.0](https://github.com/BentoBoxWorld/CaveBlock/releases/tag/1.22.0)
 
@@ -227,11 +227,11 @@ L'addon introduit 1 drapeau de paramètres BentoBox :
 
     - 🔺 **Génération vanilla du monde en cavernes.** L'Overworld se confie au propre générateur de bruit 1.18+ de Minecraft, donc les îles sont taillées à travers de véritables cavernes fromage, spaghetti, luxuriantes, pierre à stalactite et ombre profonde, complètes avec des minerais, décorations, structures (mines, donjons, salles d'épreuve, géodes d'améthyste, villes antiques) et biomes souterrains vanilla. Le ciel est plafonné avec de la pierre pour que le monde reste du roc solide de la bedrock au plafond.
     - 💎 **Veines de minerai Nether & End remaniées.** Le Nether et l'End conservent l'approche de remplissage-et-décoration avec un nouveau générateur de veines qui place des blobs de minerai de taille appropriée (débris anciens, quartz, obsidienne, pierre lumineuse et plus) au lieu de blocs uniques.
-    - ⚙️ **Nettoyage de la configuration.** Les paramètres de génération du monde ont été remaniés et les options mortes supprimées — `generation-tries`, `use-new-material-generator`, les listes `blocks` par dimension, les bascules `natural-surface`/`natural-caves`/`natural-bedrock` et les anciens paramètres `netherBlocks`/`endBlocks`/`debug` sont partis. Sauvegardez votre `config.yml` existant avant de laisser l'addon écrire les nouveaux défauts.
-    - 🔡 **Locales MiniMessage.** Tous les fichiers de locale ont été migrés des codes couleur legacy vers MiniMessage, et la clé du message de limite de hauteur a été renommée en `caveblock.general.errors.cave-limit-reached`. Régénérez vos fichiers de locale si vous les avez personnalisés.
+    - ⚙️ **Nettoyage de la configuration.** Les paramètres de génération du monde ont été remaniés et les options mortes supprimées — `generation-tries`, `use-new-material-generator`, les listes `blocks` par dimension, les bascules `natural-surface`/`natural-caves`/`natural-bedrock` et les anciens paramètres `netherBlocks`/`endBlocks`/`debug` sont partis. Sauvegarde ton `config.yml` existant avant de laisser l'addon écrire les nouveaux défauts.
+    - 🔡 **Locales MiniMessage.** Tous les fichiers de locale ont été migrés des codes couleur legacy vers MiniMessage, et la clé du message de limite de hauteur a été renommée en `caveblock.general.errors.cave-limit-reached`. Régénère tes fichiers de locale si tu les as personnalisés.
     - 🧪 Une suite de tests complète JUnit 5 + MockBukkit a été ajoutée pour garder la génération, les limites de hauteur et le cycle de vie de l'addon.
 
-    🔺 **Génération du monde modifiée :** Les chunks nouvellement générés de l'Overworld utilisent maintenant les cavernes de bruit vanilla au lieu de la taille de remplissage solide. Les chunks déjà générés restent inchangés, mais le nouveau terrain aux bords de votre monde aura un aspect différent des zones plus anciennes. Testez d'abord sur une copie si cela importe pour vous.
+    🔺 **Génération du monde modifiée :** Les chunks nouvellement générés de l'Overworld utilisent maintenant les cavernes de bruit vanilla au lieu de la taille de remplissage solide. Les chunks déjà générés restent inchangés, mais le nouveau terrain aux bords de ton monde aura un aspect différent des zones plus anciennes. Teste d'abord sur une copie si cela importe pour toi.
 
     [Release v1.21.0](https://github.com/BentoBoxWorld/CaveBlock/releases/tag/1.21.0)
 

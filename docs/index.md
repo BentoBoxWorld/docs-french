@@ -63,7 +63,7 @@ hide:
         <span class="bb-step-time">5 min</span>
       </div>
       <p class="bb-step-title">Choisir un mode de jeu</p>
-      <p class="bb-step-body">BSkyBlock, AOneBlock, ChunkBlock, AcidIsland, CaveBlock, Boxed, Poseidon, TradeWinds — commencez par un seul.</p>
+      <p class="bb-step-body">BSkyBlock, AOneBlock, ChunkBlock, AcidIsland, CaveBlock, Boxed, Poseidon, TradeWinds — commence par un seul.</p>
       <a href="gamemodes/Comparison" class="bb-step-link">Comparer les modes &rarr;</a>
     </div>
     <div class="bb-step-card">

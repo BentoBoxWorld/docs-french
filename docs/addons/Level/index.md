@@ -353,7 +353,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     Par exemple, sur BSkyBlock, la `[player_command]` par défaut est `island`, et la `[admin_command]` par défaut est `bsbadmin`.
 
 === "Commandes joueur"
-    - `/[player_command] top`: accédez au panel top. Nécessite la permission `[gamemode].island.top`.
+    - `/[player_command] top`: accède au panel top. Nécessite la permission `[gamemode].island.top`.
     - `/[player_command] level`: déclenche le calcul du niveau pour le joueur. Nécessite la permission `[gamemode].island.level`.
     - `/[player_command] value [material]`: permet de vérifier la valeur du bloc. Nécessite la permission `[gamemode].island.value`.
     - `/[player_command] donate`: ouvre une interface de style coffre pour donner des blocs directement au niveau de ton île. Les points donnés survivent aux futurs recalculs de niveau. Nécessite la permission `[gamemode].island.level.donate`.
@@ -511,7 +511,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     - 🔡 Les 16 fichiers de locale non-anglais mis à jour pour inclure les clés manquantes.
     - 🔡 La locale ukrainienne est désormais entièrement traduite.
 
-    🔡 **Régénérez les fichiers de locale** pour récupérer la nouvelle clé `island.donate.hand.keyword`.
+    🔡 **Régénère les fichiers de locale** pour récupérer la nouvelle clé `island.donate.hand.keyword`.
 
     [Release v2.25.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.25.0)
 
@@ -523,7 +523,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     - 🐛 Les objets décoratifs du template s'affichent maintenant réellement dans l'inventaire ; le `title:` personnalisé du panneau de don est désormais respecté ; `force-shown` est maintenant lu comme une liste (cohérent avec les autres YAMLs de panneau).
     - Pas de rupture d'API, pas de changement de locale, pas de migration `config.yml`.
 
-    ⚙️ **Disposition du panneau de don.** Un nouveau `panels/donation_panel.yml` est livré au premier démarrage — laissez-le tel quel pour garder la disposition de 2.25.0, ou éditez-le pour la personnaliser.
+    ⚙️ **Disposition du panneau de don.** Un nouveau `panels/donation_panel.yml` est livré au premier démarrage — laisse-le tel quel pour garder la disposition de 2.25.0, ou édite-le pour la personnaliser.
 
     [Release v2.26.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.26.0)
 
@@ -607,7 +607,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 
     Les niveaux CaveBlock et le top dix changeront dans tous les cas. L'ardoise des abîmes, les minerais, l'obsidienne et les autres blocs listés ne rapportent rien dans CaveBlock, y compris ceux posés par un joueur. Avec la mise à zéro désactivée, les blocs des structures générées déjà dans une grotte (rails, planches, barrières, coffres) commencent à compter.
 
-    **AcidIsland (facultatif) :** ajoutez `obsidian: 0` sous `acidisland_world`. Les îles perdent 10 points pour chaque bloc d'obsidienne qu'elles contiennent.
+    **AcidIsland (facultatif) :** ajoute `obsidian: 0` sous `acidisland_world`. Les îles perdent 10 points pour chaque bloc d'obsidienne qu'elles contiennent.
 
     Les autres modes de jeu ne sont pas affectés.
 

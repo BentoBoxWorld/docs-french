@@ -25,7 +25,7 @@ Le chunk central est gratuit et ne compte pas comme une dépense. Avec le `level
 | 7 | 3 | 2 | 5 | Oui, cinq chunks de plus |
 | 4 | 6 | 5 | −1 | **Dépensé en trop** — un chunk se reverrouille |
 
-Parce que le crédit est dérivé plutôt que stocké, il n'y a rien à désynchroniser : changez `levels-per-chunk` dans la config et chaque île est repricée lors du prochain calcul de niveau.
+Parce que le crédit est dérivé plutôt que stocké, il n'y a rien à désynchroniser : change `levels-per-chunk` dans la config et chaque île est repricée lors du prochain calcul de niveau.
 
 !!! tip "Régler le rythme"
     `levels-per-chunk` est le cadran unique le plus important sur la sensation du jeu.
@@ -38,7 +38,7 @@ Parce que le crédit est dérivé plutôt que stocké, il n'y a rien à désynch
 
 ---
 
-## Réclamer : frappez la bordure
+## Réclamer : frappe la bordure { #reclamer-frappez-la-bordure }
 
 L'expansion est un geste, pas un menu.
 
@@ -85,7 +85,7 @@ Rien à l'intérieur d'un chunk reverrouillé n'est touché. Les constructions, 
 
 La perte de niveau provient généralement de trois endroits :
 
-- **Morts**, si la pénalité de mort du plugin Level est activée — dans ChunkBlock, cette pénalité est un paramètre de *territoire*, donc examinez-la délibérément.
+- **Morts**, si la pénalité de mort du plugin Level est activée — dans ChunkBlock, cette pénalité est un paramètre de *territoire*, donc examine-la délibérément.
 - **Supprimer des blocs** — extraire une grande tour de pavé peut genuinely réduire l'île.
 - **Administrateurs** recalculant ou ajustant un niveau.
 
@@ -192,7 +192,7 @@ Deux plafonds s'appliquent et le plus petit gagne.
 Avec les valeurs par défaut expédiées (`protection-range: 240`, `max-chunks: 441`), le plafond plat est celui qui mord, et une île culmine à un carré 21 × 21. Quand une île atteint sa taille maximale, la dernière réclamation est annoncée avec *« Ton île a atteint sa taille maximale ! »*
 
 !!! warning "Relever le plafond"
-    `protection-range` ne peut jamais dépasser `distance-between-islands`, et ni l'un ni l'autre ne peut être changé en jeu sans réinitialiser les mondes et les bases de données. Décidez du plafond avant d'ouvrir le serveur.
+    `protection-range` ne peut jamais dépasser `distance-between-islands`, et ni l'un ni l'autre ne peut être changé en jeu sans réinitialiser les mondes et les bases de données. Décide du plafond avant d'ouvrir le serveur.
 
 !!! note "Pourquoi les centres d'îles sont centrés sur les chunks"
     Les centres d'îles atterrissent toujours à x ≡ 8, z ≡ 8 dans un chunk pour que le bloc magique se tienne au milieu de son chunk plutôt que sur une couture. ChunkBlock calcule les décalages mondiaux pour cela lui-même et aligne `distance-between-islands` à un multiple de 8 au chargement — c'est pourquoi il n'y a pas de paramètres `offset-x`/`offset-z` à mal faire.

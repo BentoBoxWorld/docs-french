@@ -55,7 +55,7 @@ public class Settings implements ConfigObject {
 }
 ```
 
-Remarquez comment les champs ont une valeur par défaut assignée.
+Remarque comment les champs ont une valeur par défaut assignée.
 
 ### Getters et Setters
 Ensuite, nous devons ajouter les getters et setters pour accéder à ces champs. Les noms des getters et setters et les noms des paramètres doivent respecter les [Conventions de Nommage JavaBeans](https://www.oreilly.com/library/view/javaserver-pages-3rd/0596005636/ch20s01s01.html) :

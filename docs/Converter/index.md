@@ -49,7 +49,7 @@ Si ton serveur actuel fonctionne sur 1.12.2, tu dois mettre à niveau ton serveu
 6. Place le addon **BSkyBlock**, le addon **Challenges**, le addon **Warps** et le addon **Converter** dans le dossier des addons de BentoBox.
 7. Redémarre le serveur, à nouveau avec l'option **--forceUpgrade**.
 8. Une fois que le serveur est chargé et que tu vois le logo BentoBox, démarre la conversion dans la console en entrant: **bsb convert**.
-9. Une fois la conversion terminée, arrêtez le serveur. **TRÈS IMPORTANT. ARRÊTEZ LE SERVEUR! NE PAS RECHARGER!!!** Cela enregistrera le générateur de monde correct.
+9. Une fois la conversion terminée, arrête le serveur. **TRÈS IMPORTANT. ARRÊTE LE SERVEUR! NE PAS RECHARGER!!!** Cela enregistrera le générateur de monde correct.
 10. Modifie le config.yml de BSkyBlock comme tu le souhaites dans les paramètres.
 11. Modifie spigot.yml et remets **timeout-time:** à quelque chose de petit, comme 60.
 12. Supprime le addon convertisseur et les dossiers du monde BSkyBlock par défaut qui ont été créés.

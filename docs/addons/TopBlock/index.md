@@ -138,14 +138,14 @@ TopBlock enregistre la sous-commande `topblock` sur **chaque** mode de jeu auque
 
     Deux choses à connaître :
 
-    - La permission est uniquement vérifiée pendant que le propriétaire de l'île **est en ligne**. Les propriétaires hors ligne sont toujours inclus, car Bukkit ne peut pas évaluer de manière fiable les permissions pour un joueur qui n'est pas connecté. Donc supprimez la permission du compte qui se connecte réellement, pas d'un alt.
+    - La permission est uniquement vérifiée pendant que le propriétaire de l'île **est en ligne**. Les propriétaires hors ligne sont toujours inclus, car Bukkit ne peut pas évaluer de manière fiable les permissions pour un joueur qui n'est pas connecté. Donc supprime la permission du compte qui se connecte réellement, pas d'un alt.
     - Seule la permission du **propriétaire de l'île** est vérifiée. Les permissions des membres de l'équipe n'ont aucune importance.
 
-    Le changement prend effet à la prochaine actualisation, donc accordez jusqu'à `refresh-time` minutes pour que l'île disparaisse de la liste.
+    Le changement prend effet à la prochaine actualisation, donc accorde jusqu'à `refresh-time` minutes pour que l'île disparaisse de la liste.
 
 ??? question "Quelque chose manque-t-il?"
     Tu peux trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/TopBlock/blob/develop/src/main/resources/addon.yml) de cet addon.
-    Si quelque chose manque vraiment de la liste ci-dessous, veuillez nous le faire savoir!
+    Si quelque chose manque vraiment de la liste ci-dessous, fais-nous le savoir!
 
 
 ## Placeholders

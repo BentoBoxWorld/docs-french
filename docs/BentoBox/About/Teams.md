@@ -105,7 +105,7 @@ Par exemple, avec LuckPerms :
 
 L'autorisation est vérifiée quand le propriétaire est en ligne, et l'île se souvient du résultat. Seule l'autorisation du propriétaire compte ; les autorisations des membres sont ignorées.
 
-Pour changer la limite d'une île sans autorisations, utilisez `/bsbadmin team maxsize <player> <size>`.
+Pour changer la limite d'une île sans autorisations, utilise `/bsbadmin team maxsize <player> <size>`.
 
 ### Ce qui se passe avec les objets et l'argent quand les joueurs rejoignent ou partent { #what-happens-to-items-and-money-when-players-join-or-leave }
 

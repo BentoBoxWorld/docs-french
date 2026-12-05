@@ -50,8 +50,8 @@ Le nom du fichier n'a pas besoin de l'extension `.yml` — il est ajouté automa
 |---|---|---|
 | `[gamemode].controlpanel` | `true` | Permet au joueur d'ouvrir le panneau de contrôle |
 | `[gamemode].controlpanel.admin` | `op` | Permet l'utilisation de la commande admin d'importation |
-| `[gamemode].controlpanel.panel.default` | `true` | Accordez l'accès au panneau par défaut |
-| `[gamemode].controlpanel.panel.<suffix>` | — | Accordez l'accès à un panneau personnalisé avec le suffixe donné |
+| `[gamemode].controlpanel.panel.default` | `true` | Accorde l'accès au panneau par défaut |
+| `[gamemode].controlpanel.panel.<suffix>` | — | Accorde l'accès à un panneau personnalisé avec le suffixe donné |
 
 Remplace `[gamemode]` par le nom de ton mode de jeu en minuscules, par exemple `bskyblock`, `acidisland`, `aoneblock`, `caveblock`, `skygrid`.
 

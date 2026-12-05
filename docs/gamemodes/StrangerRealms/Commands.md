@@ -9,7 +9,7 @@ Tu peux renommer les deux commandes dans le `config.yml` du du mode de jeu.
 
 ## Commandes standard { #standard-commands }
 
-StrangerRealms utilise les commandes standard du joueur et administrateur de BentoBox. Elles sont toutes listées, avec leurs autorisations, dans la [Référence des commandes](../../BentoBox/Commands.md) : remplacez `/[player_command]` par `/st`, `/[admin_command]` par `/stranger` et `[gamemode]` par `strangerrealms`. Par exemple :
+StrangerRealms utilise les commandes standard du joueur et administrateur de BentoBox. Elles sont toutes listées, avec leurs autorisations, dans la [Référence des commandes](../../BentoBox/Commands.md) : remplace `/[player_command]` par `/st`, `/[admin_command]` par `/stranger` et `[gamemode]` par `strangerrealms`. Par exemple :
 
 ```
 /st              allez à votre revendication, ou créez-en une
@@ -19,7 +19,7 @@ StrangerRealms utilise les commandes standard du joueur et administrateur de Ben
 /stranger why <player>
 ```
 
-Pour voir ce qu'elles font, consultez le [Guide du Joueur](../../BentoBox/Player-Guide.md) et les Guides Administrateur, tels que [Équipes et Rangs](../../BentoBox/About/Teams.md) et [Îles](../../BentoBox/About/IslandManagement.md).
+Pour voir ce qu'elles font, consulte le [Guide du Joueur](../../BentoBox/Player-Guide.md) et les Guides Administrateur, tels que [Équipes et Rangs](../../BentoBox/About/Teams.md) et [Îles](../../BentoBox/About/IslandManagement.md).
 
 ## Commandes uniquement dans StrangerRealms { #commands-only-in-strangerrealms }
 

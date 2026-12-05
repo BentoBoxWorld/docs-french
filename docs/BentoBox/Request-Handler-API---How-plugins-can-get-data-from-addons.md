@@ -82,7 +82,7 @@ C'est une bonne pratique de documenter ce que ta carte sera parce que les auteur
          */
 ```
 
-Après cela, traitez la carte et fournissez le résultat :
+Après cela, traite la carte et fournis le résultat :
 
 ```
 

@@ -5,7 +5,7 @@ Ceux-ci incluent certains Gamemodes populaires :
 * [**AOneBlock**](https://github.com/BentoBoxWorld/AOneBlock) : tu as un bloc !
 * [**AcidIsland**](https://github.com/BentoBoxWorld/AcidIsland) : tu es échoué dans une mer d'acide !
 * [**Boxed**](https://github.com/BentoBoxWorld/Boxed) : tu commences dans une petite boîte 4x4 et ne peux l'agrandir qu'en complétant les Avancées !
-* [**CaveBlock**](https://github.com/BentoBoxWorld/CaveBlock) : essayez de vivre sous terre !
+* [**CaveBlock**](https://github.com/BentoBoxWorld/CaveBlock) : essaie de vivre sous terre !
 * [**SkyGrid**](https://github.com/BentoBoxWorld/SkyGrid) : survivre dans un monde composé de blocs éparpillés - quelle aventure !
 
 Et ceux-ci incluent certains Compléments officiels qui apportent des fonctionnalités incroyables, telles que :

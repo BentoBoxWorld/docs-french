@@ -26,7 +26,7 @@ Chaque phase est une paire de fichiers : `<nom>.yml` et `<nom>_chests.yml`. Le f
 !!! info "`0_plains.yml` est le fichier de référence"
     Le fichier `0_plains.yml` fourni est très commenté et documente chaque option. Si tu ne lis qu'un seul fichier, lis celui-ci. Cette page couvre le même terrain avec des exemples concrets.
 
-Après avoir modifié l'un de ces fichiers, rechargez le module (`/bbox reload`) ou redémarrez le serveur.
+Après avoir modifié l'un de ces fichiers, recharge le module (`/bbox reload`) ou redémarre le serveur.
 
 ---
 
@@ -137,7 +137,7 @@ La phase Plains fournie le rend concret. Ses poids `blocks:` totalisent 11450 et
 - Un poids doit être un **nombre entier de 1 ou plus**. `0`, une valeur négative ou un nombre décimal est rejeté et enregistré comme `Bad item weight for <phase>: <material>`.
 - Le matériau doit être un vrai Bukkit [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) **qui est un bloc**. Les articles comme `DIAMOND` seront enregistrés comme `Bad block material`.
 - Les mobs doivent être un [EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html) vivant et spawnable. Les noms invalides enregistrent la liste complète des noms valides au démarrage.
-- Si une phase n'a aucun poids valide du tout, elle enregistre `has zero probability of generating blocks` et revient à un seul type de bloc — vérifiez l'orthographe du nom de section.
+- Si une phase n'a aucun poids valide du tout, elle enregistre `has zero probability of generating blocks` et revient à un seul type de bloc — vérifie l'orthographe du nom de section.
 
 ### `CHEST` est un cas particulier
 
@@ -189,7 +189,7 @@ fixedBlocks:
 
 - Définir la position `0` ici remplace `firstBlock`, qui n'est alors plus nécessaire.
 - `CHEST_WITH_<ITEM>` est un raccourci qui place un coffre contenant un seul article de ce matériau — pratique pour donner aux joueurs un seau d'eau avant la phase Océan.
-- Préférez les blocs qui n'ont pas besoin de support. Une torche, un rail ou un semis placé comme bloc magique saute simplement.
+- Préfère les blocs qui n'ont pas besoin de support. Une torche, un rail ou un semis placé comme bloc magique saute simplement.
 - Une entrée de bloc fixe peut aussi être une définition de [bloc personnalisé](#custom-blocks).
 
 ### `holograms`
@@ -234,7 +234,7 @@ gotoAtEnd: 0
 | `enabled` | Optionnel, par défaut `true`. Définis sur `false` pour exclure complètement la phase. |
 | `requiredMinecraftVersion` | Optionnel. La phase est ignorée sur les serveurs plus anciens, ne prenant pas d'espace du tout. |
 
-Les blocs de départ sont **calculés** : chaque phase commence au total cumulatif des durées des phases activées au-dessus, en commençant par 0. Réorganisez les phases librement ; une phase désactivée ou ignorée s'effondre de la progression. Après la dernière phase, le nombre de blocs saute à `gotoAtEnd`.
+Les blocs de départ sont **calculés** : chaque phase commence au total cumulatif des durées des phases activées au-dessus, en commençant par 0. Réorganise les phases librement ; une phase désactivée ou ignorée s'effondre de la progression. Après la dernière phase, le nombre de blocs saute à `gotoAtEnd`.
 
 Le moyen le plus facile de changer tout cela est en jeu avec `/[admin_command] phases`, qui édite l'index pour toi. Consulte les notes de l'[éditeur d'ordre de phase](index.md#commands). Une fois que tu modifies une durée là, `adminLengths: true` est écrit dans l'index et tes durées ne sont jamais recalculées.
 
@@ -277,7 +277,7 @@ Le moyen le plus facile de changer tout cela est en jeu avec `/[admin_command] p
     Le bloc placé à la position 0 de la phase. Optionnel — définir `0:` sous `fixedBlocks` fait le même travail et a la priorité.
 
 === "biome"
-    Change le biome à l'**emplacement du bloc magique uniquement**, pas l'île entière. Pour rébioter une île entière lors d'un changement de phase, appelez le module Biomes à partir d'une entrée `start-commands`. Un nom de biome invalide enregistre la liste complète des biomes valides au démarrage.
+    Change le biome à l'**emplacement du bloc magique uniquement**, pas l'île entière. Pour rébioter une île entière lors d'un changement de phase, appelle le module Biomes à partir d'une entrée `start-commands`. Un nom de biome invalide enregistre la liste complète des biomes valides au démarrage.
 
 === "requirements"
     Limite l'accès à la phase. Jusqu'à ce que tous les critères soient remplis, le joueur est maintenu à la fin de la phase précédente.
@@ -372,8 +372,8 @@ Les finales sont ignorées en difficulté Paisible, car le boss ne pourrait pas 
 | `name` | Nom d'affichage. MiniMessage ou anciens codes `&`. Définis-le aussi pour un `mythic-boss`, sinon la barre de boss affiche son identifiant de type | Le nom du mob |
 | `health` | Vie maximale de base. `0` conserve la vie propre au mob. La limite du serveur est de 1024, sauf si tu augmentes `settings.attribute.maxHealth` dans `spigot.yml` | `100`, ou `0` pour un `mythic-boss` |
 | `scale` | Multiplicateur de taille. `1` est la taille normale | `1`, ou la taille propre au mob pour un `mythic-boss` |
-| `damage` | Dégâts d'attaque. Omettez-le ou utilisez `0` pour garder ceux du mob | Ceux du mob |
-| `speed` | Vitesse de déplacement. Omettez-le ou utilisez `0` pour garder celle du mob | Celle du mob |
+| `damage` | Dégâts d'attaque. Omets-le ou utilise `0` pour garder ceux du mob | Ceux du mob |
+| `speed` | Vitesse de déplacement. Omets-le ou utilise `0` pour garder celle du mob | Celle du mob |
 | `void-respawn` | `true` : un boss projeté dans le vide revient au bloc magique. `false` : le vide le tue, et cela compte comme une victoire | `true` |
 | `warning` | Nombre de blocs avant la fin auquel l'avertissement commence. `0` pour aucun avertissement | `20` |
 | `minions` | Mobs qui apparaissent avec le boss, sous la forme `TYPE: count` | Aucun |
@@ -409,8 +409,8 @@ Si le plugin MythicMobs est installé, une finale peut utiliser l'un de tes mobs
 
 ### Activer et désactiver les finales { #turning-finales-on-and-off }
 
-- **Toutes les finales :** réglez `island.phase-finales: false` dans le `config.yml` d'AOneBlock.
-- **Une phase :** supprimez la section `finale:` du fichier de cette phase.
+- **Toutes les finales :** règle `island.phase-finales: false` dans le `config.yml` d'AOneBlock.
+- **Une phase :** supprime la section `finale:` du fichier de cette phase.
 
 !!! warning "Les serveurs mis à niveau depuis une version antérieure à la 1.29.0 n'ont pas de boss"
     Une mise à niveau n'écrase jamais les fichiers de phase de `plugins/BentoBox/addons/AOneBlock/phases/` : ils n'ont donc pas de section `finale:`. Copie la section `finale:` de chaque [fichier de phase fourni](https://github.com/BentoBoxWorld/AOneBlock/tree/master/src/main/resources/phases) dans ton propre fichier et redémarre. Les nouvelles installations les ont dès le départ.
@@ -546,9 +546,9 @@ Si le plugin d'un bloc personnalisé n'est pas installé, le bloc revient à `ST
 
 Une phase, un bloc individuel ou un mob individuel peut déclarer la version Minecraft minimale dont il a besoin. Tout ce que le serveur est trop vieux pour est ignoré avec une ligne d'information dans le journal au lieu d'une erreur `Tried to load invalid item`.
 
-**Phase entière** — mettez `requiredMinecraftVersion` dans `phases_index.yml` pour que le fichier ne soit pas même analysé sur un ancien serveur. La phase ne prend alors aucun espace et les phases après s'effondrent.
+**Phase entière** — mets `requiredMinecraftVersion` dans `phases_index.yml` pour que le fichier ne soit pas même analysé sur un ancien serveur. La phase ne prend alors aucun espace et les phases après s'effondrent.
 
-**Un bloc ou un mob unique** — utilisez la forme d'objet, qui échange le poids nu pour un champ `weight:`:
+**Un bloc ou un mob unique** — utilise la forme d'objet, qui échange le poids nu pour un champ `weight:`:
 
 ```yaml
 blocks:
@@ -593,7 +593,7 @@ Les fichiers de coffre sont lus élément par élément, donc un article que ta 
 | `<phase> has zero probability of generating blocks` | La section `blocks:` manque, est vide, ou sous la mauvaise clé de section |
 | `Phase name trying to be set to X but already set to Y. Duplicate phase file?` | Deux fichiers utilisent la même clé de section de niveau supérieur |
 | Une phase ne semble jamais | Elle est `enabled: false` dans `phases_index.yml`, ou son `requiredMinecraftVersion` est plus récent que le serveur |
-| Les coffres sont vides | La clé de niveau supérieur du fichier coffre ne correspond pas à celle du fichier de phase, ou ses articles n'ont pas pu se charger — exécutez `/[admin_command] sanity` |
+| Les coffres sont vides | La clé de niveau supérieur du fichier coffre ne correspond pas à celle du fichier de phase, ou ses articles n'ont pas pu se charger — exécute `/[admin_command] sanity` |
 | Une phase se termine sans boss | Le fichier de phase n'a pas de section `finale:` (les serveurs mis à niveau depuis une version antérieure à la 1.29.0 doivent [les ajouter](#turning-finales-on-and-off)), `island.phase-finales` vaut `false`, ou le monde est en difficulté Paisible. Avec `mythic-boss` et sans repli `boss`, MythicMobs n'est pas installé ou ne connaît pas ce type de mob |
 | Les modifications ne font rien | Le module n'a pas été rechargé, ou tu as modifié le fichier dans `src/main/resources` dans le jar au lieu de `plugins/BentoBox/addons/AOneBlock/phases/` |
 

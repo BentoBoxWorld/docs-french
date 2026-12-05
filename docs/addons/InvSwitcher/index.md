@@ -201,9 +201,9 @@ L'inventaire, la santé, le niveau de nourriture, les avancées et l'expérience
 ??? note "Nouveautés dans v1.19.3"
     **Publié :** 4 août 2026
 
-    - ⚙️ **L'argent par monde est maintenant désactivé par défaut.** InvSwitcher ne s'enregistre plus en tant qu'économie Vault sauf si vous optez pour `options.money: true` dans `config.yml`. Rien d'autre à propos de la fonctionnalité n'a changé.
+    - ⚙️ **L'argent par monde est maintenant désactivé par défaut.** InvSwitcher ne s'enregistre plus en tant qu'économie Vault sauf si tu optes pour `options.money: true` dans `config.yml`. Rien d'autre à propos de la fonctionnalité n'a changé.
 
-    ⚙️ **Les configs existantes ne sont pas réécrites** — le nouveau défaut s'applique uniquement aux nouvelles installations. Si votre `config.yml` contient déjà `options.money: true` et que vous ne voulez pas qu'InvSwitcher gère l'argent, réglez-le à `false` et redémarrez.
+    ⚙️ **Les configs existantes ne sont pas réécrites** — le nouveau défaut s'applique uniquement aux nouvelles installations. Si ton `config.yml` contient déjà `options.money: true` et que tu ne veux pas qu'InvSwitcher gère l'argent, règle-le à `false` et redémarrage.
 
     [Release v1.19.3](https://github.com/BentoBoxWorld/InvSwitcher/releases/tag/1.19.3)
 
@@ -213,8 +213,8 @@ L'inventaire, la santé, le niveau de nourriture, les avancées et l'expérience
     Compatibilité : BentoBox 3.17.0 · Paper Minecraft 1.21.5 – 26.1.2 · Java 21.
 
     - 🐛 **Les inventaires ne font plus un retour en arrière pour les joueurs en ligne à l'arrêt.** BentoBox ferme sa base de données immédiatement après la désactivation des addons, donc la sauvegarde d'arrêt asynchrone a perdu la course et a été silencieusement abandonnée — tout ce qu'un joueur a fait depuis son dernier changement de monde a été perdu, et l'instantané périmé a ensuite été réécrit sur son inventaire réel à la connexion. Les sauvegardes d'arrêt sont maintenant synchrones ; les sauvegardes en jeu normales restent asynchrones. Les joueurs qui se sont déconnectés avant l'arrêt n'étaient jamais affectés, et les données déjà perdues ne peuvent pas être récupérées.
-    - 🔺 **Les commandes d'économie fonctionnent pour les joueurs normaux.** `/[player_command] balance` et `pay` ont échoué avec une erreur de permission pour tous les non-op car `addon.yml` n'a déclaré aucune permission. Les nœuds sont maintenant enregistrés — `[gamemode].invswitcher.balance` et `.pay` sont par défaut à `true`, les nœuds admin `eco` à `op`. Voir la section Permissions ci-dessus. Si votre plugin de permissions refuse les nœuds non listés, accordez les nœuds joueur à votre groupe par défaut.
-    - ⚙️ **Les mondes de mode de jeu manquants ajoutés à la config par défaut.** `skygrid-world`, `raft_world`, `brix_world` et `parkour_world` étaient absents de la liste `worlds:` expédiée, donc une installation fraîche ne les gérait pas en silence. **Les configs existantes ne sont pas réécrites** — ajoutez les entrées à la main si vous utilisez ces modes de jeu.
+    - 🔺 **Les commandes d'économie fonctionnent pour les joueurs normaux.** `/[player_command] balance` et `pay` ont échoué avec une erreur de permission pour tous les non-op car `addon.yml` n'a déclaré aucune permission. Les nœuds sont maintenant enregistrés — `[gamemode].invswitcher.balance` et `.pay` sont par défaut à `true`, les nœuds admin `eco` à `op`. Voir la section Permissions ci-dessus. Si ton plugin de permissions refuse les nœuds non listés, accorde les nœuds joueur à ton groupe par défaut.
+    - ⚙️ **Les mondes de mode de jeu manquants ajoutés à la config par défaut.** `skygrid-world`, `raft_world`, `brix_world` et `parkour_world` étaient absents de la liste `worlds:` expédiée, donc une installation fraîche ne les gérait pas en silence. **Les configs existantes ne sont pas réécrites** — ajoute les entrées à la main si tu utilises ces modes de jeu.
     - 📄 Nouvelle section sur la non-exécution d'un deuxième gestionnaire d'inventaire (Multiverse-Inventories, PerWorldInventory, MultiInv) — voir [Compatibilité avec d'autres plugins d'inventaire](#compatibility-with-other-inventory-plugins).
 
     [Release v1.19.2](https://github.com/BentoBoxWorld/InvSwitcher/releases/tag/1.19.2)
@@ -265,7 +265,7 @@ L'inventaire, la santé, le niveau de nourriture, les avancées et l'expérience
 
     🔺 **Nécessite BentoBox 3.17.0 :** InvSwitcher écoute désormais les événements de réinitialisation de joueur de BentoBox (dont le nouvel événement de réinitialisation d'argent), introduits dans la 3.17.0. Il ne se chargera pas sur les versions antérieures de BentoBox.
 
-    🔺 **Changement de comportement de l'économie :** quand `options.money` est activé, InvSwitcher devient le fournisseur d'économie Vault du serveur. Les mondes qu'il ne gère pas sont transmis à votre économie existante (par ex. EssentialsX) ; les mondes gérés obtiennent leur propre solde par monde. Nécessite le plugin Vault.
+    🔺 **Changement de comportement de l'économie :** quand `options.money` est activé, InvSwitcher devient le fournisseur d'économie Vault du serveur. Les mondes qu'il ne gère pas sont transmis à ton économie existante (par ex. EssentialsX) ; les mondes gérés obtiennent leur propre solde par monde. Nécessite le plugin Vault.
 
     [Release v1.18.0](https://github.com/BentoBoxWorld/InvSwitcher/releases/tag/1.18.0)
 

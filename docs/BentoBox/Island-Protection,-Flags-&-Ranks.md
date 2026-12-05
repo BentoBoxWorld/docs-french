@@ -120,7 +120,7 @@ Le Panneau des Paramètres se souvient du mode d'affichage que chaque joueur a c
 
 Les opérateurs peuvent masquer un drapeau aux joueurs : ouvre le Panneau des Paramètres et ++shift+left-button++ l'icône du drapeau. L'icône reçoit une lueur "Malédiction de Disparition", et les joueurs ne voient plus le drapeau. Fais la même chose à nouveau pour le montrer. Les drapeaux masqués sont stockés dans `world.hidden-flags` dans le `config.yml` du mode de jeu.
 
-Masquer un drapeau ne le supprime que du panneau. Le drapeau garde sa valeur actuelle et est toujours appliqué. Pour s'assurer que les joueurs ne peuvent pas modifier un drapeau, définissez d'abord sa valeur, puis masquez-le.
+Masquer un drapeau ne le supprime que du panneau. Le drapeau garde sa valeur actuelle et est toujours appliqué. Pour s'assurer que les joueurs ne peuvent pas modifier un drapeau, définis d'abord sa valeur, puis masque-le.
 
 ![Drapeaux par défaut](https://user-images.githubusercontent.com/20014332/80591609-45a03280-8a1e-11ea-9e37-4725d62cdb3c.png)
 
@@ -285,7 +285,7 @@ La plupart des drapeaux de protection sont **non autorisés** en dehors de l'îl
     2. Ouvre l'onglet **Protections Mondiales**. Ce n'est ni le premier onglet ni **Défauts de l'Île**.
     3. Active **Placer des blocs** et **Casser des blocs**, plus n'importe quoi d'autre dont les joueurs ont besoin là-bas, comme les seaux, les portes ou les plaques de pression.
 
-    Les îles elles-mêmes restent protégées par leurs propres paramètres. Pour permettre aux visiteurs de prendre des choses d'autres îles aussi, définissez les [Défauts de l'Île](#island-defaults) pour les nouvelles îles, ou modifiez les îles existantes avec `/[admin_command] settings <player>`.
+    Les îles elles-mêmes restent protégées par leurs propres paramètres. Pour permettre aux visiteurs de prendre des choses d'autres îles aussi, définis les [Défauts de l'Île](#island-defaults) pour les nouvelles îles, ou modifie les îles existantes avec `/[admin_command] settings <player>`.
 
 Les joueurs sans île peuvent voir ces valeurs (lecture seule) dans `/[player_command] settings`. Voir [Vue des Protections Mondiales](#world-protection-view).
 
@@ -300,7 +300,7 @@ Ces valeurs sont stockées dans `world.default-island-flags` et `world.default-i
 
 Les modifications s'appliquent uniquement aux îles créées **après** le changement. Pour appliquer les valeurs par défaut aux **îles existantes**, exécute `/[admin_command] resetflags` pour réinitialiser chaque drapeau sur chaque île, ou `/[admin_command] resetflags <FLAG_ID>` pour réinitialiser un seul drapeau. Cela remplace ce que les propriétaires d'île ont défini, donc on te demande de confirmer.
 
-Cet onglet **ne** contrôle pas ce que les joueurs peuvent faire en dehors des îles. Pour cela, utilisez [Protections Mondiales](#world-protections).
+Cet onglet **ne** contrôle pas ce que les joueurs peuvent faire en dehors des îles. Pour cela, utilise [Protections Mondiales](#world-protections).
 
 ### Modifier l'île d'un joueur { #changing-a-players-island }
 
@@ -331,7 +331,7 @@ Un opérateur de serveur (`/op`) est le contournement le plus large. Les Ops pas
 Deux mises en garde importantes :
 
 - **Les Ops ne contournent pas les drapeaux de paramètres d'île.** Les drapeaux de type `SETTING` (bascules d'île comme *Permettre le PVP*, *Génération de créatures*, …) sont évalués avant la vérification d'opérateur, donc un op est sujet à eux exactement comme n'importe quel autre joueur. Le statut d'opérateur ne remplace que les drapeaux de *protection*.
-- **L'interrupteur administrateur ne peut pas complètement « déop » un joueur sur sa propre île.** Même avec l'interrupteur activé (voir ci-dessous), un op est toujours autorisé sur une île car la vérification de rang traite le statut d'opérateur comme toujours autorisé. Pour tester la protection en tant que vrai non-op, supprimez le statut d'opérateur.
+- **L'interrupteur administrateur ne peut pas complètement « déop » un joueur sur sa propre île.** Même avec l'interrupteur activé (voir ci-dessous), un op est toujours autorisé sur une île car la vérification de rang traite le statut d'opérateur comme toujours autorisé. Pour tester la protection en tant que vrai non-op, supprime le statut d'opérateur.
 
 ### Permissions de contournement de modérateur { #moderator-bypass-permissions }
 
@@ -390,7 +390,7 @@ Les Défauts de l'Île ne s'appliquent qu'aux îles créées après. Utilise `/[
 Le paramètre a probablement besoin de la permission `[gamemode].settings.<FLAG_ID>`, ou le paramètre est en refroidissement.
 
 **Je suis un opérateur et je ne peux pas tester si la protection fonctionne.**
-Les opérateurs contournent chaque drapeau de protection. Testez avec un compte non-op. `/[admin_command] switch` désactive uniquement les permissions de contournement du modérateur, pas le statut d'opérateur.
+Les opérateurs contournent chaque drapeau de protection. Teste avec un compte non-op. `/[admin_command] switch` désactive uniquement les permissions de contournement du modérateur, pas le statut d'opérateur.
 
 **Je ne sais pas quel drapeau bloque une action.**
 Exécute `/[admin_command] why <player>` pour enregistrer chaque vérification de protection pour ce joueur dans la console, puis fais l'action. Le journal nomme le drapeau, l'emplacement et le résultat. Exécute la commande à nouveau pour arrêter.

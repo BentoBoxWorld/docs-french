@@ -18,7 +18,7 @@ La TemplatedPanel de BentoBox est un outil puissant pour les développeurs Minec
 - `border` : Définis l'apparence de la bordure du panneau, à nouveau en utilisant des objets Minecraft. Cela aide à contraster les éléments du panneau.
 
 ### Configuration de l'affichage
-- `force-shown` : Spécifiez les lignes du panneau qui doivent être affichées, affectant la taille verticale du panneau.
+- `force-shown` : Spécifie les lignes du panneau qui doivent être affichées, affectant la taille verticale du panneau.
 
 ## Configuration du contenu
 
@@ -32,7 +32,7 @@ La TemplatedPanel de BentoBox est un outil puissant pour les développeurs Minec
 
 ### Boutons réutilisables
 - `reusable` : Définis des modèles pour les boutons qui sont utilisés plusieurs fois dans le panneau.
-  - Dans cette section, spécifiez les détails tels que l'icône du bouton, le titre, la description et les données associées.
+  - Dans cette section, spécifie les détails tels que l'icône du bouton, le titre, la description et les données associées.
 
 ## Configuration des boutons exemple
 - Pour un bouton à la ligne 1, colonne 2 :
@@ -96,7 +96,7 @@ La classe `TemplatedPanelBuilder` fait partie de l'API BentoBox, conçue pour fa
 - `listener(PanelListener listener)` : Ajoute un `PanelListener` au panneau pour gérer les interactions utilisateur. Retourne l'instance `TemplatedPanelBuilder` pour le chaînage.
 - Les écouteurs ne sont pas obligatoires car la fonctionnalité de passage à un autre onglet, ou la réaction à un clic est gérée dans l'API.
 - Tu n'auras peut-être besoin d'un écouteur que si tu as besoin d'une fonctionnalité personnalisée.
-- Par défaut, un panneau doté d'un écouteur annule chaque clic dans l'inventaire du joueur et le transmet à `onInventoryClick`, ce qui permet au panneau de réagir à ces clics, par exemple pour choisir une icône. Redéfinissez `allowsPlayerInventoryClicks()` pour qu'elle retourne `true` afin de permettre aux joueurs de prendre, poser, échanger et jeter des objets et d'utiliser des sacs dans leur propre inventaire pendant que le panneau est ouvert. Ces clics sont alors laissés au comportement vanilla et ne sont pas transmis à `onInventoryClick`. Les clics avec Maj, la collecte par double-clic et les glissements sur les emplacements du panneau sont toujours bloqués. Les panneaux sans écouteur autorisent toujours l'utilisation de l'inventaire.
+- Par défaut, un panneau doté d'un écouteur annule chaque clic dans l'inventaire du joueur et le transmet à `onInventoryClick`, ce qui permet au panneau de réagir à ces clics, par exemple pour choisir une icône. Redéfinis `allowsPlayerInventoryClicks()` pour qu'elle retourne `true` afin de permettre aux joueurs de prendre, poser, échanger et jeter des objets et d'utiliser des sacs dans leur propre inventaire pendant que le panneau est ouvert. Ces clics sont alors laissés au comportement vanilla et ne sont pas transmis à `onInventoryClick`. Les clics avec Maj, la collecte par double-clic et les glissements sur les emplacements du panneau sont toujours bloqués. Les panneaux sans écouteur autorisent toujours l'utilisation de l'inventaire.
 
 ### Enregistrement du générateur de type
 

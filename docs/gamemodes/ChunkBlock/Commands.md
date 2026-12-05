@@ -32,11 +32,11 @@ Il s'agit des sous-commandes uniques à ChunkBlock. Tout le reste — `go`, `cre
 |---------|-------------|------------|
 | `/ch chunks` | Ton nombre de chunks déverrouillés, maximum, crédit de niveau dépensable et une carte de chat colorée de ton territoire montrant les chunks que tu peux réclamer ensuite. | `chunkblock.island.chunks` |
 | `/ch count` | Le comptage actuel du bloc magique de l'île et la phase. | `chunkblock.count` |
-| `/ch phases` | Ouvrir le GUI des phases — parcourir les phases et, avec permission, en rejouez une déjà atteinte. Désactivé par défaut. | `chunkblock.phases` |
+| `/ch phases` | Ouvrir le GUI des phases — parcourir les phases et, avec permission, en rejoue une déjà atteinte. Désactivé par défaut. | `chunkblock.phases` |
 | `/ch setcount <number>` | Sauter le compteur de blocs à la valeur de démarrage d'une phase précédemment complétée. Soumis à `set-count-cooldown` (5 minutes par défaut). | `chunkblock.island.setcount` |
 | `/ch check` (alias `respawnBlock`) | Afficher les particules du bloc magique ou le réapparaître s'il a disparu. | `chunkblock.respawn-block` |
-| `/ch bossbar` | Basculez la barre de boss de progression de phase. Nécessite `bossbar: true` dans la config. | `chunkblock.island.bossbar` |
-| `/ch actionbar` | Basculez la barre d'action de progression de phase. Nécessite `actionbar: true` dans la config. | `chunkblock.island.actionbar` |
+| `/ch bossbar` | Bascule la barre de boss de progression de phase. Nécessite `bossbar: true` dans la config. | `chunkblock.island.bossbar` |
+| `/ch actionbar` | Bascule la barre d'action de progression de phase. Nécessite `actionbar: true` dans la config. | `chunkblock.island.actionbar` |
 
 ## Commandes administrateur uniques ChunkBlock
 

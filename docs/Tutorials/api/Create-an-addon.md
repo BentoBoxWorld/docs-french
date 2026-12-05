@@ -225,7 +225,7 @@ Les balises ci-dessus sont obligatoires et doivent être incluses dans chaque ad
            <td>
                <ul>
                    <li>La version est une chaîne arbitraire, mais le format le plus courant est MajorRelease.MinorRelease.Build (par exemple : 1.4.1).</li>
-                   <li>Généralement, tu l'incrémenterez à chaque fois que tu lances une nouvelle fonctionnalité ou une correction de bug.</li>
+                   <li>Généralement, tu l'incrémenteras à chaque fois que tu lances une nouvelle fonctionnalité ou une correction de bug.</li>
                    <li>
                        Affiché quand un utilisateur tape
                        <code>/bbox version</code>

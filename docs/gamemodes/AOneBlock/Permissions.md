@@ -1,6 +1,6 @@
 # Autorisations AOneBlock { #aoneblock-permissions }
 
-Les autorisations d'AOneBlock commencent par `aoneblock.`. Chaque autorisation est listée dans la [Référence des autorisations](../../BentoBox/Permissions.md) avec `[gamemode]` à la place de `aoneblock`. Pour les avantages VIP tels que des équipes plus grandes, des îles plus grandes et plus de maisons, consultez [Autorisations et Avantages VIP](../../BentoBox/Permissions-Guide.md).
+Les autorisations d'AOneBlock commencent par `aoneblock.`. Chaque autorisation est listée dans la [Référence des autorisations](../../BentoBox/Permissions.md) avec `[gamemode]` à la place de `aoneblock`. Pour les avantages VIP tels que des équipes plus grandes, des îles plus grandes et plus de maisons, consulte [Autorisations et Avantages VIP](../../BentoBox/Permissions-Guide.md).
 
 ## Commandes du joueur : qui les a par défaut { #player-commands-who-has-them-by-default }
 

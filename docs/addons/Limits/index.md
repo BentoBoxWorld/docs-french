@@ -206,7 +206,7 @@ Les comptages d'entités sont maintenus de façon incrémentale, donc tout évé
 
 === "recount-periodic"
     !!! summary "Description"
-        Balayez périodiquement les îles en ligne pour réconcilier leurs comptages d'entités, même pendant que les propriétaires restent connectés. Même coût et mises en garde que `recount-on-join`.
+        Balaie périodiquement les îles en ligne pour réconcilier leurs comptages d'entités, même pendant que les propriétaires restent connectés. Même coût et mises en garde que `recount-on-join`.
 
         Par défaut : `false`
 
@@ -242,7 +242,7 @@ Les propriétaires d'îles peuvent avoir des permissions exclusives qui remplace
 
 Les permissions s'activent quand le joueur se connecte.
 
-Les permissions d'utilisation sont (mettez le nom du mode de jeu, par exemple acidisland à l'avant):
+Les permissions d'utilisation sont (mets le nom du mode de jeu, par exemple acidisland à l'avant):
 
 ```
   GAMEMODE_NAME.limits.player.limits:
@@ -302,7 +302,7 @@ Certains articles ne peuvent pas être limités (pour l'instant). Les raisons so
 
 !!! info "Depuis la 1.31.0"
 
-Un autre plugin ou addon peut générer des entités que Limits ignore complètement. Ceci est utile pour les mobs temporaires comme les vagues d'événements ou les PNJ de minijeu qui ne doivent pas utiliser les limites d'entités de l'île. Marquez l'entité avec la clé de données persistantes `limits:exempt` (n'importe quelle valeur) **dans le consumer passé à `spawn`**, afin que le tag soit déjà présent quand `CreatureSpawnEvent` se déclenche :
+Un autre plugin ou addon peut générer des entités que Limits ignore complètement. Ceci est utile pour les mobs temporaires comme les vagues d'événements ou les PNJ de minijeu qui ne doivent pas utiliser les limites d'entités de l'île. Marque l'entité avec la clé de données persistantes `limits:exempt` (n'importe quelle valeur) **dans le consumer passé à `spawn`**, afin que le tag soit déjà présent quand `CreatureSpawnEvent` se déclenche :
 
 ```java
 NamespacedKey limitsExempt = NamespacedKey.fromString("limits:exempt");
@@ -344,7 +344,7 @@ Les entités non marquées sur la même île sont limitées comme d'habitude. Le
     Compatibilité : BentoBox API 2.7.1 · Paper Minecraft 1.21.11 – 26.3 · Java 21. Aucun changement de configuration.
 
     - 🐛 **Les recomptages ne manquent plus les mobs des chunks déchargés.** Les chunks chargés pour un recomptage pouvaient se décharger avant la fin du comptage : leurs mobs étaient alors comptés comme zéro et les comptages de l'île baissaient. Cela touchait surtout `calc` sur les îles de joueurs hors ligne et `recount-on-join` lorsque le propriétaire se connectait loin de son île. Les recomptages gardent désormais chaque chunk chargé (sans tick) jusqu'à ce que ses entités soient comptées, 100 chunks à la fois par monde.
-    - 🔡 **`calc all` et `entities`.** `/[admin_command] limits calc all` met toutes les îles possédées en file d'attente pour un recomptage ; ajoutez `entities` pour ne reconstruire que les comptages d'entités. `entities` fonctionne aussi pour un seul joueur : `calc <player> entities`. Voir [Commandes](#commands).
+    - 🔡 **`calc all` et `entities`.** `/[admin_command] limits calc all` met toutes les îles possédées en file d'attente pour un recomptage ; ajoute `entities` pour ne reconstruire que les comptages d'entités. `entities` fonctionne aussi pour un seul joueur : `calc <player> entities`. Voir [Commandes](#commands).
     - **Corrections des commandes de recomptage :** `recount` et `calc` ne laissent plus de tâche d'arrière-plan tourner indéfiniment et partagent désormais une même file d'attente ; demander le recomptage d'une île déjà en file indique qu'il est en cours ; un recomptage partiel interrompu par un arrêt du serveur est abandonné au lieu d'être enregistré ; le message d'expiration s'affiche désormais ; le message de joueur inconnu affiche le nom saisi.
 
     🔡 Le texte d'aide de `calc` et deux nouveaux messages (`admin.limits.calc.all-queued`, `admin.limits.calc.all-finished`) ont été ajoutés aux fichiers de locale. Les messages manquants se replient sur l'anglais.
@@ -421,10 +421,10 @@ Les entités non marquées sur la même île sont limitées comme d'habitude. Le
     Compatibilité : API BentoBox 2.7.1 · Paper Minecraft 1.21.11 – 26.2 · Java 21.
 
     - ⚙️ **Limites de groupes de blocs.** Une limite partagée sur un ensemble de matériaux de blocs (par exemple pistons + pistons collants, ou herbe/terre/terre labourée), afin que les joueurs ne puissent pas contourner une limite en convertissant des blocs apparentés. Configuré sous `blockgrouplimits`, avec des remplacements `-nether`/`-end`. Voir la section Configuration ci-dessus.
-    - ⚙️ **Limites de blocs personnalisés ItemsAdder & Oraxen.** Limitez les blocs personnalisés directement depuis `blocklimits` en utilisant leurs identifiants avec espace de noms.
+    - ⚙️ **Limites de blocs personnalisés ItemsAdder & Oraxen.** Limite les blocs personnalisés directement depuis `blocklimits` en utilisant leurs identifiants avec espace de noms.
     - ⚙️ **Permissions de limite des membres de l'équipe (optionnel).** Avec `apply-member-limit-perms: true`, les permissions `island.limit.*` des membres de l'équipe peuvent contribuer aux limites de l'île, et pas seulement celles du propriétaire.
     - 🔡 **Placeholders et API des limites atteintes.** De nouveaux placeholders `%Limits_<gamemode>_island_reached_limits%` (plus `_overworld`/`_nether`/`_end`) listent quelles limites sont au maximum, soutenus par une nouvelle API `Limits#getReachedLimits(...)`. Clôt le plus ancien ticket ouvert du suivi (déposé en 2018).
-    - ⚙️ **Les plantes empilables peuvent compter comme une seule.** Comptez optionnellement toute une tige de canne à sucre ou de bambou comme une seule plante (`stacked-plants-count-as-one`).
+    - ⚙️ **Les plantes empilables peuvent compter comme une seule.** Compte optionnellement toute une tige de canne à sucre ou de bambou comme une seule plante (`stacked-plants-count-as-one`).
     - ⚙️ **Option d'application silencieuse.** `show-limit-messages: false` désactive les messages de chat de limite atteinte tout en maintenant les limites appliquées.
     - 🔡 **Traductions manuelles des noms de matériaux/entités.** Les fichiers de locale peuvent désormais traduire les noms de blocs/entités affichés dans l'interface graphique et les messages de limite atteinte.
     - **Les cadres, cadres lumineux et peintures peuvent désormais être limités** sous `entitylimits`.

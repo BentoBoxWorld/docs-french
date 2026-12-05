@@ -67,7 +67,7 @@ island:
   max-homes: 1    # game mode config.yml
 ```
 
-ou donnez au propriétaire `bskyblock.island.maxhomes.<number>`. Les joueurs utilisent ensuite `/island sethome <name>`, `/island go <name>` et `/island homes`. Les administrateurs peuvent changer une île avec `/bsbadmin maxhomes <player> <number>`.
+ou donne au propriétaire `bskyblock.island.maxhomes.<number>`. Les joueurs utilisent ensuite `/island sethome <name>`, `/island go <name>` et `/island homes`. Les administrateurs peuvent changer une île avec `/bsbadmin maxhomes <player> <number>`.
 
 `/island go <name>` trouve le foyer même si le joueur se trompe avec les majuscules ou ne tape que le début du nom. Sur Minecraft 26 et versions ultérieures, un joueur avec plusieurs foyers qui tape `/island go` obtient une fenêtre contextuelle pour en choisir un (`island.dialogs.go-picker` dans le `config.yml` de BentoBox).
 
@@ -177,7 +177,7 @@ Le balayage des îles supprimées est sûr et activé par défaut. Le balayage d
 
 Les purgages ignorent les îles avec des joueurs en ligne, les îles de spawn, les îles protégées et les îles au-dessus de `purge-level`.
 
-!!! warning "Faites une sauvegarde en premier"
+!!! warning "Fais une sauvegarde en premier"
     La purge supprime les fichiers de région du disque et ne peut pas être annulée. Sauvegarde le dossier du monde avant ton premier purge. Les îles qui partagent un fichier de région avec une île active restent jusqu'à ce que la région soit claire.
 
 ## Îles multiples par joueur { #multiple-islands-per-player }
@@ -193,7 +193,7 @@ world:
   disallow-team-member-islands: true
 ```
 
-Ou donnez aux joueurs `bskyblock.island.number.<number>`. Voir [Îles Multiples](../ConcurrentIslands.md) pour comment les joueurs créent et passent entre les îles.
+Ou donne aux joueurs `bskyblock.island.number.<number>`. Voir [Îles Multiples](../ConcurrentIslands.md) pour comment les joueurs créent et passent entre les îles.
 
 ## Découvrir une île { #finding-out-about-an-island }
 
@@ -206,7 +206,7 @@ Ou donnez aux joueurs `bskyblock.island.number.<number>`. Voir [Îles Multiples]
 ## Dépannage { #troubleshooting }
 
 **Le serveur ne démarre pas après que j'ai modifié `distance-between-islands`.**
-Il ne peut pas changer une fois que les îles existent. Remettez l'ancienne valeur.
+Il ne peut pas changer une fois que les îles existent. Remets l'ancienne valeur.
 
 **L'autorisation d'un VIP pour une plus grande île ou plus de foyers ne s'est pas appliquée.**
 Les autorisations sont vérifiées pour le **propriétaire** de l'île, quand il se connecte (et à la création de l'île pour la portée). Fais que le propriétaire se déconnecte et se reconnecte.
@@ -215,7 +215,7 @@ Les autorisations sont vérifiées pour le **propriétaire** de l'île, quand il
 `/bsbadmin resets reset <player>`.
 
 **Une île supprimée est encore là.**
-Ses blocs s'en vont quand le fichier de région est nettoyé, au prochain balayage d'île supprimée (24 heures par défaut), ou exécutez `/bsbadmin purge deleted`. Si une autre île active partage le fichier de région, les blocs restent.
+Ses blocs s'en vont quand le fichier de région est nettoyé, au prochain balayage d'île supprimée (24 heures par défaut), ou exécute `/bsbadmin purge deleted`. Si une autre île active partage le fichier de région, les blocs restent.
 
 **L'utilisation du disque continue de croître.**
 Assure-toi que `deleted-sweep` est activé, et envisage `/bsbadmin purge <days>` ou le balayage de l'âge pour les îles abandonnées.

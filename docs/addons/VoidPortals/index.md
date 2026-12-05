@@ -13,7 +13,7 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 1. Place le fichier jar de l'addon dans le dossier des addons du plugin BentoBox.
 2. Redémarre le serveur.
-3. L'indicateur « Téléportation du monde du vide » est **désactivé par défaut** — activez-le par monde dans le panneau des paramètres d'administration du mode de jeu.
+3. L'indicateur « Téléportation du monde du vide » est **désactivé par défaut** — active-le par monde dans le panneau des paramètres d'administration du mode de jeu.
 
 ## Indicateurs
 

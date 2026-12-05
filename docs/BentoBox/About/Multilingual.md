@@ -33,7 +33,7 @@ general:
   default-language: en-US
 ```
 
-Puis redémarrez ou exécutez `/bentobox reload`. BentoBox ne détecte pas automatiquement la langue Minecraft d'un joueur.
+Puis redémarre ou exécute `/bentobox reload`. BentoBox ne détecte pas automatiquement la langue Minecraft d'un joueur.
 
 ### Joueurs choisissant une langue { #players-choosing-a-language }
 
@@ -67,9 +67,9 @@ Change chaque langue utilisée par tes joueurs, sinon les autres afficheront tou
 
 **Tes modifications sont conservées lors de la mise à jour.** Quand BentoBox ou un add-on est mis à jour, les nouveaux messages sont ajoutés aux fichiers sur ton serveur, mais les messages déjà présents ne sont pas écrasés. Cela signifie aussi que si une mise à jour améliore le libellé d'un message, tu ne le verras pas jusqu'à ce que tu supprimes cette ligne (ou le fichier entier) et que tu recharges.
 
-**Pour masquer un message**, définissez-le sur une chaîne vide : `creating-island: ""`. Les messages vides ne sont pas envoyés.
+**Pour masquer un message**, définis-le sur une chaîne vide : `creating-island: ""`. Les messages vides ne sont pas envoyés.
 
-**Pour vérifier les traductions manquantes**, exécutez `/bentobox locale`. Il compare chaque fichier de langue, pour BentoBox et chaque add-on, avec l'anglais et rapporte ce qui manque.
+**Pour vérifier les traductions manquantes**, exécute `/bentobox locale`. Il compare chaque fichier de langue, pour BentoBox et chaque add-on, avec l'anglais et rapporte ce qui manque.
 
 ## Couleurs et formatage { #colours-and-formatting }
 
@@ -85,7 +85,7 @@ Les anciens codes de couleur (`&a`, `&l`, `§c`) fonctionnent toujours.
 
 ## Comment un message est affiché { #how-a-message-is-shown }
 
-Par défaut, un message va au chat. Commencez-le par une balise pour l'afficher ailleurs :
+Par défaut, un message va au chat. Commence-le par une balise pour l'afficher ailleurs :
 
 | Balise | Affiche le message |
 |---|---|
@@ -137,7 +137,7 @@ La clé manque dans la langue du joueur, la langue par défaut du serveur et l'a
 Ton fichier conserve l'ancien texte. Supprime cette ligne ou le fichier entier et exécute `/bentobox reload locales`.
 
 **Tous les rangs de l'info-bulle d'un drapeau de protection ont la même couleur, ou les drapeaux n'affichent pas les indications « Clic gauche / Clic droit ».**
-Les fichiers de locale ont été écrits à l'origine par une ancienne version de BentoBox et contiennent encore l'ancien texte. BentoBox 3.23.7 affiche de nouveau correctement les couleurs des rangs avec les anciens fichiers, mais seuls des fichiers neufs comportent les indications de clic et toutes les corrections de formulation ultérieures. Pour les rafraîchir : arrêtez le serveur, renommez `plugins/BentoBox/locales/BentoBox/` (par exemple en `BentoBox-old`), démarrez le serveur pour que les fichiers actuels soient écrits, puis reportez-y vos propres modifications. La même méthode fonctionne pour le dossier d'un add-on dans `plugins/BentoBox/locales/<AddonName>/`.
+Les fichiers de locale ont été écrits à l'origine par une ancienne version de BentoBox et contiennent encore l'ancien texte. BentoBox 3.23.7 affiche de nouveau correctement les couleurs des rangs avec les anciens fichiers, mais seuls des fichiers neufs comportent les indications de clic et toutes les corrections de formulation ultérieures. Pour les rafraîchir : arrête le serveur, renomme `plugins/BentoBox/locales/BentoBox/` (par exemple en `BentoBox-old`), démarre le serveur pour que les fichiers actuels soient écrits, puis reporte-y tes propres modifications. La même méthode fonctionne pour le dossier d'un add-on dans `plugins/BentoBox/locales/<AddonName>/`.
 
 **Le fichier YAML ne se charge pas après édition.**
 Généralement un guillemet manquant ou une mauvaise indentation. Mets les messages contenant `:` ou `#` entre guillemets, et vérifie la console pour le numéro de ligne.

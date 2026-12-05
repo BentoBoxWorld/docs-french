@@ -45,7 +45,7 @@ Tiens-toi sur ton île et demande à un autre joueur (ou utilise un alt) de visi
 - Ouvrir des coffres
 - Interagir avec la plupart des objets
 
-Si les visiteurs peuvent casser des blocs, vérifiez les drapeaux de protection de l'île. Le propriétaire de l'île ouvre l'interface graphique des paramètres avec :
+Si les visiteurs peuvent casser des blocs, vérifie les drapeaux de protection de l'île. Le propriétaire de l'île ouvre l'interface graphique des paramètres avec :
 ```
 /island settings
 ```
@@ -59,7 +59,7 @@ Et en tant qu'administrateur, tu peux ouvrir les paramètres mondiaux avec :
 
 ## Étape 4 — Passe en revue les réglages clés { #etape-4-examinez-les-parametres-de-configuration-cle }
 
-Avant l'arrivée des joueurs, ouvrez le `config.yml` du mode de jeu (trouvé dans `plugins/BentoBox/addons/[GameMode]/`) et examinez ces paramètres :
+Avant l'arrivée des joueurs, ouvre le `config.yml` du mode de jeu (trouvé dans `plugins/BentoBox/addons/[GameMode]/`) et examine ces paramètres :
 
 | Paramètre | Qu'est-ce qu'il contrôle | Recommandation |
 |---|---|---|
@@ -86,7 +86,7 @@ BentoBox utilise le plugin de permissions de ton serveur (comme LuckPerms) pour 
 
 Remplace `[gamemode]` par le préfixe du mode de jeu (par ex. `bskyblock`, `acidisland`, `oneblock`).
 
-Pour voir la liste complète des permissions, exécutez :
+Pour voir la liste complète des permissions, exécute :
 ```
 /bentobox perms
 ```

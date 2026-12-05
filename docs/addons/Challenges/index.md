@@ -39,12 +39,12 @@ Le dernier config.yml se trouve [ici](https://github.com/BentoBoxWorld/Challenge
     Par défaut : `false`
 
 ??? note "gui-settings.description-color"
-    Couleur par défaut appliquée à chaque ligne du texte de description propre à un défi, pour ne pas avoir à préfixer chaque défi avec la même couleur. Utilise les balises MiniMessage, y compris hexadécimales (par exemple `<white>`, `<#55FFFF>` ou `<color:#55FFFF>`) ; les anciens codes `&` fonctionnent également toujours. Laissez vide pour ne pas définir de couleur par défaut. Une couleur écrite dans la description elle-même l'emporte toujours sur ce réglage. Sans effet sur les substitutions de locale propres à un défi.
+    Couleur par défaut appliquée à chaque ligne du texte de description propre à un défi, pour ne pas avoir à préfixer chaque défi avec la même couleur. Utilise les balises MiniMessage, y compris hexadécimales (par exemple `<white>`, `<#55FFFF>` ou `<color:#55FFFF>`) ; les anciens codes `&` fonctionnent également toujours. Laisse vide pour ne pas définir de couleur par défaut. Une couleur écrite dans la description elle-même l'emporte toujours sur ce réglage. Sans effet sur les substitutions de locale propres à un défi.
 
     Par défaut : `''`
 
 ??? note "gui-settings.reward-text-color"
-    Couleur par défaut appliquée à chaque ligne du texte de récompense propre à un défi, aussi bien pour la première fois que pour les répétitions. Même format que `description-color`. Laissez vide pour ne pas définir de couleur par défaut.
+    Couleur par défaut appliquée à chaque ligne du texte de récompense propre à un défi, aussi bien pour la première fois que pour les répétitions. Même format que `description-color`. Laisse vide pour ne pas définir de couleur par défaut.
 
     Par défaut : `''`
 

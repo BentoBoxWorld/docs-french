@@ -40,7 +40,7 @@ Tu peux trouver le dernier fichier config : [config.yml](https://github.com/Bent
     Défaut: `10`. Les configs existantes récupèrent le défaut automatiquement.
 
 !!! info "`island.phase-finales`"
-    Indique si les phases se terminent par un combat de boss. Une phase dont le fichier comporte une section `finale:` se termine par un boss qui doit être vaincu avant que le bloc magique ne passe à la phase suivante. Réglez-le sur `false` pour désactiver toutes les finales. Voir [Finales de phase](Phases.md#phase-finales-the-boss-that-ends-a-phase).
+    Indique si les phases se terminent par un combat de boss. Une phase dont le fichier comporte une section `finale:` se termine par un boss qui doit être vaincu avant que le bloc magique ne passe à la phase suivante. Règle-le sur `false` pour désactiver toutes les finales. Voir [Finales de phase](Phases.md#phase-finales-the-boss-that-ends-a-phase).
 
     Par défaut : `true`. Il est ajouté automatiquement aux configs existantes.
 
@@ -424,7 +424,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces utilisa
 
     Par exemple, sur AOneBlock, la commande `[player_command]` par défaut est `ob`, et la commande `[admin_command]` par défaut est `oba`.
 
-    Sachez que cet addon permet de modifier les alias de commandes des joueurs dans le fichier `config.yml` de l'addon.
+    Sache que cet addon permet de modifier les alias de commandes des joueurs dans le fichier `config.yml` de l'addon.
 
 === "Commandes uniques pour joueur AOneBlock"
     - `/[player_command] count` : envoie un message dans le chat sur la progression actuelle de la phase.
@@ -911,7 +911,7 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
 
     🔺 **Les installations existantes ne reçoivent pas automatiquement les nouveaux fichiers de phase.** Les fichiers de `addons/AOneBlock/phases/` ne sont jamais écrasés. En 1.26.0, tu devais copier toi-même `15000_sulfur_caves.yml` et `15000_sulfur_caves_chests.yml` depuis le jar ; à partir de la 1.26.1, la réconciliation les restaure pour toi.
 
-    🔡 **De nouvelles clés de locale** ont été ajoutées pour l'éditeur d'ordre des phases — régénérez ou mettez à jour les fichiers de locale traduits.
+    🔡 **De nouvelles clés de locale** ont été ajoutées pour l'éditeur d'ordre des phases — régénère ou mets à jour les fichiers de locale traduits.
 
     [Release v1.26.0](https://github.com/BentoBoxWorld/AOneBlock/releases/tag/1.26.0)
 
@@ -927,7 +927,7 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
 
     🔺 **Ton `phases_index.yml` sera probablement réécrit au premier démarrage** pour correspondre aux fichiers de ton dossier phases. Surveille dans le journal les lignes commençant par `Phase index:` — elles indiquent exactement ce qui a été repointé, restauré, ajouté ou retiré. Les phases qui avaient disparu après la mise à niveau en 1.26.0 reviennent d'elles-mêmes.
 
-    🔺 **Pour retirer une phase définitivement, supprimez ses fichiers,** ou désactivez-la dans le panneau. Supprimer uniquement son entrée d'index ne fonctionne plus — la réconciliation réajoute tout fichier de phase qu'elle trouve.
+    🔺 **Pour retirer une phase définitivement, supprime ses fichiers,** ou désactive-la dans le panneau. Supprimer uniquement son entrée d'index ne fonctionne plus — la réconciliation réajoute tout fichier de phase qu'elle trouve.
 
     🔡 **Clés de locale nouvelles et modifiées** pour l'invite de longueur et le texte remanié du panneau.
 
@@ -1004,7 +1004,7 @@ AOneBlock a quelques événements personnalisés qui ne sont appelés que dans A
     Compatibilité : API BentoBox 3.22.0+ · Minecraft 26.x ou 1.21.5+ (Sulfur Caves nécessite 26.2+, Dappled Forest nécessite 26.3+) · Java 25.
 
     - ⚔️ **Finales de phase.** Chaque phase fournie se termine désormais par un combat de boss. Quand le dernier bloc d'une phase est miné, le bloc magique se scelle et un boss surgit dessus ; la phase suivante ne commence pas tant que le boss n'est pas mort. Chacune des 21 phases fournies a son propre boss, de The Colossus (un géant) à la fin de Plains jusqu'au Warden à la fin de Deep Dark. Voir [Finales de phase](Phases.md#phase-finales-the-boss-that-ends-a-phase) pour les règles et toutes les options.
-    - ⚙️ **Nouvelle option de config `island.phase-finales`** (`true` par défaut). Réglez-la sur `false` pour désactiver toutes les finales. Elle est ajoutée automatiquement au `config.yml`.
+    - ⚙️ **Nouvelle option de config `island.phase-finales`** (`true` par défaut). Règle-la sur `false` pour désactiver toutes les finales. Elle est ajoutée automatiquement au `config.yml`.
     - 🛠️ **Pour les développeurs :** `PhaseFinaleStartEvent` (annulable ; l'annuler supprime le combat) et `PhaseFinaleEndEvent` sont déclenchés au début et à la fin de chaque combat. Voir [Événements](#events).
 
     🔺 **Les serveurs existants n'obtiennent pas les boss automatiquement.** Tes fichiers de phase appartiennent à ton serveur et une mise à niveau ne les écrase jamais : ils n'ont donc pas de section `finale:`. Pour ajouter les boss, copie la section `finale:` de chaque [fichier de phase fourni](https://github.com/BentoBoxWorld/AOneBlock/tree/master/src/main/resources/phases) dans ton propre fichier dans `plugins/BentoBox/addons/AOneBlock/phases/` et redémarre. Les nouvelles installations les ont dès le départ.

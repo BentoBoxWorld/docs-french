@@ -15,7 +15,7 @@ Un plugin de coffre de mort conventionnel suppose deux choses : que le joueur es
 - **Les îles d'autres joueurs.** Un visiteur qui meurt ne peut généralement pas construire là, ne peut généralement pas casser le coffre, et ne peut souvent pas l'ouvrir non plus.
 - **Le sauvage.** L'espace entre les îles n'est ni protégé ni accessible sans voler.
 
-C'est pourquoi le conseil habituel finit par être « activez juste `keepInventory` » — et avec cela, mourir n'a plus aucune importance.
+C'est pourquoi le conseil habituel finit par être « active juste `keepInventory` » — et avec cela, mourir n'a plus aucune importance.
 
 DeathChest résout le problème du placement à la place, donc la mort peut toujours coûter quelque chose sans tout coûter.
 
@@ -67,27 +67,27 @@ C'est ainsi qu'un joueur récupère un coffre qui ne pouvait pas être placé da
 
 ### deathchest tp {number}
 **Commande** : `/[commande joueur] deathchest tp {number}`
-**Description** : Téléportez le joueur à ce coffre de mort.
+**Description** : Téléporte le joueur à ce coffre de mort.
 **Permission** : `[gamemode].deathchest.teleport`. Défaut : `true`.
 **Exemple** : `/[commande joueur] deathchest tp 1`
 
-Requiert que `commands.allow-teleport` soit `true` dans `config.yml`. Un coffre sans bloc dans le monde ne peut pas être visité — réclamez-le à la place.
+Requiert que `commands.allow-teleport` soit `true` dans `config.yml`. Un coffre sans bloc dans le monde ne peut pas être visité — réclame-le à la place.
 
 ### admin deathchest
 **Commande** : `/[commande administrateur] deathchest`
-**Description** : Rapportez combien de coffres de mort sont stockés sur le serveur.
+**Description** : Rapporte combien de coffres de mort sont stockés sur le serveur.
 **Permission** : `[gamemode].admin.deathchest`. Défaut : `op`.
 
 ### admin deathchest {player}
 **Commande** : `/[commande administrateur] deathchest {player}`
 **Alias** : `deathchests`
-**Description** : Répertoriez les coffres de mort d'un joueur, montrant où le coffre est et où il est mort. Ces deux diffèrent quand le coffre a été relocalisé à l'île, ce qui rend facile de voir une mort au vide ou en mer en un coup d'œil.
+**Description** : Répertorie les coffres de mort d'un joueur, montrant où le coffre est et où il est mort. Ces deux diffèrent quand le coffre a été relocalisé à l'île, ce qui rend facile de voir une mort au vide ou en mer en un coup d'œil.
 **Permission** : `[gamemode].admin.deathchest`. Défaut : `op`.
 **Exemple** : `/[commande administrateur] deathchest tastybento`
 
 ### admin deathchest purge
 **Commande** : `/[commande administrateur] deathchest purge`
-**Description** : Expliquez tous les coffres qui sont déjà en retard immédiatement, plutôt que d'attendre la prochaine vérification.
+**Description** : Explique tous les coffres qui sont déjà en retard immédiatement, plutôt que d'attendre la prochaine vérification.
 **Permission** : `[gamemode].admin.deathchest`. Défaut : `op`.
 
 !!! tip
@@ -235,7 +235,7 @@ chest:
 ```
 
 ### Protéger des explosions
-Empêchez les coffres de mort d'être soufflés par des creepers, TNT et ainsi de suite.
+Empêche les coffres de mort d'être soufflés par des creepers, TNT et ainsi de suite.
 
 ```yml
 chest:
@@ -243,7 +243,7 @@ chest:
 ```
 
 ### Stocker l'expérience
-Stockez l'expérience abandonnée du joueur avec le coffre et remettez-la quand il est ouvert.
+Stocke l'expérience abandonnée du joueur avec le coffre et remets-la quand il est ouvert.
 
 ```yml
 experience:

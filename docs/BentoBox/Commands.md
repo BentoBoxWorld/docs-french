@@ -1,6 +1,6 @@
 # Commandes { #commands }
 
-Toutes les commandes de BentoBox et ses modes de jeu, générées depuis la source de BentoBox. Pour savoir comment les utiliser, consultez les [Guides Administrateur](About/Teams.md) et le [Guide du Joueur](Player-Guide.md).
+Toutes les commandes de BentoBox et ses modes de jeu, générées depuis la source de BentoBox. Pour savoir comment les utiliser, consulte les [Guides Administrateur](About/Teams.md) et le [Guide du Joueur](Player-Guide.md).
 
 ## Comment les commandes des modes de jeu sont nommées { #how-game-mode-commands-are-named }
 
@@ -27,14 +27,14 @@ La commande `/bentobox` (alias `/bbox`) gère BentoBox lui-même.
 |---|---|---|
 | `/bentobox about` | Informations sur le copyright et la licence | `bentobox.about` |
 | `/bentobox version` | Versions BentoBox, addon et serveur. Inclue ceci quand tu demandes de l'aide | `bentobox.version` |
-| `/bentobox reload` | Rechargez BentoBox et tous les addons, les paramètres, les locales et les modèles de menu | `bentobox.admin.reload` |
-| `/bentobox reload locales` | Rechargez seulement les fichiers de locale | `bentobox.admin.reload` |
+| `/bentobox reload` | Recharger BentoBox et tous les addons, les paramètres, les locales et les modèles de menu | `bentobox.admin.reload` |
+| `/bentobox reload locales` | Recharger seulement les fichiers de locale | `bentobox.admin.reload` |
 | `/bentobox manage` | Ouvrir le Panneau de Gestion | `bentobox.admin.manage` |
 | `/bentobox catalog` | Ouvrir le catalogue des modes de jeu et des addons | `bentobox.admin.catalog` |
 | `/bentobox locale` | Vérifier les fichiers de locale pour les traductions manquantes | `bentobox.admin.locale` |
 | `/bentobox migrate` | Déplacer les données d'un type de base de données à un autre. Voir [Changer de Base de Données](Database-transition.md) | `bentobox.admin.migrate` |
 | `/bentobox perms` | Affiche chaque permission de commande et sa valeur par défaut (console uniquement) | `bentobox.admin.perms` |
-| `/bentobox rank [list \| add \| remove] [rank reference] [rank value]` | Énumérez, ajoutez ou supprimez les rangs de l'île. Voir [Équipes et Rangs](About/Teams.md#custom-ranks) | `bentobox.admin.rank` |
+| `/bentobox rank [list \| add \| remove] [rank reference] [rank value]` | Énumérer, ajouter ou supprimer les rangs de l'île. Voir [Équipes et Rangs](About/Teams.md#custom-ranks) | `bentobox.admin.rank` |
 | `/bentobox placeholders` | Ouvrir le navigateur de placeholders | `bentobox.admin.placeholders` |
 | `/bentobox dump-placeholders` | Écrire chaque placeholder enregistré dans un fichier markdown | `bentobox.admin.dump-placeholders` |
 
@@ -138,8 +138,8 @@ Les commandes d'administration sont des opérateurs par défaut. Les commandes a
 | `/[admin_command] team disband <owner>` | Dissoudre l'équipe du propriétaire | `[gamemode].mod.team.disband` |
 | `/[admin_command] team disbandall` | Supprimer chaque membre et sous-propriétaire de chaque île dans ce monde | `[gamemode].mod.team.disbandall` |
 | `/[admin_command] team kick <team player> [x,y,z]` | Expulser un joueur d'une équipe | `[gamemode].mod.team.kick` |
-| `/[admin_command] team maxsize <player> <size>` | Définir la taille maximale de l'équipe pour l'île d'un joueur (utilisez 0 pour réinitialiser à la valeur par défaut du monde) | `[gamemode].mod.team.maxsize` |
-| `/[admin_command] team setowner <player> [island owner]` | Transférer la propriété de l'île au joueur. Nommez le propriétaire de l'île actuel pour l'exécuter depuis la console | `[gamemode].mod.team.setowner` |
+| `/[admin_command] team maxsize <player> <size>` | Définir la taille maximale de l'équipe pour l'île d'un joueur (utilise 0 pour réinitialiser à la valeur par défaut du monde) | `[gamemode].mod.team.maxsize` |
+| `/[admin_command] team setowner <player> [island owner]` | Transférer la propriété de l'île au joueur. Nomme le propriétaire de l'île actuel pour l'exécuter depuis la console | `[gamemode].mod.team.setowner` |
 | `/[admin_command] tp <player> [player's island]` | Téléporter à l'île d'un joueur | `[gamemode].admin.tp` |
 | `/[admin_command] tpend <player> [player's island]` | Téléporter à l'île d'un joueur dans l'End | `[gamemode].admin.tp` |
 | `/[admin_command] tpnether <player> [player's island]` | Téléporter à l'île d'un joueur dans le Nether | `[gamemode].admin.tp` |

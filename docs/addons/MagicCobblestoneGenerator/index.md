@@ -184,7 +184,7 @@ Redémarre le serveur après l'édition pour que les nouvelles valeurs soient ch
 
 === "exhaustion.cooldown"
     !!! summary "Description"
-        Combien de temps, en **minutes**, un générateur reste en cooldown après avoir atteint sa limite d'épuisement. S'applique à chaque niveau de générateur. Réglez-le à `0` pour ne pas avoir de cooldown supplémentaire : le générateur s'arrête simplement jusqu'à la fin de la période actuelle.
+        Combien de temps, en **minutes**, un générateur reste en cooldown après avoir atteint sa limite d'épuisement. S'applique à chaque niveau de générateur. Règle-le à `0` pour ne pas avoir de cooldown supplémentaire : le générateur s'arrête simplement jusqu'à la fin de la période actuelle.
 
         Défaut : `1440` (24 heures)
 
@@ -205,7 +205,7 @@ Chaque île compte les blocs séparément pour chaque niveau de générateur qu'
 5. Quand le cooldown est terminé, une nouvelle période démarre et le comptage revient à 0. Si la période se termine sans que la limite soit atteinte, le comptage revient aussi à 0.
 
 !!! example
-    Avec `limit: 10`, `period: 60`, `cooldown: 1440` : si une île crée 10 blocs en une heure, le générateur s'arrête ensuite pendant 24 heures. Pour laisser les joueurs créer 10 blocs par heure puis attendre simplement la fin de l'heure, réglez `cooldown: 0`. Pour une pause courte, réglez quelque chose comme `cooldown: 30`.
+    Avec `limit: 10`, `period: 60`, `cooldown: 1440` : si une île crée 10 blocs en une heure, le générateur s'arrête ensuite pendant 24 heures. Pour laisser les joueurs créer 10 blocs par heure puis attendre simplement la fin de l'heure, règle `cooldown: 0`. Pour une pause courte, règle quelque chose comme `cooldown: 30`.
 
 !!! tip "Voir l'état actuel"
     Les placeholders `[gamemode]_magiccobblestonegenerator_generator_exhaustion_status` (blocs faits / limite pour chaque générateur actif) et `[gamemode]_magiccobblestonegenerator_exhausted_generator_names` (générateurs en cooldown) montrent où en est une île.
@@ -253,7 +253,7 @@ Les générateurs peuvent être verrouillés derrière des exigences plus riches
 Un niveau de générateur peut produire des **blocs personnalisés** d'ItemsAdder, CraftEngine, Oraxen et Nexo, et pas seulement des matériaux vanilla — par exemple un minerai ItemsAdder incrusté de diamants entre dans le mélange aléatoire pondéré aux côtés de tout le reste. Tous les accès à ces plugins passent par les hooks du cœur de BentoBox, de sorte que le complément n'en dépend jamais directement.
 
 - Les blocs sont stockés sous forme d'identifiants texte : des noms vanilla comme `COBBLESTONE`, ou des identifiants préfixés par fournisseur `itemsadder:namespace:id`, `craftengine:namespace:id`, `oraxen:id`, `nexo:id`. **Les bases de données et modèles existants se chargent sans modification.**
-- Le panneau d'édition admin a un bouton **Ajouter un bloc personnalisé** — saisissez l'identifiant dans le chat et il est validé par rapport au registre des hooks. Les panneaux affichent les blocs personnalisés avec la texture et le nom d'affichage propres au fournisseur.
+- Le panneau d'édition admin a un bouton **Ajouter un bloc personnalisé** — saisis l'identifiant dans le chat et il est validé par rapport au registre des hooks. Les panneaux affichent les blocs personnalisés avec la texture et le nom d'affichage propres au fournisseur.
 - Si un bloc personnalisé sélectionné est indisponible au moment de la génération (le fournisseur ou le bloc est absent), le générateur se rabat sur le bloc vanilla et explique pourquoi via `/[admin_command] generator why`, plutôt que d'échouer silencieusement. Les blocs personnalisés non enregistrés dans un modèle sont importés avec un avertissement, afin que les modèles restent portables entre serveurs.
 
 !!! note "Disponibilité des fournisseurs"
@@ -271,13 +271,13 @@ Un niveau de générateur peut produire des **blocs personnalisés** d'ItemsAdde
     Attention, cet addon permet de modifier les alias des commandes joueur dans le fichier `config.yml` de l'addon.
 
 === "Commandes joueur"
-    - `/[player_command] generator`: Accédez à l'interface graphique de sélection du générateur.
-    - `/[player_command] generator view <generator>`: Accédez à la vue détaillée d'un générateur spécifique.
+    - `/[player_command] generator`: Accède à l'interface graphique de sélection du générateur.
+    - `/[player_command] generator view <generator>`: Accède à la vue détaillée d'un générateur spécifique.
     - `/[player_command] generator activate <generator> [false]`: Permet d'activer (ou désactiver) un générateur spécifique.
     - `/[player_command] generator buy <generator>`: Permet d'acheter un générateur spécifique.
 
 === "Commandes admin"
-    - `/[admin_command] generator`: Accédez à l'interface graphique admin de l'addon
+    - `/[admin_command] generator`: Accède à l'interface graphique admin de l'addon
     - `/[admin_command] generator import`: Importe le fichier modèle par défaut - `/plugins/BentoBox/addons/MagicCobblestoneGenerator/generatorTemplate.yml`.
     - `/[admin_command] generator database import <file>`: Permet d'importer la base de données exportée <file>.
     - `/[admin_command] generator database export <file>`: Permet d'exporter la base de données dans <file> sauvegardé dans le dossier `/plugins/BentoBox/addons/MagicCobblestoneGenerator/`.
@@ -304,7 +304,7 @@ Un niveau de générateur peut produire des **blocs personnalisés** d'ItemsAdde
     
 ??? question "Quelque chose manque?"
     Tu peux trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/resources/addon.yml) de cet addon.  
-    Si quelque chose manque effectivement à la liste ci-dessous, veuillez nous le signaler!
+    Si quelque chose manque effectivement à la liste ci-dessous, signale-le-nous!
 
 
 ## Placeholders
@@ -427,7 +427,7 @@ Un niveau de générateur peut produire des **blocs personnalisés** d'ItemsAdde
     - 🐛 **Crashes corrigés** lors de l'achat d'un générateur sur une île de départ ou non possédée, et lors de l'activation d'un générateur avec `overwrite-on-active` alors qu'un générateur supprimé était actif.
     - 🐛 **Contrôles de plage de hauteur.** La hauteur min ne peut plus être définie au-dessus de la hauteur max dans le panneau d'édition du générateur, et les messages d'erreur de plage de hauteur apparaissent maintenant.
     - 🐛 **Les titres du panneau Admin** ne dépassent plus le bord de la fenêtre : les panneaux de générateur, bundle et île affichent uniquement le nom, coupé avec « … » si nécessaire.
-    - 🔡 **Remarque sur les locales :** BentoBox n'écrase pas les fichiers de locale qu'il a déjà copiés dans `plugins/BentoBox/locales/MagicCobblestoneGenerator/`. Renommez ou supprimez ce dossier (après avoir sauvegardé toute modification) pour récupérer le texte modifié.
+    - 🔡 **Remarque sur les locales :** BentoBox n'écrase pas les fichiers de locale qu'il a déjà copiés dans `plugins/BentoBox/locales/MagicCobblestoneGenerator/`. Renomme ou supprime ce dossier (après avoir sauvegardé toute modification) pour récupérer le texte modifié.
 
     [Release v2.10.1](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/releases/tag/2.10.1)
 
@@ -466,7 +466,7 @@ Un niveau de générateur peut produire des **blocs personnalisés** d'ItemsAdde
     **Publié :** 3 juillet 2026
 
     - ⚙️ **Épuisement du générateur.** Limitation optionnelle du nombre de blocs qu'un générateur produit par période, avec un cooldown une fois la limite atteinte. Configurable globalement (`exhaustion.*` dans `config.yml`) et par niveau de générateur (`exhaustion-limit` dans le modèle). Opt-in et désactivé par défaut. Voir la section Configuration ci-dessus.
-    - **Plages de hauteur par bloc.** Limitez les générateurs et les blocs individuels à un niveau Y minimum/maximum, avec de nouveaux contrôles de l'interface graphique et une lore de face utilisateur.
+    - **Plages de hauteur par bloc.** Limite les générateurs et les blocs individuels à un niveau Y minimum/maximum, avec de nouveaux contrôles de l'interface graphique et une lore de face utilisateur.
     - 🔡 **Nouveaux placeholders** `[gamemode]_magiccobblestonegenerator_generator_exhaustion_status` et `[gamemode]_magiccobblestonegenerator_exhausted_generator_names` exposent l'état d'épuisement.
     - 🔡 🔺 **Locales MiniMessage + 13 nouvelles langues.** Chaque fichier de locale a été converti des codes couleur `&` legacy vers MiniMessage (que BentoBox 3.14 rend nativement), et des traductions ont été ajoutées pour cs, hr, hu, id, it, ja, ko, lv, nl, pt, pt-BR, ro et zh-HK — 24 locales au total, correspondant à BentoBox core. Si tu as conservé tes propres modifications à n'importe quel fichier `locales/*.yml`, réapplique-les au format MiniMessage (ou supprime le fichier pour régénérer un frais).
     - 🔺 **Modernisé pour BentoBox 3.14 / Java 21.** Mis à jour vers l'API BentoBox et Paper actuels, avec la suite de tests migrée vers MockBukkit. Cette version ne se chargera pas sur les anciennes versions de BentoBox ou Java — mets d'abord à jour BentoBox.

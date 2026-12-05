@@ -37,7 +37,7 @@ Regardons la classe Settings (à nouveau, certaines lignes ont été supprimées
 @ConfigComment("")
 public class Settings implements DataObject, WorldSettings {
 
-    @ConfigComment("Permettez à l'obsidienne d'être recueillie avec un seau vide dans la lave")
+    @ConfigComment("Permets à l'obsidienne d'être recueillie avec un seau vide dans la lave")
     @ConfigEntry(path = "general.allow-obsidian-scooping")
     private boolean allowObsidianScooping = true;
 
@@ -49,10 +49,10 @@ Ce que tu vois ici sont beaucoup de notations suivies par la déclaration de cla
 . L'annotation @StoreAt avant la classe définit où ce fichier de configuration sera enregistré. Il est relatif au dossier de données du plugin BentoBox. Les fichiers ne doivent être enregistrés que dans le dossier BentoBox. C'est très important que tu déclares explicitement cet emplacement !
 . L'annotation @Comment est utilisée pour ajouter une ligne de commentaire dans le fichier YAML. Le placeholder « [version] » est automatiquement remplacé par le numéro de version du complément.
 . La classe doit implémenter à la fois DataObject et WorldSettings. DataObject est utilisé pour que la classe puisse être enregistrée dans la base de données (via BBConfig) et WorldSettings est utilisé parce que c'est un complément Game Mode
-. Le champ « allowObsidianScooping » est déclaré, avec une valeur par défaut et il a une annotation de commentaire et une annotation @ConfigEntry. Celle-ci est utilisée pour définir où cette valeur sera placée dans le fichier YAML. Remarquez que les entrées YAML sont généralement placées dans le même ordre qu'elles sont écrites dans le code sauf si @ConfigEntry force les place ailleurs.
+. Le champ « allowObsidianScooping » est déclaré, avec une valeur par défaut et il a une annotation de commentaire et une annotation @ConfigEntry. Celle-ci est utilisée pour définir où cette valeur sera placée dans le fichier YAML. Remarque que les entrées YAML sont généralement placées dans le même ordre qu'elles sont écrites dans le code sauf si @ConfigEntry force les place ailleurs.
 . Après la déclaration du champ, tu dois aussi créer un getter et un setter pour le champ. (Non affiché dans le code)
 
-Remarquez qu'en implémentant l'interface WorldSetting, tu devras @Override un certain nombre de getters pour les paramètres mondiaux obligatoires. Dans la classe BSkyBlock Settings, presque tous ceux-ci sont chargés à partir du fichier de configuration. Une exception est le *Optional<Addon> getAddon()*. Cela doit retourner l'instance du complément. En ce moment, le complément doit le définir. À l'avenir, BentoBox peut le faire.
+Remarque qu'en implémentant l'interface WorldSetting, tu devras @Override un certain nombre de getters pour les paramètres mondiaux obligatoires. Dans la classe BSkyBlock Settings, presque tous ceux-ci sont chargés à partir du fichier de configuration. Une exception est le *Optional<Addon> getAddon()*. Cela doit retourner l'instance du complément. En ce moment, le complément doit le définir. À l'avenir, BentoBox peut le faire.
 
 = Enregistrement du Monde avec BentoBox
 
@@ -75,7 +75,7 @@ addon.getPlugin().registerWorld(islandWorld, addon.getSettings());
 
 // Crée les mondes nether et end si nécessaire (non affiché)
 
-// Chargez les schematics
+// Charge les schematics
 addon.getPlugin().getSchemsManager().loadIslands(islandWorld);
 ----
 
