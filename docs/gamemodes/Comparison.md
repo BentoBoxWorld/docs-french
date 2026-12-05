@@ -53,7 +53,7 @@ Tu peux aussi lancer **plusieurs modes à la fois** — de nombreux serveurs pro
 **StrangerRealms** — La dimension miroir À l'envers ajoute une couche de stratégie. Mieux adapté aux joueurs à l'aise avec Minecraft et prêts pour quelque chose de plus complexe.
 
 ### Je veux un jeu d'économie axé sur le commerce
-**TradeWinds** — Achetez bon marché et vendez cher dans un océan infini généré procéduralement composé de ports de commerce PNJ. La difficulté est géographique : les eaux près du spawn sont patrouillées et calmes, tandis que la contrebande, les pirates et l'espace des primes PvP attendent plus loin — donc cela fonctionne pour un serveur familial et un serveur impitoyable à la fois. Nécessite Vault et un module d'économie.
+**TradeWinds** — Achète bon marché et vends cher dans un océan infini généré procéduralement composé de ports de commerce PNJ. La difficulté est géographique : les eaux près du spawn sont patrouillées et calmes, tandis que la contrebande, les pirates et l'espace des primes PvP attendent plus loin — donc cela fonctionne pour un serveur familial et un serveur impitoyable à la fois. Nécessite Vault et un module d'économie.
 
 ---
 
@@ -79,7 +79,7 @@ La plupart des addons BentoBox fonctionnent avec tous les modes de jeu. Quelques
 
 \*\*\*\* ChunkBlock **nécessite** le module Level — le niveau d'île est la devise utilisée pour réclamer les chunks, et ChunkBlock se désactive lui-même si Level est manquant.
 
-\*\*\*\*\* ChunkBlock génère le Nether et l'End désactivés par défaut. Activez l'un ou l'autre et il obtient son propre chunk central et les mêmes règles de réclamation basées sur le niveau ; le bloc magique n'existe que dans l'overworld.
+\*\*\*\*\* ChunkBlock génère le Nether et l'End désactivés par défaut. Active l'un ou l'autre et il obtient son propre chunk central et les mêmes règles de réclamation basées sur le niveau ; le bloc magique n'existe que dans l'overworld.
 
 ---
 

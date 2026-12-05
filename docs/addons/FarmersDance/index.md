@@ -8,8 +8,8 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 ## Installation
 
-1. Placez le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
-2. Redémarrez le serveur
+1. Place le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
+2. Redémarre le serveur
 3. L'addon générera un fichier config que tu peux modifier.
 
 ## Informations

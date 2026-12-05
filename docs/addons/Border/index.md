@@ -12,16 +12,16 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
-1. Redémarrez le serveur (pour activer l'addon et avoir le fichier `config.yml` généré)
-2. Placez le fichier jar de l'addon dans le dossier `plugins/BentoBox/addons`
-3. Personnalisez les paramètres dans `config.yml` (facultatif)
-4. Redémarrez le serveur pour appliquer les nouveaux paramètres
+1. Redémarre le serveur (pour activer l'addon et avoir le fichier `config.yml` généré)
+2. Place le fichier jar de l'addon dans le dossier `plugins/BentoBox/addons`
+3. Personnalise les paramètres dans `config.yml` (facultatif)
+4. Redémarre le serveur pour appliquer les nouveaux paramètres
 
 ## Commandes
 
 !!! tip
-    `[player_command]` est une commande qui diffère selon le mode de jeu que vous exécutez.
-    Le fichier `config.yml` des modes de jeu contient des paramètres qui vous permettent de modifier cette valeur.
+    `[player_command]` est une commande qui diffère selon le mode de jeu que tu exécutes.
+    Le fichier `config.yml` des modes de jeu contient des paramètres qui te permettent de modifier cette valeur.
     Par exemple, sur BSkyBlock, la `[player_command]` par défaut est `island`.
 
 ### border
@@ -31,7 +31,7 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ### border type {...}
 **Commande**: `/[player command] border type {barrier | vanilla}`
-**Description**: Définit le type de bordure. Exécutez sans argument pour basculer entre les types disponibles.
+**Description**: Définit le type de bordure. Exécute sans argument pour basculer entre les types disponibles.
 **Permission**: `[gamemode].border.type`. Défaut: `true`.
 **Exemple**: `/[player command] border type barrier`
 
@@ -51,9 +51,9 @@ Chaque couleur nécessite ensuite sa propre permission : `[gamemode].border.colo
 !!! warning "Upgrading from before 4.8.5"
 
 !!! tip
-    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que vous exécutez.
-    Le préfixe est le nom du mode de jeu en minuscules, c'est-à-dire que si vous utilisez BSkyBlock, le préfixe est `bskyblock`.
-    De même, si vous utilisez AcidIsland, le préfixe est `acidisland`.
+    `[gamemode]` est un préfixe qui diffère selon le mode de jeu que tu exécutes.
+    Le préfixe est le nom du mode de jeu en minuscules, c'est-à-dire que si tu utilises BSkyBlock, le préfixe est `bskyblock`.
+    De même, si tu utilises AcidIsland, le préfixe est `acidisland`.
 
 ## Configuration
 
@@ -81,8 +81,8 @@ disabled-gamemodes: []
 ### Type de bordure
 Le type de bordure par défaut que les nouveaux joueurs reçoivent. Il y a deux choix :
 
-- `VANILLA` — utilise l'effet de bordure de monde natif de Minecraft (le mur tremblotant que vous voyez dans le jeu vanilla). Elle peut être teintée d'une couleur.
-- `BARRIER` — utilise des blocs de barrière invisibles et des particules colorées qui n'apparaissent que lorsque vous vous en approchez.
+- `VANILLA` — utilise l'effet de bordure de monde natif de Minecraft (le mur tremblotant que tu vois dans le jeu vanilla). Elle peut être teintée d'une couleur.
+- `BARRIER` — utilise des blocs de barrière invisibles et des particules colorées qui n'apparaissent que lorsque tu t'en approches.
 
 Les joueurs disposant d'une permission peuvent changer leur propre bordure avec `/[player command] border type`. S'ils n'ont pas la permission, ils reçoivent ce que tu as défini ici.
 
@@ -142,7 +142,7 @@ use-barrier-blocks: true
 
 ### Comportement de bordure par défaut
 Les joueurs peuvent activer et désactiver la bordure avec une commande s'ils disposent de la bonne permission.
-Ce paramètre définit le paramètre par défaut activé ou désactivé; définissez-le sur `true` pour l'avoir activé par défaut.
+Ce paramètre définit le paramètre par défaut activé ou désactivé; définis-le sur `true` pour l'avoir activé par défaut.
 
 ```yml
 show-by-default: true
@@ -151,10 +151,10 @@ show-by-default: true
 ### Afficher la bordure de la plage de protection maximale.
 S'applique uniquement aux joueurs qui n'utilisent **pas** le type de bordure vanilla.
 
-Définissez sur `true` pour afficher les particules de barrière (🚫) affichées à la plage de protection maximale.
+Définis sur `true` pour afficher les particules de barrière (🚫) affichées à la plage de protection maximale.
 Ceci est utile pour les modes de jeu comme Boxed où la zone de protection du joueur peut se déplacer.
 
-Notez que ce ne sont **pas des blocs de barrière** mais des _particules_, donc l'« air » y _ressemble_.
+Note que ce ne sont **pas des blocs de barrière** mais des _particules_, donc l'« air » y _ressemble_.
 
 ```yml
 show-max-border: true
@@ -163,7 +163,7 @@ show-max-border: true
 ### Afficher les particules
 Active/désactive tous les types de particules de mur affichées par l'addon (bordure et particules de plage de protection maximale).
 
-Définissez sur `false` si vous ne voulez **aucune** particule de mur à afficher.
+Définis sur `false` si tu ne veux **aucune** particule de mur à afficher.
 
 ```
 show-particles: true
@@ -232,7 +232,7 @@ barrier-offset: 0
     - La bordure n'apparaît que autour de la plage de protection de ta propre île, donc tu dois être près d'une arête pour la voir.
     - Si tu utilises le type **barrier** avec `show-particles: false`, le mur est invisible jusqu'à ce que tu le touches — c'est normal.
 
-??? question "Pouvez-vous ajouter une fonctionnalité X?"
+??? question "Peux-tu ajouter une fonctionnalité X?"
     Demande-la sur le [issue tracker](https://github.com/BentoBoxWorld/Border/issues).
 
 ## Journal des modifications
@@ -258,7 +258,7 @@ barrier-offset: 0
     - 🔡 Corrections de bugs dans les fichiers de locale polonais, ukrainien et chinois.
     - 🔺 API BentoBox minimale portée à **3.12.0**.
 
-    🔺 **Si vous maintenez des remplacements de locale personnalisés** sous `plugins/BentoBox/addons/Border/locales/`, migrez les codes couleur du style `&a` vers les balises MiniMessage (ex. `<green>`) avant de redémarrer.
+    🔺 **Si tu maintiens des remplacements de locale personnalisés** sous `plugins/BentoBox/addons/Border/locales/`, migre les codes couleur du style `&a` vers les balises MiniMessage (ex. `<green>`) avant de redémarrer.
 
     [Release v4.8.3](https://github.com/BentoBoxWorld/Border/releases/tag/4.8.3)
 
@@ -268,7 +268,7 @@ barrier-offset: 0
     - 🐛 **Correction de `NoSuchMethodError: WorldBorder.changeSize` sur Paper/Purpur 1.21.10.** Le build 4.8.3 était compilé contre Paper 1.21.11, qui a renommé la méthode de bordure de monde, si bien que le type de bordure vanilla plantait sur les serveurs 1.21.10 lors de l'utilisation de `/[player_command] bordertype vanilla`. Border utilise désormais l'API `setSize` compatible toutes versions et fonctionne sur **1.21.10 et 1.21.11**.
     - 🐛 Correction du workflow de publication Modrinth (chemin d'artefact incorrect).
 
-    Aucune modification de config ou de locale n'est requise. Si vous contourniez le bug avec `bordertype barrier`, vous pouvez revenir à `vanilla` une fois la 4.8.4 installée.
+    Aucune modification de config ou de locale n'est requise. Si tu contournais le bug avec `bordertype barrier`, tu peux revenir à `vanilla` une fois la 4.8.4 installée.
 
     [Release v4.8.4](https://github.com/BentoBoxWorld/Border/releases/tag/4.8.4)
 
@@ -278,8 +278,8 @@ barrier-offset: 0
     Un correctif de compatibilité et de permissions. Aucun changement de configuration ni de traduction n'est nécessaire.
 
     - 🐛 **Les objets lâchés à la mort ne sont plus détournés des autres plugins.** La protection des objets lâchés ajoutée en 4.7.0 retirait chaque objet de `PlayerDeathEvent`, les faisait apparaître elle-même, puis vidait la liste. Tout plugin qui stocke ces objets — DeathChest, les plugins de tombes, les fonctionnalités de conservation d'inventaire — s'exécute à une priorité ultérieure et voyait un événement vide, alors que les objets jonchaient déjà le sol. Avec `bounce-back: true` par défaut, cela cassait silencieusement tous ces plugins. Border ne touche plus aux objets de l'événement : il s'exécute en priorité MONITOR et ne renvoie à l'intérieur que les objets que le serveur fait lui-même apparaître au tick suivant près du lieu de la mort. Si un autre plugin récupère les objets, rien n'est renvoyé ; s'ils subsistent, ils rebondissent à l'intérieur de la bordure exactement comme avant, en conservant les vitesses et les délais de disparition d'origine.
-    - 🔺 **`[gamemode].border.color` est maintenant déclarée avec `true` par défaut,** de sorte que les joueurs ordinaires peuvent utiliser la commande de couleur comme le décrit la documentation. Elle n'avait jamais été déclarée dans `addon.yml` et retombait donc sur op uniquement. Les couleurs individuelles (`.red`, `.green`, `.blue`) restent en `op`. Si vous les accordiez explicitement pour contourner le problème, ces attributions restent valables.
-    - 🔺 **`[gamemode].bordertype` renommée en `[gamemode].border.bordertype`,** qui est le nœud réellement vérifié par `BorderTypeCommand`. Sa valeur par défaut `false` est inchangée. Mettez à jour toute règle LuckPerms qui référence l'ancien nœud — il n'avait de toute façon aucun effet.
+    - 🔺 **`[gamemode].border.color` est maintenant déclarée avec `true` par défaut,** de sorte que les joueurs ordinaires peuvent utiliser la commande de couleur comme le décrit la documentation. Elle n'avait jamais été déclarée dans `addon.yml` et retombait donc sur op uniquement. Les couleurs individuelles (`.red`, `.green`, `.blue`) restent en `op`. Si tu les accordais explicitement pour contourner le problème, ces attributions restent valables.
+    - 🔺 **`[gamemode].bordertype` renommée en `[gamemode].border.bordertype`,** qui est le nœud réellement vérifié par `BorderTypeCommand`. Sa valeur par défaut `false` est inchangée. Mets à jour toute règle LuckPerms qui référence l'ancien nœud — il n'avait de toute façon aucun effet.
     - Les versions sont désormais publiées automatiquement sur CurseForge et Hangar en plus de Modrinth, et la fiche Modrinth couvre 1.21.5 – 1.21.11 et 26.1.x.
 
     Compatibilité : BentoBox API 3.12.0+, Minecraft 1.21.5 – 1.21.11 et 26.1.x, Java 21.
@@ -291,4 +291,4 @@ barrier-offset: 0
 {{ translations("Border") }}
 
 ## Source
-Vous voulez contribuer? Voir le code source de cette documentation sur [GitHub](https://github.com/BentoBoxWorld/docs/blob/master/docs/addons/Border/).
+Tu veux contribuer? Voir le code source de cette documentation sur [GitHub](https://github.com/BentoBoxWorld/docs/blob/master/docs/addons/Border/).

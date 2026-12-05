@@ -26,26 +26,26 @@ Les éléments suivants ne sont pas convertis :
 
 ## Sauvegarde
 
-**Avertissement!** Ce logiciel est fourni TEL QUEL sans garantie. Utilisez-le à vos risques et périls et assurez-vous de faire une copie de sauvegarde de vos fichiers et dossiers de serveur. C'est très important de le faire!
+**Avertissement!** Ce logiciel est fourni TEL QUEL sans garantie. Utilise-le à tes risques et périls et assure-toi de faire une copie de sauvegarde de tes fichiers et dossiers de serveur. C'est très important de le faire!
 
 ## Préparation de la conversion
 
-**Remarque:** Aucune modification n'est apportée au monde ASkyBlock sauf par la mise à niveau du serveur vers la dernière version. Vous utiliserez le même monde qu'avant avec BSkyBlock après la conversion. Cela signifie qu'il aura le même nom.
+**Remarque:** Aucune modification n'est apportée au monde ASkyBlock sauf par la mise à niveau du serveur vers la dernière version. Tu utiliseras le même monde qu'avant avec BSkyBlock après la conversion. Cela signifie qu'il aura le même nom.
 
-Si votre serveur actuel fonctionne sur 1.12.2, vous devez mettre à niveau votre serveur vers la dernière version de Minecraft.
+Si ton serveur actuel fonctionne sur 1.12.2, tu dois mettre à niveau ton serveur vers la dernière version de Minecraft.
 
 ## Étapes
 
-**Remarque:** que si votre monde est GRAND, vous devrez modifier le délai d'expiration du serveur afin que le minuteur de chien de garde n'arrête pas le serveur pendant la conversion.
+**Remarque:** que si ton monde est GRAND, tu devras modifier le délai d'expiration du serveur afin que le minuteur de chien de garde n'arrête pas le serveur pendant la conversion.
 
-*Vous vous souvenez de faire une sauvegarde de vos données, n'est-ce pas?*
+*Tu te souviens de faire une sauvegarde de tes données, n'est-ce pas?*
 
 0. Modifie spigot.yml et change **timeout-time:** à quelque chose de grand, comme 60000 pour empêcher le minuteur de chien de garde d'arrêter le serveur pendant la conversion.
-1. Arrêtez le serveur et ajoutez le fichier jar Spigot 1.14.4 (ou ultérieur) à votre dossier de serveur.
+1. Arrête le serveur et ajoute le fichier jar Spigot 1.14.4 (ou ultérieur) à ton dossier de serveur.
 2. Supprime le ASkyBlock.jar de ton dossier de plugins. NE supprime PAS le dossier ASkyBlock ou les mondes.
 3. Installe BentoBox Version 1.12.0 (ou supérieur) dans ton dossier de plugins.
 4. Démarre le nouveau serveur avec l'option **--forceUpgrade**. Cela mettra à niveau tous tes mondes vers le nouveau format.
-5. Une fois que tout est entièrement chargé et que vous voyez le logo BentoBox, arrêtez le serveur.
+5. Une fois que tout est entièrement chargé et que tu vois le logo BentoBox, arrête le serveur.
 6. Place le addon **BSkyBlock**, le addon **Challenges**, le addon **Warps** et le addon **Converter** dans le dossier des addons de BentoBox.
 7. Redémarre le serveur, à nouveau avec l'option **--forceUpgrade**.
 8. Une fois que le serveur est chargé et que tu vois le logo BentoBox, démarre la conversion dans la console en entrant: **bsb convert**.

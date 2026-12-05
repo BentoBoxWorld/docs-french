@@ -1,6 +1,6 @@
 # CauldronWitchery
 
-**CauldronWitchery** permet à vos joueurs de **invoquer n'importe quel type de mob ou d'objet en utilisant un chaudron** rempli d'eau, de lave ou de neige et un bâton magique.
+**CauldronWitchery** permet à tes joueurs de **invoquer n'importe quel type de mob ou d'objet en utilisant un chaudron** rempli d'eau, de lave ou de neige et un bâton magique.
 
 Créé et maintenu par [BONNe](https://github.com/BONNe).
 
@@ -8,9 +8,9 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 ## Installation
 
-1. Placez le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
-2. Démarrez le serveur
-3. Exécutez la commande admin, par exemple `/[admin_cmd] witchery` pour configurer l'addon
+1. Place le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
+2. Démarre le serveur
+3. Exécute la commande admin, par exemple `/[admin_cmd] witchery` pour configurer l'addon
 
 ## Configuration
 
@@ -49,10 +49,10 @@ Les livres sont le moyen pour les joueurs de trouver des recettes. Les livres so
     Oui, bien sûr, tu peux. Tu peux l'ajouter via [book_id]-[locale_code].yml ou en modifiant un existant.
 
 ??? question "Puis-je désactiver la génération automatique de recettes?"
-    Oui, supprimez simplement la section `recipe` du livre.
+    Oui, supprime simplement la section `recipe` du livre.
 
 ??? question "Puis-je ajouter plus de livres?"
-    Oui, créez simplement un nouveau fichier dans le répertoire `books`. Le fichier doit être nommé `[book_id]-[locale_code].yml` et doit commencer par `[book_id]:`.
+    Oui, crée simplement un nouveau fichier dans le répertoire `books`. Le fichier doit être nommé `[book_id]-[locale_code].yml` et doit commencer par `[book_id]:`.
 
 ## Interfaces graphiques personnalisables
 
@@ -105,9 +105,9 @@ Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de Bento
 
 ??? question "Qu'est-ce que le type de bouton `STICK`?"
     Ce bouton est disponible dans stick_panel.
-    Le bouton STICK crée une entrée dynamique pour un bâton magique. Le bouton ne sera rempli que s'il existe un bâton magique. Par exemple, si vous avez seulement 3 bâtons magiques, mais que vous avez défini 7 endroits pour eux dans l'interface graphique, alors seulement 3 endroits seront remplis. Les autres endroits seront laissés vides.
+    Le bouton STICK crée une entrée dynamique pour un bâton magique. Le bouton ne sera rempli que s'il existe un bâton magique. Par exemple, si tu as seulement 3 bâtons magiques, mais que tu as défini 7 endroits pour eux dans l'interface graphique, alors seulement 3 endroits seront remplis. Les autres endroits seront laissés vides.
 
-    Par défaut, les bâtons seront triés par leurs numéros de commande, cependant, vous pouvez spécifier un bâton spécifique à placer dans un emplacement spécifique avec le paramètre `id` sous les données.
+    Par défaut, les bâtons seront triés par leurs numéros de commande, cependant, tu peux spécifier un bâton spécifique à placer dans un emplacement spécifique avec le paramètre `id` sous les données.
 
     ```yaml
       data:
@@ -137,7 +137,7 @@ Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de Bento
 
 ??? question "Qu'est-ce que le type de bouton `RECIPE`?"
     Ce bouton est disponible dans recipe_panel.
-    Le bouton RECIPE crée une entrée dynamique pour une recette. Le bouton ne sera rempli que s'il existe une recette. Par exemple, si vous avez seulement 3 recettes, mais que vous avez défini 7 endroits pour le niveau dans l'interface graphique, alors seulement 3 endroits seront remplis. Les autres endroits seront laissés vides.
+    Le bouton RECIPE crée une entrée dynamique pour une recette. Le bouton ne sera rempli que s'il existe une recette. Par exemple, si tu as seulement 3 recettes, mais que tu as défini 7 endroits pour le niveau dans l'interface graphique, alors seulement 3 endroits seront remplis. Les autres endroits seront laissés vides.
 
     Par défaut, les recettes seront triées par leur numéro d'ordre puis par leur nom d'élément de récompense.
     Spécifier le titre, la description et l'icône remplacera la génération dynamique basée sur les données de la base de données. Par défaut, ces valeurs seront générées à partir des entrées de la base de données.

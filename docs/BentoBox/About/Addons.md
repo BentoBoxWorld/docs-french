@@ -5,30 +5,30 @@ BentoBox à lui seul ne fait rien — c'est une plateforme. Les **compléments**
 - **Compléments de mode de jeu** — ceux-ci créent le monde de jeu réel dans lequel les joueurs jouent (Skyblock, CaveBlock, etc.)
 - **Compléments de fonctionnalités** — ceux-ci ajoutent des extras optionnels sur n'importe quel mode de jeu
 
-Vous choisissez exactement quels compléments installer, donc vous construisez exactement l'expérience serveur que vous voulez.
+Tu choisis exactement quels compléments installer, donc tu construis exactement l'expérience serveur que tu veux.
 
 !!! info "Où vont les compléments ?"
-    Les compléments ne sont **pas** placés dans le dossier `plugins/` de votre serveur. Ils vont dans :
+    Les compléments ne sont **pas** placés dans le dossier `plugins/` de ton serveur. Ils vont dans :
     ```
     plugins/BentoBox/addons/
     ```
-    Après les y placer, redémarrez le serveur et ils généreront automatiquement leurs fichiers de configuration.
+    Après les y placer, redémarre le serveur et ils généreront automatiquement leurs fichiers de configuration.
 
 ---
 
 ## Compléments de Mode de Jeu
 
-Ceux-ci créent le monde dans lequel vos joueurs jouent réellement. Installez-en au moins un.
+Ceux-ci créent le monde dans lequel tes joueurs jouent réellement. Installe-en au moins un.
 
 | Complément | Qu'est-ce que c'est |
 |---|---|
 | **BSkyBlock** | Skyblock Classique — île flottante dans le ciel |
-| **AOneBlock** | Commencez avec un seul bloc magique se régénérant |
-| **ChunkBlock** | Un bloc dans un chunk muré — dépensez les niveaux d'île pour réclamer plus (nécessite Level) |
+| **AOneBlock** | Commencer avec un seul bloc magique se régénérant |
+| **ChunkBlock** | Un bloc dans un chunk muré — dépenser les niveaux d'île pour réclamer plus (nécessite Level) |
 | **AcidIsland** | Skyblock où l'océan est de l'acide |
 | **CaveBlock** | Survie dans un monde souterrain solide |
 | **SkyGrid** | Blocs uniques éparpillés à travers le vide |
-| **Boxed** | Une boîte qui s'agrandit quand vous complétez les avancées |
+| **Boxed** | Une boîte qui s'agrandit quand tu complètes les avancées |
 | **Poseidon** | Survie aquatique |
 | **StrangerRealms** | Survie avec une dimension en miroir dangereuse |
 | **TradeWinds** | Commerce maritime dans un océan infini de ports PNJ (nécessite Vault) |
@@ -39,7 +39,7 @@ Voir [Modes de Jeu](GameModes.md) pour des descriptions complètes, ou [les comp
 
 ## Compléments de Fonctionnalité
 
-Ceux-ci ajoutent des fonctionnalités optionnelles qui fonctionnent avec n'importe quel mode de jeu. Mélangez et associez ce qui convient à votre serveur.
+Ceux-ci ajoutent des fonctionnalités optionnelles qui fonctionnent avec n'importe quel mode de jeu. Mélange et associe ce qui convient à ton serveur.
 
 ### Essentiel pour la plupart des serveurs
 
@@ -48,7 +48,7 @@ Ceux-ci ajoutent des fonctionnalités optionnelles qui fonctionnent avec n'impor
 | **Level** | Calcule un score d'île basé sur les blocs placés. Inclut un classement pour que les joueurs puissent concourir. |
 | **Challenges** | Une liste de tâches que les joueurs peuvent accomplir pour des récompenses. Idéal pour garder les joueurs engagés. |
 | **Warps** | Les joueurs peuvent placer un panneau warp sur leur île pour que d'autres puissent s'y téléporter à partir d'un menu central. |
-| **InvSwitcher** | Garde l'inventaire, l'expérience et la santé de chaque joueur séparés entre différents modes de jeu sur le même serveur. Fortement recommandé si vous exécutez plusieurs modes de jeu. |
+| **InvSwitcher** | Garde l'inventaire, l'expérience et la santé de chaque joueur séparés entre différents modes de jeu sur le même serveur. Fortement recommandé si tu exécutes plusieurs modes de jeu. |
 
 ### Qualité de vie
 
@@ -92,17 +92,17 @@ Les compléments officiels sont maintenus par l'équipe BentoBoxWorld et peuvent
 
 **[github.com/BentoBoxWorld](https://github.com/BentoBoxWorld)**
 
-Téléchargez le fichier `.jar` à partir de l'onglet **Releases** du dépôt de chaque complément. Les builds de développement (non testés) sont disponibles sur le [serveur CodeMC CI](https://ci.codemc.io/job/BentoBoxWorld/).
+Télécharge le fichier `.jar` à partir de l'onglet **Releases** du dépôt de chaque complément. Les builds de développement (non testés) sont disponibles sur le [serveur CodeMC CI](https://ci.codemc.io/job/BentoBoxWorld/).
 
 !!! warning "Compatibilité des versions"
-    Chaque complément liste quelles versions de BentoBox il supporte. Vérifiez toujours cela avant de télécharger. L'utilisation d'un complément avec la mauvaise version de BentoBox peut empêcher votre serveur de démarrer correctement.
+    Chaque complément liste quelles versions de BentoBox il supporte. Vérifie toujours cela avant de télécharger. L'utilisation d'un complément avec la mauvaise version de BentoBox peut empêcher ton serveur de démarrer correctement.
 
 ---
 
 ## Vérifier ce qui est Installé
 
-En jeu, exécutez :
+En jeu, exécute :
 ```
 /bentobox version
 ```
-Cela liste la version de BentoBox et chaque complément actuellement chargé, avec leurs versions. Incluez cette sortie chaque fois que vous signalez un bug ou demandez du support.
+Cela liste la version de BentoBox et chaque complément actuellement chargé, avec leurs versions. Inclue cette sortie chaque fois que tu signales un bug ou demandes du support.

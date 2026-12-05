@@ -4,8 +4,8 @@ Les placeholders permettent à d'autres plugins d'afficher les informations de B
 
 ## Configuration { #setting-up }
 
-1. Installez [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/).
-2. Redémarrez le serveur.
+1. Installe [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/).
+2. Redémarre le serveur.
 
 C'est tout. BentoBox enregistre ses placeholders auprès de PlaceholderAPI lui-même ; il n'y a pas d'expansion à télécharger avec `/papi ecloud`.
 
@@ -32,7 +32,7 @@ Il y a deux sortes :
 
 | Commande | Ce qu'elle fait |
 |---|---|
-| `/bentobox placeholders` | Ouvre un menu pour parcourir chaque placeholder de BentoBox et les addons, et activez ou désactivez les placeholders individuels |
+| `/bentobox placeholders` | Ouvre un menu pour parcourir chaque placeholder de BentoBox et les addons, et active ou désactive les placeholders individuels |
 | `/bentobox dump-placeholders` | Écrit chaque placeholder enregistré dans `plugins/BentoBox/placeholder-dump.md` |
 | `/papi parse me %bskyblock_island_name%` | Montre ce qu'un placeholder retourne pour toi (une commande de PlaceholderAPI) |
 
@@ -84,4 +84,4 @@ Le joueur n'a pas d'île dans ce mode de jeu, ou pour les placeholders `visited_
 Vérifie que l'addon est installé et activé pour ce mode de jeu. Les placeholders des addons commencent par le nom de l'addon, puis le mode de jeu : `%Level_bskyblock_island_level%`. Vérifie aussi qu'il n'a pas été désactivé dans `/bentobox placeholders`.
 
 **J'ai besoin d'un placeholder qui n'existe pas.**
-[Demandez-en un](https://github.com/BentoBoxWorld/BentoBox/issues/new?labels=Status%3A+Pending%2C+Type%3A+Enhancement&template=placeholder_request.md&title=Placeholder%3A+) sur GitHub.
+[Demande-en un](https://github.com/BentoBoxWorld/BentoBox/issues/new?labels=Status%3A+Pending%2C+Type%3A+Enhancement&template=placeholder_request.md&title=Placeholder%3A+) sur GitHub.

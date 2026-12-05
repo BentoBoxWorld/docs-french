@@ -71,7 +71,7 @@ C'est purement additif — toutes les classes sont nouvelles et aucune API exist
 | `DialogButton` | Un libellé, une infobulle facultative et un gestionnaire de clic `Consumer<User>` |
 | `BBDialog` | La boîte de dialogue construite — `show(User)` pour l'afficher |
 
-`title(...)`, `body(...)` et `DialogButton.of(...)` acceptent chacun soit un `Component` Adventure, soit un `User` accompagné d'une référence de locale (avec des variables facultatives), de sorte que le texte des boîtes de dialogue est traduit comme le reste de votre addon. Tout est basé sur `Component` de bout en bout, donc les actions de clic sont préservées.
+`title(...)`, `body(...)` et `DialogButton.of(...)` acceptent chacun soit un `Component` Adventure, soit un `User` accompagné d'une référence de locale (avec des variables facultatives), de sorte que le texte des boîtes de dialogue est traduit comme le reste de ton addon. Tout est basé sur `Component` de bout en bout, donc les actions de clic sont préservées.
 
 ```java
 if (!Dialogs.isSupported()) {
@@ -89,14 +89,14 @@ new DialogBuilder()
     .show(user);
 ```
 
-!!! warning "Prévoyez toujours un repli"
-    Vérifiez `Dialogs.isSupported()` et conservez votre comportement précédent en chat ou en panneau pour les serveurs plus anciens, exactement comme le fait le cœur. Les gestionnaires de clic des boutons s'exécutent sur le thread principal, ils peuvent donc utiliser directement l'API Bukkit.
+!!! warning "Prévois toujours un repli"
+    Vérifie `Dialogs.isSupported()` et conserve ton comportement précédent en chat ou en panneau pour les serveurs plus anciens, exactement comme le fait le cœur. Les gestionnaires de clic des boutons s'exécutent sur le thread principal, ils peuvent donc utiliser directement l'API Bukkit.
 
 Voir [Release 3.21.0](https://github.com/BentoBoxWorld/BentoBox/releases/tag/3.21.0).
 
 ## Formulaires de dialogue { #dialog-forms }
 
-Un dialogue peut comporter des champs de saisie. Ajoutez-les avec `DialogBuilder.input(DialogField)` et lisez ce que le joueur a saisi dans le `DialogResponse` transmis à un bouton de validation.
+Un dialogue peut comporter des champs de saisie. Ajoute-les avec `DialogBuilder.input(DialogField)` et lis ce que le joueur a saisi dans le `DialogResponse` transmis à un bouton de validation.
 
 | Classe | Rôle |
 | --- | --- |
@@ -125,7 +125,7 @@ new DialogBuilder()
 
 Deux ajouts à l'API des panneaux (`world.bentobox.bentobox.api.panels`) pour les listes qui ne tiennent pas dans un seul inventaire.
 
-**`PagedPanelBuilder`** construit un `PagedPanel` : une liste de longueur quelconque, affichée page par page. La rangée du bas est la rangée de contrôle. Son premier et son dernier emplacement contiennent les boutons précédent et suivant lorsqu'il existe une page vers laquelle aller, et les sept emplacements intermédiaires accueillent vos propres contrôles fixes, comme Retour ou Ajouter. Changer de page rafraîchit l'inventaire ouvert sur place.
+**`PagedPanelBuilder`** construit un `PagedPanel` : une liste de longueur quelconque, affichée page par page. La rangée du bas est la rangée de contrôle. Son premier et son dernier emplacement contiennent les boutons précédent et suivant lorsqu'il existe une page vers laquelle aller, et les sept emplacements intermédiaires accueillent tes propres contrôles fixes, comme Retour ou Ajouter. Changer de page rafraîchit l'inventaire ouvert sur place.
 
 ```java
 PagedPanelBuilder b = new PagedPanelBuilder().user(user).name(user.getTranslation("myaddon.list.title"));
