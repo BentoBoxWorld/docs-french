@@ -14,7 +14,7 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 ## Informations
 
-L'idée principale du addon est de permettre une croissance plus rapide de n'importe quelle plante sur ton île.
+L'idée principale de l'addon est de permettre une croissance plus rapide de n'importe quelle plante sur ton île.
 La principale différence avec TwerkingForTrees est que cet addon devrait fonctionner sur n'importe quelle plante cultivable, y compris les cactus, les citrouilles et les champignons.
 
 ### config.yml
@@ -33,13 +33,13 @@ Le dernier fichier config est ici : [config.yml](https://github.com/BentoBoxWorl
     - `[gamemode].farmersdance` - Permet au joueur d'utiliser la danse pour cultiver les plantes.
 
 
-??? question "Quelque chose manque-t-il?"
+??? question "Quelque chose manque-t-il ?"
     Tu trouveras la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/FarmersDance/blob/develop/src/main/resources/addon.yml) de cet addon.
     Si quelque chose manque vraiment de la liste ci-dessous, dis-nous !
 
 ## FAQ
 
-??? question "Peux-tu ajouter une fonctionnalité X?"
+??? question "Peux-tu ajouter une fonctionnalité X ?"
     Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/FarmersDance/issues).
 
 ## Compatibilité

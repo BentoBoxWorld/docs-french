@@ -81,7 +81,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 
     Chaque interface graphique contient des fonctions qui ne sont supportées que par elle-même.
 
-??? question "Que fait le type de bouton `PREVIOUS`|`NEXT`?"
+??? question "Que fait le type de bouton `PREVIOUS`|`NEXT` ?"
     Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, lorsque tu as plus de biomes que d'espace dans l'interface graphique.
     Ces types ont des paramètres supplémentaires sous les données :
 
@@ -100,7 +100,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
             tooltip: biomes.gui.tips.click-to-previous
     ```
 
-??? question "Qu'est-ce que le type de bouton `RETURN`?"
+??? question "Qu'est-ce que le type de bouton `RETURN` ?"
     Ce bouton est disponible dans tous les panneaux.
     Il crée un bouton qui permet de retourner au menu précédent ou de quitter l'interface graphique. La description est générée par l'addon, cependant, comme pour tous les boutons, tu peux spécifier ton propre texte dans le panneau.
 
@@ -110,7 +110,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
           type: RETURN
     ```
 
-??? question "Qu'est-ce que le type de bouton `BIOME`?"
+??? question "Qu'est-ce que le type de bouton `BIOME` ?"
     Ce bouton est disponible dans main_panel et buy_panel.
     Le bouton BIOME crée une entrée dynamique pour un objet biome. Le bouton ne sera rempli que s'il existe un biome. Par exemple, si tu as seulement 3 biomes, mais que tu as défini 7 endroits pour eux dans l'interface graphique, alors seulement 3 endroits seront remplis. Les autres endroits seront laissés vides.
 
@@ -144,7 +144,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
           tooltip: biomes.gui.tips.right-click-to-open
     ```
 
-??? question "Qu'est-ce que le type de bouton `PURCHASE`?"
+??? question "Qu'est-ce que le type de bouton `PURCHASE` ?"
     Ce bouton est disponible dans main_panel.
     Il crée un bouton qui ouvre un nouveau panneau contenant les biomes que le joueur peut acheter.
 
@@ -158,7 +158,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     ```
 
 
-??? question "Qu'est-ce que le type de bouton `INCREASE|REDUCE`?"
+??? question "Qu'est-ce que le type de bouton `INCREASE|REDUCE` ?"
     Ce bouton est disponible dans advanced_panel.
     Il crée un bouton qui augmente/réduit la « plage » pour changer le biome. Le nombre par lequel il augmente/réduit peut être défini aux côtés du type de bouton.
 
@@ -172,7 +172,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
             tooltip: biomes.gui.tips.click-to-increase
     ```
 
-??? question "Qu'est-ce que le type de bouton `MODE`?"
+??? question "Qu'est-ce que le type de bouton `MODE` ?"
     Ce bouton est disponible dans advanced_panel.
     Il crée un bouton qui permet de changer le mode de mise à jour du biome entre les modes ISLAND, CHUNK et RANGE. Le mode est défini aux côtés du type de bouton.
 
@@ -186,12 +186,12 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
             tooltip: biomes.gui.tips.click-to-choose
     ```
 
-??? question "Qu'est-ce que le type de bouton `ACCEPT`?"
+??? question "Qu'est-ce que le type de bouton `ACCEPT` ?"
     Ce bouton est disponible dans advanced_panel.
     Il crée un bouton qui permet de démarrer la mise à jour du biome avec les paramètres sélectionnés. Il a deux actions :
 
-       - ACCEPT: démarre la mise à jour du biome
-       - INPUT: permet d'entrer manuellement un nombre via le chat.
+       - ACCEPT : démarre la mise à jour du biome
+       - INPUT : permet d'entrer manuellement un nombre via le chat.
 
     Exemple :
     ```yaml
@@ -214,7 +214,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     Par exemple, sur BSkyBlock, la `[player_command]` par défaut est `island`, et la `[admin_command]` par défaut est `bsbadmin`.
 
 !!! info
-    Les commandes du joueur du addon Biomes sont complètement configurables. Tu peux les modifier dans le fichier de configuration du addon Biomes. Ci-dessous se trouvent seulement les noms par défaut de ces commandes.
+    Les commandes du joueur de l'addon Biomes sont complètement configurables. Tu peux les modifier dans le fichier de configuration de l'addon Biomes. Ci-dessous se trouvent seulement les noms par défaut de ces commandes.
 
 === "Commandes du joueur"
     - `/[player_command] biomes`: Ouvre une interface graphique pour changer le biome sur ton île.
@@ -232,7 +232,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     - `/[admin_command] biomes help`: affiche l'aide pour tous les commandes liées aux Biomes.
     - `/[admin_command] biomes import [<file>]`: importe les biomes du fichier de configuration `biomesTemplate.yml`, ou du fichier fourni.
     - `/[admin_command] biomes set <player> <biome> [<type>] [<size>]`: fonctionne comme la commande de biome utilisateur, mais il est nécessaire de fournir également le joueur dont l'île sera mise à jour du biome.
-    - `/[admin_command] biomes migrate`: migre les données du addon biomes. Généralement utilisé lors de la mise à niveau d'une version plus ancienne à une version plus récente.
+    - `/[admin_command] biomes migrate`: migre les données de l'addon biomes. Généralement utilisé lors de la mise à niveau d'une version plus ancienne à une version plus récente.
     - `/[admin_command] biomes unlock <player> <biome_id> [true]`: déverrouille (et achète si `true` est ajouté à la fin) le biome transmis pour une île du joueur.
 
 ## Permissions
@@ -242,18 +242,18 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     Le préfixe est le nom du mode de jeu en minuscules, c'est-à-dire que si tu utilises BSkyBlock, le préfixe est `bskyblock`.
     De même, si tu utilises AcidIsland, le préfixe est `acidisland`.
 
-??? question "Quelque chose manque-t-il?"
+??? question "Quelque chose manque-t-il ?"
     Tu peux trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/resources/addon.yml) de cet addon.
-    Si quelque chose manque vraiment de la liste ci-dessous, fais-le nous savoir!
+    Si quelque chose manque vraiment de la liste ci-dessous, fais-le nous savoir !
 
 === "Permissions du joueur"
-    - `[gamemode].biomes` (défaut: `true`): le joueur peut utiliser la commande biomes qui ouvre l'interface graphique.
-    - `[gamemode].biomes.info` (défaut: `true`): le joueur peut utiliser la commande biomes info.
-    - `[gamemode].biomes.set` (défaut: `true`): le joueur peut utiliser la commande biomes set.
-    - `[gamemode].biomes.buy` (défaut: `true`): le joueur peut utiliser la commande biomes buy.
+    - `[gamemode].biomes` (défaut : `true`) : le joueur peut utiliser la commande biomes qui ouvre l'interface graphique.
+    - `[gamemode].biomes.info` (défaut : `true`) : le joueur peut utiliser la commande biomes info.
+    - `[gamemode].biomes.set` (défaut : `true`) : le joueur peut utiliser la commande biomes set.
+    - `[gamemode].biomes.buy` (défaut : `true`) : le joueur peut utiliser la commande biomes buy.
 
 === "Permissions Admin"
-    - `[gamemode].admin.biomes` (défaut: `op`): le joueur peut utiliser la commande admin biomes qui ouvre l'interface graphique.
+    - `[gamemode].admin.biomes` (défaut : `op`) : le joueur peut utiliser la commande admin biomes qui ouvre l'interface graphique.
 
 ## Journal des modifications
 
@@ -306,7 +306,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 
 ## API
 
-D'autres plugins peuvent accéder directement aux données de l'addon Biomes. Cependant, les demandes de addon sont toujours une bonne solution pour les plugins qui ne veulent pas utiliser trop de dépendances.
+D'autres plugins peuvent accéder directement aux données de l'addon Biomes. Cependant, les demandes d'addon sont toujours une bonne solution pour les plugins qui ne veulent pas utiliser trop de dépendances.
 
 ### Dépendance Maven
 
@@ -457,9 +457,9 @@ Les JavaDocs pour Biomes peuvent être trouvés [ici](https://ci.codemc.io/job/B
         - `@NotNull BlockVector minCoordinate` - la coordonnée minimale pour le changement de biome.
         - `@NotNull BlockVector maxCoordinate` - la coordonnée maximale pour le changement de biome.
         - `@Nullable Result result` - la valeur du résultat après le changement de biome. Les valeurs du résultat peuvent être :
-                                        - FINISHED: le changement de biomes a été réussi.
-                                        - TIMEOUT: le changement de biomes a pris plus longtemps que la valeur du délai d'expiration et a échoué.
-                                        - FAILED: le changement de biomes a échoué pour une autre raison.
+                                        - FINISHED : le changement de biomes a été réussi.
+                                        - TIMEOUT : le changement de biomes a pris plus longtemps que la valeur du délai d'expiration et a échoué.
+                                        - FAILED : le changement de biomes a échoué pour une autre raison.
 
     !!! example "Exemple de code"
         ```java
@@ -569,13 +569,13 @@ Les addons sont chargés en tant que Pladdons : les plugins peuvent donc utilise
         - Paramètres optionnels :
             - `updateMode`: String - le mode à utiliser lors de la modification du biome.
                                      Peut être ISLAND, RANGE ou CHUNK.
-                                     (Défaut: config)
+                                     (Défaut : config)
             - `range`: Integer - la plage dans laquelle le biome sera modifié.
-                                 (Défaut: config)
+                                 (Défaut : config)
             - `checkRequirements`: Boolean - si `true`, le joueur devra remplir toutes les conditions du biome spécifié.
-                                   (Défaut: true)
+                                   (Défaut : true)
             - `withdraw`: Boolean - si `true`, l'argent sera retiré du compte bancaire du joueur.
-                          (Défaut: true)
+                          (Défaut : true)
 
     !!! success "Sortie"
         La sortie est une `Map<String, Object>` avec les clés suivantes :

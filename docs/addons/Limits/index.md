@@ -242,7 +242,7 @@ Les propriétaires d'îles peuvent avoir des permissions exclusives qui remplace
 
 Les permissions s'activent quand le joueur se connecte.
 
-Les permissions d'utilisation sont (mets le nom du mode de jeu, par exemple acidisland à l'avant):
+Les permissions d'utilisation sont (mets le nom du mode de jeu, par exemple acidisland à l'avant) :
 
 ```
   GAMEMODE_NAME.limits.player.limits:
@@ -270,8 +270,8 @@ Les permissions complètes sont listées [ici](Permissions).
 
 {{ translations("Limits") }}
 
-## Articles qui ne peuvent pas être limités
-Certains articles ne peuvent pas être limités (pour l'instant). Les raisons sont généralement parce qu'il y a trop de façons de supprimer l'article sans qu'il soit suivi. Si tu es un programmeur et peux trouver comment corriger ceux-ci, soumets une PR !
+## Objets qui ne peuvent pas être limités
+Certains objets ne peuvent pas être limités (pour l'instant). Les raisons sont généralement parce qu'il y a trop de façons de supprimer l'objet sans qu'il soit suivi. Si tu es un programmeur et peux trouver comment corriger ceux-ci, soumets une PR !
 
 * Primed TNT
 * Evoker Fangs

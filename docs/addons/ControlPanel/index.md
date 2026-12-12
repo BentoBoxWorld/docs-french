@@ -175,7 +175,7 @@ Ces placeholders peuvent être utilisés dans le champ `description` :
 
 #### Disposition des emplacements
 
-L'interface graphique est un inventaire de coffre. Chaque ligne a 9 emplacements (0–8), et le maximum est un coffre de 6 lignes avec 54 emplacements (0–53):
+L'interface graphique est un inventaire de coffre. Chaque ligne a 9 emplacements (0–8), et le maximum est un coffre de 6 lignes avec 54 emplacements (0–53) :
 
 ```
 Ligne 1:  0  1  2  3  4  5  6  7  8
@@ -188,7 +188,7 @@ Ligne 6: 45 46 47 48 49 50 51 52 53
 
 Utilise une plage entre guillemets comme `"0-8"` pour placer le même bouton sur toute une ligne. Ceci est utile pour les bordures décoratives.
 
-## Exemple: Panneaux par défaut et VIP
+## Exemple : Panneaux par défaut et VIP
 
 Ci-dessous se trouve un exemple pratique montrant deux panneaux — un panneau par défaut pour tous les joueurs et un panneau VIP pour les donateurs. Il démontre les plages d'emplacements, les actions de clic multiples, les commandes de console, les placeholders PlaceholderAPI, et les icônes ItemsAdder.
 
@@ -327,19 +327,19 @@ panel-list:
 
 ## FAQ
 
-??? question "Comment puis-je modifier le ControlPanel?"
+??? question "Comment puis-je modifier le ControlPanel ?"
     ControlPanel stocke les panneaux dans la base de données, mais tu les modifies via le fichier modèle. Après avoir apporté des modifications à `controlPanelTemplate.yml`, exécute `/{admin} bentobox reload` ou importe-les avec `/{admin} controlpanel import`. Tu peux également créer des fichiers modèles supplémentaires et les importer par nom : `/{admin} controlpanel import myPanels`, ou pointer l'option de configuration `template-file` vers ton propre fichier.
 
-??? question "Puis-je avoir différents panneaux pour différents utilisateurs?"
+??? question "Puis-je avoir différents panneaux pour différents utilisateurs ?"
     Oui. Définis plusieurs panneaux dans le fichier modèle, chacun avec un suffixe `permission` différent. Assigne ensuite aux joueurs la permission correspondante, par exemple `bskyblock.controlpanel.panel.vip`. Sans permission de panneau spécifique, ils voient le panneau marqué `defaultPanel: true`.
 
-??? question "Quels types d'icônes sont supportés?"
+??? question "Quels types d'icônes sont supportés ?"
     ControlPanel supporte trois types d'icônes, vérifiés dans cet ordre de priorité : éléments personnalisés ItemsAdder (champ `itemsadder`), format BentoBox ItemParser (champ `icon`), et matériaux Minecraft vanille (champ `material`). Si tu n'en spécifies aucun, le bouton utilise par défaut du papier.
 
-??? question "Puis-je exécuter une commande en tant que console du serveur?"
+??? question "Puis-je exécuter une commande en tant que console du serveur ?"
     Oui. Préfixe la commande avec `[server]` et elle sera exécutée par la console au lieu du joueur. Tu peux également utiliser `[player]` dans la chaîne de commande pour insérer le nom du joueur qui a cliqué. Par exemple : `[server] give [player] diamond 64`.
 
-??? question "Un seul bouton peut-il faire différentes choses selon la façon dont je le clique?"
+??? question "Un seul bouton peut-il faire différentes choses selon la façon dont je le clique ?"
     Oui. Chaque bouton supporte jusqu'à trois commandes différentes : `command` pour le clic gauche, `right_click_command` pour le clic droit, et `shift_click_command` pour shift+clic gauche. Si une commande de clic spécifique n'est pas définie, elle revient à la `command` régulière.
 
 ??? question "Tu peux ajouter une fonctionnalité X ?"

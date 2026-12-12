@@ -166,8 +166,8 @@ Le code dans la méthode onLoad() s'exécute lorsque l'Addon est chargé et avan
 ### onReload()
 Le code dans cette méthode s'exécute lorsque (ou si) l'administrateur recharge les Addons en utilisant la commande `bbox reload`.
 
-# Créer le addon.yml
-Le addon.yml est requis pour décrire ton addon à BentoBox. C'est presque identique à plugin.yml utilisé par Bukkit. Voici un exemple minimal :
+# Créer l'addon.yml
+L'addon.yml est requis pour décrire ton addon à BentoBox. C'est presque identique à plugin.yml utilisé par Bukkit. Voici un exemple minimal :
 
 ```
 name: Bank

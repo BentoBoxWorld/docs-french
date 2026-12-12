@@ -22,19 +22,19 @@ Le dernier config.yml se trouve [ici](https://github.com/BentoBoxWorld/CauldronW
 
 ### Modèle
 
-Le addon CauldronWitchery contient un fichier modèle qui peut être utilisé pour importer des bâtons magiques dans la base de données. Ce fichier est utile pour l'ajout de données en masse pour les personnes qui n'aiment pas utiliser l'interface graphique en jeu. Fais attention : toutes les fonctions ne sont pas disponibles pour le fichier modèle, et certains articles/options ne peuvent être ajoutés que via l'interface graphique.
+L'addon CauldronWitchery contient un fichier modèle qui peut être utilisé pour importer des bâtons magiques dans la base de données. Ce fichier est utile pour l'ajout de données en masse pour les personnes qui n'aiment pas utiliser l'interface graphique en jeu. Fais attention : toutes les fonctions ne sont pas disponibles pour le fichier modèle, et certains objets/options ne peuvent être ajoutés que via l'interface graphique.
 Tu peux avoir autant de fichiers modèles que tu le souhaites. L'interface graphique Admin te permettra de choisir lequel tu souhaites importer.
 Le fichier modèle d'exemple : [template.yml](https://github.com/BentoBoxWorld/CauldronWitchery/blob/develop/src/main/resources/template.yml)
 
 !!! tip
     Le fichier modèle doit contenir `magic-sticks`.
 
-??? question "Puis-je spécifier un enchantement pour le bâton magique?"
-    Malheureusement, Spigot n'a pas de mécaniques générales d'analyse d'éléments. Ainsi, les auteurs de plugins doivent créer les leurs. Le addon CauldronWitchery utilise le [Item Parser](/en/latest/BentoBox/ItemParser/) de BentoBox. Si la fonction n'est pas supportée par elle, tu ne peux pas.
+??? question "Puis-je spécifier un enchantement pour le bâton magique ?"
+    Malheureusement, Spigot n'a pas de mécaniques générales d'analyse d'éléments. Ainsi, les auteurs de plugins doivent créer les leurs. L'addon CauldronWitchery utilise le [Item Parser](/en/latest/BentoBox/ItemParser/) de BentoBox. Si la fonction n'est pas supportée par elle, tu ne peux pas.
 
     Cependant, tu peux toujours utiliser l'interface graphique admin en jeu pour définir tous les éléments que tu souhaites. Il n'y a aucune limitation.
 
-??? question "La recette que j'ai ajoutée n'est pas capturée. Quelle pourrait être la raison?"
+??? question "La recette que j'ai ajoutée n'est pas capturée. Quelle pourrait être la raison ?"
     Il pourrait y avoir plusieurs raisons à cela. S'il y a une erreur évidente, le fichier journal devrait contenir le message d'erreur avec celui-ci.
 
     Cependant, tu peux commencer par vérifier que toutes les recettes commencent par `- ` et que chaque élément (ingrédient, chaudron, niveau, etc) est aligné par le côté gauche.
@@ -45,13 +45,13 @@ Le fichier modèle d'exemple : [template.yml](https://github.com/BentoBoxWorld/C
 
 Les livres sont le moyen pour les joueurs de trouver des recettes. Les livres sont très personnalisables, mais fais attention : le titre, l'auteur et les pages ont une limite de caractères. Je te suggère d'essayer de créer un livre en jeu avec un livre écrit, et seulement après cela de le mettre dans les fichiers de traduction.
 
-??? question "Puis-je ajouter mes propres traductions pour les livres?"
+??? question "Puis-je ajouter mes propres traductions pour les livres ?"
     Oui, bien sûr, tu peux. Tu peux l'ajouter via [book_id]-[locale_code].yml ou en modifiant un existant.
 
-??? question "Puis-je désactiver la génération automatique de recettes?"
+??? question "Puis-je désactiver la génération automatique de recettes ?"
     Oui, supprime simplement la section `recipe` du livre.
 
-??? question "Puis-je ajouter plus de livres?"
+??? question "Puis-je ajouter plus de livres ?"
     Oui, crée simplement un nouveau fichier dans le répertoire `books`. Le fichier doit être nommé `[book_id]-[locale_code].yml` et doit commencer par `[book_id]:`.
 
 ## Interfaces graphiques personnalisables
@@ -69,7 +69,7 @@ Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de Bento
 
     Chaque interface graphique contient des fonctions qui ne sont supportées que par elle-même.
 
-??? question "Que fait le type de bouton `PREVIOUS`|`NEXT`?"
+??? question "Que fait le type de bouton `PREVIOUS`|`NEXT` ?"
     Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, lorsque tu as plus de bâtons ou de recettes que d'espace dans l'interface graphique.
     Ces types ont des paramètres supplémentaires sous les données :
 
@@ -88,7 +88,7 @@ Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de Bento
             tooltip: cauldron-witchery.gui.tips.click-to-previous
     ```
 
-??? question "Que fait le type de bouton `RETURN`?"
+??? question "Que fait le type de bouton `RETURN` ?"
     Le type de bouton RETURN est disponible dans recipe_panel. Il permet de revenir au panneau des bâtons.
 
     Exemple :
@@ -103,7 +103,7 @@ Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de Bento
             tooltip: cauldron-witchery.gui.tips.click-to-return
     ```
 
-??? question "Qu'est-ce que le type de bouton `STICK`?"
+??? question "Qu'est-ce que le type de bouton `STICK` ?"
     Ce bouton est disponible dans stick_panel.
     Le bouton STICK crée une entrée dynamique pour un bâton magique. Le bouton ne sera rempli que s'il existe un bâton magique. Par exemple, si tu as seulement 3 bâtons magiques, mais que tu as défini 7 endroits pour eux dans l'interface graphique, alors seulement 3 endroits seront remplis. Les autres endroits seront laissés vides.
 
@@ -135,7 +135,7 @@ Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de Bento
     ```
 
 
-??? question "Qu'est-ce que le type de bouton `RECIPE`?"
+??? question "Qu'est-ce que le type de bouton `RECIPE` ?"
     Ce bouton est disponible dans recipe_panel.
     Le bouton RECIPE crée une entrée dynamique pour une recette. Le bouton ne sera rempli que s'il existe une recette. Par exemple, si tu as seulement 3 recettes, mais que tu as défini 7 endroits pour le niveau dans l'interface graphique, alors seulement 3 endroits seront remplis. Les autres endroits seront laissés vides.
 
@@ -150,44 +150,44 @@ Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de Bento
 
 ## FAQ
 
-??? question "Comment fonctionnent les recettes?"
+??? question "Comment fonctionnent les recettes ?"
     Toutes les recettes nécessitent 3 choses :
 
     - Bâton magique dans la main principale du joueur
     - Ingrédient principal dans la main secondaire du joueur
     - Ingrédients supplémentaires
 
-    Les ingrédients supplémentaires doivent être jetés dans le chaudron ou conservés dans l'inventaire. Cela dépend de l'option de configuration de l'addon: `mix-in-cauldron`. Si l'option est désactivée, les articles doivent être dans l'inventaire du joueur.
+    Les ingrédients supplémentaires doivent être jetés dans le chaudron ou conservés dans l'inventaire. Cela dépend de l'option de configuration de l'addon : `mix-in-cauldron`. Si l'option est désactivée, les objets doivent être dans l'inventaire du joueur.
 
     Si rien ne manque, la recette fonctionnera.
 
-??? question "Puis-je ajouter un article de bâton magique personnalisé?"
-    Oui, tant que Spigot les supporte. Cependant, tu ne pourras pas le faire via le fichier modèle. Seule l'interface graphique Admin supporte l'ajout d'articles personnalisés.
+??? question "Puis-je ajouter un objet de bâton magique personnalisé ?"
+    Oui, tant que Spigot les supporte. Cependant, tu ne pourras pas le faire via le fichier modèle. Seule l'interface graphique Admin supporte l'ajout d'objets personnalisés.
 
-??? question "Comment les joueurs peuvent-ils obtenir des bâtons magiques?"
+??? question "Comment les joueurs peuvent-ils obtenir des bâtons magiques ?"
     Les joueurs peuvent acheter des bâtons magiques en utilisant la commande `/[player_cmd] witchery`.
 
     Les administrateurs peuvent aussi créer leur propre façon de distribuer les bâtons. Il existe une commande admin pour les générer :
 
     `/[admin_cmd] witchery get stick <stick_id>`
 
-??? question "Quelle est la différence entre l'ingrédient principal et l'ingrédient supplémentaire?"
-    L'ingrédient principal est toujours l'élément « dernier » dont le joueur a besoin pour la recette. C'est toujours un article dans la main secondaire du joueur.
+??? question "Quelle est la différence entre l'ingrédient principal et l'ingrédient supplémentaire ?"
+    L'ingrédient principal est toujours l'élément « dernier » dont le joueur a besoin pour la recette. C'est toujours un objet dans la main secondaire du joueur.
 
-    Les ingrédients supplémentaires sont des articles qui doivent être soit dans l'inventaire du joueur, soit jetés dans le chaudron (selon la configuration).
+    Les ingrédients supplémentaires sont des objets qui doivent être soit dans l'inventaire du joueur, soit jetés dans le chaudron (selon la configuration).
 
-??? question "Les articles ne brûlent pas dans un chaudron de lave, et ils ne disparaissent pas?"
-    Si l'option `mix-in-cauldron` est activée dans les paramètres de l'addon, alors aucun article ne brûlera dans le chaudron de lave et ils ne disparaîtront pas.
+??? question "Les objets ne brûlent pas dans un chaudron de lave, et ils ne disparaissent pas ?"
+    Si l'option `mix-in-cauldron` est activée dans les paramètres de l'addon, alors aucun objet ne brûlera dans le chaudron de lave et ils ne disparaîtront pas.
     C'est nécessaire pour le fonctionnement de l'addon, car il peut y avoir des recettes qui nécessitent un chaudron de lave. Ces recettes ne seraient pas possibles
-    à réaliser si les articles brûlaient. La disparition des articles à l'intérieur du chaudron est désactivée juste comme mesure de protection.
+    à réaliser si les objets brûlaient. La disparition des objets à l'intérieur du chaudron est désactivée juste comme mesure de protection.
 
-??? question "N'importe qui sur mon île peut utiliser des bâtons magiques. Puis-je l'empêcher?"
+??? question "N'importe qui sur mon île peut utiliser des bâtons magiques. Puis-je l'empêcher ?"
     Oui, tu peux limiter les groupes d'utilisateurs qui peuvent utiliser les bâtons en utilisant les indicateurs de protection d'île.
     CauldronWitchery ajoute `CAULDRON_WITCHERY_ISLAND_PROTECTION` qui peut être basculé d'un visiteur d'île au propriétaire.
 
     Les utilisateurs en dehors du groupe des membres ne pourront pas utiliser les bâtons magiques sur l'île.
 
-??? question "Peux-tu ajouter une fonctionnalité X?"
+??? question "Peux-tu ajouter une fonctionnalité X ?"
     Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/CauldronWitchery/issues).
 
 

@@ -113,7 +113,7 @@ permissions:
 ```
 
 ## Tu aimes cet addon ? { #aimez-cet-addon }
-Tu peux [sponsoriser](https://github.com/sponsors/tastybento) pour obtenir plus d'addons comme celui-ci et l'améliorer!
+Tu peux [sponsoriser](https://github.com/sponsors/tastybento) pour obtenir plus d'addons comme celui-ci et l'améliorer !
 
 ## Journal des modifications
 

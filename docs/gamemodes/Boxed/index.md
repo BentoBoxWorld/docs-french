@@ -24,7 +24,7 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 4. Tape `/boxed` pour commencer.
 5. (Optionnel) Désactive les annonces d'avancements `/gamerule announceAdvancements false` sinon il y aura beaucoup de spam du serveur quand les joueurs obtiennent des avancements.
 
-* Tu commenceras près d'un arbre. Il y a un coffre avec des articles pratiques dedans. (C'est le blueprint de l'île)
+* Tu commenceras près d'un arbre. Il y a un coffre avec des objets pratiques dedans. (C'est le blueprint de l'île)
 * La seule zone sur laquelle tu peux opérer est ta boîte qui apparaît sous forme de bordure.
 * Pour agrandir ta boîte, complète les avancements.
 * Vérifie ta progression avec l'écran Avancements, (touche L).
@@ -145,8 +145,8 @@ advancements:
 ### biomes.yml
 La terre du joueur a des biomes et ils sont définis ici. Il n'est pas possible de définir où se trouvent les biomes en ce moment, seulement l'effet qu'ils ont sur le terrain.
 
-* height: la hauteur par défaut est 8. Des nombres plus bas produiront une terre plus basse, des nombres plus élevés une terre plus élevée.
-* scale: c'est le degré de lissage du terrain. Des nombres plus petits sont plus déchiquetés, des nombres plus grands sont plus plats.
+* height : la hauteur par défaut est 8. Des nombres plus bas produiront une terre plus basse, des nombres plus élevés une terre plus élevée.
+* scale : c'est le degré de lissage du terrain. Des nombres plus petits sont plus déchiquetés, des nombres plus grands sont plus plats.
 
 Définir les biomes océaniques à des nombres de hauteur plus élevés entraînera le lit océanique au-dessus du niveau de la mer et créera de la terre.
 

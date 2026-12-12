@@ -21,7 +21,7 @@ En tant que mode de jeu BentoBox, la survie dépend de la revendication d'une pa
 
   * **Sécurité :** Les revendications sont des zones carrées protégées, avec une taille par défaut de 64 blocs de chaque côté.
   * **Personnalisation :** Utilise l'interface graphique puissante de BentoBox pour affiner les permissions de ta revendication — autorise les visiteurs à casser des blocs, utiliser les conteneurs, ou restreindre complètement l'accès.
-  * **Portée dimensionnelle :** Tes revendications sont protégées **à la fois** dans le monde principal et à l'envers, et The End\!
+  * **Portée dimensionnelle :** Tes revendications sont protégées **à la fois** dans le monde principal et à l'envers, et dans l'End !
   * **Croissance coopérative :** Les revendications peuvent grandir\! Ajoute d'autres joueurs comme membres à ta revendication pour augmenter sa taille. Le montant spécifique de croissance de revendication par membre est configurable.
 
 ### La boussole déformée

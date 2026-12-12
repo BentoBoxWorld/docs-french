@@ -107,16 +107,16 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 
     Actuellement, tu peux personnaliser 3 interfaces graphiques :
 
-    - Main Challenges Panel: `main_panel` - panel qui s'ouvre quand le joueur peut voir la liste des défis.
-    - Multiple Completion Panel: `multiple_panel` - panel qui s'ouvre quand le joueur veut spécifier le nombre de fois que le défi doit être complété.
-    - Gamemode Selection Panel: `gamemode_panel` - panel qui s'ouvre quand `commands.global-command` est activé dans les paramètres et qu'il y a plusieurs gamemodes installés.
+    - Main Challenges Panel : `main_panel` - panel qui s'ouvre quand le joueur peut voir la liste des défis.
+    - Multiple Completion Panel : `multiple_panel` - panel qui s'ouvre quand le joueur veut spécifier le nombre de fois que le défi doit être complété.
+    - Gamemode Selection Panel : `gamemode_panel` - panel qui s'ouvre quand `commands.global-command` est activé dans les paramètres et qu'il y a plusieurs gamemodes installés.
 
     Chaque interface graphique contient des fonctions qui ne sont supportées que par elle-même.
 
 ??? question "Que fait le type de bouton `PREVIOUS`|`NEXT` ?"
     Ce bouton est disponible dans main_panel et gamemode_panel.
     Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, quand tu as plus de défis que d'espaces dans l'interface graphique.
-    Ces types ont des paramètres supplémentaires sous data:
+    Ces types ont des paramètres supplémentaires sous data :
     - `target` - indique si le bouton basculera `LEVEL` ou `CHALLENGE` dans main_panel et `GAMEMODE` dans gamemode_panel.
     - `indexing` - indique si le bouton affichera le numéro de page.
 

@@ -38,7 +38,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 
     Chaque interface graphique contient des fonctions qui ne sont supportées que par elle-même.
 
-??? question "Que fait le type de bouton `PREVIOUS`|`NEXT`?"
+??? question "Que fait le type de bouton `PREVIOUS`|`NEXT` ?"
     Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, lorsque tu as plus d'îles que d'espace dans l'interface graphique.
     Ces types ont des paramètres supplémentaires sous les données :
 
@@ -58,7 +58,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
             tooltip: visit.gui.tips.click-to-previous
     ```
 
-??? question "Qu'est-ce que le type de bouton `SEARCH`?"
+??? question "Qu'est-ce que le type de bouton `SEARCH` ?"
     Ce bouton est disponible dans le panneau principal.
     Il crée un bouton qui permet de rechercher une île spécifique.
 
@@ -79,7 +79,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
             tooltip: visit.gui.tips.right-click-to-clear
     ```
 
-??? question "Qu'est-ce que le type de bouton `FILTER`?"
+??? question "Qu'est-ce que le type de bouton `FILTER` ?"
     Ce bouton est disponible dans le panneau principal.
     Il crée un bouton qui permet de filtrer les îles par certaines propriétés.
 
@@ -101,7 +101,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
             tooltip: visit.gui.tips.right-click-to-cycle
     ```
 
-??? question "Qu'est-ce que le type de bouton `ISLAND`?"
+??? question "Qu'est-ce que le type de bouton `ISLAND` ?"
     Ce bouton est disponible dans le panneau principal.
     Le bouton ISLAND crée une entrée dynamique pour un objet île.
 
@@ -132,7 +132,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
           tooltip: visit.gui.tips.right-click-to-cancel
     ```
 
-??? question "Qu'est-ce que le type de bouton `PAYMENT`?"
+??? question "Qu'est-ce que le type de bouton `PAYMENT` ?"
     Ce bouton est disponible dans le panneau de gestion.
     Il crée un bouton qui permet de définir la valeur de paiement pour les joueurs visitant l'île.
 
@@ -150,7 +150,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
             tooltip: visit.gui.tips.click-to-change
     ```
 
-??? question "Qu'est-ce que le type de bouton `OFFLINE`?"
+??? question "Qu'est-ce que le type de bouton `OFFLINE` ?"
     Ce bouton est disponible dans le panneau de gestion.
     Il crée un bouton qui permet de définir si les joueurs peuvent visiter l'île lorsqu'aucun membre de l'île n'est en ligne.
 
@@ -168,7 +168,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
             tooltip: visit.gui.tips.click-to-toggle
     ```
 
-??? question "Qu'est-ce que le type de bouton `ALLOWED`?"
+??? question "Qu'est-ce que le type de bouton `ALLOWED` ?"
     Ce bouton est disponible dans le panneau de gestion.
     Il crée un bouton qui permet de désactiver les visites en un clic. C'est le raccourci pour modifier la valeur du drapeau `ALLOW_VISITS_FLAG` via les paramètres.
 
@@ -199,7 +199,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     - `/[player_command] visit setlocation`: permet de changer le lieu d'apparition des visiteurs.
 
 === "Commandes Admin"
-    - `/[admin_command] visit <player>`: ouvre l'interface graphique qui permet de modifier les paramètres du addon et de configurer les données de l'île.
+    - `/[admin_command] visit <player>`: ouvre l'interface graphique qui permet de modifier les paramètres de l'addon et de configurer les données de l'île.
 
 ## Permissions
 
@@ -217,7 +217,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 === "Permissions Admin"
     - `[gamemode].admin.visit` - Permet au joueur d'utiliser la commande '/[admin_command] visit' et ses sous-commandes.
     
-??? question "Quelque chose manque-t-il?"
+??? question "Quelque chose manque-t-il ?"
     Tu peux trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Visit/blob/develop/src/main/resources/addon.yml) de cet addon.
     Si quelque chose manque effectivement de la liste ci-dessous, dis-le-nous !
    
@@ -225,31 +225,31 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 
 L'addon introduit 2 drapeaux de protection BentoBox :
 
-- ![pumpkin_pie](https://static.wikia.nocookie.net/minecraft_gamepedia/images/a/ac/Pumpkin_Pie_JE2_BE2.png){: loading=lazy width=16px } ALLOW_VISITS_FLAG: drapeau dans les paramètres de l'île qui permet d'activer/désactiver la visite de l'île.
-- ![paper](https://static.wikia.nocookie.net/minecraft_gamepedia/images/f/f2/Paper_JE2_BE2.png){: loading=lazy width=16px } RECEIVE_VISIT_MESSAGE_FLAG: drapeau dans les paramètres de l'île qui permet d'activer/désactiver la réception par les membres de l'île des messages de visite/départ.
+- ![pumpkin_pie](https://static.wikia.nocookie.net/minecraft_gamepedia/images/a/ac/Pumpkin_Pie_JE2_BE2.png){: loading=lazy width=16px } ALLOW_VISITS_FLAG : drapeau dans les paramètres de l'île qui permet d'activer/désactiver la visite de l'île.
+- ![paper](https://static.wikia.nocookie.net/minecraft_gamepedia/images/f/f2/Paper_JE2_BE2.png){: loading=lazy width=16px } RECEIVE_VISIT_MESSAGE_FLAG : drapeau dans les paramètres de l'île qui permet d'activer/désactiver la réception par les membres de l'île des messages de visite/départ.
 
 
 ## FAQ
 
-??? question "Peux-tu ajouter la fonctionnalité X?"
+??? question "Peux-tu ajouter la fonctionnalité X ?"
     Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/Visit/issues).
 
-??? question "Les joueurs peuvent-ils changer le lieu où les visiteurs sont téléportés?"
+??? question "Les joueurs peuvent-ils changer le lieu où les visiteurs sont téléportés ?"
     Oui, les joueurs peuvent le définir avec la commande : `/[player_cmd] visit setlocation`. Cependant, sois conscient que les visiteurs ne seront pas téléportés dans des endroits "dangereux", et si le lieu n'est pas sûr, ils seront téléportés dans un lieu plus sûr.
 
-??? question "Les administrateurs peuvent-ils changer le lieu où les visiteurs sont téléportés?"
+??? question "Les administrateurs peuvent-ils changer le lieu où les visiteurs sont téléportés ?"
     Oui, les administrateurs peuvent le définir avec la commande : `/[admin_cmd] setspawnpoint`. Cependant, sois conscient que les visiteurs ne seront pas téléportés dans des endroits "dangereux", et si le lieu n'est pas sûr, ils seront téléportés dans un lieu plus sûr.
 
-??? question "Les joueurs peuvent-ils avoir des icônes personnalisées?"
+??? question "Les joueurs peuvent-ils avoir des icônes personnalisées ?"
     Oui, l'icône de l'île dans le panneau Visit peut être changée en ajoutant les permissions `visit.icon.[material]` au propriétaire de l'île.
 
-??? question "Je ne veux pas utiliser l'économie. Puis-je la désactiver complètement?"
+??? question "Je ne veux pas utiliser l'économie. Puis-je la désactiver complètement ?"
     Oui, l'option de configuration `disable-economy` désactive complètement toutes les parties de l'économie.
 
-??? question "Comment puis-je autoriser ou interdire aux membres de l'île de modifier les valeurs de visite?"
+??? question "Comment puis-je autoriser ou interdire aux membres de l'île de modifier les valeurs de visite ?"
     Les propriétaires d'île (et les membres avec l'allowance `CHANGE_SETTINGS`) peuvent modifier l'accès `RANKED_COMMANDS` via le panneau Paramètres. Il y aura une commande `/[player_cmd] visit configure` dans la liste.
 
-??? question "Comment puis-je autoriser ou interdire aux membres de l'île de modifier le lieu de visite?"
+??? question "Comment puis-je autoriser ou interdire aux membres de l'île de modifier le lieu de visite ?"
     Les propriétaires d'île (et les membres avec l'allowance `CHANGE_SETTINGS`) peuvent modifier l'accès `RANKED_COMMANDS` via le panneau Paramètres. Il y aura une commande `/[player_cmd] visit setlocation` dans la liste.
 
 ## Traductions

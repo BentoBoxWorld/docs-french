@@ -76,13 +76,13 @@ Chaque entrée de la liste `phases:` accepte ces champs :
 | `length` | Nombre de blocs dans la phase. |
 | `enabled` | Facultatif, `true` par défaut. Mets `false` pour exclure une phase. |
 | `requiredMinecraftVersion` | Facultatif. La phase est ignorée — sans occuper le moindre bloc — sur les serveurs antérieurs à cette version. |
-| `addedIn` | Facultatif, répertoire livré uniquement. La version du addon qui a expédié en premier la phase. Utilisée une fois, lors de la mise à niveau d'un index écrit avant `shippedPhases`, pour distinguer les nouvelles phases de celles qu'un administrateur a supprimées. |
+| `addedIn` | Facultatif, répertoire livré uniquement. La version de l'addon qui a expédié en premier la phase. Utilisée une fois, lors de la mise à niveau d'un index écrit avant `shippedPhases`, pour distinguer les nouvelles phases de celles qu'un administrateur a supprimées. |
 
 Les blocs de départ sont **calculés** : ils correspondent à la somme cumulée des longueurs des phases activées situées au-dessus, en partant de 0. Cela signifie que les phases peuvent être réordonnées librement et qu'une phase ignorée disparaît de la progression. Après la dernière phase, le décompte de blocs revient à `gotoAtEnd`.
 
 Un `adminLengths: true` de premier niveau est écrit automatiquement la première fois que tu modifies une longueur dans `/[admin_command] phases`. À partir de ce moment, la réconciliation ne recalcule plus jamais les longueurs, donc tes valeurs survivent aux ajouts de fichiers, renommages et mises à niveau ultérieurs.
 
-Une liste `shippedPhases` de premier niveau est également écrite automatiquement (depuis 1.28.0). Elle enregistre chaque phase que ce serveur a eu l'occasion d'être proposée par le jar du addon. Laisse-la en place : c'est comment AOneBlock fait la différence entre une phase que tu as supprimée exprès d'une nouvelle expédiée lors d'une mise à niveau.
+Une liste `shippedPhases` de premier niveau est également écrite automatiquement (depuis 1.28.0). Elle enregistre chaque phase que ce serveur a eu l'occasion d'être proposée par le jar de l'addon. Laisse-la en place : c'est comment AOneBlock fait la différence entre une phase que tu as supprimée exprès d'une nouvelle expédiée lors d'une mise à niveau.
 
 #### Réconciliation { #reconciliation }
 
@@ -359,7 +359,7 @@ Dans le fichier de coffres, il y a simplement le numéro de phase et une section
     !!! summary "Description"
         Si CHEST est listé dans la section blocs, il sera rempli aléatoirement selon cette section.
         Tu peux définir autant de coffres que tu le souhaites. Le premier nombre est un numéro de coffre unique.
-        Puis suit le contenu du coffre qui inclut le numéro d'emplacement et le contenu de la pile d'articles.
+        Puis suit le contenu du coffre qui inclut le numéro d'emplacement et le contenu de la pile d'objets.
         Enfin, il y a la rareté du coffre, qui peut être COMMON, UNCOMMON, RARE ou EPIC. Les chances sont codées en dur avec les valeurs : 62%, 25%, 9% et 4%.
 
         Le meilleur moyen de définir des coffres est de le faire en jeu.
@@ -527,7 +527,7 @@ Par défaut, les addons du mode de jeu BentoBox sont livrés avec [l'ensemble de
 ??? question "Quelles phases y a-t-il ?"
     Il y a 21 phases fournies, dans cet ordre : Plains, Underground, Winter, Ocean, Jungle, Swamp, Dungeon, Desert, The Nether, Plenty, Desolation, Deep Dark, The End, Lush Caves, Dripstone Caves, Mangrove Swamp, Meadow, Cherry Grove, Jagged Peaks, Sulfur Caves et Dappled Forest.
 
-    Chaque phase propose un ensemble de blocs, d'articles et de mobs appropriés pour l'environnement. Depuis la 1.29.0, chaque phase fournie se termine aussi par son propre boss ; voir [Finales de phase](Phases.md#phase-finales-the-boss-that-ends-a-phase).
+    Chaque phase propose un ensemble de blocs, d'objets et de mobs appropriés pour l'environnement. Depuis la 1.29.0, chaque phase fournie se termine aussi par son propre boss ; voir [Finales de phase](Phases.md#phase-finales-the-boss-that-ends-a-phase).
 
     Sulfur Caves nécessite Minecraft 26.2 ou une version ultérieure, et Dappled Forest nécessite Minecraft 26.3 ou une version ultérieure. Sur les serveurs plus anciens, ils sont ignorés et ne prennent pas de blocs, donc la phase précédente s'étend jusqu'au point de bouclage à la place. Tu peux réordonner, désactiver et redimensionner les phases toi-même avec `/[admin_command] phases`, et ajouter tes propres fichiers de phase dans le dossier `phases`.
 
@@ -593,7 +593,7 @@ Par défaut, les addons du mode de jeu BentoBox sont livrés avec [l'ensemble de
     Les mobs font de la place pour apparaître. S'il y a quelque chose en travers, il sera cassé et lâché. Tu devras construire en conséquence.
 
 ??? question "Les coffres apparaissent-ils ?"
-    Oui. Les coffres apparaissent avec des articles aléatoires de la phase actuelle. Il existe des coffres common, uncommon, rare et epic. Les coffres avec des paillettes sont bons.
+    Oui. Les coffres apparaissent avec des objets aléatoires de la phase actuelle. Il existe des coffres common, uncommon, rare et epic. Les coffres avec des paillettes sont bons.
 
 ??? question "Est-il possible d'atteindre le Nether ou l'End sur cette carte ?"
     Le Nether vanilla existe par défaut mais il n'y a pas de monde End.

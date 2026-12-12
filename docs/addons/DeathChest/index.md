@@ -1,6 +1,6 @@
 # DeathChest
 
-**DeathChest** met tes articles dans un coffre quand tu meurs au lieu de les laisser tomber au sol — et, contrairement à un plugin de coffre de mort à usage général, il sait où se trouvent les îles.
+**DeathChest** met tes objets dans un coffre quand tu meurs au lieu de les laisser tomber au sol — et, contrairement à un plugin de coffre de mort à usage général, il sait où se trouvent les îles.
 
 Créé et maintenu par [tastybento](https://github.com/tastybento).
 
@@ -27,7 +27,7 @@ L'addon fonctionne en trois étapes et s'arrête à la première qui réussit.
 
 2. **Sur ta propre île** — à côté du point d'accueil de ton île. Les morts au vide, les morts en mer, les morts dans la lave, les morts en visitant quelqu'un d'autre et les morts dans le sauvage atterrissent tous ici, c'est aussi où tu réapparais.
 
-3. **Tenu par l'addon** — si le joueur n'a pas d'île du tout, les articles vont dans la base de données de l'addon et sont récupérés avec `/[commande joueur] deathchest claim 1`.
+3. **Gardé de côté par l'addon** — si le joueur n'a pas d'île du tout, les objets vont dans la base de données de l'addon et sont récupérés avec `/[commande joueur] deathchest claim 1`.
 
 !!! info "Pourquoi le « sol accessible » est la partie importante"
     Exiger du sol solide à portée, plutôt que n'importe quel sol solide, c'est ce qui empêche un coffre de se retrouver quelque part d'inutile. Un joueur qui tombe dans le vide se trouve toujours dans la colonne de son île, donc une recherche vers le bas illimitée serait heureux de trouver la roche mère et de laisser le coffre là. Sur un mode de jeu océanique, il trouverait le fond marin. L'échec de cette vérification n'est pas une erreur — c'est le signal qui envoie le coffre à l'étape 2, où le joueur peut réellement s'y rendre à pied.
@@ -40,7 +40,7 @@ L'addon fonctionne en trois étapes et s'arrête à la première qui réussit.
 4. Exécute `/bentobox reload` ou redémarre le serveur pour appliquer les nouveaux paramètres
 
 !!! warning "DeathChest ne fait rien quand `keepInventory` est activé"
-    Si la règle du jeu `keepInventory` conserve l'inventaire d'un joueur, il n'y a rien à stocker et l'addon s'écarte. Désactive `keepInventory` dans tes mondes de mode de jeu si tu veux que les coffres de mort sauvent les articles des joueurs.
+    Si la règle du jeu `keepInventory` conserve l'inventaire d'un joueur, il n'y a rien à stocker et l'addon s'écarte. Désactive `keepInventory` dans tes mondes de mode de jeu si tu veux que les coffres de mort sauvent les objets des joueurs.
 
 ## Commandes
 
@@ -55,15 +55,15 @@ L'addon fonctionne en trois étapes et s'arrête à la première qui réussit.
 **Description** : Répertorie tes coffres de mort, le plus récent en premier, avec où chacun est et combien de temps il lui reste.
 **Permission** : `[gamemode].deathchest`. Défaut : `true`.
 
-Les coffres tenus par l'addon plutôt que placés dans le monde sont affichés comme tenus au lieu de coordonnées.
+Les coffres gardés de côté par l'addon plutôt que placés dans le monde s'affichent comme « gardé pour vous » au lieu de coordonnées.
 
 ### deathchest claim {number}
 **Commande** : `/[commande joueur] deathchest claim {number}`
-**Description** : Remet les articles que l'addon retient pour ce coffre, plus toute expérience stockée. Les articles qui ne tiennent pas dans l'inventaire du joueur sont laissés tomber à ses pieds.
+**Description** : Remet les objets que l'addon garde de côté pour ce coffre, plus toute expérience stockée. Les objets qui ne tiennent pas dans l'inventaire du joueur sont laissés tomber à ses pieds.
 **Permission** : `[gamemode].deathchest`. Défaut : `true`.
 **Exemple** : `/[commande joueur] deathchest claim 1`
 
-C'est ainsi qu'un joueur récupère un coffre qui ne pouvait pas être placé dans le monde. Il recueille également tout débordement — voir [Comment les articles sont stockés](#how-items-are-stored).
+C'est ainsi qu'un joueur récupère un coffre qui ne pouvait pas être placé dans le monde. Il récupère aussi tout débordement — voir [Comment les objets sont stockés](#how-items-are-stored).
 
 ### deathchest tp {number}
 **Commande** : `/[commande joueur] deathchest tp {number}`
@@ -71,7 +71,7 @@ C'est ainsi qu'un joueur récupère un coffre qui ne pouvait pas être placé da
 **Permission** : `[gamemode].deathchest.teleport`. Défaut : `true`.
 **Exemple** : `/[commande joueur] deathchest tp 1`
 
-Requiert que `commands.allow-teleport` soit `true` dans `config.yml`. Un coffre sans bloc dans le monde ne peut pas être visité — réclame-le à la place.
+Requiert que `commands.allow-teleport` soit `true` dans `config.yml`. Un coffre sans bloc dans le monde ne peut pas être visité — récupère plutôt son contenu avec `claim`.
 
 ### admin deathchest
 **Commande** : `/[commande administrateur] deathchest`
@@ -87,8 +87,29 @@ Requiert que `commands.allow-teleport` soit `true` dans `config.yml`. Un coffre 
 
 ### admin deathchest purge
 **Commande** : `/[commande administrateur] deathchest purge`
-**Description** : Explique tous les coffres qui sont déjà en retard immédiatement, plutôt que d'attendre la prochaine vérification.
+**Description** : Fait expirer tout de suite les coffres déjà arrivés à échéance, sans attendre la prochaine vérification.
 **Permission** : `[gamemode].admin.deathchest`. Défaut : `op`.
+
+### admin deathchest give {player} {number}
+**Commande** : `/[commande administrateur] deathchest give {player} {number}`
+**Description** : Rend à un joueur tout le contenu d'un de ses coffres de mort — les objets du bloc, ceux que l'addon garde de côté et l'expérience stockée — puis supprime le coffre. Les objets qui ne rentrent pas dans son inventaire tombent à ses pieds. Le joueur doit être en ligne ; il est prévenu qu'un admin a restauré son coffre.
+**Permission** : `[gamemode].admin.deathchest`. Défaut : `op`.
+**Exemple** : `/[commande administrateur] deathchest give tastybento 1`
+
+Le numéro est celui qu'affiche `/[commande administrateur] deathchest {player}`. Chaque restitution est notée dans le journal du serveur.
+
+### admin deathchest tp {player} {number}
+**Commande** : `/[commande administrateur] deathchest tp {player} {number}`
+**Description** : Te téléporte à l'un des coffres de mort d'un joueur. En jeu uniquement ; un coffre sans bloc dans le monde ne peut pas être visité.
+**Permission** : `[gamemode].admin.deathchest`. Défaut : `op`.
+**Exemple** : `/[commande administrateur] deathchest tp tastybento 1`
+
+### admin deathchest debug
+**Commande** : `/[commande administrateur] deathchest debug`
+**Description** : Active ou désactive le mode débogage, sans redémarrage. Une fois activé, chaque mort est détaillée dans la console du serveur, et l'état actuel de l'addon y est affiché tout de suite.
+**Permission** : `[gamemode].admin.deathchest`. Défaut : `op`.
+
+Le réglage est enregistré dans l'option `debug` de `config.yml` — voir [Débogage](#debug).
 
 !!! tip
     `[gamemode]` est un préfixe qui diffère selon le mode de jeu que tu exécutes.
@@ -99,28 +120,38 @@ Requiert que `commands.allow-teleport` soit `true` dans `config.yml`. Un coffre 
 
 | Permission | Défaut | Description |
 |---|---|---|
-| `[gamemode].deathchest` | `true` | Utilise `/[commande joueur] deathchest` pour répertorier tes coffres et réclamer les articles retenus |
+| `[gamemode].deathchest` | `true` | Utilise `/[commande joueur] deathchest` pour répertorier tes coffres et récupérer les objets gardés de côté |
 | `[gamemode].deathchest.teleport` | `true` | Utilise `/[commande joueur] deathchest tp {number}` |
+| `[gamemode].deathchest.maxchests.<number>` | `false` | Nombre de coffres de mort que le joueur peut avoir à la fois, par ex. `bskyblock.deathchest.maxchests.5`. Remplace `chest.max-per-player`. `0` = illimité |
+| `[gamemode].deathchest.expiry.<number>` | `false` | Durée de vie en minutes des coffres de mort du joueur, par ex. `bskyblock.deathchest.expiry.120`. Remplace `chest.expiry-minutes`. `0` = jamais |
 | `[gamemode].admin.deathchest` | `op` | Utilise la commande d'administrateur |
 
-## Comment les articles sont stockés
+## Comment les objets sont stockés { #how-items-are-stored }
 
-Le bloc du coffre retient les articles. L'inventaire d'un joueur est 41 emplacements incluant l'armure et la main d'appel, et un coffre est 27, donc le **débordement est normal plutôt que rare**.
+Le bloc du coffre contient les objets. L'inventaire d'un joueur est 41 emplacements incluant l'armure et la main d'appel, et un coffre est 27, donc le **débordement est normal plutôt que rare**.
 
-Tout ce qui ne tient pas est retenu par l'addon et déplacé dans le coffre automatiquement chaque fois que le joueur le ferme. Donc un joueur vide le coffre, le ferme, et les articles suivants apparaissent — jusqu'à ce que rien ne reste. Une fois que le coffre et le magasin de l'addon sont tous deux vides, le bloc du coffre disparaît avec son record.
+Tout ce qui ne tient pas est gardé de côté par l'addon et déplacé dans le coffre automatiquement chaque fois que le joueur le ferme. Donc un joueur vide le coffre, le ferme, et les objets suivants apparaissent — jusqu'à ce que rien ne reste. Une fois que le coffre et le magasin de l'addon sont tous deux vides, le bloc du coffre disparaît avec son record.
 
-Si le bloc du coffre s'en va pour une raison que l'addon n'a pas causée — un world edit, un retour en arrière, un `/setblock` manuel — le record survit et se transforme en un coffre retenu qui peut être récupéré avec `deathchest claim`.
+Si le bloc du coffre s'en va pour une raison que l'addon n'a pas causée — un world edit, un retour en arrière, un `/setblock` manuel — le record survit et se transforme en un coffre gardé de côté, dont le contenu se récupère avec `deathchest claim`.
+
+## Hologrammes { #holograms }
+
+Un texte flottant au-dessus de chaque coffre de mort permet de le repérer de loin. Il affiche **Coffre de mort** et le nom du joueur mort.
+
+Le texte vient de l'entrée `deathchest.hologram` des fichiers de langue de l'addon. Il accepte le formatage MiniMessage, peut tenir sur plusieurs lignes, et `[player]` est remplacé par le nom du joueur. Mets une chaîne vide pour désactiver les hologrammes.
+
+Les hologrammes ne sont jamais enregistrés dans le monde : chacun est recréé au chargement de son chunk et supprimé avec son coffre, donc un crash ou un record supprimé ne peut pas en laisser traîner un.
 
 ## Protection
 
-Seul le propriétaire peut ouvrir ou casser son propre coffre de mort. Quiconque d'autre se voit refuser et se dit de qui c'est le coffre.
+Le propriétaire peut toujours ouvrir ou casser son propre coffre de mort. Les autres se font refuser l'accès, avec le nom du propriétaire du coffre, sauf si l'île les laisse entrer.
 
-- `chest.team-access` prolonge cela aux membres de l'équipe de l'île, mais seulement quand le coffre se trouve sur une île que le propriétaire et l'autre joueur possèdent tous les deux.
-- `chest.protect-from-explosions` garde les coffres de mort hors des listes de blocs d'explosion de creeper, TNT et lit.
-- Les records sont supprimés quand une île est réinitialisée ou supprimée, parce que les blocs s'en vont être effacés avec.
-
-!!! warning "Les entonnoirs ne sont pas bloqués"
-    Un entonnoir sous un coffre de mort le vide. Le coffre se trouve sur ta propre île, donc c'est auto-infligé plutôt que du griefing, mais c'est bon de savoir si tes joueurs construisent des systèmes de tri près du point d'accueil de leur île. Suivi comme [issue #5](https://github.com/BentoBoxWorld/DeathChest/issues/5).
+- **Le flag d'île `DEATH_CHEST_ACCESS`** décide, par rang, qui d'autre peut ouvrir ou casser un coffre de mort sur cette île. Le propriétaire de l'île le règle dans les paramètres de son île, comme n'importe quel flag de protection. Sa valeur par défaut vient de `chest.team-access` : membres et au-dessus si `true`, propriétaire seulement si `false`.
+- Un autre joueur n'y a accès que tant que le propriétaire du coffre **fait encore partie de l'équipe de l'île**. Un joueur exclu, ou parti, ne se fait pas piller son coffre par l'équipe qu'il a quittée.
+- `chest.protect-from-explosions` retire les coffres de mort des blocs détruits par les explosions de creeper, de TNT et de lit.
+- `chest.protect-from-hoppers` empêche les entonnoirs et les wagonnets à entonnoir de vider les coffres de mort. Les entonnoirs peuvent toujours y déposer des objets.
+- Un coffre posé à côté d'un coffre de mort ne fusionne pas avec lui en grand coffre, donc un entonnoir sous la moitié ordinaire ne peut pas le vider non plus.
+- Les records sont supprimés quand une île est réinitialisée ou supprimée, puisque ses blocs vont être effacés avec elle.
 
 ## Configuration
 
@@ -148,7 +179,7 @@ Le bloc utilisé pour le coffre de mort.
 
 `CHEST` est l'apparence classique. `BARREL` est un bon choix pour les îles exiguës car il peut être ouvert même avec un bloc directement au-dessus.
 
-Le matériau doit être un conteneur. S'il n'est pas — ou si le nom n'est pas un matériau réel — l'addon enregistre une erreur et revient à tenir les articles pour le joueur.
+Le matériau doit être un conteneur. S'il n'est pas — ou si le nom n'est pas un matériau réel — l'addon enregistre une erreur et revient à garder les objets de côté pour le joueur.
 
 ```yml
 chest:
@@ -190,6 +221,8 @@ chest:
 ### Minutes d'expiration
 Combien de minutes un coffre de mort dure avant d'expirer. `0` signifie jamais.
 
+La permission `[gamemode].deathchest.expiry.<number>` remplace cette valeur joueur par joueur.
+
 ```yml
 chest:
   expiry-minutes: 60
@@ -198,7 +231,7 @@ chest:
 ### Action d'expiration
 Ce qui se passe quand un coffre de mort expire.
 
-- `DROP` — casser le coffre et laisser les articles tomber au sol. Ils vont disparaître comme n'importe quel article laissé tomber.
+- `DROP` — casser le coffre et laisser les objets tomber au sol. Ils vont disparaître comme n'importe quel objet lâché au sol.
 - `DELETE` — supprimer le coffre et son contenu.
 
 ```yml
@@ -219,15 +252,19 @@ Nombre maximum de coffres de mort qu'un joueur peut avoir à la fois. En cas de 
 
 Cela empêche un joueur qui continue de mourir de parsemer son île de coffres.
 
+La permission `[gamemode].deathchest.maxchests.<number>` remplace cette valeur joueur par joueur.
+
 ```yml
 chest:
   max-per-player: 3
 ```
 
 ### Accès à l'équipe
-Laisse les membres de l'équipe de l'île ouvrir les coffres de mort les uns des autres.
+Valeur par défaut du flag d'île `DEATH_CHEST_ACCESS`, que les propriétaires d'île peuvent changer dans les paramètres de leur île.
 
-Définis à `false` si seul le propriétaire devrait jamais ouvrir son propre coffre.
+`true` laisse les membres de l'île ouvrir les coffres de mort les uns des autres ; `false` réserve ça au propriétaire de l'île. Le propriétaire d'un coffre peut toujours l'ouvrir, et les autres joueurs seulement tant que ce propriétaire fait encore partie de l'équipe de l'île — voir [Protection](#protection).
+
+Il faut redémarrer le serveur après l'avoir changé, car le flag est enregistré au démarrage.
 
 ```yml
 chest:
@@ -240,6 +277,14 @@ Empêche les coffres de mort d'être soufflés par des creepers, TNT et ainsi de
 ```yml
 chest:
   protect-from-explosions: true
+```
+
+### Protéger des entonnoirs
+Empêche les entonnoirs et les wagonnets à entonnoir de vider les coffres de mort. Ils peuvent toujours y déposer des objets.
+
+```yml
+chest:
+  protect-from-hoppers: true
 ```
 
 ### Stocker l'expérience
@@ -263,7 +308,7 @@ experience:
 ### Notifier à la mort
 Dis au joueur où son coffre de mort est quand il meurt, et combien de temps il durera.
 
-Le message nomme le monde en utilisant le nom convivial du mode de jeu, ajoutant `Nether` ou `The End` quand la mort n'était pas dans le monde d'en haut.
+Le message nomme le monde en utilisant le nom convivial du mode de jeu, ajoutant `Nether` ou `L'End` (`The End` en anglais) quand la mort n'était pas dans le monde d'en haut.
 
 ```yml
 notify:
@@ -278,6 +323,15 @@ Les joueurs ont encore besoin de la permission `[gamemode].deathchest.teleport`.
 ```yml
 commands:
   allow-teleport: true
+```
+
+### Débogage { #debug }
+Écrit un rapport détaillé de chaque mort dans la console du serveur : dans quel monde elle a eu lieu, si un autre plugin a conservé l'inventaire ou pris les objets lâchés, et où le coffre a fini. Active-le si les coffres de mort n'apparaissent pas et que tu dois comprendre pourquoi.
+
+Tu peux aussi l'activer ou le désactiver en jeu, sans redémarrage, avec `/[commande administrateur] deathchest debug`.
+
+```yml
+debug: false
 ```
 
 ## Traductions
