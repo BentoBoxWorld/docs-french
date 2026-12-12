@@ -31,7 +31,7 @@ Les paramètres par défaut sont choisis pour qu'une installation vanilla joue l
 | `tradewinds.admin` | Permettre l'utilisation de la commande d'administrateur TradeWinds | `op` |
 | `tradewinds.admin.islands` | Permettre de répertorier les îles commerciales les plus proches | `op` |
 | `tradewinds.admin.tpisland` | Permettre de se téléporter aux îles commerciales | `op` |
-| `tradewinds.admin.boat` | Inspecter les records de bateau d'un joueur — cargaison, carburant, dernière position observée, si une coque est réellement chargée là — et restaurer un bateau actif perdu depuis la base de données en tant qu'article dans son pack. | `op` |
+| `tradewinds.admin.boat` | Inspecter les records de bateau d'un joueur — cargaison, carburant, dernière position observée, si une coque est réellement chargée là — et restaurer un bateau actif perdu depuis la base de données en tant qu'objet dans son pack. | `op` |
 | `tradewinds.admin.rank` | Inspecter ou définir le rang de Marin d'un joueur — stocke un ajustement au-dessus de leur vrai nombre cartographié, donc la promotion, la rétrogradation et la réinitialisation fonctionnent tous et la porte de réclamation et le classement suivent. | `op` |
 | `tradewinds.admin.customs` | Montre l'état des douanes à ta position (contrebande, probabilités de scan, patrouille) | `op` |
 | `tradewinds.admin.priceaudit` | Auditer la couverture des prix et écrire le rapport dans `price-audit.txt` | `op` |

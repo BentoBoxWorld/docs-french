@@ -20,7 +20,7 @@ Ce qui suit est commuté par monde :
 
 1. Place le fichier jar de l'addon dans le dossier des addons du plugin BentoBox
 2. Redémarre le serveur
-3. Fait!
+3. Fait !
 
 ## Compatibilité avec d'autres plugins d'inventaire
 

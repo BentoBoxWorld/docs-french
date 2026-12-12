@@ -253,16 +253,16 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 
     Actuellement, tu peux personnaliser 3 interfaces graphiques :
 
-    - Top panel: `top_panel` - permet de voir les 10 meilleures îles.
-    - The detail block panel: `detail_panel` - permet de voir une liste détaillée des valeurs de blocs en jeu.
-    - The block value panel: `value_panel` - permet de voir chaque valeur de bloc en jeu.
+    - Top panel : `top_panel` - permet de voir les 10 meilleures îles.
+    - The detail block panel : `detail_panel` - permet de voir une liste détaillée des valeurs de blocs en jeu.
+    - The block value panel : `value_panel` - permet de voir chaque valeur de bloc en jeu.
 
     Chaque interface graphique contient des fonctions qui ne sont supportées que par elle-même.
 
 ??? question "Que fait le type de bouton `PREVIOUS`|`NEXT` ?"
     Ce bouton est disponible dans detail_panel et value_panel.
     Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, quand tu as plus de blocs que d'espaces dans l'interface graphique.
-    Ces types ont des paramètres supplémentaires sous data:
+    Ces types ont des paramètres supplémentaires sous data :
 
     - `indexing` - indique si le bouton affichera le numéro de page.
 
@@ -388,7 +388,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     - `[gamemode].island.level.details.spawners` - (défaut : `false`) - Permet au joueur de voir une liste détaillée des spawners pour l'île.
     - `[gamemode].island.level.details.underwater` - (défaut : `false`) - Permet au joueur de voir une liste détaillée des blocs sous-marins pour l'île.
     - `[gamemode].island.level.details.above-sea-level` - (défaut : `false`) - Permet au joueur de voir une liste détaillée des blocs au-dessus du niveau de la mer pour l'île.
-    - `[gamemode].island.level.donate` - (défaut: `true`) - Permet au joueur d'utiliser la commande `/[player_command] donate`.
+    - `[gamemode].island.level.donate` - (défaut : `true`) - Permet au joueur d'utiliser la commande `/[player_command] donate`.
 
 === "Permissions admin"
     - `[gamemode].admin.level` - (défaut : `op`) - Permet au joueur d'utiliser la commande `/[admin_command] level <player>`.

@@ -52,6 +52,14 @@ The goal is French that sounds like it was written by a French-speaking Minecraf
 
 - Island = *île*; home = *maison* (as in-game); spawn = *spawn*; warp = *warp*; coop = *coop*; addon = *add-on*; owner = *propriétaire*; team = *équipe*; rank = *rang*; flag = *flag* (or *paramètre de protection* when explaining).
 - Use official French Minecraft names for blocks/items/mobs (*pancarte*, *coffre*, *perle de l'Ender*, *noyé*).
+- Item = *objet*, never *article*. The End (the dimension) = *l'End*, as in the French game — but keep `The End` when it is a name (e.g. an AOneBlock phase).
+- Getting stored items back = *récupérer* (not *réclamer*); items the addon keeps for the player = *gardés de côté*. *Réclamer* stays only for ChunkBlock's chunk claiming, where it is the established term.
+- When quoting an in-game message, quote the addon's `fr.yml` text verbatim, even though it uses *vous*.
+
+**Typography** (from native-speaker review of the addon locales)
+
+- Space before `:` `;` `?` `!` and inside `« »` — *Remarque :*, *Défaut :*, *Tu veux contribuer ?*. Applies to prose, bold labels and admonition titles; never inside code spans, code blocks, YAML keys or URLs.
+- Elide before *addon* / *add-on*: *l'addon*, *de l'addon*, *d'addon*, *cet addon* — never *le addon*, *du addon*, *ce addon*.
 
 **Avoid translationese (calques)**
 

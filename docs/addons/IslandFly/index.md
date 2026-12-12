@@ -31,7 +31,7 @@ Le dernier fichier config est ici : [config.yml](https://github.com/BentoBoxWorl
 
 === "disabled-gamemode"
     !!! summary "Description"
-        Cette liste stocke les modes de jeu dans lesquels le addon islandFly ne devrait pas fonctionner. Pour désactiver l'addon, il est nécessaire d'écrire son nom sur une nouvelle ligne qui commence par -.
+        Cette liste stocke les modes de jeu dans lesquels l'addon islandFly ne devrait pas fonctionner. Pour désactiver l'addon, il est nécessaire d'écrire son nom sur une nouvelle ligne qui commence par -.
 
     !!! example "Exemple"
         ```yaml
@@ -61,16 +61,16 @@ Le dernier fichier config est ici : [config.yml](https://github.com/BentoBoxWorl
     De même, si tu utilises AcidIsland, le préfixe est `acidisland`.
 
 === "Permissions"
-    - `[gamemode].island.fly` - (défaut: `true`) - Permet au joueur d'utiliser la commande '/[player_command] fly'.
-    - `[gamemode].island.flyspawn` - (défaut: `op`) - Permet au joueur de voler à l'île de spawn.
-    - `[gamemode].island.flybypass` - (défaut: `op`) - Permet au joueur de voler sur les îles d'autres joueurs.
+    - `[gamemode].island.fly` - (défaut : `true`) - Permet au joueur d'utiliser la commande '/[player_command] fly'.
+    - `[gamemode].island.flyspawn` - (défaut : `op`) - Permet au joueur de voler à l'île de spawn.
+    - `[gamemode].island.flybypass` - (défaut : `op`) - Permet au joueur de voler sur les îles d'autres joueurs.
 
 ## FAQ
 
-??? question "Peux-tu ajouter une fonctionnalité X?"
+??? question "Peux-tu ajouter une fonctionnalité X ?"
     Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/IslandFly/issues).
 
-??? question "J'ai un bogue, où dois-je le signaler?"
+??? question "J'ai un bogue, où dois-je le signaler ?"
     Ajoute-le à la liste [ici](https://github.com/BentoBoxWorld/IslandFly/issues).
 
 ## Traductions

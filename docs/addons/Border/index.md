@@ -25,28 +25,28 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
     Par exemple, sur BSkyBlock, la `[player_command]` par défaut est `island`.
 
 ### border
-**Commande**: `/[player command] border`
-**Description**: Active/désactive la bordure.
-**Permission**: `[gamemode].border.toggle`. Défaut: `op`.
+**Commande** : `/[player command] border`
+**Description** : Active/désactive la bordure.
+**Permission** : `[gamemode].border.toggle`. Défaut : `op`.
 
 ### border type {...}
-**Commande**: `/[player command] border type {barrier | vanilla}`
-**Description**: Définit le type de bordure. Exécute sans argument pour basculer entre les types disponibles.
-**Permission**: `[gamemode].border.type`. Défaut: `true`.
-**Exemple**: `/[player command] border type barrier`
+**Commande** : `/[player command] border type {barrier | vanilla}`
+**Description** : Définit le type de bordure. Exécute sans argument pour basculer entre les types disponibles.
+**Permission** : `[gamemode].border.type`. Défaut : `true`.
+**Exemple** : `/[player command] border type barrier`
 
 ### bordertype {...}
-**Commande**: `/[player command] bordertype {barrier | vanilla}`  
-**Description**: La même commande que `border type`, enregistrée directement sous la commande du mode de jeu.  
-**Permission**: `[gamemode].border.bordertype`. Défaut: `false`.  
-**Exemple**: `/[player command] bordertype vanilla`  
+**Commande** : `/[player command] bordertype {barrier | vanilla}`  
+**Description** : La même commande que `border type`, enregistrée directement sous la commande du mode de jeu.  
+**Permission** : `[gamemode].border.bordertype`. Défaut : `false`.  
+**Exemple** : `/[player command] bordertype vanilla`  
 
 ### border color {red|green|blue}
-**Commande**: `/[player command] border color {red | green | blue}` (également disponible sous la forme `/[player command] bordercolor {red | green | blue}`)  
-**Description**: Définit la couleur de la bordure monde vanilla pour le joueur. S'applique uniquement avec le type de bordure vanilla.  
-**Permission**: `[gamemode].border.color` pour pouvoir exécuter la commande. Défaut: `true`.  
-Chaque couleur nécessite ensuite sa propre permission : `[gamemode].border.color.red`, `[gamemode].border.color.green`, `[gamemode].border.color.blue` (ou `[gamemode].border.color.*` pour toutes). Défaut: `op`.  
-**Exemple**: `/[player command] border color green`
+**Commande** : `/[player command] border color {red | green | blue}` (également disponible sous la forme `/[player command] bordercolor {red | green | blue}`)  
+**Description** : Définit la couleur de la bordure monde vanilla pour le joueur. S'applique uniquement avec le type de bordure vanilla.  
+**Permission** : `[gamemode].border.color` pour pouvoir exécuter la commande. Défaut : `true`.  
+Chaque couleur nécessite ensuite sa propre permission : `[gamemode].border.color.red`, `[gamemode].border.color.green`, `[gamemode].border.color.blue` (ou `[gamemode].border.color.*` pour toutes). Défaut : `op`.  
+**Exemple** : `/[player command] border color green`
 
 !!! warning "Upgrading from before 4.8.5"
 
@@ -65,14 +65,14 @@ Tu peux désactiver l'addon avec ce paramètre.
 Par défaut, Border fonctionnera dans tous les mondes des modes de jeu sur le serveur BentoBox.
 
 Tu peux désactiver un mode de jeu en écrivant son nom sur une nouvelle ligne qui commence par `-`.
-Exemple pour désactiver BSkyBlock:
+Exemple pour désactiver BSkyBlock :
 
 ```yml
 disabled-gamemodes:
   - BSkyBlock
 ```
 
-Valeur par défaut:
+Valeur par défaut :
 
 ```yml
 disabled-gamemodes: []
@@ -110,14 +110,14 @@ Contrôle si les joueurs qui réussissent à passer à travers la bordure (par e
 
 Définis sur `true` si tu souhaites que les joueurs soient téléportés de retour.
 
-**Attention**: Si tu définis cette valeur sur `false` avec `use-barrier-blocks` également sur `false`, les joueurs pourront simplement marcher à travers la bordure.
+**Attention** : Si tu définis cette valeur sur `false` avec `use-barrier-blocks` également sur `false`, les joueurs pourront simplement marcher à travers la bordure.
 
 ```yml
 return-teleport: true
 ```
 
 !!! tip
-    Si tu veux utiliser cet addon **seulement pour afficher** les bordures pour les joueurs, utilise les paramètres suivants:
+    Si tu veux utiliser cet addon **seulement pour afficher** les bordures pour les joueurs, utilise les paramètres suivants :
     ```yml
     use-barrier-blocks: false
     return-teleport: false
@@ -142,7 +142,7 @@ use-barrier-blocks: true
 
 ### Comportement de bordure par défaut
 Les joueurs peuvent activer et désactiver la bordure avec une commande s'ils disposent de la bonne permission.
-Ce paramètre définit le paramètre par défaut activé ou désactivé; définis-le sur `true` pour l'avoir activé par défaut.
+Ce paramètre définit le paramètre par défaut activé ou désactivé ; définis-le sur `true` pour l'avoir activé par défaut.
 
 ```yml
 show-by-default: true
@@ -192,7 +192,7 @@ barrier-offset: 0
 
 ## FAQ
 
-??? question "Comment puis-je modifier la taille de la bordure?"
+??? question "Comment puis-je modifier la taille de la bordure ?"
     La bordure n'a pas sa propre taille — elle est dessinée autour de la **plage de protection** de chaque île. Donc, pour agrandir ou réduire la bordure, tu modifies la plage de protection.
 
     - Donne aux joueurs une plage plus grande avec une permission comme `[gamemode].island.range.<number>` (par exemple `bskyblock.island.range.150`).
@@ -201,18 +201,18 @@ barrier-offset: 0
 
     Consulte [Plage d'Île et Espacement](../../BentoBox/About/IslandManagement.md#island-size-protection-range) pour tous les détails.
 
-??? question "Puis-je faire la bordure un peu plus grande que la plage de l'île?"
+??? question "Puis-je faire la bordure un peu plus grande que la plage de l'île ?"
     Oui ! Utilise le paramètre `barrier-offset` dans `config.yml`. Il pousse la bordure vers l'extérieur du nombre de blocs que tu choisis, afin que les joueurs puissent marcher un peu au-delà de leur zone protégée avant de heurter le mur.
 
     N'oublie pas que cela déplace uniquement le mur — cela ne donne **pas** aux joueurs de terrain supplémentaire sur lequel ils peuvent construire ou protéger. Consulte le paramètre [Décalage de la barrière](#decalage-de-la-barriere) ci-dessus.
 
-??? question "Quelle est la différence entre les types de bordure barrier et vanilla?"
+??? question "Quelle est la différence entre les types de bordure barrier et vanilla ?"
     - **Vanilla** utilise l'effet de bordure de monde natif de Minecraft — le mur scintillant que tu connais déjà du jeu normal. Tu peux le teinter en rouge, vert ou bleu.
     - **Barrier** utilise des blocs de barrière invisibles plus des particules colorées qui ne s'affichent que lorsque tu t'approches du bord.
 
     Tu peux basculer entre eux avec `/[player command] border type` si tu as la permission.
 
-??? question "Je ne veux pas d'un mur solide — puis-je simplement montrer une ligne que les joueurs peuvent traverser?"
+??? question "Je ne veux pas d'un mur solide — puis-je simplement montrer une ligne que les joueurs peuvent traverser ?"
     Oui. Définis `use-barrier-blocks: false` pour qu'il n'y ait pas de mur solide, et `return-teleport: false` pour que les joueurs ne soient pas tirés en arrière. Cela ne laisse que la bordure visuelle. Mets cela dans `config.yml`:
 
     ```yml
@@ -220,19 +220,19 @@ barrier-offset: 0
     return-teleport: false
     ```
 
-??? question "Comment puis-je modifier la couleur de la bordure?"
+??? question "Comment puis-je modifier la couleur de la bordure ?"
     Les couleurs ne fonctionnent qu'avec le type de bordure **vanilla**. Définis une valeur par défaut au niveau du serveur avec le paramètre `color` dans `config.yml` (`RED`, `GREEN` ou `BLUE`). Tu peux choisir ta propre couleur en jeu avec `/[player command] border color {red|green|blue}` si tu as la permission.
 
-??? question "Comment puis-je désactiver la bordure?"
+??? question "Comment puis-je désactiver la bordure ?"
     Tu peux basculer ta propre bordure activée ou désactivée avec `/[player command] border` (tu dois avoir la permission `[gamemode].border.toggle`). Pour l'avoir désactivée pour tout le monde par défaut, définis `show-by-default: false` dans `config.yml`.
 
-??? question "La bordure ne s'affiche pas — que dois-je vérifier?"
+??? question "La bordure ne s'affiche pas — que dois-je vérifier ?"
     - Assure-toi que le mode de jeu n'est pas répertorié dans `disabled-gamemodes` dans `config.yml`.
     - Vérifie que le joueur a réellement la bordure activée (`/[player command] border`) et que `show-by-default` est `true`.
     - La bordure n'apparaît que autour de la plage de protection de ta propre île, donc tu dois être près d'une arête pour la voir.
     - Si tu utilises le type **barrier** avec `show-particles: false`, le mur est invisible jusqu'à ce que tu le touches — c'est normal.
 
-??? question "Peux-tu ajouter une fonctionnalité X?"
+??? question "Peux-tu ajouter une fonctionnalité X ?"
     Demande-la sur le [issue tracker](https://github.com/BentoBoxWorld/Border/issues).
 
 ## Journal des modifications
@@ -291,4 +291,4 @@ barrier-offset: 0
 {{ translations("Border") }}
 
 ## Source
-Tu veux contribuer? Voir le code source de cette documentation sur [GitHub](https://github.com/BentoBoxWorld/docs/blob/master/docs/addons/Border/).
+Tu veux contribuer ? Voir le code source de cette documentation sur [GitHub](https://github.com/BentoBoxWorld/docs/blob/master/docs/addons/Border/).

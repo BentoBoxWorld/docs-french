@@ -8,7 +8,7 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
-1. Place le fichier jar du addon Warps dans le dossier des addons du plugin BentoBox
+1. Place le fichier jar de l'addon Warps dans le dossier des addons du plugin BentoBox
 2. Redémarre le serveur
 3. L'addon créera un dossier de données et à l'intérieur du dossier se trouvera un config.yml
 4. Modifie le config.yml comme tu le souhaites.
@@ -21,30 +21,30 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 Une fois l'addon correctement installé, il créera un fichier config.yml. Chaque option dans ce fichier est accompagnée de commentaires. Vérifie le fichier pour plus d'informations.
 Tu peux trouver le dernier fichier config : [config.yml](https://github.com/BentoBoxWorld/Warps/blob/develop/src/main/resources/config.yml)
 
-??? question "Qu'est-ce que la restriction de téléportation?"
-    Cela limite la création de panneau de téléportation aux joueurs qui ont au moins un certain niveau d'île. Cela nécessite le addon Level
+??? question "Qu'est-ce que la restriction de téléportation ?"
+    Cela limite la création de panneau de téléportation aux joueurs qui ont au moins un certain niveau d'île. Cela nécessite l'addon Level
     et le niveau par défaut est 10.
 
 ??? question "Qu'est-ce que le texte de bienvenue"
-    C'est le texte que le joueur doit mettre sur le panneau pour en faire un panneau de téléportation, par exemple, [Welcome]. Ce n'est pas sensible à la casse!
+    C'est le texte que le joueur doit mettre sur le panneau pour en faire un panneau de téléportation, par exemple, [Welcome]. Ce n'est pas sensible à la casse !
 
     Ce texte doit être sur la première ligne.
 
-??? question "Qu'est-ce que les modes de jeu désactivés?"
-    Cette liste stocke les modes de jeu dans lesquels le addon Warps ne devrait pas fonctionner.
+??? question "Qu'est-ce que les modes de jeu désactivés ?"
+    Cette liste stocke les modes de jeu dans lesquels l'addon Warps ne devrait pas fonctionner.
 
-    Pour désactiver l'addon, il est nécessaire d'écrire son nom sur une nouvelle ligne qui commence par -. Exemple:
+    Pour désactiver l'addon, il est nécessaire d'écrire son nom sur une nouvelle ligne qui commence par -. Exemple :
     ```
       disabled-gamemodes:
        - BSkyBlock
     ```
 
-??? question "Qu'est-ce que le format de lore?"
+??? question "Qu'est-ce que le format de lore ?"
     Le format de lore permet de changer la couleur par défaut pour les lignes de description dans le panneau. Les lignes de description sont utilisées dans l'interface graphique.
 
     Les lignes de description contiennent les lignes de panneau qui sont en dessous du texte [welcome].
 
-??? question "Qu'est-ce que fait le paramètre permettre dans d'autres mondes?"
+??? question "Qu'est-ce que fait le paramètre permettre dans d'autres mondes ?"
     Cela permet aux panneaux de téléportation d'être placés dans *n'importe quel* monde, même les mondes non-BentoBox.
 
     Les joueurs doivent avoir la permission `welcomewarpsigns.warp` pour l'utiliser.
@@ -56,7 +56,7 @@ Tu peux trouver le dernier fichier config : [config.yml](https://github.com/Bent
 
     Défaut : `true`
 
-??? question "Qu'est-ce que le warp et les warps?"
+??? question "Qu'est-ce que le warp et les warps ?"
     La commande `warp` nécessite `<player>` vers lequel le téléportation devrait se produire, tandis que `warps` ouvre un menu qui permet de choisir un joueur.
 
     Si tu as activé `allow in other worlds` alors ce sera une commande principale `/warp`
@@ -72,7 +72,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 ??? question "Comment puis-je personnaliser les interfaces graphiques"
     L'addon crée un nouveau répertoire sous `/plugins/BentoBox/addons/Warps` portant le nom `panels`
 
-??? question "Que fait le type de bouton `PREVIOUS`|`NEXT`?"
+??? question "Que fait le type de bouton `PREVIOUS`|`NEXT` ?"
     Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, lorsque tu as plus d'îles que d'espace dans l'interface graphique.
     Ces types ont des paramètres supplémentaires sous les données :
 
@@ -92,7 +92,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
             tooltip: warps.gui.tips.click-to-previous
     ```
 
-??? question "Qu'est-ce que le type de bouton `RANDOM`?"
+??? question "Qu'est-ce que le type de bouton `RANDOM` ?"
     Ce bouton permet aux joueurs de se téléporter vers un panneau de téléportation aléatoire.
     Il n'est disponible que s'il y a plus de 1 panneau de téléportation.
 
@@ -109,7 +109,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
             tooltip: warps.gui.tips.click-to-warp
     ```
 
-??? question "Qu'est-ce que le type de bouton `WARP`?"
+??? question "Qu'est-ce que le type de bouton `WARP` ?"
     Le bouton WARP crée une entrée dynamique pour un objet warp.
 
     Spécifier le titre, la description et l'icône remplacera la génération dynamique basée sur les données du panneau et de la base de données. Par défaut, ces valeurs seront générées à partir des entrées de la base de données.

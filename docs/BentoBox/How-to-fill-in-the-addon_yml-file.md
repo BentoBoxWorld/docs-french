@@ -91,5 +91,5 @@ website: "https://github.com/tastybento/bskyblock"
 ```
 
 **Remarques :**
-1. Si tu n.as pas de site web dédié, un lien vers le dépôt GitHub du complément devrait faire l'affaire.
+1. Si tu n'as pas de site web dédié, un lien vers le dépôt GitHub du complément devrait faire l'affaire.
 2. Affiché quand l'utilisateur tape `/bsadmin version YourSuperAddon`.

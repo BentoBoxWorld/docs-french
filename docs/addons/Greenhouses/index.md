@@ -12,7 +12,7 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 * Crée ta propre serre de biome autonome sur une île (ou ailleurs si tu le souhaites)
 * Les serres peuvent cultiver des plantes qui ne peuvent normalement pas être cultivées, comme les tournesols
-* Les mobs amicaux peuvent générer si ta serre est bien conçue — tu as besoin de slimes? Construis une serre de marais!
+* Les mobs amicaux peuvent générer si ta serre est bien conçue — tu as besoin de slimes ? Construis une serre de marais !
 * Les blocs changent dans les biomes au fil du temps - la terre devient du sable dans un désert, la terre devient de l'argile dans une rivière, par exemple.
 * Les serres peuvent fonctionner dans plusieurs mondes.
 * Interface graphique facile à utiliser qui affiche les recettes de serre (par exemple **/is greenhouses**)
@@ -33,30 +33,30 @@ Cet exemple s'applique quand tu es dans le monde BSkyBlock. Pour AcidIsland, uti
 ### Une fois créée :
 
 * Utilise de la farine d'os pour cultiver des petites plantes sur les blocs d'herbe immédiatement dans la serre.
-* Ou place de la farine d'os dans l'entonnoir pour que la serre vaporise automatiquement de la farine d'os. Reviens plus tard pour voir ce qui pousse!
+* Ou place de la farine d'os dans l'entonnoir pour que la serre vaporise automatiquement de la farine d'os. Reviens plus tard pour voir ce qui pousse !
 * Place un seau d'eau (ou plus) dans l'entonnoir pour faire tomber la neige dans les biomes froids. La neige tombera quand il pleut dans le monde. Chaque chute de neige vide un seau d'eau.
 * Les mobs amicaux spécifiques au biome peuvent générer dans ta serre — les règles habituelles s'appliquent (être à plus de 24 blocs de distance).
 
 ## FAQ
 
-* Puis-je utiliser du verre teinté? Oui, tu peux. C'est joli.
-* Puis-je remplir ma serre complètement d'eau? Oui. C'est un océan.
-* Un calmar va-t-il générer là-bas? Peut-être... d'accord, oui, il va générer si c'est un océan assez grand.
-* Comment puis-je placer une porte haut dans le mur si le mur est tout en verre? Place-la sur un entonnoir.
-* Comment puis-je placer une porte sur un entonnoir? Accroupis-toi et ensuite place-la.
-* Puis-je utiliser des portes en métal? Oui.
-* Puis-je utiliser une trappe? Oui.
-* Puis-je cultiver des fleurs de marais avec cela? Oui. Crée un biome de marais et utilise de la farine d'os.
-* Combien de farine d'os est utilisé pour cultiver des plantes? Une pour chaque plante réussie.
-* Combien d'eau dois-je mettre dans l'entonnoir pour qu'il neige? Un seau d'eau (juste l'eau) est utilisé à chaque fois qu'il pleut. Cela ne se produit que dans les biomes froids.
-* Puis-je construire une serre du Nether? Essaie et vois... (En fait, tu as peut-être besoin d'une permission)
-* Puis-je construire des serres dans le Nether? Oui. Tu peux coloniser le Nether avec elles.
-* Quel type de mobs spawner dans les biomes? C'est ce que tu attendrais, des loups dans Taiga froid, des chevaux dans les plaines, etc.
+* Puis-je utiliser du verre teinté ? Oui, tu peux. C'est joli.
+* Puis-je remplir ma serre complètement d'eau ? Oui. C'est un océan.
+* Un calmar va-t-il générer là-bas ? Peut-être... d'accord, oui, il va générer si c'est un océan assez grand.
+* Comment puis-je placer une porte haut dans le mur si le mur est tout en verre ? Place-la sur un entonnoir.
+* Comment puis-je placer une porte sur un entonnoir ? Accroupis-toi et ensuite place-la.
+* Puis-je utiliser des portes en métal ? Oui.
+* Puis-je utiliser une trappe ? Oui.
+* Puis-je cultiver des fleurs de marais avec cela ? Oui. Crée un biome de marais et utilise de la farine d'os.
+* Combien de farine d'os est utilisé pour cultiver des plantes ? Une pour chaque plante réussie.
+* Combien d'eau dois-je mettre dans l'entonnoir pour qu'il neige ? Un seau d'eau (juste l'eau) est utilisé à chaque fois qu'il pleut. Cela ne se produit que dans les biomes froids.
+* Puis-je construire une serre du Nether ? Essaie et vois... (En fait, tu as peut-être besoin d'une permission)
+* Puis-je construire des serres dans le Nether ? Oui. Tu peux coloniser le Nether avec elles.
+* Quel type de mobs spawner dans les biomes ? C'est ce que tu attendrais, des loups dans Taiga froid, des chevaux dans les plaines, etc.
 * Comment un administrateur peut-il mettre à jour la serre du Nether pour avoir une chance de générer des Wither Skeletons ? Ajoute le mob à la recette `NETHER` dans `biomes.yml` — consulte [Personnaliser les spawns de mobs](#personnaliser-les-spawns-de-mobs-exemple-wither-skeletons) ci-dessous.
 
 ## Plugin requis
 
-Cette version de Greenhouses est un addon pour BentoBox et ne fonctionne pas de manière autonome!
+Cette version de Greenhouses est un addon pour BentoBox et ne fonctionne pas de manière autonome !
 
 1. BentoBox - assure-toi d'utiliser la dernière version ! Greenhouses nécessite BentoBox 3.24.0 ou une version ultérieure, Paper 1.21.11 à 26.3 et Java 25.
 
@@ -70,7 +70,7 @@ Cette version de Greenhouses est un addon pour BentoBox et ne fonctionne pas de 
 6. Vérifie **config.yml** et modifie-le comme tu le souhaites, note la liste des noms de mondes.
 7. Configure le **biomes.yml** si tu le souhaites (avancé).
 8. Tape **/bsbadmin greenhouses reload** dans le jeu pour recharger la configuration ou redémarre le serveur.
-9. Fait!
+9. Fait !
 
 Une option notable de `config.yml` :
 
@@ -91,8 +91,8 @@ Ajoute ces commandes à /island, /ai. Le libellé de la commande est `greenhouse
 
 * **greenhouses** - ouvre l'interface graphique des recettes ; cliquer sur une recette essaie de créer cette serre
 * **greenhouses help** - répertorie ces commandes
-* **greenhouses make [recipe]**: Essaie de créer une serre, en trouvant la première recette valide ou en utilisant celle qui est nommée
-* **greenhouses remove**: Supprime une serre dans laquelle tu te tiens si tu es le propriétaire
+* **greenhouses make [recipe]** : Essaie de créer une serre, en trouvant la première recette valide ou en utilisant celle qui est nommée
+* **greenhouses remove** : Supprime une serre dans laquelle tu te tiens si tu es le propriétaire
 
 ## Commandes Admin
 

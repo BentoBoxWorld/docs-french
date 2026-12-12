@@ -34,7 +34,7 @@ Les fichiers modèles sont surtout pour ceux qui préfèrent pas l'interface d'�
         description: -|
           First Line Of lore Message
           &2Second Line Of lore Message
-        # Icône utilisée dans les interfaces graphiques. Le nombre à la fin permet de spécifier la taille de la pile pour l'article.
+        # Icône utilisée dans les interfaces graphiques. Le nombre à la fin permet de spécifier la taille de la pile pour l'objet.
         # Valeur par défaut: Paper.
         icon: "PAPER:1"
         # Type de générateur : quelle mécanique de lave vanilla ce niveau remplace.
@@ -90,7 +90,7 @@ Les fichiers modèles sont surtout pour ceux qui préfèrent pas l'interface d'�
           material:
             FIRST_BLOCK_NAME_ID: NUMBER
             SECOND_BLOCK_NAME_ID: NUMBER
-          # Montant maximal d'articles lâchés.
+          # Montant maximal d'objets lâchés.
           # Il sera de 1 till montant défini.
           # Valeur par défaut: 1
           amount: 1
@@ -107,7 +107,7 @@ Les fichiers modèles sont surtout pour ceux qui préfèrent pas l'interface d'�
         description: -|
           First Line Of lore Message
           &2Second Line Of lore Message
-        # Icône utilisée dans les interfaces graphiques. Le nombre à la fin permet de spécifier la taille de la pile pour l'article.
+        # Icône utilisée dans les interfaces graphiques. Le nombre à la fin permet de spécifier la taille de la pile pour l'objet.
         # Valeur par défaut: Paper.
         icon: "PAPER:1"
         # Liste des générateurs auxquels le bundle aura accès.
@@ -302,9 +302,9 @@ Un niveau de générateur peut produire des **blocs personnalisés** d'ItemsAdde
     - `[gamemode].admin.stone-generator.why` - Permet au joueur d'utiliser la commande de débogage '/[admin_command] why generator <player>'.
     - `[gamemode].admin.stone-generator.database` - Permet au joueur d'utiliser la commande '/[admin_command] generator database' et ses sous-commandes.
     
-??? question "Quelque chose manque?"
+??? question "Quelque chose manque ?"
     Tu peux trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/resources/addon.yml) de cet addon.  
-    Si quelque chose manque effectivement à la liste ci-dessous, signale-le-nous!
+    Si quelque chose manque effectivement à la liste ci-dessous, signale-le-nous !
 
 
 ## Placeholders
@@ -314,11 +314,11 @@ Un niveau de générateur peut produire des **blocs personnalisés** d'ItemsAdde
 
 ## FAQ
 
-??? question "Peux-tu ajouter une fonctionnalité X?"
+??? question "Peux-tu ajouter une fonctionnalité X ?"
     Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/issues).
 
-??? question "Comment puis-je ajouter un nouveau niveau de générateur?"
-    Actuellement, l'addon supporte 3 façons d'ajouter un nouveau générateur:
+??? question "Comment puis-je ajouter un nouveau niveau de générateur ?"
+    Actuellement, l'addon supporte 3 façons d'ajouter un nouveau générateur :
     
     - En utilisant l'interface graphique en jeu disponible via la commande `/[admin] generator`.
     - En ajoutant le générateur au fichier modèle.
@@ -337,14 +337,14 @@ Un niveau de générateur peut produire des **blocs personnalisés** d'ItemsAdde
 ??? question "Les joueurs utilisent un seau de lave sur l'océan pour générer des blocs. Comment puis-je arrêter cela ?"
     C'est un générateur `STONE` qui fonctionne comme prévu : vanilla transforme l'eau en pierre chaque fois que la lave s'écoule dessus, donc un niveau `STONE` fonctionne sur n'importe quelle eau que le joueur peut atteindre, l'océan ouvert inclus. Soit arrête de distribuer les niveaux `STONE` et utilise les types `COBBLESTONE` et/ou `BASALT` à la place, soit donne à tes niveaux `STONE` une plage de hauteur qui exclut le niveau de la mer. Voir [Types de générateur](#types-de-generateur-quelle-mecanique-de-lave-remplace-un-niveau).
 
-??? question "Qu'est-ce que les trésors?"
+??? question "Qu'est-ce que les trésors ?"
     Les trésors sont des choses qui sont lâchées lors de la génération de bloc. Cela permet de donner une personnalisation supplémentaire pour chaque générateur.
 
-??? question "Qu'est-ce que les bundles?"
+??? question "Qu'est-ce que les bundles ?"
     Les bundles sont une fonctionnalité qui permet de personnaliser davantage l'expérience pour chaque île. Si un bundle est attribué à une île, alors les joueurs de cette île ne pourront utiliser que les générateurs de ce bundle.
 
-??? question "Puis-je désactiver l'affichage des permissions requises dans la description du générateur?"
-    Oui, l'addon fournit beaucoup d'options de personnalisation pour afficher chaque générateur. Il est situé dans le fichier de locales:
+??? question "Puis-je désactiver l'affichage des permissions requises dans la description du générateur ?"
+    Oui, l'addon fournit beaucoup d'options de personnalisation pour afficher chaque générateur. Il est situé dans le fichier de locales :
     ```
           # Générateur de message de lore de générateur. Tous les éléments de la lore du générateur sont générés
           # basé sur la section ci-dessous.
@@ -479,13 +479,13 @@ Un niveau de générateur peut produire des **blocs personnalisés** d'ItemsAdde
 
 ## API
 
-D'autres plugins peuvent accéder directement aux données du addon MagicCobblestoneData. Cependant, les demandes d'addon restent toujours une bonne solution pour les plugins qui ne veulent pas utiliser trop de dépendances.
+D'autres plugins peuvent accéder directement aux données de l'addon MagicCobblestoneData. Cependant, les demandes d'addon restent toujours une bonne solution pour les plugins qui ne veulent pas utiliser trop de dépendances.
 
 ### Dépendance Maven
 MagicCobblestoneGenerator fournit une API pour les autres plugins. Cela couvre la version 2.5.0 et ultérieures.
 
 !!! note
-    Ajoute la dépendance MagicCobblestoneGenerator à ton Maven POM.xml:
+    Ajoute la dépendance MagicCobblestoneGenerator à ton Maven POM.xml :
 
     ```xml
         <repositories>
@@ -515,7 +515,7 @@ La JavaDoc pour MagicCobblestoneGenerator peut être trouvée [ici](https://ci.c
         Événement qui est déclenché quand un joueur active/désactive un générateur sur son île.
         Cet événement est annulable.
 
-        Lien vers la classe: [GeneratorActivationEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorActivationEvent.java)
+        Lien vers la classe : [GeneratorActivationEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorActivationEvent.java)
 
     !!! question "Variables"
         - `String islandUUID` - l'ID de l'île ciblée.
@@ -543,7 +543,7 @@ La JavaDoc pour MagicCobblestoneGenerator peut être trouvée [ici](https://ci.c
         Événement qui est déclenché quand un joueur déverrouille un nouveau générateur sur son île.
         Cet événement est annulable.
 
-        Lien vers la classe: [GeneratorUnlockEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorUnlockEvent.java)
+        Lien vers la classe : [GeneratorUnlockEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorUnlockEvent.java)
 
     !!! question "Variables"
         - `String islandUUID` - l'ID de l'île ciblée.
@@ -569,7 +569,7 @@ La JavaDoc pour MagicCobblestoneGenerator peut être trouvée [ici](https://ci.c
         Événement qui est déclenché quand un joueur achète un nouveau générateur sur son île.
         Cet événement n'est PAS annulable.
 
-        Lien vers la classe: [GeneratorBuyEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorBuyEvent.java)
+        Lien vers la classe : [GeneratorBuyEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorBuyEvent.java)
 
     !!! question "Variables"
         - `String islandUUID` - l'ID de l'île ciblée.
@@ -595,7 +595,7 @@ La JavaDoc pour MagicCobblestoneGenerator peut être trouvée [ici](https://ci.c
         Événement qui est déclenché **avant** qu'un générateur soit acheté, permettant à l'achat d'être annulé ou inspecté. Étend la base partagée `GeneratorEvent`.
         Cet événement est annulable.
 
-        Lien vers la classe: [GeneratorPreBuyEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorPreBuyEvent.java)
+        Lien vers la classe : [GeneratorPreBuyEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorPreBuyEvent.java)
 
     !!! question "Variables"
         - `String islandUUID` - l'ID de l'île ciblée.
@@ -624,7 +624,7 @@ La JavaDoc pour MagicCobblestoneGenerator peut être trouvée [ici](https://ci.c
         Événement qui est déclenché quand un trésor est sur le point de tomber d'un générateur, permettant à la chute d'être annulée ou modifiée. Étend la base partagée `GeneratorEvent`.
         Cet événement est annulable.
 
-        Lien vers la classe: [GeneratorTreasureDropEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorTreasureDropEvent.java)
+        Lien vers la classe : [GeneratorTreasureDropEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorTreasureDropEvent.java)
 
     !!! question "Variables"
         - `String islandUUID` - l'ID de l'île ciblée.
@@ -690,12 +690,12 @@ Plus d'informations sur les gestionnaires de demandes d'addon peuvent être trou
     !!! success "Sortie"
         La sortie est une `Map<String, Object>` qui contient les données brutes du générateur.
         
-        La carte de sortie contient:
+        La carte de sortie contient :
 
         - `uniqueId`: String - l'ID unique du générateur. Devrait être le même que dans l'entrée.
         - `friendlyName`: String - le nom d'affichage du générateur (non formaté).
         - `description`: List<String> - la liste des chaînes pour le message lore (non formaté).
-        - `generatorType`: String - le type du générateur. Types disponibles:
+        - `generatorType`: String - le type du générateur. Types disponibles :
 
             - COBBLESTONE
             - STONE

@@ -71,7 +71,7 @@ Les fichiers dans `phases/` sont **jamais écrasés** lors de la mise à niveau,
 
 ## L'index de phase
 
-`phases_index.yml` est la source de vérité pour les phases qui se chargent, dans quel ordre, la longueur de chacune et quelle version Minecraft chacune a besoin. Il est lu **avant** n'importe quel fichier de phase n'est analysé, donc une phase qui nécessite une version Minecraft plus récente est ignorée sans son YAML — ou n'importe quel article à l'intérieur — jamais être touchée.
+`phases_index.yml` est la source de vérité pour les phases qui se chargent, dans quel ordre, la longueur de chacune et quelle version Minecraft chacune a besoin. Il est lu **avant** n'importe quel fichier de phase n'est analysé, donc une phase qui nécessite une version Minecraft plus récente est ignorée sans son YAML — ou n'importe quel objet à l'intérieur — jamais être touchée.
 
 Chaque entrée prend ces champs :
 

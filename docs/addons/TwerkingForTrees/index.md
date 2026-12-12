@@ -15,7 +15,7 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 2. Redémarre le serveur
 3. Plante des arbres sur ton île
 4. Twerk, twerk, twerk...
-5. Les arbres poussent!
+5. Les arbres poussent !
 
 ## Arbres
 

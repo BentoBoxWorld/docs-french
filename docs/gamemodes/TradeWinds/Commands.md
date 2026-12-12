@@ -32,7 +32,7 @@ La commande joueur est **`/tw`** (alias `/tradewinds`) ; la commande administrat
 | `/twadmin islands` | Répertorier les îles commerciales les plus proches avec type, niveau technologique, bande et distance. | `tradewinds.admin.islands` |
 | `/twadmin tpisland <#>` | Téléporter à une île commerciale de la liste des îles. | `tradewinds.admin.tpisland` |
 | `/twadmin boat <player>` | Inspecter les records de bateau d'un joueur directement depuis la base de données : matériau, cargaison, carburant, dernière position observée, et si une coque est réellement chargée là ou dans le pack de quelqu'un. | `tradewinds.admin.boat` |
-| `/twadmin boat <player> restore` | Régénérer un bateau actif perdu comme article estampillé dans le pack du joueur, record de cargaison intact. Refuse tant que la vraie coque est chargée ou portée. | `tradewinds.admin.boat` |
+| `/twadmin boat <player> restore` | Régénérer un bateau actif perdu comme objet estampillé dans le pack du joueur, record de cargaison intact. Refuse tant que la vraie coque est chargée ou portée. | `tradewinds.admin.boat` |
 | `/twadmin rank <player>` | Montrer le rang de Marin d'un joueur : îles effectives, vrai nombre cartographié et ajustement. | `tradewinds.admin.rank` |
 | `/twadmin rank <player> <rank\|islands\|reset>` | Définis le rang d'un joueur par slug de rang ou nombre d'îles, ou réinitialise l'ajustement. La cartographie réelle continue à compter par-dessus. | `tradewinds.admin.rank` |
 | `/twadmin customs` | Montrer ce que les douanes pensent de toi où tu te trouves : contrebande à bord, probabilités de scan, force de patrouille. | `tradewinds.admin.customs` |

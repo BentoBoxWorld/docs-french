@@ -96,7 +96,7 @@ Les trois récompenses Limites utilisent toutes le **même éditeur de récompen
 | **Cible** | L'élément limité. Tape-le dans le chat. Pour `BLOCK`, utilise un nom de [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) Bukkit (par ex. `HOPPER`, `CHEST`) ; pour `ENTITY`, un nom d'[EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html) (par ex. `CHICKEN`) ; pour `ENTITY_GROUP`, un nom de groupe qui **correspond à un groupe défini dans l'addon Limits**. |
 | **Montant** | De combien la limite est augmentée **par niveau**. Accepte un nombre simple ou une formule utilisant les [Variables de formule](#variables-de-formule) (par ex. `1`, ou `[level] * 2`). |
 
-4. Liste la même Cible dans la section correspondante de `config.yml` (`block-limits-upgrade`, `entity-limits-upgrade` ou `entity-group-limits-upgrade`) afin que la limite basée sur les permissions du addon Limits pour elle soit supprimée — voir [Ce que `config.yml` fait toujours](#ce-que-configyml-fait-toujours).
+4. Liste la même Cible dans la section correspondante de `config.yml` (`block-limits-upgrade`, `entity-limits-upgrade` ou `entity-group-limits-upgrade`) afin que la limite basée sur les permissions de l'addon Limits pour elle soit supprimée — voir [Ce que `config.yml` fait toujours](#ce-que-configyml-fait-toujours).
 
 Un panneau vert dans l'éditeur de récompense signifie que la configuration est valide ; un panneau rouge signifie qu'un champ requis (généralement la Cible) est toujours manquant.
 
@@ -178,7 +178,7 @@ La classe `UpgradeAPI` est exposée pour que d'autres addons puissent interroger
     **Publié :** 2 août 2026
 
     - 🔺 **Les améliorations de limites fonctionnent à nouveau.** L'achat d'améliorations de bloc/entité/groupe d'entité a échoué avec une `NoSuchMethodError` contre les versions actuelles de l'addon Limits. Upgrades utilise maintenant l'API Limits par environnement — **mets à jour Limits à 1.28.2 ou plus récent**.
-    - ⚙️ **`config.yml` nettoyé.** Le fichier documente maintenant que les améliorations sont pilotées par base de données ; les sections inertes de l'ancien système axé sur la configuration ont été supprimées. Les noms de clés `block/entity/entity-group-limits-upgrade` sont toujours lus pour supprimer les propres limites basées sur les permissions du addon Limits.
+    - ⚙️ **`config.yml` nettoyé.** Le fichier documente maintenant que les améliorations sont pilotées par base de données ; les sections inertes de l'ancien système axé sur la configuration ont été supprimées. Les noms de clés `block/entity/entity-group-limits-upgrade` sont toujours lus pour supprimer les propres limites basées sur les permissions de l'addon Limits.
     - Neuf bugs latents corrigés (NPEs potentielles dans les chemins de formule) et nettoyage interne des classes inutilisées.
 
     [Release v1.0.4](https://github.com/BentoBoxWorld/Upgrades/releases/tag/1.0.4)

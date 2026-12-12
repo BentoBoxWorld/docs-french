@@ -10,7 +10,7 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
-1. Place le fichier jar du addon top block dans le dossier des addons du plugin BentoBox
+1. Place le fichier jar de l'addon top block dans le dossier des addons du plugin BentoBox
 2. Redémarre le serveur
 3. L'addon créera un dossier de données et à l'intérieur du dossier se trouvera un config.yml
 4. Modifie le config.yml comme tu le souhaites.
@@ -23,12 +23,12 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 L'addon TopBlock a 2 choses de configuration générale :
 
-- fichier config.yml contient les fichiers de configuration du addon par défaut.
+- fichier config.yml contient les fichiers de configuration de l'addon par défaut.
 - /panels/ contient les fichiers qui gèrent les interfaces graphiques du joueur
 
 ### config.yml
 
-Le fichier de configuration contient les principales fonctions du addon.
+Le fichier de configuration contient les principales fonctions de l'addon.
 
 Le dernier config.yml se trouve [ici](https://github.com/BentoBoxWorld/TopBlock/blob/develop/src/main/resources/config.yml).
 
@@ -36,16 +36,16 @@ Cette section définit un certain nombre de paramètres généraux pour l'addon.
 
 ??? note "refresh-time"
     À quelle fréquence le Top Ten devrait être actualisé en minutes. Le minimum est 1 minute, le défaut est 5.
-    Chaque actualisation nécessite la lecture de chaque île de chaque mode de jeu auquel le addon s'est branché à partir de la base de données, donc cela ne devrait pas être fait trop souvent (depuis 2.1.1 cette lecture s'exécute en dehors du thread principal, donc elle ne provoque plus de pics de lag). Si tu utilises à la fois AOneBlock et ChunkBlock, chaque actualisation lit les deux ensembles d'îles, donc envisage de laisser ceci à la valeur par défaut ou de l'augmenter.
+    Chaque actualisation nécessite la lecture de chaque île de chaque mode de jeu auquel l'addon s'est branché à partir de la base de données, donc cela ne devrait pas être fait trop souvent (depuis 2.1.1 cette lecture s'exécute en dehors du thread principal, donc elle ne provoque plus de pics de lag). Si tu utilises à la fois AOneBlock et ChunkBlock, chaque actualisation lit les deux ensembles d'îles, donc envisage de laisser ceci à la valeur par défaut ou de l'augmenter.
 
-    Par défaut: `5`
+    Par défaut : `5`
 
 ??? note "shorthand"
     Permet d'afficher des numéros de niveau d'île plus courts.
 
     Affiche les grandes valeurs de niveau arrondies vers le bas, par exemple, 10 345 -> 10k
 
-    Par défaut: `false`
+    Par défaut : `false`
 
 ### Interfaces graphiques personnalisables
 
@@ -59,7 +59,7 @@ Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de Bento
 
     - Panneau supérieur : `top_panel` - permet de voir les 10 meilleures îles.
 
-??? question "Que fait le type de bouton `TOP`?"
+??? question "Que fait le type de bouton `TOP` ?"
     Ce bouton est disponible dans top_panel. Il affiche l'île au sommet X par le haut de l'île.
 
     L'`icon` par défaut sera `PLAYER_HEAD` avec une peau de joueur appropriée. L'activer le remplacera par le matériau spécifié.
@@ -93,7 +93,7 @@ Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de Bento
           title: topblock.gui.buttons.island.empty
     ```
 
-??? question "Que fait le type de bouton `VIEW`?"
+??? question "Que fait le type de bouton `VIEW` ?"
     Ce bouton est disponible dans top_panel. Il affiche la valeur topblock de l'île du spectateur.
 
     L'`icon` par défaut sera `PLAYER_HEAD` avec une peau de joueur appropriée. L'activer le remplacera par le matériau spécifié.
@@ -128,12 +128,12 @@ TopBlock enregistre la sous-commande `topblock` sur **chaque** mode de jeu auque
 ## Permissions
 
 === "Permissions du joueur"
-    - `aoneblock.island.topblock` - (défaut: `true`) - Permet au joueur d'utiliser la commande `/[player_command] topblock` dans AOneBlock.
-    - `aoneblock.intopten` - (défaut: `true`) - Contrôle si l'île du joueur apparaît dans le top ten d'AOneBlock. Supprime d'un admin ou testeur pour l'exclure du classement.
-    - `chunkblock.island.topblock` - (défaut: `true`) - Permet au joueur d'utiliser la commande `/[player_command] topblock` dans ChunkBlock.
-    - `chunkblock.intopten` - (défaut: `true`) - Contrôle si l'île du joueur apparaît dans le top ten de ChunkBlock.
+    - `aoneblock.island.topblock` - (défaut : `true`) - Permet au joueur d'utiliser la commande `/[player_command] topblock` dans AOneBlock.
+    - `aoneblock.intopten` - (défaut : `true`) - Contrôle si l'île du joueur apparaît dans le top ten d'AOneBlock. Supprime d'un admin ou testeur pour l'exclure du classement.
+    - `chunkblock.island.topblock` - (défaut : `true`) - Permet au joueur d'utiliser la commande `/[player_command] topblock` dans ChunkBlock.
+    - `chunkblock.intopten` - (défaut : `true`) - Contrôle si l'île du joueur apparaît dans le top ten de ChunkBlock.
 
-??? question "Comment masquer un joueur du classement?"
+??? question "Comment masquer un joueur du classement ?"
     Supprime (ou nie) la permission `intopten` pour le mode de jeu dont tu veux le masquer — `aoneblock.intopten` ou `chunkblock.intopten`. Parce que le préfixe est par mode de jeu, tu peux masquer quelqu'un d'un classement tout en le laissant visible dans l'autre.
 
     Deux choses à connaître :
@@ -143,9 +143,9 @@ TopBlock enregistre la sous-commande `topblock` sur **chaque** mode de jeu auque
 
     Le changement prend effet à la prochaine actualisation, donc accorde jusqu'à `refresh-time` minutes pour que l'île disparaisse de la liste.
 
-??? question "Quelque chose manque-t-il?"
+??? question "Quelque chose manque-t-il ?"
     Tu peux trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/TopBlock/blob/develop/src/main/resources/addon.yml) de cet addon.
-    Si quelque chose manque vraiment de la liste ci-dessous, fais-nous le savoir!
+    Si quelque chose manque vraiment de la liste ci-dessous, fais-nous le savoir !
 
 
 ## Placeholders
@@ -156,7 +156,7 @@ Les espaces réservés sont enregistrés séparément pour chaque mode de jeu au
 
 ## FAQ
 
-??? question "Peux-tu ajouter une fonctionnalité X?"
+??? question "Peux-tu ajouter une fonctionnalité X ?"
     Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/TopBlock/issues).
 
 ## Changelog

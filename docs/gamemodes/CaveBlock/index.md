@@ -149,7 +149,7 @@ Par défaut, les addons BentoBox GameMode sont livrés avec [l'ensemble de place
 
 L'addon introduit 1 drapeau de paramètres BentoBox :
 
-- ![feather](https://static.wikia.nocookie.net/minecraft_gamepedia/images/e/e2/Feather_JE3_BE2.png){: loading=lazy width=16px } SKY_WALKER_FLAG: drapeau dans les paramètres du monde qui permet d'activer/désactiver la marche des joueurs sur le toit de la caverne.
+- ![feather](https://static.wikia.nocookie.net/minecraft_gamepedia/images/e/e2/Feather_JE3_BE2.png){: loading=lazy width=16px } SKY_WALKER_FLAG : drapeau dans les paramètres du monde qui permet d'activer/désactiver la marche des joueurs sur le toit de la caverne.
 
 
 ## FAQ

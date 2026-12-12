@@ -135,7 +135,7 @@ La phase Plains fournie le rend concret. Ses poids `blocks:` totalisent 11450 et
 ### Règles et pièges
 
 - Un poids doit être un **nombre entier de 1 ou plus**. `0`, une valeur négative ou un nombre décimal est rejeté et enregistré comme `Bad item weight for <phase>: <material>`.
-- Le matériau doit être un vrai Bukkit [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) **qui est un bloc**. Les articles comme `DIAMOND` seront enregistrés comme `Bad block material`.
+- Le matériau doit être un vrai Bukkit [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) **qui est un bloc**. Les objets comme `DIAMOND` seront enregistrés comme `Bad block material`.
 - Les mobs doivent être un [EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html) vivant et spawnable. Les noms invalides enregistrent la liste complète des noms valides au démarrage.
 - Si une phase n'a aucun poids valide du tout, elle enregistre `has zero probability of generating blocks` et revient à un seul type de bloc — vérifie l'orthographe du nom de section.
 
@@ -188,7 +188,7 @@ fixedBlocks:
 ```
 
 - Définir la position `0` ici remplace `firstBlock`, qui n'est alors plus nécessaire.
-- `CHEST_WITH_<ITEM>` est un raccourci qui place un coffre contenant un seul article de ce matériau — pratique pour donner aux joueurs un seau d'eau avant la phase Océan.
+- `CHEST_WITH_<ITEM>` est un raccourci qui place un coffre contenant un seul objet de ce matériau — pratique pour donner aux joueurs un seau d'eau avant la phase Océan.
 - Préfère les blocs qui n'ont pas besoin de support. Une torche, un rail ou un semis placé comme bloc magique saute simplement.
 - Une entrée de bloc fixe peut aussi être une définition de [bloc personnalisé](#custom-blocks).
 
@@ -271,7 +271,7 @@ Le moyen le plus facile de changer tout cela est en jeu avec `/[admin_command] p
     Le nom d'affichage, affiché dans l'interface graphique des phases, la barre de boss, les lignes de journal et l'espace réservé de la commande `[phase]`.
 
 === "icon"
-    L'icône utilisée uniquement dans l'interface graphique des phases. Analysée avec le [BentoBox ItemParser](../../BentoBox/ItemParser.md), donc les têtes de joueur personnalisées et tout article affichable fonctionnent. Une phase sans icône revient à son premier bloc.
+    L'icône utilisée uniquement dans l'interface graphique des phases. Analysée avec le [BentoBox ItemParser](../../BentoBox/ItemParser.md), donc les têtes de joueur personnalisées et tout objet affichable fonctionnent. Une phase sans icône revient à son premier bloc.
 
 === "firstBlock"
     Le bloc placé à la position 0 de la phase. Optionnel — définir `0:` sous `fixedBlocks` fait le même travail et a la priorité.
@@ -564,7 +564,7 @@ mobs:
     requiredMinecraftVersion: '1.21.6'
 ```
 
-Les fichiers de coffre sont lus élément par élément, donc un article que ta version de serveur ne connaît pas est ignoré de lui-même et le reste du coffre se charge toujours.
+Les fichiers de coffre sont lus élément par élément, donc un objet que ta version de serveur ne connaît pas est ignoré de lui-même et le reste du coffre se charge toujours.
 
 ---
 
@@ -587,14 +587,14 @@ Les fichiers de coffre sont lus élément par élément, donc un article que ta 
 
 | Symptôme | Cause probable |
 |---|---|
-| `Bad block material in <phase>: X` | `X` n'est pas un matériau Bukkit, ou est un article plutôt qu'un bloc |
+| `Bad block material in <phase>: X` | `X` n'est pas un matériau Bukkit, ou est un objet plutôt qu'un bloc |
 | `Bad item weight for <phase>: X. Must be positive number above 1` | Le poids est 0, négatif ou pas un nombre entier |
 | `Bad entity type in <phase>: X` | Pas un `EntityType` valide ; le journal en liste les valides |
 | `<phase> has zero probability of generating blocks` | La section `blocks:` manque, est vide, ou sous la mauvaise clé de section |
 | `Phase name trying to be set to X but already set to Y. Duplicate phase file?` | Deux fichiers utilisent la même clé de section de niveau supérieur |
 | Une phase ne semble jamais | Elle est `enabled: false` dans `phases_index.yml`, ou son `requiredMinecraftVersion` est plus récent que le serveur |
-| Les coffres sont vides | La clé de niveau supérieur du fichier coffre ne correspond pas à celle du fichier de phase, ou ses articles n'ont pas pu se charger — exécute `/[admin_command] sanity` |
+| Les coffres sont vides | La clé de niveau supérieur du fichier coffre ne correspond pas à celle du fichier de phase, ou ses objets n'ont pas pu se charger — exécute `/[admin_command] sanity` |
 | Une phase se termine sans boss | Le fichier de phase n'a pas de section `finale:` (les serveurs mis à niveau depuis une version antérieure à la 1.29.0 doivent [les ajouter](#turning-finales-on-and-off)), `island.phase-finales` vaut `false`, ou le monde est en difficulté Paisible. Avec `mythic-boss` et sans repli `boss`, MythicMobs n'est pas installé ou ne connaît pas ce type de mob |
 | Les modifications ne font rien | Le module n'a pas été rechargé, ou tu as modifié le fichier dans `src/main/resources` dans le jar au lieu de `plugins/BentoBox/addons/AOneBlock/phases/` |
 
-Regarde le journal du serveur au démarrage. Chaque fichier de phase chargé est enregistré, tout comme chaque bloc, mob et article rejeté, et chaque changement que le réconciliateur d'index effectue (les lignes commençant par `Phase index:`).
+Regarde le journal du serveur au démarrage. Chaque fichier de phase chargé est enregistré, tout comme chaque bloc, mob et objet rejeté, et chaque changement que le réconciliateur d'index effectue (les lignes commençant par `Phase index:`).

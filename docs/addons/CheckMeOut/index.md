@@ -19,7 +19,7 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Configuration
 
-Le fichier `config.yml` principal contient les informations de base sur la configuration du addon du mode de jeu.
+Le fichier `config.yml` principal contient les informations de base sur la configuration de l'addon du mode de jeu.
 
 `panels` permet de personnaliser certains panneaux accessibles aux utilisateurs.
 
@@ -41,7 +41,7 @@ Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de Bento
 
     - Panneau principal : `view_panel` - panneau qui contient les îles soumises.
 
-??? question "Que fait le type de bouton `PREVIOUS`|`NEXT`?"
+??? question "Que fait le type de bouton `PREVIOUS`|`NEXT` ?"
     Les types de bouton PREVIOUS et NEXT permettent de créer une pagination automatique, lorsque tu as plus d'îles que d'espace dans l'interface graphique.
     Ces types ont des paramètres supplémentaires sous les données :
 
@@ -61,11 +61,11 @@ Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de Bento
             tooltip: checkmeout.gui.tips.click-to-previous
     ```
 
-??? question "Qu'est-ce que le type de bouton `RANDOM`?"
+??? question "Qu'est-ce que le type de bouton `RANDOM` ?"
     Ce bouton permet aux joueurs de se téléporter à une soumission aléatoire.
 
-    - l'action warp n'est disponible que si tu as installé le addon Warps et que le joueur a un panneau de téléportation existant.
-    - l'action visit n'est disponible que si tu as installé le addon Visits.
+    - l'action warp n'est disponible que si tu as installé l'addon Warps et que le joueur a un panneau de téléportation existant.
+    - l'action visit n'est disponible que si tu as installé l'addon Visits.
     - l'action check est le mécanisme de téléportation de l'addon par défaut.
 
     Exemple :
@@ -90,15 +90,15 @@ Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de Bento
             tooltip: checkmeout.gui.tips.click-to-check
     ```
 
-??? question "Qu'est-ce que le type de bouton `ISLAND`?"
+??? question "Qu'est-ce que le type de bouton `ISLAND` ?"
     Ce bouton est disponible dans le panneau principal.
     Le bouton ISLAND crée une entrée dynamique pour un objet île.
 
     Spécifier le titre, la description et l'icône remplacera la génération dynamique basée sur les données de la base de données. Par défaut, ces valeurs seront générées à partir des entrées de la base de données.
     Ce bouton supporte 3 types d'actions différentes :
 
-    - l'action warp n'est disponible que si tu as installé le addon Warps et que le joueur a un panneau de téléportation existant.
-    - l'action visit n'est disponible que si tu as installé le addon Visits.
+    - l'action warp n'est disponible que si tu as installé l'addon Warps et que le joueur a un panneau de téléportation existant.
+    - l'action visit n'est disponible que si tu as installé l'addon Visits.
     - l'action check est le mécanisme de téléportation de l'addon par défaut.
 
     Exemple :
@@ -132,7 +132,7 @@ Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de Bento
     `[player_command]` et `[admin_command]` sont des commandes qui diffèrent selon le mode de jeu que tu utilises.
     Le fichier `config.yml` des modes de jeu contient des options qui te permettent de modifier ces valeurs.
     Par exemple, sur BSkyBlock, la `[player_command]` par défaut est `island`, et la `[admin_command]` par défaut est `bsbadmin`.
-    Attention : cet addon te permet aussi de modifier les alias des commandes du joueur dans le fichier `config.yml` du addon.
+    Attention : cet addon te permet aussi de modifier les alias des commandes du joueur dans le fichier `config.yml` de l'addon.
 
 === "Commandes du joueur"
     - `/[player_command] checkmeout`: soumet l'île pour révision.
@@ -164,13 +164,13 @@ Tu trouveras plus d'infos sur les interfaces graphiques personnalisées de Bento
     - `[gamemode].checkmeout.admin.clearsubmissions` - Permet au joueur d'utiliser la commande '/[admin_command] checkmeout clearall'. Par défaut, OP.
     - `[gamemode].checkmeout.admin.seesubs` - Permet au joueur d'utiliser la commande '/[admin_command] checkmeout seesubs'. Par défaut, OP.
 
-??? question "Quelque chose manque-t-il?"
+??? question "Quelque chose manque-t-il ?"
     Tu trouveras la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Visit/blob/develop/src/main/resources/addon.yml) de cet addon.
     Si quelque chose manque vraiment de la liste ci-dessous, dis-nous !
 
 ## FAQ
 
-??? question "Peux-tu ajouter une fonctionnalité X?"
+??? question "Peux-tu ajouter une fonctionnalité X ?"
     Ajoute-la à la liste [ici](https://github.com/BentoBoxWorld/CheckMeOut/issues).
 
 ## Api

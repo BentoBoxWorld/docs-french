@@ -33,7 +33,7 @@ Les blueprints sont écrits avec Gson. Ces règles s'appliquent partout et expli
 - **Vecteurs** (`org.bukkit.util.Vector`) sont un tableau JSON à 3 éléments de nombres : `[x, y, z]`. Les positions de bloc contiennent généralement des entiers, mais le type sous-jacent est double.
 - **Maps indexées par un Vecteur** utilisent la forme de clé de map complexe de Gson : un *tableau de paires* JSON — `[[<vecteur>, <valeur>], ...]` — **pas** un objet JSON. Cela s'applique à `blocks`, `attached` et `entities`. Une map **vide** est écrite comme un objet vide `{}` : les lecteurs doivent donc accepter `[]` comme `{}` pour une map vide.
 - **Maps indexées par une énumération** (par exemple, la map `blueprints` d'un bundle) sont des objets JSON ordinaires avec le nom de l'énumération comme clé.
-- **Maps indexées par un entier** (slot d'inventaire → article) sont des objets JSON avec des clés entières stringifiées (`"0"`, `"13"`, …).
+- **Maps indexées par un entier** (slot d'inventaire → objet) sont des objets JSON avec des clés entières stringifiées (`"0"`, `"13"`, …).
 - **ItemStacks** sont sérialisés en YAML Bukkit (via `ConfigurationSerializable`) et stockés comme une chaîne JSON *string*. Traite la valeur comme un document YAML opaque analysable par `YamlConfiguration#loadFromString`.
 - **Enumerations** sont sérialisées par leur Java `name()`.
 - **Couleurs** (`org.bukkit.Color`) sont sérialisées comme `{"ALPHA": int, "RED": int, "GREEN": int, "BLUE": int}`.
@@ -201,7 +201,7 @@ Une entité à faire apparaître. Seul `type` est obligatoire. Les champs non d�
 | `npc` | string | Id du NPC de Citizens. |
 | `MMtype`, `MMLevel`, `MMpower`, `MMStance` | string / number | Type, niveau, puissance et stance de MythicMobs. |
 
-**Entités d'affichage et cadres d'article**
+**Entités d'affichage et cadres**
 
 | Champ | Type | Description |
 |---|---|---|

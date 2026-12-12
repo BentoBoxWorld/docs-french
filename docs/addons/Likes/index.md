@@ -18,7 +18,7 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 ## Configuration
 
-Le fichier `config.yml` principal contient les informations de base sur la configuration du addon du mode de jeu.
+Le fichier `config.yml` principal contient les informations de base sur la configuration de l'addon du mode de jeu.
 
 `panels` permet de personnaliser certains panneaux accessibles aux utilisateurs.
 
@@ -33,7 +33,7 @@ Certaines options de configuration peuvent être modifiées via l'interface grap
 L'option de configuration la plus importante est le mode :
 
 !!! summary "Mode Likes"
-    mode: permet de changer le mode de fonctionnement du addon
+    mode: permet de changer le mode de fonctionnement de l'addon
 
     - LIKES - Permet d'ajouter uniquement Like à l'île.
     - LIKES_DISLIKES - Permet d'ajouter uniquement Like et Dislikes à l'île.
@@ -82,18 +82,18 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     De même, si tu utilises AcidIsland, le préfixe est `acidisland`.
 
 === "Permissions du joueur"
-    - `[gamemode].likes` - (défaut: `true`) - Permet au joueur d'utiliser la commande '/[player_command] likes'.
-    - `[gamemode].likes.top` - (défaut: `true`) - Permet au joueur d'utiliser la commande '/[player_command] likes top'.
-    - `[gamemode].likes.view` - (défaut: `true`) - Permet au joueur d'utiliser la commande '/[player_command] likes top'.
-    - `[gamemode].likes.icon.[MATERIAL]` - (défaut: `false`) - Permet de modifier l'icône du propriétaire de l'île dans les interfaces graphiques supérieures.
+    - `[gamemode].likes` - (défaut : `true`) - Permet au joueur d'utiliser la commande '/[player_command] likes'.
+    - `[gamemode].likes.top` - (défaut : `true`) - Permet au joueur d'utiliser la commande '/[player_command] likes top'.
+    - `[gamemode].likes.view` - (défaut : `true`) - Permet au joueur d'utiliser la commande '/[player_command] likes top'.
+    - `[gamemode].likes.icon.[MATERIAL]` - (défaut : `false`) - Permet de modifier l'icône du propriétaire de l'île dans les interfaces graphiques supérieures.
 
 === "Permissions Admin"
-    - `[gamemode].likes.view.others` - (défaut: `op`) - Permet au joueur d'utiliser la commande '/[player_command] likes view <player>'.
-    - `[gamemode].likes.bypass-cost` - (défaut: `op`) - Permet de contourner le coût des opérations dans le addon.
-    - `[gamemode].likes.admin` - (défaut: `op`) - Permet d'utiliser la commande '/[admin_command] likes'.
-    - `[gamemode].likes.admin.settings` - (défaut: `op`) - Permet d'utiliser la commande '/[admin_command] likes settings'.
+    - `[gamemode].likes.view.others` - (défaut : `op`) - Permet au joueur d'utiliser la commande '/[player_command] likes view <player>'.
+    - `[gamemode].likes.bypass-cost` - (défaut : `op`) - Permet de contourner le coût des opérations dans l'addon.
+    - `[gamemode].likes.admin` - (défaut : `op`) - Permet d'utiliser la commande '/[admin_command] likes'.
+    - `[gamemode].likes.admin.settings` - (défaut : `op`) - Permet d'utiliser la commande '/[admin_command] likes settings'.
 
-??? question "Quelque chose manque-t-il?"
+??? question "Quelque chose manque-t-il ?"
     Tu peux trouver la liste complète des permissions dans le fichier [addon.yml](https://github.com/BentoBoxWorld/Likes/blob/develop/src/main/resources/addon.yml) de cet addon.
     Si quelque chose manque vraiment de la liste ci-dessous, fais-le nous savoir !
 
