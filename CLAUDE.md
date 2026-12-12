@@ -54,7 +54,7 @@ The goal is French that sounds like it was written by a French-speaking Minecraf
 - Use official French Minecraft names for blocks/items/mobs (*pancarte*, *coffre*, *perle de l'Ender*, *noyé*).
 - Item = *objet*, never *article*. The End (the dimension) = *l'End*, as in the French game — but keep `The End` when it is a name (e.g. an AOneBlock phase).
 - Getting stored items back = *récupérer* (not *réclamer*); items the addon keeps for the player = *gardés de côté*. *Réclamer* stays only for ChunkBlock's chunk claiming, where it is the established term.
-- When quoting an in-game message, quote the addon's `fr.yml` text verbatim, even though it uses *vous*.
+- When quoting an in-game message, quote the addon's `fr.yml` text verbatim. The in-game locales use *tu* too (decided 2026-12-11), so docs and game read the same.
 
 **Typography** (from native-speaker review of the addon locales)
 
