@@ -10,13 +10,72 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 1. Place le fichier jar du module dans le dossier addons du plugin BentoBox
 2. Redémarre le serveur
-3. Exécute la commande challenges admin, par exemple `/bsbadmin challenges` pour configurer le module
+3. Suis [Bien démarrer](#getting-started) ci-dessous pour charger des défis. Le module n'en active aucun par défaut.
+
+## Bien démarrer { #getting-started }
+
+Une nouvelle installation n'a **aucun défi et aucun niveau**. Tant qu'un admin n'en a pas ajouté, les joueurs qui lancent `/[player_command] challenges` sont seulement informés que les défis ne sont pas encore configurés dans ce monde. Les défis sont enregistrés par mode de jeu : répète ces étapes pour chaque mode de jeu que tu utilises.
+
+1. Rejoins le serveur en tant qu'admin et lance `/[admin_command] challenges` (par exemple `/bsbadmin challenges` pour BSkyBlock ou `/acid challenges` pour AcidIsland). Cela ouvre l'interface Admin de ce mode de jeu.
+2. Charge un ensemble de défis. La plupart des serveurs devraient utiliser la [bibliothèque web](#web-library), qui propose des packs de défis prêts à l'emploi pour les différents modes de jeu.
+3. Vérifie le résultat en tant que joueur avec `/[player_command] challenges` (par exemple `/island challenges`).
+4. Ajuste ce que tu veux avec **Edit Challenge** et **Edit Level** dans l'interface Admin.
+
+Il existe quatre façons d'ajouter des défis à un mode de jeu :
+
+| Méthode | Bouton de l'interface Admin | À utiliser quand |
+| --- | --- | --- |
+| [Bibliothèque web](#web-library) | **Library** | Tu veux un pack prêt à l'emploi et à jour. **Recommandé.** |
+| Défis fournis par défaut | **Import Database**, puis choisis `default` | Le serveur ne peut pas joindre GitHub. `default.json` est enregistré dans `addons/Challenges/` au premier démarrage. |
+| [Fichier template](#template) | **Import Template** | Tu préfères écrire les défis en YAML et les importer en masse. |
+| À la main | **Add Challenge** / **Add Level** | Tu veux créer les tiens à partir de zéro. |
+
+!!! warning
+    **Library**, **Import Database** et **Import Template** remplacent tous les défis et niveaux que le mode de jeu possède déjà. La progression des joueurs est conservée. Utilise d'abord **Export Challenges** si tu veux une sauvegarde.
+
+## Bibliothèque web { #web-library }
+
+La bibliothèque web est une collection publique de packs de défis que le module télécharge depuis le dépôt [BentoBoxWorld/weblink](https://github.com/BentoBoxWorld/weblink/tree/master/challenges). C'est le moyen le plus simple d'obtenir un ensemble complet de défis, et c'est là que les packs nouveaux et mis à jour sont publiés.
+
+### Installer un pack
+
+1. Lance `/[admin_command] challenges` pour ouvrir l'interface Admin.
+2. Clique sur le bouton **Library** (icône de toile d'araignée, en bas à droite). S'il affiche une barrière avec « Library download requested... », la liste est encore en cours de téléchargement : attends quelques secondes, il change tout seul.
+3. Choisis un pack. Survole une entrée pour voir son auteur, sa description, le mode de jeu pour lequel il a été écrit et sa langue.
+4. Confirme quand on te le demande. Selon le serveur, c'est une boîte de dialogue, ou tu tapes `confirm` dans le chat. Le pack est téléchargé et importé dans le mode de jeu pour lequel tu as ouvert l'interface Admin.
+
+La liste est filtrée par langue. Elle démarre sur la langue de ton client Minecraft, ou l'anglais s'il n'y a aucun pack dans ta langue. Clique sur le bouton **Language** en haut de la bibliothèque pour voir les packs dans d'autres langues. Le bouton toile d'araignée à côté, **Download Libraries**, récupère à nouveau la liste si tu veux vérifier les nouveaux packs sans attendre.
+
+!!! warning "Installer un pack remplace tes défis actuels"
+    Depuis la v1.9.0, installer un pack supprime tous les défis et niveaux que le mode de jeu possède déjà, puis charge le pack. C'est le même comportement que **Import Database** et **Import Template**. La progression des joueurs est conservée. Les anciens défis ne sont supprimés qu'une fois le téléchargement lu avec succès : un téléchargement échoué les laisse donc intacts. Si tu as créé tes propres défis, clique d'abord sur **Export Challenges** pour en garder une copie.
+
+    Les versions précédentes refusaient d'installer dans un mode de jeu qui avait déjà des défis (« Challenges already exist in your world. Cannot proceed! »). Dans ce cas, clique d'abord sur **Challenge Wipe** (icône de TNT). Challenge Wipe ne supprime que les défis et les niveaux. Un clic droit sur ce bouton le fait passer en **Complete Wipe**, qui supprime aussi toute la progression des joueurs.
+
+### Packs disponibles
+
+| Pack | Écrit pour | Langues |
+| --- | --- | --- |
+| Skyblock | BSkyBlock | en, de, es, fr, ru, zh-CN |
+| AcidIsland | AcidIsland | en, de, es, fr, ru, zh-CN |
+| Poseidon | Poseidon | en, de, es, fr, ru, zh-CN |
+| Gusher Challenges | Gusher | en |
+| default | BSkyBlock | en, ru, zh-CN |
+| ASkyBlock | BSkyBlock | en, de, zh-CN |
+
+**Skyblock** est le pack actuel pour les modes de jeu de type skyblock et vise le vanilla 1.21+. **default** est le même ensemble que celui fourni dans le jar du module, et **ASkyBlock** est l'ensemble de défis de l'ancien plugin ASkyBlock. La liste évolue avec le temps : la bibliothèque en jeu fait toujours foi.
+
+« Écrit pour » est une recommandation, pas une restriction. N'importe quel pack peut être installé dans n'importe quel mode de jeu, et ses défis sont enregistrés sous ce mode de jeu.
+
+### Si la bibliothèque est indisponible
+
+- Le bouton Library affiche une icône de vide de structure et ne fait rien quand BentoBox n'est pas autorisé à contacter GitHub. Règle `web.github.download-data: true` dans le `config.yml` de BentoBox et redémarre.
+- Si le serveur n'a pas d'accès sortant vers GitHub, utilise **Import Database** et choisis `default` pour charger les défis fournis. Tu peux aussi télécharger le fichier `.json` d'un pack depuis le [dépôt weblink](https://github.com/BentoBoxWorld/weblink/tree/master/challenges/library), le placer dans `addons/Challenges/` et le charger avec **Import Database**. Quand ce dossier ne contient qu'un seul fichier `.json`, Import Database saute la liste et demande directement la confirmation.
+
+### Partager ton propre pack
+
+Clique sur **Export Challenges** dans l'interface Admin pour enregistrer les défis et niveaux d'un mode de jeu dans un fichier `.json` dans `addons/Challenges/`. Ce fichier peut être chargé sur un autre serveur avec **Import Database**, ou proposé au [dépôt weblink](https://github.com/BentoBoxWorld/weblink) sous forme de pull request pour être ajouté à la bibliothèque.
 
 ## Configuration
-
-Par défaut, le module challenges ne contient aucun défi ni niveau. À la première exécution, seule l'interface graphique Admin sera accessible.
-Les administrateurs peuvent créer leurs propres défis ou charger un ensemble de défis par défaut. Les défis par défaut contiennent 5 niveaux et 57 défis.
-Il existe également une bibliothèque Web où les administrateurs peuvent télécharger des défis publics. Elle est accessible via l'interface graphique Admin en cliquant sur l'icône Web.
 
 ### config.yml
 
@@ -53,7 +112,7 @@ Le dernier config.yml se trouve [ici](https://github.com/BentoBoxWorld/Challenge
 
     Par défaut : `true`
 
-### Template
+### Template { #template }
 
 Le module challenges contient un fichier template qui peut être utilisé pour importer des défis dans la base de données. Ce fichier est utile pour ajouter en masse des défis pour ceux qui n'aiment pas utiliser l'interface graphique en jeu. Cependant, sois conscient que toutes les fonctions ne sont pas disponibles pour le fichier template, et certains éléments/options ne peuvent être ajoutés que via l'interface graphique.
 Tu peux avoir autant de fichiers template que tu le souhaites. L'interface graphique Admin te permettra de choisir lequel tu veux importer.
