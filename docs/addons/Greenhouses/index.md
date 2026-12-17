@@ -35,6 +35,7 @@ Cet exemple s'applique quand tu es dans le monde BSkyBlock. Pour AcidIsland, uti
 * Utilise de la farine d'os pour cultiver des petites plantes sur les blocs d'herbe immédiatement dans la serre.
 * Ou place de la farine d'os dans l'entonnoir pour que la serre vaporise automatiquement de la farine d'os. Reviens plus tard pour voir ce qui pousse !
 * Place un seau d'eau (ou plus) dans l'entonnoir pour faire tomber la neige dans les biomes froids. La neige tombera quand il pleut dans le monde. Chaque chute de neige vide un seau d'eau.
+* Dans les serres dont la recette demande de la glace, la neige peut aussi geler l'eau immobile en surface, comme un étang à l'extérieur. Seule l'eau au-delà du besoin en eau de la recette gèle, donc le gel ne casse jamais la serre. La glace reste après la fin de la pluie.
 * Les mobs amicaux spécifiques au biome peuvent générer dans ta serre — les règles habituelles s'appliquent (être à plus de 24 blocs de distance).
 
 ## FAQ
@@ -49,6 +50,7 @@ Cet exemple s'applique quand tu es dans le monde BSkyBlock. Pour AcidIsland, uti
 * Puis-je cultiver des fleurs de marais avec cela ? Oui. Crée un biome de marais et utilise de la farine d'os.
 * Combien de farine d'os est utilisé pour cultiver des plantes ? Une pour chaque plante réussie.
 * Combien d'eau dois-je mettre dans l'entonnoir pour qu'il neige ? Un seau d'eau (juste l'eau) est utilisé à chaque fois qu'il pleut. Cela ne se produit que dans les biomes froids.
+* Pourquoi l'eau de ma serre froide se transforme-t-elle en glace ? Quand il neige dans une serre dont la recette demande de la glace (`icecoverage` supérieur à 0), l'eau immobile en surplus à la surface peut geler. Le gel utilise la même chance `snowdensity` que la neige et ne fait jamais descendre l'eau sous le `watercoverage` de la recette. Si tu ne veux pas de glace, garde l'eau proche du minimum de la recette.
 * Puis-je construire une serre du Nether ? Essaie et vois... (En fait, tu as peut-être besoin d'une permission)
 * Puis-je construire des serres dans le Nether ? Oui. Tu peux coloniser le Nether avec elles.
 * Quel type de mobs spawner dans les biomes ? C'est ce que tu attendrais, des loups dans Taiga froid, des chevaux dans les plaines, etc.
@@ -58,7 +60,7 @@ Cet exemple s'applique quand tu es dans le monde BSkyBlock. Pour AcidIsland, uti
 
 Cette version de Greenhouses est un addon pour BentoBox et ne fonctionne pas de manière autonome !
 
-1. BentoBox - assure-toi d'utiliser la dernière version ! Greenhouses nécessite BentoBox 3.24.0 ou une version ultérieure, Paper 1.21.11 à 26.3 et Java 25.
+1. BentoBox - assure-toi d'utiliser la dernière version ! Greenhouses nécessite BentoBox 3.24.0 ou une version ultérieure, Paper 1.21.11 à 26.4 et Java 25.
 
 ## Installation et configuration
 
@@ -253,7 +255,21 @@ Chaque sous-commande admin possède également son propre nœud — `greenhouses
 
 {{ translations("Greenhouses") }}
 
-!!! warning "Nouveautés dans v1.11.0 — hub d'administration et éditeur de recettes ; nécessite BentoBox 3.24.0"
+!!! note "Nouveautés dans v1.12.0 — l'eau gèle quand il neige"
+    **Publié :** 17 décembre 2026
+
+    Compatibilité : API BentoBox 3.24.0 ou version ultérieure · Paper 1.21.11 à 26.4 · Java 25. Aucun changement de configuration.
+
+    - 🧊 **L'eau gèle quand il neige.** Dans les serres dont la recette a un `icecoverage` supérieur à 0, la neige qui tombe sur une source d'eau immobile en surface peut la transformer en glace, avec le même tirage `snowdensity` que la neige. Seul le surplus gèle : l'eau ne descend jamais sous le `watercoverage` de la recette, et seule l'eau immobile compte dans le surplus, donc le gel ne peut pas casser une serre. La glace reste après la fin de la pluie. Contribution de [preston16161](https://github.com/preston16161) — sa première contribution.
+    - 🔡 **Traduction française relue** et reformulée de bout en bout.
+    - 🐛 Correction d'erreurs de pointeur nul possibles lors de la suppression d'une serre sans monde, et lors de la définition de l'entonnoir du toit d'une serre sans monde.
+    - Publié pour Minecraft 26.2, 26.3 et 26.4 sur Modrinth, CurseForge et Hangar.
+
+    🔡 **Locale française.** BentoBox ajoute de nouvelles clés de locale aux fichiers existants, mais ne met pas à jour les clés qui ont changé. Pour obtenir le texte français relu, supprime `plugins/BentoBox/locales/Greenhouses/fr.yml` et redémarre.
+
+    [Release v1.12.0](https://github.com/BentoBoxWorld/Greenhouses/releases/tag/1.12.0)
+
+??? warning "Nouveautés dans v1.11.0 — hub d'administration et éditeur de recettes ; nécessite BentoBox 3.24.0"
     **Publié :** 22 novembre 2026
 
     Compatibilité : API BentoBox 3.24.0 ou version ultérieure · Paper 1.21.11 à 26.3 · Java 25.
