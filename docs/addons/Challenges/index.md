@@ -213,7 +213,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     Ce type permet d'accepter le numéro d'entrée et de compléter le défi ce nombre de fois.
 
     Spécifier `type: ACCEPT` sous action permet de compléter le défi.
-    Spécifier `type: INPUT` sous action permet de demander au joueur d'écrire un numéro dans le chat.
+    Spécifier `type: INPUT` sous action demande au joueur de saisir un nombre. Depuis la v1.9.0, c'est une boîte de dialogue avec une zone de texte si le serveur la prend en charge, et le chat sinon.
 
 ## Commandes
 
@@ -259,6 +259,8 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 ## Placeholders
 
 {{ placeholders_source(source="Challenges") }}
+
+Les placeholders `top_completed` classent selon le nombre de défis différents complétés dans ce mode de jeu. Avec `store-island-data: true`, ils classent les îles sous le nom du propriétaire, sinon ils classent les joueurs. Le classement est recalculé toutes les 5 minutes. Les places vides affichent un nom vide et un nombre de `0`.
 
 ## FAQ
 
@@ -322,7 +324,24 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 
 ## Journal des modifications
 
-!!! note "Nouveautés dans v1.8.1"
+!!! warning "Nouveautés dans v1.9.0 — nécessite BentoBox 3.25.0 et Java 25"
+    **Publié :** 17 décembre 2026
+
+    Compatibilité : BentoBox 3.25.0 · Minecraft 1.21.5 – 26.4 · Java 25.
+
+    - 🏆 **Placeholders du classement des défis complétés.** `[gamemode]_challenges_top_completed_name_<1-10>` et `[gamemode]_challenges_top_completed_count_<1-10>` affichent un classement des joueurs ayant complété le plus de défis différents.
+    - 💬 **Les saisies utilisent les invites de BentoBox.** Partout où Challenges demande à un joueur ou à un admin de saisir quelque chose (nombres, noms, ID, confirmations), une boîte de dialogue avec une zone de texte s'affiche désormais si le serveur la prend en charge, sinon la question est posée dans le chat. Pour tout garder dans le chat, règle `island.dialogs.prompts: false` dans le `config.yml` **de BentoBox**.
+    - 📚 🔺 **L'installation depuis la bibliothèque web remplace les défis existants.** Installer un pack supprime désormais les défis et les niveaux du mode de jeu puis charge le pack, comme la confirmation l'a toujours annoncé. Auparavant, l'installation était refusée s'il existait des défis. La progression des joueurs est conservée.
+    - 🌐 Traduction française relue et mise à jour dans son ensemble.
+    - 🔧 Publié pour Minecraft 26.2, 26.3 et 26.4. `plugin.yml` dépend désormais de BentoBox : si le jar est placé par erreur dans `/plugins`, BentoBox peut le déplacer dans `plugins/BentoBox/addons`.
+
+    🔺 **Mets d'abord BentoBox à jour vers la 3.25.0 et utilise Java 25.** Cette version ne se charge pas sur des versions plus anciennes.
+
+    🔡 **Note sur les locales.** Les mots pour annuler, terminer et confirmer ainsi que les erreurs « ce n'est pas un nombre » viennent désormais de la locale de BentoBox (`prompts.*`). Ces clés de la section `conversations` de Challenges ne sont plus utilisées : `confirm-string`, `deny-string`, `exit-string`, `cancel-string`, `numeric-only`, `not-valid-value` et `prefix`. La clé inutilisée `challenges.errors.exist-challenges-or-levels` a été supprimée. Si tu as personnalisé `fr.yml`, compare-le avec le nouveau fichier fourni.
+
+    [Release v1.9.0](https://github.com/BentoBoxWorld/Challenges/releases/tag/1.9.0)
+
+??? note "Nouveautés dans v1.8.1"
     **Publié :** 5 septembre 2026
 
     Une version de correction de bugs et de traduction. Compatibilité : BentoBox 3.14.0 · Minecraft 1.21.x · Java 21. Aucune clé de configuration n'a été ajoutée ou renommée.
