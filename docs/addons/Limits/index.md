@@ -10,6 +10,9 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Installation
 
+!!! note "Prérequis"
+    Limits 1.33.1 et versions ultérieures nécessitent **Java 25** et Paper Minecraft 1.21.11 – 26.4. Les serveurs qui doivent rester sur Java 21 doivent utiliser Limits 1.33.0. Place le jar dans le dossier `addons` de BentoBox, pas dans `plugins/`.
+
 1. Place le fichier jar de l'addon Limits dans le dossier des addons du plugin BentoBox
 2. Redémarre le serveur
 3. L'addon créera un dossier de données et un config.yml à l'intérieur
@@ -94,6 +97,9 @@ Cette section répertorie les limites d'entité par défaut sur ton île (zone p
 
 !!! tip "Coussins (Minecraft 26.3+)"
     Les coussins peuvent être limités comme n'importe quelle autre entité, par ex. `CUSHION: 10`. Ils peuvent aussi être limités par permissions (`<gamemode>.island.limit.CUSHION.<number>`) et utilisés dans des groupes d'entités. Les coussins placés avant Limits 1.31.0 n'ont jamais été comptés : exécute donc `/[admin_command] limits calc <player>` sur les îles qui en ont.
+
+!!! tip "Avec un plugin d'empilement, une pile compte pour une entité"
+    Limits compte les créatures qui existent réellement dans le monde : une pile créée par un plugin d'empilement de créatures (par exemple UpgradeableSpawners) compte donc pour une seule entité, quelle que soit sa taille. Pour limiter la taille des fermes à créatures, utilise la taille de pile maximale du plugin d'empilement, ou limite `SPAWNER` dans `blocklimits`.
 
 ### entitylimits-nether / entitylimits-end
 
@@ -324,6 +330,31 @@ Les entités non marquées sur la même île sont limitées comme d'habitude. Le
 
 
 ## Journal des modifications
+
+??? note "Nouveautés dans v1.33.2 — les comptages d'entités ne grimpent plus"
+    **Publié :** 17 décembre 2026
+
+    Compatibilité : BentoBox API 2.7.1 · Paper Minecraft 1.21.11 – 26.4 · Java 25. Aucun changement de configuration ni de locale.
+
+    - 🐛 **Tuer des créatures empilées n'augmente plus le comptage.** UpgradeableSpawners annonce deux fois la créature qui remplace le reste de la pile, et Limits comptait les deux : chaque créature tuée dans une pile ajoutait donc un au comptage de l'île, jusqu'à bloquer le spawner. Chaque créature est désormais comptée une seule fois, quel que soit le nombre d'événements d'apparition. [PR #325](https://github.com/BentoBoxWorld/Limits/pull/325)
+    - 🐛 **Le comptage baisse dès qu'une créature meurt**, et non quand son corps disparaît. Les plugins qui retirent eux-mêmes les créatures mortes ne les laissent plus comptées, et les supports d'armure cassés par un joueur sont maintenant décomptés. [PR #324](https://github.com/BentoBoxWorld/Limits/pull/324)
+
+    Ces corrections ne rectifient pas les comptages déjà faussés. Après la mise à jour, exécute une fois `/[admin_command] limits calc all entities` (par ex. `/bsbadmin limits calc all entities`).
+
+    [Release v1.33.2](https://github.com/BentoBoxWorld/Limits/releases/tag/1.33.2)
+
+??? warning "Nouveautés dans v1.33.1 — Java 25 requis, duplication de golems corrigée"
+    **Publié :** 12 décembre 2026
+
+    Compatibilité : BentoBox API 2.7.1 · Paper Minecraft 1.21.11 – 26.4 · Java 25.
+
+    - 🔺 **Compilé pour Java 25.** Le serveur doit tourner sous Java 25 ou plus récent, sur toutes les versions de Minecraft prises en charge (Paper 1.21.11 fonctionne aussi sous Java 25). Les serveurs qui doivent rester sur Java 21 doivent garder Limits 1.33.0. Minecraft 26.3 et 26.4 sont désormais pris en charge.
+    - 🐛 **Duplication de golems corrigée.** Avec `async-golums` activé (par défaut), un golem de fer ou de neige construit à l'envers ou couché apparaissait sans que ses blocs soient retirés. Les blocs sont maintenant trouvés et retirés dans toutes les orientations ; s'ils sont introuvables, le golem n'apparaît pas. Merci à @daniel-skopek. [PR #321](https://github.com/BentoBoxWorld/Limits/pull/321)
+    - 🔡 **Traduction française entièrement revue.** Si tu as modifié ou régénéré `fr.yml`, supprime-le pour que la nouvelle traduction soit copiée.
+    - **Erreur plus claire quand BentoBox manque :** un jar Limits placé dans `plugins/` sans BentoBox signale maintenant la dépendance manquante au lieu d'une `NoClassDefFoundError`.
+    - Les versions sont désormais aussi publiées sur CurseForge et Hangar.
+
+    [Release v1.33.1](https://github.com/BentoBoxWorld/Limits/releases/tag/1.33.1)
 
 ??? note "Nouveautés dans v1.33.0 — limites partagées entre dimensions"
     **Publié :** 7 novembre 2026
