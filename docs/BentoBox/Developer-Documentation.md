@@ -173,6 +173,21 @@ Prompts.text(user)
 
 Cela remplace l'API de conversation de Bukkit, que Paper a dépréciée en vue de sa suppression. Les classes de conversation de BentoBox (`blueprints.conversation.*`, `NamePrompt`, `ConfirmPrompt`) marchent encore, mais sont elles aussi dépréciées et seront supprimées.
 
+# Messages dans la barre d'action { #action-bar-messages }
+
+Sers-toi de la barre d'action, la ligne au-dessus de la barre d'accès rapide, pour une progression qui se met à jour sur place, sans remplir le chat. Ajouté en 3.26.0.
+
+| Méthode | Ce qu'elle fait |
+| --- | --- |
+| `User.sendActionBar(reference, variables...)` | Affiche un message traduit dans la barre d'action du joueur, à la place de ce qui s'y trouvait. Ceux qui ne sont pas des joueurs, comme la console, reçoivent un message ordinaire |
+| `BlueprintPaster.withProgress(user)` | Montre la progression d'un collage à cet utilisateur plutôt qu'au propriétaire de l'île |
+
+```java
+user.sendActionBar("myaddon.scan.progress", TextVariables.NUMBER, String.valueOf(percent));
+```
+
+Voir [Release 3.26.0](https://github.com/BentoBoxWorld/BentoBox/releases/tag/3.26.0).
+
 # Hooks de mode de jeu { #game-mode-hooks }
 
 Quatre méthodes de `GameModeAddon`, ajoutées dans la 3.25.0, laissent un mode de jeu contrôler la façon dont les îles démarrent. Par défaut, elles gardent l'ancien comportement : un mode de jeu qui ne les redéfinit pas n'est pas affecté.

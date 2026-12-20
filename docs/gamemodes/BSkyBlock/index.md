@@ -26,6 +26,23 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 Le config.yml est similaire à ASkyBlock mais *pas le même*. Attention : la distance entre les îles et la portée de protection sont des **valeurs de rayon** donc la taille de l'île sera deux fois ces valeurs en blocs ! De plus, la distance entre les îles sera définie automatiquement à une limite de chunk (un multiple de 16 blocs).
 
+!!! info "`island.teams-disabled`"
+    Désactive le système d'équipes dans les mondes BSkyBlock. Les joueurs ne peuvent plus inviter, accepter une invitation, expulser, quitter, promouvoir, rétrograder ni changer le propriétaire de l'île. La confiance et la coop marchent toujours. Après l'avoir activé, lance une fois `/bsbadmin team disbandall` pour retirer les membres d'équipe existants.
+
+    Par défaut : `false`. L'option est ajoutée automatiquement aux configs existantes (à partir de la 1.21.0).
+
+!!! info "`world.structure-settings`"
+    Active ou désactive des structures vanilla une par une dans les mondes BSkyBlock, en passant outre la liste globale `world.disabled-structures` du `config.yml` de BentoBox. La clé est l'identifiant vanilla de la structure ; `false` la désactive et `true` la force. Les structures que tu ne listes pas suivent le réglage de BentoBox. Ça touche aussi les recherches de structures : `/locate`, yeux de l'Ender, cartes d'exploration, dauphins et échanges des cartographes. Le générateur de vide de BSkyBlock ne place aucune structure, donc ça ne sert qu'avec `use-own-generator: true`.
+
+    ```yaml
+    world:
+      structure-settings:
+        monument: false
+        trial_chambers: false
+    ```
+
+    Par défaut : `{}`. L'option est ajoutée automatiquement aux configs existantes (à partir de la 1.21.0).
+
 ## Permissions
 
 Les permissions peuvent être trouvées [ici](Permissions).
@@ -39,6 +56,26 @@ Les commandes peuvent être trouvées [ici](Commands).
 Les placeholders peuvent être trouvés [ici](Placeholders).
 
 ## Journal des modifications
+
+!!! warning "Nouveautés dans v1.21.0 — nécessite BentoBox 3.23.0 et Java 25"
+    **Publié :** 12 décembre 2026
+
+    Compatibilité : BentoBox API 3.23.0+ · Minecraft 1.21.5 – 26.4 · Java 25. Sur Paper 26.4, lis d'abord l'[avertissement sur la génération des mondes](../../BentoBox/Release-Notes.md).
+
+    - 🔺 **Java 25 et BentoBox 3.23.0 sont obligatoires**, y compris sur les serveurs 1.21.x. Sur des versions plus anciennes, l'add-on ne se charge pas.
+    - ⚙️ **Désactive les équipes** avec la nouvelle option `island.teams-disabled`. La confiance et la coop marchent toujours. Voir [Config.yml](#configyml).
+    - ⚙️ **Contrôle les structures vanilla** avec la nouvelle option `world.structure-settings`. Voir [Config.yml](#configyml).
+    - 🏠 **Les joueurs peuvent gérer leurs maisons.** `bskyblock.island.deletehome` et `bskyblock.island.renamehome` sont maintenant accordées à tout le monde par défaut ; elles étaient réservées aux opérateurs. Pour que ça reste le cas, refuse-les dans ton plugin de permissions.
+    - ⚙️ **Nouveaux réglages de flags par défaut, pour les nouvelles installations seulement.** Les serveurs existants gardent leurs réglages. Copie ceux-ci dans `config.yml` si tu les veux :
+
+    | Section sous `world` | Nouvelle valeur par défaut |
+    | --- | --- |
+    | `hidden-flags` | `TNT_DAMAGE`, `BLOCK_EXPLODE_DAMAGE`, `FIRE_BURNING`, `FIRE_IGNITE`, `FIRE_SPREAD`, `LEAF_DECAY`, `ENDERMAN_TELEPORT` et `SHULKER_TELEPORT` sont masqués aux joueurs. Un op peut les réafficher avec Maj + clic gauche dans le panneau des paramètres. |
+    | `flags` (autorisés hors des îles) | `ITEM_DROP`, `ITEM_PICKUP`, `EXPERIENCE_PICKUP`, `HURT_MONSTERS`, `FISHING`, `BOAT`, `RIDING`, `ELYTRA`, `ENDER_PEARL` et `EXPERIENCE_BOTTLE_THROWING` sont à `true`. |
+    | `flags` | `REMOVE_MOBS` et `PISTON_PUSH` sont à `true` : les monstres autour d'un joueur qui se téléporte chez lui sont retirés, et les pistons ne peuvent pas pousser de blocs hors d'une île. |
+    | `default-island-flags` | `EXPERIENCE_PICKUP` passe de Membre à Visiteur. |
+
+    [Release v1.21.0](https://github.com/BentoBoxWorld/BSkyBlock/releases/tag/1.21.0)
 
 ??? warning "Nouveautés dans v1.20.0 — requiert BentoBox 3.13.0 et Paper 1.21.11"
     **Publié le :** 2026-04-27

@@ -43,9 +43,9 @@ Bienvenue dans un monde où l'océan est à la fois ton sanctuaire et ta plus gr
 
 | Fonctionnalité          | Prise en charge                    |
 |---------------------|------------------------------------|
-| Version Minecraft   | ✅ 1.21.4+ (incompatible avec les versions antérieures) |
-| Version BentoBox    | ✅ 3.3.0 ou ultérieure              |
-| Version Java        | ✅ Java 21                         |
+| Version Minecraft   | ✅ 1.21.5 – 26.4 (incompatible avec les versions antérieures) |
+| Version BentoBox    | ✅ 3.2.3 ou ultérieure              |
+| Version Java        | ✅ Java 21 (Minecraft 26.x demande Java 25) |
 
 ## Commande joueur
 
@@ -82,6 +82,18 @@ Les commandes peuvent être trouvées [ici](Commands).
 Les placeholders peuvent être trouvés [ici](Placeholders).
 
 ## Journal des modifications
+
+??? note "Nouveautés dans v1.1.2"
+    **Publié :** 12 décembre 2026
+
+    Compatibilité : BentoBox API 3.2.3+ · Minecraft 1.21.5 – 26.4 · Java 21 (Minecraft 26.x demande Java 25). Sur Paper 26.4, lis d'abord l'[avertissement sur la génération des mondes](../../BentoBox/Release-Notes.md).
+
+    - 🏠 **Les joueurs peuvent gérer leurs maisons.** `/po homes`, `/po renamehome` et `/po deletehome` ne marchaient que pour les opérateurs. Leurs permissions (`poseidon.island.homes`, `.renamehome` et `.deletehome`) sont maintenant accordées à tout le monde par défaut. Pour les réserver aux opérateurs, refuse-les dans ton plugin de permissions.
+    - Les commentaires de `config.yml` précisent maintenant quels réglages `deaths` influent sur le niveau des royaumes avec Level 2.29.0 et plus. Aucun réglage n'a changé.
+    - Maintenant publié sur CurseForge et Hangar en plus de Modrinth.
+    - `plugin.yml` dépend maintenant de BentoBox : Paper affiche un message clair si BentoBox est absent, et BentoBox peut déplacer le jar dans le dossier des add-ons s'il a été mis dans `plugins/` par erreur.
+
+    [Release v1.1.2](https://github.com/BentoBoxWorld/poseidon/releases/tag/1.1.2)
 
 ??? note "Nouveautés dans v1.1.1"
     **Publié :** 28 juin 2026

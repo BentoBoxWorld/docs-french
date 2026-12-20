@@ -99,8 +99,8 @@ Le dernier `config.yml` est disponible [ici](https://github.com/BentoBoxWorld/Ex
 ## Compatibilité
 
 - [x] BentoBox 3.14.0 ou version ultérieure
-- [x] Paper Minecraft 1.21.x
-- [x] Java 21 ou version ultérieure
+- [x] Paper Minecraft 1.21.5 – 26.4
+- [x] Java 21 ou version ultérieure (Minecraft 26.x demande Java 25)
 
 L'addon supporte tous les addons de mode de jeu.
 
@@ -110,7 +110,16 @@ L'addon supporte tous les addons de mode de jeu.
 
 ## Journal des modifications
 
-!!! note "Nouveautés dans v1.15.0 — Java 21 et BentoBox 3.14.0 requis"
+??? note "Nouveautés dans v1.15.1"
+    **Publié :** 12 décembre 2026
+
+    Compatibilité : BentoBox 3.14.0+ · Minecraft 1.21.5 – 26.4 · Java 21 (Minecraft 26.x demande Java 25). Aucun changement de config ni de gameplay.
+
+    - `plugin.yml` dépend maintenant de BentoBox : Paper affiche un message clair si BentoBox est absent, et BentoBox peut déplacer le jar dans le dossier des add-ons s'il a été mis dans `plugins/` par erreur.
+
+    [Release v1.15.1](https://github.com/BentoBoxWorld/ExtraMobs/releases/tag/1.15.1)
+
+??? note "Nouveautés dans v1.15.0 — Java 21 et BentoBox 3.14.0 requis"
     **Publié :** 31 mai 2026
 
     Compatibilité : API BentoBox 3.14.0+ · Paper Minecraft 1.21.x · Java 21+.

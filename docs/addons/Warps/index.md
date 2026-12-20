@@ -208,6 +208,17 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 
     [Release v1.19.1](https://github.com/BentoBoxWorld/Warps/releases/tag/1.19.1)
 
+??? note "Nouveautés dans v1.19.2"
+    **Publié :** 12 décembre 2026
+
+    Compatibilité : BentoBox API 3.12.0+ · Minecraft 1.21.5 – 26.4 · Java 21 (Minecraft 26.x demande Java 25). Aucun changement de config.
+
+    - 🔡 Traduction en chinois traditionnel (`zh-TW`) mise à jour.
+    - Maintenant publié pour Minecraft 26.3 et 26.4.
+    - `plugin.yml` dépend maintenant de BentoBox : Paper affiche un message clair si BentoBox est absent, et BentoBox peut déplacer le jar dans le dossier des add-ons s'il a été mis dans `plugins/` par erreur.
+
+    [Release v1.19.2](https://github.com/BentoBoxWorld/Warps/releases/tag/1.19.2)
+
 ## Traductions
 
 {{ translations("Warps") }}

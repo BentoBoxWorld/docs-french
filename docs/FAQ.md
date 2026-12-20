@@ -439,11 +439,21 @@ Essaie de démarrer ton serveur en ajoutant un seul plugin à la fois pour déco
 **Pourquoi ?**
 
 C'est souvent la situation.
-Lors de la définition du monde par défaut de ton serveur comme étant le monde du complément du mode de jeu, tu as oublié de spécifier le bon générateur pour ledit monde dans le fichier `bukkit.yml`.
+Lors de la définition du monde par défaut de ton serveur comme étant le monde du complément du mode de jeu, tu as oublié de spécifier le bon générateur pour ledit monde dans le fichier `bukkit.yml`. Sur Paper 26.4 et plus, le générateur se met plutôt dans [`config/paper-global.yml`](BentoBox/Set-a-BentoBox-world-as-the-server-default-world.md#paper-264-and-later).
 
 **Solutions**
 
 Assure-toi d'avoir suivi minutieusement chaque étape de [ce tutoriel](BentoBox/Set-a-BentoBox-world-as-the-server-default-world.md).
+
+##### Le serveur tourne sur un des premiers builds de Paper 26.4
+
+**Pourquoi ?**
+
+Les builds de Paper 26.4 antérieurs à la 26.4.1 build 79 ignorent les générateurs de monde des plugins, donc les mondes d'îles se retrouvent avec du terrain vanilla ([PaperMC/Paper#14561](https://github.com/PaperMC/Paper/issues/14561)).
+
+**Solutions**
+
+Utilise Paper 26.3, ou la 26.4.1 build 79 ou plus récente. Les chunks déjà générés gardent leur terrain vanilla.
 
 ##### L'option `use-own-generator` de la config du mode de jeu est définie sur `true`
 
