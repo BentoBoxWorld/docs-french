@@ -306,8 +306,6 @@ Certains objets ne peuvent pas être limités (pour l'instant). Les raisons sont
 
 ## Pour les développeurs : exemption d'entités { #for-developers-exempting-entities }
 
-!!! info "Depuis la 1.31.0"
-
 Un autre plugin ou addon peut générer des entités que Limits ignore complètement. Ceci est utile pour les mobs temporaires comme les vagues d'événements ou les PNJ de minijeu qui ne doivent pas utiliser les limites d'entités de l'île. Marque l'entité avec la clé de données persistantes `limits:exempt` (n'importe quelle valeur) **dans le consumer passé à `spawn`**, afin que le tag soit déjà présent quand `CreatureSpawnEvent` se déclenche :
 
 ```java

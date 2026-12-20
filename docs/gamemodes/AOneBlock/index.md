@@ -274,11 +274,17 @@ Le premier nombre de tout fichier est le nombre de blocs qui doivent être miné
 
 === "blocks"
     !!! summary "Description"
-        La section blocs répertorie les matériaux Bukkit suivis d'une probabilité relative.
+        La section blocks liste des matériaux Bukkit, chacun suivi d'un **poids**.
 
-        Les valeurs disponibles que tu peux trouver ici : [Materials](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
+        Un poids n'est ni le nombre de blocs qui vont apparaître, ni un pourcentage : c'est la part de cette entrée dans une tombola. À chaque fois que le bloc magique est cassé, tous les poids de la phase sont additionnés et une entrée est tirée au hasard, en proportion de son poids :
 
-        Toutes les valeurs de probabilité sont additionnées pour l'ensemble de la phase et la chance du bloc à placer est la probabilité relative divisée par le total de toutes les probabilités.
+        `chance d'une entrée = son poids ÷ total de tous les poids de la phase`
+
+        Comme seul le ratio compte, `STONE: 1000, DIRT: 200` donne exactement la même chose que `STONE: 10, DIRT: 2`. Les fichiers fournis utilisent de grands nombres pour qu'on puisse ajouter une entrée rare avec un petit poids sans tout recalculer.
+
+        Les valeurs disponibles sont ici : [Materials](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
+
+        Voir [Personnaliser les phases](Phases.md#poids-les-sections-blocks-et-mobs) pour des exemples concrets et des conseils de réglage.
 
     !!! example "Exemple"
         ```yaml
@@ -289,10 +295,16 @@ Le premier nombre de tout fichier est le nombre de blocs qui doivent être miné
 
         Cet exemple montre qu'il y a 40% de chances de générer un bloc d'herbe tandis que 60% de chances de générer de la pierre. (2 / (2+3)) et (3 / (2+3))
 
+    !!! tip "`CHEST` est spécial"
+        Quand `CHEST` est tiré, le coffre est rempli à partir du fichier `_chests.yml` de la phase. Son poids est la chance d'obtenir *un* coffre ; la rareté est ensuite un deuxième tirage, séparé : COMMON 62 %, UNCOMMON 25 %, RARE 9 %, EPIC 4 %. Ces chances de rareté sont fixées dans le code.
+
 === "mobs"
     !!! summary "Description"
-        La section mob répertorie les mobs qui peuvent apparaître et leur probabilité relative ainsi que les blocs.
+        La section mob répertorie les mobs qui peuvent apparaître et leur poids.
         Tu ne peux énumérer que les entités vivantes qui peuvent apparaître dans cette liste. [EntityTypes](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html)
+
+    !!! warning "Les mobs partagent le même pool que les blocs"
+        `mobs:` n'est pas un tirage à part. Les poids des mobs s'ajoutent au **même** total que ceux de `blocks:` et `custom-blocks:` : `CHICKEN: 200` a donc exactement autant de chances de sortir qu'un bloc de poids 200, et ajouter des mobs rend chaque bloc un peu plus rare.
 
     !!! example "Exemple"
         ```yaml
@@ -301,13 +313,20 @@ Le premier nombre de tout fichier est le nombre de blocs qui doivent être miné
               SPIDER: 75
         ```
 
+        Dans la phase Plains fournie, les poids des blocs totalisent 11450 et ceux des mobs 665 de plus, soit 12115 pour la phase. `COW: 150` représente donc 150 / 12115 = 1,2 % des blocs cassés.
+
 === "Custom Blocks"
     !!! summary "Description"
         Tu peux spécifier des blocs personnalisés (grâce à [@HSGamer](https://github.com/HSGamer)).
         Tu peux le faire dans les deux endroits : blocs et blocs fixes.
 
         Pour définir des blocs personnalisés dans la section `blocks`, tu dois ajouter un `-` avant chaque élément.
-        De plus, les blocs doivent être définis avec les champs type, data et probability values.
+        De plus, les blocs doivent être définis avec les champs type, data et probability.
+
+        Le champ `probability` est un **poids**, exactement comme les nombres de `blocks:` et `mobs:`, et il rejoint le même pool : `probability: 10` a autant de chances de sortir qu'un bloc de poids 10.
+
+        Tu peux aussi laisser la section `blocks:` telle quelle, sous forme de map, et mettre les entrées personnalisées à côté dans une liste `custom-blocks:`. Elle accepte les mêmes entrées et alimente le même pool.
+
         Les types supportés sont :
 
           - `block-data`: utilise la commande `/setblock` pour placer un bloc dans le monde. Nécessite un champ `data`

@@ -6,7 +6,8 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 {{ addon_description("Upgrades", true) }}
 
-!!! warning "Upgrading from 0.x"
+!!! warning "Mise à jour depuis la 0.x"
+    La définition des améliorations, leurs paliers, prix et récompenses sont stockés dans la base de données de BentoBox et se gèrent entièrement en jeu. **`config.yml` ne définit pas les améliorations** : si tu viens de la 0.x, supprime l'ancien `config.yml` avant l'installation. Voir [Ce que `config.yml` fait](#ce-que-configyml-fait).
 
 ## Installation
 
@@ -27,7 +28,10 @@ Les améliorations **ne** sont pas définies dans `config.yml`. Le dernier fichi
 
 Trois sections sont toujours lues — `block-limits-upgrade`, `entity-limits-upgrade` et `entity-group-limits-upgrade` — mais elles **ne** créent pas d'améliorations. Elles indiquent à Upgrades quelles limites il possède, afin que les limites basées sur les permissions du propre addon [Limits](../Limits/index.md) soient supprimées pour elles et que les deux ne se battent pas sur la même limite. **Seuls les noms de clés importent** (`HOPPER`, `CHICKEN`, `group1`…) ; les valeurs de palier au-dessous d'elles sont ignorées et conservées uniquement pour que les fichiers plus anciens se chargent toujours. Un bloc `gamemodes:` peut remplacer l'ensemble par mode de jeu.
 
-`disabled-gamemodes` (modes de jeu où Upgrades est inactif) et `chat-input-escape` (la chaîne qui annule une invite de chat dans les panneaux admin, défaut `END`) s'appliquent aussi toujours. Tout le reste dans un fichier plus ancien est inerte et peut être supprimé ; les fichiers existants ne sont pas réécrits lors de la mise à jour.
+`disabled-gamemodes` (modes de jeu où Upgrades est inactif) et `chat-input-escape` (la chaîne qui annule une invite de chat dans les panneaux admin, défaut `END`) s'appliquent aussi toujours. Tout le reste ne fait rien : dans une config d'une ancienne version, tu peux supprimer les sections comme `range-upgrade`, `command-upgrade`, `entity-icon`, `entity-group-icon` et `command-icon`, car les fichiers existants ne sont pas réécrits lors de la mise à jour.
+
+!!! warning "Mise à jour depuis une version antérieure à la 1.0.4"
+    Avant, une entrée de `entity-limits-upgrade` ne marchait que si la même entité figurait aussi dans la section `entity-icon`, aujourd'hui supprimée. Les entrées d'entités marchent maintenant toutes seules : si tu avais listé une entité sans icône correspondante, ses permissions Limits sont désormais ignorées.
 
 ## Niveaux et paliers
 
@@ -96,7 +100,7 @@ Les trois récompenses Limites utilisent toutes le **même éditeur de récompen
 | **Cible** | L'élément limité. Tape-le dans le chat. Pour `BLOCK`, utilise un nom de [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) Bukkit (par ex. `HOPPER`, `CHEST`) ; pour `ENTITY`, un nom d'[EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html) (par ex. `CHICKEN`) ; pour `ENTITY_GROUP`, un nom de groupe qui **correspond à un groupe défini dans l'addon Limits**. |
 | **Montant** | De combien la limite est augmentée **par niveau**. Accepte un nombre simple ou une formule utilisant les [Variables de formule](#variables-de-formule) (par ex. `1`, ou `[level] * 2`). |
 
-4. Liste la même Cible dans la section correspondante de `config.yml` (`block-limits-upgrade`, `entity-limits-upgrade` ou `entity-group-limits-upgrade`) afin que la limite basée sur les permissions de l'addon Limits pour elle soit supprimée — voir [Ce que `config.yml` fait toujours](#ce-que-configyml-fait-toujours).
+4. Liste la même Cible dans la section correspondante de `config.yml` (`block-limits-upgrade`, `entity-limits-upgrade` ou `entity-group-limits-upgrade`) afin que la limite basée sur les permissions de l'addon Limits pour elle soit supprimée — voir [Ce que `config.yml` fait](#ce-que-configyml-fait).
 
 Un panneau vert dans l'éditeur de récompense signifie que la configuration est valide ; un panneau rouge signifie qu'un champ requis (généralement la Cible) est toujours manquant.
 

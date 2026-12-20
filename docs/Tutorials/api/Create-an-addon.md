@@ -21,7 +21,7 @@ Le modèle n'existe actuellement pas.
 ### Importer BentoBox comme dépendance
 
 BentoBox contient toute l'API dont tu auras besoin pour créer et enregistrer ton addon.
-Par conséquent, tu dois l'ajouter en tant que dépendance de ton projet.
+Ajoute-le donc aux dépendances de ton projet. Remplace `PUT-VERSION-HERE` ci-dessous par la version de BentoBox que tu cibles, par exemple `3.24.0`. BentoBox est compilé avec le JDK 25, alors compile aussi ton add-on avec Java 25 (dans Maven, mets `<maven.compiler.release>25</maven.compiler.release>`).
 
 BentoBox utilise Maven et notre dépôt Maven est gentiment fourni par [CodeMC](https://codemc.org/).
 Cependant, tu peux également utiliser Gradle pour récupérer BentoBox.
@@ -374,12 +374,9 @@ ou<br>
 Les Pladdons sont une combinaison d'un Plugin Bukkit et d'un Addon. Le principal avantage d'un Pladdon est qu'il est chargé avec le chargeur de classe du serveur Bukkit et que les données qu'il contient peuvent être accédées directement par les Plugins. Si tu écris un Addon utilitaire, par exemple un addon Level, d'autres auteurs de Plugins peuvent vouloir accéder aux données qu'il génère dans le code via une API. Le moyen le plus simple de faire cela est de faire un Pladdon et ils peuvent appeler directement des méthodes dans ton code. Si tu **ne veux pas** que les plugins accèdent aux données de ton addon, garde-le comme un Addon.
 
 ## Faire du Addon un Pladdon
-Pour ce faire, crée une classe avec le nom recommandé `MyAddonPladdon.java`, où MyAddon est le même nom que ton Addon, et étends `Pladdon`. Au lieu de créer un `plugin.yml`, les composants sont déclarés à l'aide d'Annotations. Les annotations doivent être les suivantes. La ApiVersion peut être mise à jour vers la dernière version du serveur si tu l'exiges.
+Pour ce faire, crée une classe avec le nom recommandé `MyAddonPladdon.java`, où MyAddon est le même nom que ton Addon, et étends `Pladdon` :
 
-```
-@Plugin(name="Pladdon", version="1.0")
-@ApiVersion(ApiVersion.Target.v1_16)
-@Dependency(value = "BentoBox")
+```java
 public class LevelPladdon extends Pladdon {
     private Addon addon;
 
@@ -394,5 +391,15 @@ public class LevelPladdon extends Pladdon {
 ```
 
 La seule méthode qui doit être définie est la méthode `getAddon()` qui doit retourner l'instance de ton Addon. Assure-toi de retourner une seule instance afin que les doublons ne soient pas créés si cette méthode est appelée plusieurs fois.
+
+Ajoute ensuite un `plugin.yml` à côté de ton `addon.yml` dans `src/main/resources`, avec `main` qui pointe vers la classe Pladdon :
+
+```yaml
+name: BentoBox-Level
+main: world.bentobox.level.LevelPladdon
+version: ${project.version}
+api-version: "1.21"
+authors: [tastybento]
+```
 
 Une fois cela fait, l'Addon sera chargé tout comme un plugin et sera accessible via d'autres plugins.

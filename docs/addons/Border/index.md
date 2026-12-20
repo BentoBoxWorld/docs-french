@@ -53,7 +53,8 @@ Les opérateurs, et les joueurs qui ont `[gamemode].border.bypass`, ne sont pas 
 **Permission** : `[gamemode].border.bypass`. Défaut : `op`.  
 Ajouté en 4.9.0. Si tu testes la bordure en étant op, retire-toi d'abord le statut op ou refuse-toi cette permission.
 
-!!! warning "Upgrading from before 4.8.5"
+!!! warning "Mise à jour depuis une version antérieure à la 4.8.5"
+    `[gamemode].border.color` n'était pas déclarée avant la 4.8.5, donc elle était réservée aux op. Elle vaut maintenant `true` par défaut : les joueurs ordinaires peuvent utiliser la commande de couleur, sauf si tu leur refuses la permission.
 
 !!! tip
     `[gamemode]` est un préfixe qui diffère selon le mode de jeu que tu exécutes.

@@ -258,7 +258,7 @@ Trois vérifications, dans l'ordre :
 
 ### Comment ajouter des blocs personnalisés (ou des blocs ItemsAdder / Oraxen) à une phase ?
 
-Modifie le fichier de phase concerné dans `plugins/BentoBox/addons/AOneBlock/phases/`. Les fichiers de phase utilisent soit l'ancienne syntaxe courte, soit la syntaxe explicite `block-data` — voir l'exemple dans [Fichiers de configuration de phase AOneBlock](gamemodes/AOneBlock/index.md#phase-config-files). Pour les blocs ItemsAdder / Oraxen, tu auras besoin de la forme bloc réelle (pas la forme objet) et ton entrée de phase doit utiliser `block-data` avec l'ID namespacé sous-jacent.
+Modifie le fichier de phase concerné dans `plugins/BentoBox/addons/AOneBlock/phases/`. Les fichiers de phase utilisent soit l'ancienne syntaxe courte, soit la syntaxe explicite `block-data` — voir l'exemple dans [Fichiers de configuration de phase AOneBlock](gamemodes/AOneBlock/index.md#fichiers-de-configuration-de-phase). Pour les blocs ItemsAdder / Oraxen, tu auras besoin de la forme bloc réelle (pas la forme objet) et ton entrée de phase doit utiliser `block-data` avec l'ID namespacé sous-jacent.
 
 ### Comment éditer le butin dans un coffre de phase ?
 
