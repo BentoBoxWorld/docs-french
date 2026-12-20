@@ -32,7 +32,7 @@ Un addon qui définit le type de monde de jeu dans lequel jouent les joueurs —
 La zone protégée du monde du jeu qui appartient à un joueur ou à une équipe. Chaque joueur obtient une île par mode de jeu. Les îles sont créées automatiquement lorsqu'un joueur utilise la commande principale pour la première fois. Voir [Gestion des îles](BentoBox/About/IslandManagement.md).
 
 ## Distance entre îles
-L'écart entre les centres des îles adjacentes dans la grille du monde. Défini une fois dans le `config.yml` du mode de jeu et **ne peut pas être changé** une fois que les îles existent. La plage de protection ne peut jamais dépasser la moitié de cette valeur. Voir la [FAQ](FAQ.md#how-do-i-change-the-island-distance).
+L'écart entre les centres des îles adjacentes dans la grille du monde. Défini une fois dans le `config.yml` du mode de jeu et **ne peut pas être changé** une fois que les îles existent. La plage de protection ne peut jamais dépasser la moitié de cette valeur. Voir la [FAQ](FAQ.md#comment-changer-la-distance-entre-les-iles).
 
 ## Locale
 Un fichier de langue qui contient tout le texte en jeu pour BentoBox ou un addon dans une langue spécifique. Les fichiers locale vivent dans `plugins/BentoBox/locales/`. Voir [Support multilingue](BentoBox/About/Multilingual.md).

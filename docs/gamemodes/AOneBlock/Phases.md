@@ -190,17 +190,18 @@ fixedBlocks:
 - Définir la position `0` ici remplace `firstBlock`, qui n'est alors plus nécessaire.
 - `CHEST_WITH_<ITEM>` est un raccourci qui place un coffre contenant un seul objet de ce matériau — pratique pour donner aux joueurs un seau d'eau avant la phase Océan.
 - Préfère les blocs qui n'ont pas besoin de support. Une torche, un rail ou un semis placé comme bloc magique saute simplement.
-- Une entrée de bloc fixe peut aussi être une définition de [bloc personnalisé](#custom-blocks).
+- Une entrée de bloc fixe peut aussi être une définition de [bloc personnalisé](#blocs-personnalises).
 
 ### `holograms`
 
-Même numérotation, mais la valeur est le texte à flotter au-dessus du bloc magique. Les codes couleur `&` fonctionnent.
+Même numérotation, mais la valeur est le texte à flotter au-dessus du bloc magique. Les anciens codes couleur `&`, les couleurs hexadécimales `&#RRGGBB` et les balises [MiniMessage](https://docs.advntr.dev/minimessage/format.html) (dégradés compris) marchent tous et peuvent se mélanger. Les mêmes syntaxes sont acceptées dans la barre d'action et dans les textes de locale.
 
 ```yaml
 holograms:
-  0: "&aFirst block is grass!"
-  1: "&aSecond block is grass!"
-  3: "&aGood Luck!"
+  0: "&a&lFirst block is grass!"                        # anciens codes
+  1: "&#55FF55Second block is grass!"                   # hexadécimal
+  2: "<green><bold>Good Luck!"                          # MiniMessage
+  3: "<gradient:#55FF55:#00AA00>Good Luck!</gradient>"  # dégradé
 ```
 
 Le tout premier hologramme — celui affiché avant le début de la phase 1 — vit dans le fichier de locale du module, pas ici.
@@ -236,7 +237,7 @@ gotoAtEnd: 0
 
 Les blocs de départ sont **calculés** : chaque phase commence au total cumulatif des durées des phases activées au-dessus, en commençant par 0. Réorganise les phases librement ; une phase désactivée ou ignorée s'effondre de la progression. Après la dernière phase, le nombre de blocs saute à `gotoAtEnd`.
 
-Le moyen le plus facile de changer tout cela est en jeu avec `/[admin_command] phases`, qui édite l'index pour toi. Consulte les notes de l'[éditeur d'ordre de phase](index.md#commands). Une fois que tu modifies une durée là, `adminLengths: true` est écrit dans l'index et tes durées ne sont jamais recalculées.
+Le moyen le plus facile de changer tout cela est en jeu avec `/[admin_command] phases`, qui édite l'index pour toi. Consulte les notes de l'[éditeur d'ordre de phase](index.md#commandes). Une fois que tu modifies une durée là, `adminLengths: true` est écrit dans l'index et tes durées ne sont jamais recalculées.
 
 !!! tip "Le chiffre dans un nom de fichier n'est qu'un indice"
     `0_plains`, `2500_winter` et ainsi de suite sont historiques. Une phase personnalisée peut être `my_phase.yml` avec une clé de niveau supérieur `my_phase:` et aucun chiffre nulle part. Les chiffres sont toujours utiles pour un nouveau fichier : ils disent au réconciliateur d'index où la phase appartient dans l'ordre cumulatif.

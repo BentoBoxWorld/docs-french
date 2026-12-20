@@ -123,7 +123,7 @@ Le bloc magique, les fichiers de phases et `phases_index.yml` se comportent exac
 
 ### Interfaces graphiques personnalisables
 
-ChunkBlock utilise l'API de panneau à modèle BentoBox pour son interface graphique de phases. À la première exécution, il crée un dossier `panels` sous `plugins/BentoBox/addons/ChunkBlock` contenant `phases_panel.yml`. Voir [Interfaces graphiques personnalisables](../../Tutorials/generic/Customizable-GUI.md) pour les mécaniques ; les types de bouton `PREVIOUS`, `NEXT` et `PHASE` fonctionnent comme décrit dans la [documentation d'AOneBlock](../AOneBlock/index.md#customizable-guis).
+ChunkBlock utilise l'API de panneau à modèle BentoBox pour son interface graphique de phases. À la première exécution, il crée un dossier `panels` sous `plugins/BentoBox/addons/ChunkBlock` contenant `phases_panel.yml`. Voir [Interfaces graphiques personnalisables](../../Tutorials/generic/Customizable-GUI.md) pour les mécaniques ; les types de bouton `PREVIOUS`, `NEXT` et `PHASE` fonctionnent comme décrit dans la [documentation d'AOneBlock](../AOneBlock/index.md#interfaces-utilisateur-personnalisables).
 
 ## Commandes
 
