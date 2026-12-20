@@ -10,7 +10,7 @@ Créé et maintenu par [BONNe](https://github.com/BONNe).
 
 1. Place le fichier jar de l'addon dans le dossier `plugins/BentoBox/addons`.
 2. Démarre et arrête le serveur pour laisser Biomes générer ses fichiers de configuration.
-3. Modifie les fichiers [`config.yml`](#config.yml) et [`biomesTemplate.yml`](#Template) (tu peux les trouver dans le dossier `plugins/BentoBox/addons/Biomes`).
+3. Modifie les fichiers [`config.yml`](#configyml) et [`biomesTemplate.yml`](#modele) (tu peux les trouver dans le dossier `plugins/BentoBox/addons/Biomes`).
 4. Redémarre le serveur.
 5. Importe les biomes dans le mode de jeu.
 
@@ -32,6 +32,14 @@ Si tu modifies les valeurs dans biomes.yml, alors pour les appliquer, tu dois ex
 
 Le fichier modèle par défaut se trouve ici : [biomesTemplate.yml](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/resources/biomesTemplate.yml)
 
+Sur un serveur antérieur à Minecraft 26.3, les biomes que le serveur n'a pas (comme Dappled Forest et Sulfur Caves, les biomes de la 26.3) sont ignorés à l'import d'un modèle, et la console liste ceux qui ont été ignorés (à partir de la 2.4.2).
+
+**Modèles traduits.** À partir de la 2.4.0, le modèle par défaut existe aussi en allemand, espagnol, français, italien, japonais, coréen, chinois classique, néerlandais, portugais du Brésil, russe, thaï, ukrainien et chinois simplifié. Les biomes, niveaux de déblocage, coûts et bundles sont les mêmes que dans la version anglaise, avec les noms et descriptions traduits. Au démarrage, ils sont enregistrés dans `plugins/BentoBox/addons/Biomes/` sous le nom `biomesTemplate_<lang>.yml` ; les fichiers existants ne sont jamais écrasés. Pour en utiliser un, ouvre le panneau admin, choisis **Importer un modèle** et clique dessus, ou lance `/[admin_command] biomes import biomesTemplate_<lang>`. L'import remplace les biomes de ce mode de jeu.
+
+**Coûts `PER_USAGE`.** L'incrément est ajouté une fois pour chaque utilisation précédente. Avec un coût de 100 et un incrément de 10, la troisième utilisation coûte 100 + 10 × 2 = 120. Avant la 2.4.0, l'incrément était multiplié par le coût.
+
+**Les coûts en objets** peuvent dépasser une pile (99) : c'est la quantité qui est comptée, pas la taille de la pile.
+
 !!! info "Ressources utiles sur les biomes"
     - [Liste complète des biomes disponibles sur Spigot](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/Biome.html)
     - [Page « Biome » sur le wiki officiel de Minecraft](https://minecraft.gamepedia.com/Biome)
@@ -48,14 +56,14 @@ Le fichier modèle par défaut se trouve ici : [biomesTemplate.yml](https://gith
         order: <Integer>                         # Integer. Order of current biome. Default -1.
         unlock:                                  # Section that configures biomes unlock/buy options. Not required.
           level: <Long>                          # Minimal island level for biome to be unlockable. Requires Level addon. Default 0.
-          permissions: [<String>]                # Set of permissions for biome to be unlockable. Default empty.
+          permission: [<String>]                 # Set of permissions for biome to be unlockable. Default empty.
           cost: <Double>                         # Purchase cost (once) for biome. Requires Vault and Economy plugins. Default 0.
           items: [<Item>]                        # Set of items for purchasing biome (once). Write format for each item can be found in: https://docs.bentobox.world/en/latest/BentoBox/ItemParser/. Default empty.
         change:                                  # Section that configures cost for each biome usage. Not required.
           mode: <Mode>                           # Mode how cost is applied. Supported values: STATIC - price never changes, PER_BLOCK - cost is applied for each block in area, PER_USAGE - cost increases by [increment] after each usage. Default STATIC.
           cost: <Double>                         # Biome change cost. Requires Vault and Economy plugins. Default 0.
           items: [<Item>]                        # Set of items for changing biome. Write format for each item can be found in: https://docs.bentobox.world/en/latest/BentoBox/ItemParser/. Default empty.
-          increment: <Double>                    # Increment for all costs (money and items) if usage is set to PER_USAGE. Default 0. (works as static)
+          increment: <Double>                    # Amount added to all costs (money and items) for each earlier usage if mode is PER_USAGE. Default 0. (works as static)
     # Here starts the Bundle List
     bundles:                                     # Internal Data Structure.
       <unique_name>:                             # Unique name for the bundle. Required!
@@ -257,6 +265,56 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 
 ## Journal des modifications
 
+!!! warning "Nouveautés dans v2.4.2 — les biomes de la 26.3 ne transforment plus les îles en vide sur les anciens serveurs"
+    **Publié :** 4 décembre 2026
+
+    Une version corrective pour les serveurs sous une version de Minecraft antérieure à la 26.3.
+
+    - 🔺 **Les biomes inconnus sont ignorés à l'import du modèle.** Sur un serveur antérieur à la 26.3, les biomes de la 26.3 du modèle par défaut (**Dappled Forest** et **Sulfur Caves**) étaient importés en tant que `THE_VOID` : un joueur qui en choisissait un transformait son île en vide. Ils sont maintenant laissés de côté, et une ligne INFO par mode de jeu liste les biomes ignorés. Sur la 26.3, tout le modèle est importé comme avant.
+    - 🐛 **Plus d'avalanche d'erreurs au premier démarrage.** Les objets que le serveur n'a pas sont retirés du modèle sans bruit, au lieu d'afficher une erreur pour chacun.
+
+    🔺 **Tu as importé le modèle sur un ancien serveur avec la 2.4.0 ou la 2.4.1 ?** La mise à jour ne change pas les biomes déjà importés. Si Dappled Forest ou Sulfur Caves sont dans ta liste de biomes, retire-les : lance `/[admin_command] biomes`, ouvre **Gérer les biomes**, sélectionne-les et clique sur **Supprimer un biome**. Fais-le pour chaque mode de jeu.
+
+    Compatibilité : BentoBox API 3.25.0+, Minecraft 26.3 et serveurs plus anciens (testé sur Paper 1.21.7), Java 25.
+
+    [Release v2.4.2](https://github.com/BentoBoxWorld/Biomes/releases/tag/2.4.2)
+
+??? warning "Nouveautés dans v2.4.1 — corrections pour les biomes, l'argent et les objets de la 2.4.0"
+    **Publié :** 3 décembre 2026
+
+    - **Les dialogues de modification s'ouvrent avec le texte actuel.** Le nom, la description et les permissions de déblocage dans l'éditeur de biome (ainsi que le nom et la description dans l'éditeur de bundle) s'ouvrent maintenant avec la valeur actuelle déjà remplie.
+    - 🐛 **Les nouveaux biomes affichaient leur ID et une clé de locale.** Un nom de biome saisi avec des balises de couleur MiniMessage (comme `<blue>`) mettait la balise dans l'ID du biome. Les balises ne se retrouvent plus dans les nouveaux ID, et les descriptions s'affichent de nouveau pour les biomes qui en ont déjà une. Si un biome créé en 2.4.0 affiche son ID à la place de son nom, ouvre-le dans l'éditeur admin, clique sur le bouton du nom et enregistre.
+    - 🐛 **Le nom d'un nouveau biome pouvait redevenir son ID** après un redémarrage. Il est maintenant enregistré tout de suite.
+    - 🔡 **Questions de saisie reformulées** dans les 23 langues. Elles ne disent plus aux joueurs de taper dans le chat et de finir par `quit`.
+    - 🐛 **Les paiements par la banque sont attendus.** Rien n'est accordé tant que la banque n'a pas confirmé le paiement. Un achat ou un changement raté ne coûte rien : les objets sont vérifiés avant de prendre l'argent, et l'argent est rendu si les objets ont disparu. Les erreurs de la banque sont signalées au joueur.
+    - 🐛 **Les prix par bloc** comptent les blocs du bord, donc une portée de 1 n'est plus gratuite.
+    - 🐛 **La réinitialisation des biomes au changement de propriétaire** (`reset-biomes`) marche de nouveau.
+    - 🐛 Le mode chunk ne change plus un bloc de trop après le dernier chunk ; les changements d'un admin pour un joueur hors ligne marchent ; les modifications de bundles sont enregistrées ; l'onglet admin des îles **en ligne** ne montre que les îles où quelqu'un est connecté ; réimporter un modèle retire ses anciens bundles ; `migrate` enregistre ce qu'il migre.
+    - ⚙️ **Les indications de clic** des boutons suivant, précédent et achat sont corrigées dans les fichiers de panneaux.
+    - 🔺 **Pour les développeurs :** `BiomePreChangeEvent` est maintenant `Cancellable`, et le handler `biome-request-change` met le texte d'un refus sous `reason` au lieu d'écraser `status`.
+
+    ⚙️ **Pour avoir les indications de clic**, renomme ou supprime `plugins/BentoBox/addons/Biomes/panels/`. 🔡 **Pour avoir les nouveaux textes**, renomme ou supprime `plugins/BentoBox/locales/Biomes/`. Puis redémarre.
+
+    Compatibilité : BentoBox API 3.25.0+, Minecraft 26.3, Java 25.
+
+    [Release v2.4.1](https://github.com/BentoBoxWorld/Biomes/releases/tag/2.4.1)
+
+??? warning "Nouveautés dans v2.4.0 — nécessite BentoBox 3.25.0, Minecraft 26.3 et Java 25"
+    **Publié :** 2 décembre 2026
+
+    - 🌳 **Biomes de Minecraft 26.3.** **Dappled Forest** (débloqué au niveau d'île 38) et **Sulfur Caves** (niveau 68) sont dans le modèle par défaut. Tes biomes ne changent pas : ceux-là n'apparaissent qu'une fois que tu importes un modèle qui les contient.
+    - 🔡 **Modèles de biomes en 14 langues.** Choisis-en un avec **Importer un modèle** dans le panneau admin. Voir [Modèle](#modele).
+    - 💬 **Saisie dans des dialogues.** Les saisies utilisent les demandes de BentoBox : une boîte de dialogue avec un champ de texte si le serveur le permet, le chat sinon. Mets `island.dialogs.prompts: false` dans le `config.yml` de BentoBox pour tout garder dans le chat.
+    - 🔺 **Les coûts en objets supérieurs à 99** marchent maintenant.
+    - 🔺 **Les incréments `PER_USAGE` sont ajoutés, plus multipliés.** Avec un coût de 100 et un incrément de 10, après deux utilisations, le prix était de 2 100 ; il est maintenant de 120. Augmente tes incréments si tu comptais sur l'ancien comportement.
+    - 🔡 **Messages plus propres :** plus d'espaces doublés ou perdus avant la ponctuation autour des noms de biomes. Ajout du chinois traditionnel (zh-TW).
+
+    🔺 **Nécessite Java 25, Minecraft 26.3 et BentoBox 3.25.0** ou plus récent. Les serveurs plus anciens doivent rester sur Biomes 2.3.2, ou utiliser la 2.4.2, qui tourne aussi sur les versions de Minecraft antérieures à la 26.3.
+
+    🔡 **Note sur les locales :** les fichiers de locale existants gardent leur ancien texte. Renomme ou supprime `plugins/BentoBox/locales/Biomes/` et redémarre pour avoir les corrections d'espaces. Les anciennes clés `conversations.*` ne sont plus utilisées.
+
+    [Release v2.4.0](https://github.com/BentoBoxWorld/Biomes/releases/tag/2.4.0)
+
 ??? note "Nouveautés dans v2.3.2"
     **Publié le :** 15 juin 2026
 
@@ -403,7 +461,7 @@ Les JavaDocs pour Biomes peuvent être trouvés [ici](https://ci.codemc.io/job/B
     !!! summary "Description"
         Événement déclenché avant le retrait des éléments et le changement du biome dans la zone.
 
-        L'événement est uniquement informatif. Impossible à annuler.
+        À partir de la 2.4.1, cet événement est annulable. L'annuler arrête le changement avant tout paiement.
 
         Lien vers la classe : [BiomePreChangeEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomePreChangeEvent.java)
 

@@ -62,11 +62,11 @@ Utilise un nœud par monde. Évite `mvinv.bypass.world.*`, qui désactive Multiv
 
 ## Config.yml
 
-InvSwitcher possède un `config.yml` avec deux sections principales.
+Le `config.yml` d'InvSwitcher liste les mondes qu'il gère, ce qu'il commute, ses réglages d'économie et si les modes de jeu ont le droit de demander des options.
 
 ### Mondes
 
-Liste les mondes de mode de jeu dans lesquels InvSwitcher opère. Les mondes Nether et End sont inclus automatiquement.
+Liste les mondes dans lesquels InvSwitcher agit. Les mondes du Nether et de l'End sont inclus automatiquement. Tu peux lister n'importe quel monde chargé, pas seulement ceux des modes de jeu BentoBox : ajoute un monde de lobby ou de spawn pour que les joueurs y aient un inventaire séparé. Utilise le nom exact du dossier du monde (majuscules et minuscules comprises) ; le monde doit être chargé avant que BentoBox ait fini de démarrer.
 
 ```yml
 worlds:
@@ -118,7 +118,7 @@ options:
     money: false       # Portefeuilles par île. False = argent par monde uniquement.
 ```
 
-Définis `islands.active: true` pour permettre aux joueurs qui possèdent plus d'une île d'avoir des inventaires séparés (et autres aspects) par île, pas seulement par monde de mode de jeu.
+Mets `islands.active: true` pour donner aux joueurs qui font partie de plusieurs îles des inventaires séparés (et autres aspects) par île, pas seulement par monde de mode de jeu. À partir de la 1.20.0, ça s'applique aux membres d'équipe comme aux propriétaires.
 
 ### Économie
 
@@ -139,6 +139,23 @@ economy:
   delegate-unmanaged-worlds: true    # Transmettre les mondes non gérés au plugin d'économie précédent
   debug: false                       # Journaliser chaque transaction dans la console (verbeux)
 ```
+
+### Demandes des modes de jeu { #game-mode-requests }
+
+Un mode de jeu peut demander à InvSwitcher les options dont il a besoin dans ses propres mondes, par exemple Boxed qui demande des progrès par île, pour que tu n'aies pas à les régler à la main. Dans ce cas :
+
+- InvSwitcher se branche sur les mondes de ce mode de jeu, même s'ils ne sont pas dans la liste `worlds`.
+- Les options demandées ne s'appliquent que dans ses mondes. Ton `config.yml` n'est pas modifié, et les autres mondes gardent les options ci-dessus.
+- Seules les `options.*` peuvent être demandées, pas l'argent, les réglages d'économie ni la liste des mondes.
+- Les demandes de chaque mode de jeu sont listées dans la console au démarrage.
+
+```yml
+game-mode-requests:
+  allow: true   # false ignore toutes les demandes
+  ignore: []    # modes de jeu dont les demandes sont ignorées, par ex. Boxed
+```
+
+Un mode de jeu de la liste `ignore` utilise les options ci-dessus, et seulement dans les mondes de la liste `worlds`. Si la section est absente, les demandes sont autorisées. Ajouté en 1.20.0.
 
 ## Commandes
 
@@ -197,6 +214,23 @@ L'inventaire, la santé, le niveau de nourriture, les avancées et l'expérience
 - Ce n'est pas limité aux mondes BentoBox. Cela s'applique à tous les mondes du serveur (pour l'instant).
 
 ## Journal des modifications
+
+!!! warning "Nouveautés dans v1.20.0 — nécessite Java 25 et BentoBox 3.23.7"
+    **Publié :** 4 décembre 2026
+
+    - 🔺 **Java 25, Paper 26.3 et BentoBox 3.23.7.** InvSwitcher ne se charge plus sous Java 21. Les serveurs encore sous Java 21 doivent rester sur la 1.19.3.
+    - **Commutation par île pour les membres d'équipe.** Les joueurs membres d'équipe (pas seulement propriétaires) de plusieurs îles ont maintenant des inventaires, des progrès et d'autres données séparés pour chaque île.
+    - ⚙️ **Demandes des modes de jeu.** Les modes de jeu peuvent demander les options dont ils ont besoin dans leurs propres mondes. Une nouvelle section `game-mode-requests` désactive ça pour tous les modes de jeu ou certains d'entre eux. Voir [Demandes des modes de jeu](#game-mode-requests).
+    - 🐛 **Les conteneurs ouverts sont fermés avant la commutation** : les objets tenus par le curseur ne sont plus perdus ni dupliqués quand un joueur change de monde, change d'île ou se déconnecte avec un coffre ouvert.
+    - 🐛 **Coffre de l'Ender enregistré à la fermeture** : un crash ou une déconnexion ne laisse plus une copie périmée.
+    - 🐛 **Le format de l'argent** est toujours `1.00`, et plus `1,00`, sur les serveurs non américains.
+    - `plugin.yml` indique BentoBox comme dépendance, donc Paper affiche un message clair si BentoBox est absent.
+
+    ⚙️ **Nouvelle section de config.** Pour avoir `game-mode-requests`, ajoute-la à `config.yml` ou supprime le fichier pour le régénérer. Si elle est absente, les demandes sont autorisées.
+
+    Compatibilité : BentoBox API 3.23.7+, Paper Minecraft 26.3, Java 25.
+
+    [Release v1.20.0](https://github.com/BentoBoxWorld/InvSwitcher/releases/tag/1.20.0)
 
 ??? note "Nouveautés dans v1.19.3"
     **Publié :** 4 août 2026

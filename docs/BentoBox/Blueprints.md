@@ -38,16 +38,17 @@ Ouvre le Gestionnaire de Blueprint avec **`/bsbadmin bp`**. Il liste les bundles
 
 | Pour… | Fais ceci |
 |---|---|
-| Créer un bundle | Clique sur la bannière verte, puis tape un nom dans le chat |
+| Créer un bundle | Clique sur la bannière verte, puis tape un nom |
 | Mets un blueprint dans un bundle | Clique sur un blueprint en bas pour qu'il brille, puis clique sur l'emplacement vert (Overworld), rouge (Nether) ou jaune (End) |
 | Vide un emplacement | Clic droit dessus |
 | Change l'icône du bundle | Clique sur un objet de ton inventaire |
-| Renomme-le | Clic droit sur le bundle dans la liste principale, puis tape le nom dans le chat |
-| Change la description | À l'intérieur du bundle, clique sur son icône (en haut à gauche), puis tape dans le chat. Les codes de couleur comme `&c` fonctionnent |
+| Renomme-le | Clic droit sur le bundle dans la liste principale, puis tape le nom |
+| Change la description | À l'intérieur du bundle, clique sur son icône (en haut à gauche), puis tape-la. Les codes de couleur comme `&c` fonctionnent |
 | Choisis où il apparaît dans le menu | Clic gauche sur l'icône d'emplacement pour le déplacer plus tard, clic droit pour le déplacer plus tôt |
 | Rends-le VIP uniquement | Clique sur la peinture pour exiger une permission. La permission est affichée sur l'icône, par exemple `bskyblock.island.create.vip_island` |
 | Facture-le | Clique sur l'lingot d'or : clic gauche/droit ajoute/supprime 1, clic maj 100. Nécessite Vault et un plugin économique |
-| Exécute des commandes quand c'est choisi | Clique sur le bloc de commande et tape des commandes dans le chat |
+| Exécute des commandes quand c'est choisi | Clique sur le bloc de commande et tape les commandes |
+| Laisse les joueurs le prévisualiser | Clique sur la longue-vue. Voir [Laisser les joueurs prévisualiser un bundle](#letting-players-preview-a-bundle) |
 | Limite le nombre de fois qu'un joueur peut le choisir | Clique sur l'horloge. Uniquement affiché quand les joueurs peuvent posséder plus d'une île |
 | Supprime-le | Clic droit sur le TNT |
 
@@ -56,6 +57,8 @@ Chaque mode de jeu a un bundle appelé `default`, qui ne peut pas être supprim�
 Un bundle **doit** avoir un blueprint Overworld ; s'il n'en a pas, l'île par défaut est utilisée et une erreur est enregistrée. Les blueprints Nether et End sont optionnels ; sans eux, rien n'est collé dans ces mondes.
 
 **Renomme les bundles et blueprints dans le gestionnaire ou avec `/bsbadmin bp rename`**, pas en renommant des fichiers.
+
+Quand tu dois taper quelque chose, BentoBox ouvre une boîte de dialogue avec un champ de texte sur Minecraft 26 et plus, et pose la question dans le chat sur les serveurs plus anciens. Mets `island.dialogs.prompts: false` dans le `config.yml` de BentoBox pour toujours passer par le chat.
 
 ### Commandes quand un bundle est choisi { #commands-when-a-bundle-is-chosen }
 
@@ -70,6 +73,23 @@ lp user [player] parent add skyblock-starter
 
 Définis un coût sur le bundle avec l'lingot d'or. Le joueur paie quand il crée ou réinitialise une île avec, et ne peut pas le choisir s'il n'a pas les moyens. Cela nécessite `use-economy: true` dans le `config.yml` de BentoBox et Vault avec un plugin économique ; sans eux l'lingot d'or n'est pas affiché.
 
+### Laisser les joueurs prévisualiser un bundle { #letting-players-preview-a-bundle }
+
+Dans le menu Créer une Île, un clic droit sur un bundle permet au joueur d'y jeter un œil avant de le choisir. Il est envoyé dans un monde vide, `bentobox_preview`, où il vole en mode aventure autour du blueprint Overworld du bundle, en taille réelle. Lui seul voit les blocs : rien n'est construit, et plusieurs joueurs peuvent faire un aperçu en même temps sans se voir. Le chat propose **[Choisir celle-ci]** et **[Retour à la liste]**. N'importe quelle commande, la fin du temps imparti ou une déconnexion termine l'aperçu et ramène le joueur là où il était. Si le serveur s'arrête pendant un aperçu, le joueur est ramené à sa prochaine connexion.
+
+Chaque bundle a son propre réglage d'aperçu : la longue-vue dans le Gestionnaire de Blueprint. Tant que tu n'as rien choisi, seul le bundle `default` peut être prévisualisé, car tes propres bundles peuvent cacher des choses que les joueurs sont censés découvrir eux-mêmes.
+
+L'aperçu se règle dans le `config.yml` de BentoBox :
+
+```yaml
+island:
+  blueprint-preview:
+    enabled: true   # false désactive les aperçus pour tous les modes de jeu
+    duration: 60    # secondes avant que le joueur soit ramené
+```
+
+Limites : seul le blueprint Overworld est affiché, sans les mobs ni le contenu des coffres ; on ne peut pas ouvrir un aperçu en touchant l'écran, donc les joueurs Bedrock sur écran tactile ne peuvent pas encore s'en servir ; et un blueprint plus large que la distance de vue du joueur est coupé sur les bords.
+
 ## Panneaux { #signs }
 
 | Première ligne de la pancarte | Ce qui se passe |
@@ -79,6 +99,25 @@ Définis un coût sur le bundle avec l'lingot d'or. Le joueur paie quand il cré
 | N'importe quoi d'autre | Collé tel que écrit |
 
 **Mobs nommés :** renomme une balise de nom pour inclure `[name]` dans une enclume et mets-la sur un mob dans ton île avant de copier. Le mob est nommé d'après le propriétaire de l'île quand l'île est collée.
+
+## Livres { #books }
+
+Un livre, ou un livre et une plume, placé dans un blueprint peut être rempli au moment où l'île est collée. Écris seulement une balise, comme `[welcome]`, sur sa première page, puis mets-le dans un coffre, un autre conteneur ou un pupitre avant de copier l'île. Le texte vient de `<gamemode>.books.<tag>` dans les fichiers de locale du mode de jeu, dans la langue du propriétaire de l'île :
+
+```yaml
+bskyblock:
+  books:
+    welcome:
+      title: "Bienvenue"
+      author: "Le serveur"
+      signed: true
+      text: |
+        Salut [name] !
+        [page]
+        Ici commence une nouvelle page.
+```
+
+Le texte s'étale sur autant de pages qu'il faut, avec des coupures entre les mots. Une ligne qui ne contient que `[page]` commence une nouvelle page, et `[name]` devient le nom du propriétaire. La mise en forme marche comme dans les autres messages. Le livre est signé par défaut ; `signed: false` laisse un livre et une plume modifiables. Un livre sans texte correspondant est collé tel quel.
 
 ## Toutes les commandes blueprint { #all-blueprint-commands }
 

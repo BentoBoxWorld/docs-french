@@ -39,7 +39,14 @@ La confiance et la coopération fonctionnent de la même manière que les invita
 
 ## Ce que les joueurs peuvent faire { #what-players-can-do }
 
-Les joueurs ouvrent le menu d'équipe avec `/island team`. À partir du menu, ils peuvent voir leur équipe, inviter des joueurs et changer les rangs sans taper de commandes. Toutes les mêmes actions sont également disponibles sous forme de commandes :
+Les joueurs ouvrent le menu d'équipe avec `/island team`. À partir du menu, ils peuvent voir leur équipe, inviter des joueurs et changer les rangs sans taper de commandes. Un clic sur un membre ou une invitation ouvre un petit menu avec les actions possibles (expulser, nommer propriétaire, quitter, accepter, refuser) : ceux qui ne peuvent que toucher l'écran, comme les joueurs Bedrock sur mobile, peuvent donc gérer leur équipe eux aussi. Maj + clic et le clic droit marchent toujours comme raccourcis.
+
+Dans le menu d'invitation, les joueurs qui ont aussi le droit d'ajouter en coop ou en confiance ont un bouton de **mode** qui définit l'effet d'un clic sur un joueur : inviter, coop ou confiance. Chercher un joueur ouvre un champ de texte (dans le chat sur les serveurs antérieurs à Minecraft 26).
+
+!!! note "Panneau d'invitation personnalisé"
+    Le bouton de mode a été ajouté à `panels/team_invite_panel.yml` dans BentoBox 3.25.0, sous la forme d'un bouton `MODE` en ligne 1, colonne 7. Si tu as ta propre copie de ce fichier, ajoute le bouton ou supprime le fichier pour le régénérer.
+
+Toutes ces actions existent aussi sous forme de commandes :
 
 | Commande | Ce qu'elle fait |
 |---|---|

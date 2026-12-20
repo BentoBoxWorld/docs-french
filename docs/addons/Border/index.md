@@ -48,6 +48,11 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 Chaque couleur nécessite ensuite sa propre permission : `[gamemode].border.color.red`, `[gamemode].border.color.green`, `[gamemode].border.color.blue` (ou `[gamemode].border.color.*` pour toutes). Défaut : `op`.  
 **Exemple** : `/[player command] border color green`
 
+### Dépasser la bordure { #going-past-the-border }
+Les opérateurs, et les joueurs qui ont `[gamemode].border.bypass`, ne sont pas ramenés quand ils dépassent la bordure.  
+**Permission** : `[gamemode].border.bypass`. Défaut : `op`.  
+Ajouté en 4.9.0. Si tu testes la bordure en étant op, retire-toi d'abord le statut op ou refuse-toi cette permission.
+
 !!! warning "Upgrading from before 4.8.5"
 
 !!! tip
@@ -184,6 +189,19 @@ Choses importantes à savoir :
 barrier-offset: 0
 ```
 
+### Demandes des modes de jeu { #game-mode-requests }
+Un mode de jeu peut demander à Border les réglages dont il a besoin dans ses propres mondes, pour que tu n'aies pas à les faire à la main. Il ne peut demander que ce qui touche au comportement de la bordure : `bounce-back`, `return-teleport`, `return-teleport-safety-block`, `use-barrier-blocks`, `show-max-border`, `show-particles` et `barrier-offset`. Les joueurs choisissent toujours le type, la couleur et la visibilité de leur bordure, et les modes de jeu ne peuvent pas changer `disabled-gamemodes`.
+
+Ton `config.yml` n'est pas modifié, et les autres modes de jeu gardent les réglages qu'il contient. Les demandes de chaque mode de jeu sont listées dans la console au démarrage.
+
+```yml
+game-mode-requests:
+  allow: true   # false ignore toutes les demandes
+  ignore: []    # modes de jeu dont les demandes sont ignorées, par ex. Boxed
+```
+
+Si la section est absente, les demandes sont autorisées. Ajouté en 4.9.0.
+
 ## Placeholders
 
 | Placeholder | Description | Version |
@@ -232,6 +250,12 @@ barrier-offset: 0
     - La bordure n'apparaît que autour de la plage de protection de ta propre île, donc tu dois être près d'une arête pour la voir.
     - Si tu utilises le type **barrier** avec `show-particles: false`, le mur est invisible jusqu'à ce que tu le touches — c'est normal.
 
+??? question "Pourquoi ma bordure se comporte-t-elle autrement dans un mode de jeu ?"
+    Ce mode de jeu a peut-être demandé ses propres réglages de bordure. Regarde la console au démarrage pour voir ce qu'il a demandé, et consulte [Demandes des modes de jeu](#game-mode-requests) pour désactiver les demandes.
+
+??? question "Je peux traverser la bordure en tant qu'opérateur"
+    Les opérateurs ignorent la bordure à partir de la 4.9.0. Retire-toi le statut op, ou refuse-toi `[gamemode].border.bypass`, pour la tester.
+
 ??? question "Peux-tu ajouter une fonctionnalité X ?"
     Demande-la sur le [issue tracker](https://github.com/BentoBoxWorld/Border/issues).
 
@@ -271,6 +295,22 @@ barrier-offset: 0
     Aucune modification de config ou de locale n'est requise. Si tu contournais le bug avec `bordertype barrier`, tu peux revenir à `vanilla` une fois la 4.8.4 installée.
 
     [Release v4.8.4](https://github.com/BentoBoxWorld/Border/releases/tag/4.8.4)
+
+!!! warning "Nouveautés dans v4.9.0 — nécessite Java 25 et BentoBox 3.23.7"
+    **Publié :** 4 décembre 2026
+
+    - 🔺 **Java 25, Paper 26.3 et BentoBox 3.23.7.** Border a maintenant besoin de Java 25 et de BentoBox 3.23.7 ou plus récent. Sur des versions plus anciennes, l'add-on ne se charge pas.
+    - 🛡️ **Passer outre la bordure.** Les opérateurs, et les joueurs qui ont la nouvelle permission `[gamemode].border.bypass` (défaut : `op`), ne sont plus ramenés quand ils dépassent la bordure. Voir [Dépasser la bordure](#going-past-the-border).
+    - ⚙️ **Demandes des modes de jeu.** Les modes de jeu peuvent demander les réglages de bordure dont ils ont besoin dans leurs propres mondes. Une nouvelle section `game-mode-requests` désactive ça pour tous les modes de jeu ou certains d'entre eux. Voir [Demandes des modes de jeu](#game-mode-requests).
+    - `plugin.yml` indique BentoBox comme dépendance : un jar mis dans `plugins/` par erreur donne donc une erreur claire, et BentoBox peut le déplacer dans le dossier des add-ons.
+
+    🔺 **Les opérateurs ignorent maintenant la bordure.** Si ton staff compte sur le fait d'être repoussé, retire-lui le statut op ou refuse-lui `[gamemode].border.bypass`.
+
+    ⚙️ **Nouvelle section de config.** Pour avoir `game-mode-requests` avec ses commentaires, régénère `config.yml` ou copie la section depuis la config par défaut. Si elle est absente, les demandes sont autorisées.
+
+    Compatibilité : BentoBox API 3.23.7+, Minecraft (Paper) 1.21.5 – 26.3, Java 25.
+
+    [Release v4.9.0](https://github.com/BentoBoxWorld/Border/releases/tag/4.9.0)
 
 ??? warning "Nouveautés dans v4.8.5 — changements de permissions"
     **Publié :** 1er août 2026

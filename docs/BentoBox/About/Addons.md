@@ -14,6 +14,8 @@ Tu choisis exactement quels compléments installer, donc tu construis exactement
     ```
     Après les y placer, redémarre le serveur et ils généreront automatiquement leurs fichiers de configuration.
 
+    Si le jar d'un add-on atterrit dans `plugins/` par erreur, BentoBox le déplace dans `plugins/BentoBox/addons/` et prévient les admins, dans la console et en jeu, qu'il faut redémarrer le serveur. S'il n'arrive pas à déplacer le jar (Windows verrouille les jars ouverts) ou si une copie s'y trouve déjà, le message explique quoi faire.
+
 ---
 
 ## Compléments de Mode de Jeu
