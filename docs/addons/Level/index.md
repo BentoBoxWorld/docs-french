@@ -16,10 +16,11 @@ Créé et maintenu par [tastybento](https://github.com/tastybento).
 
 ## Configuration
 
-Le module level a 3 choses de configuration générale :
+Le module level a 4 choses de configuration générale :
 
 - Le fichier config.yml contient les fichiers de configuration par défaut du module.
 - Le fichier blockconfig.yml contient la valeur de chaque bloc.
+- Le fichier rewards.yml contient les commandes lancées quand un top 10 de la semaine ou du mois se termine.
 - /panels/ contient les fichiers qui gèrent les interfaces graphiques du joueur
 
 ### config.yml
@@ -90,6 +91,26 @@ Cette section définit un certain nombre de paramètres généraux pour le modul
     Requiert BentoBox 3.16.0 ou une version ultérieure.
 
     Par défaut : `false`
+
+??? note "top-ten-periods"
+    Les périodes à suivre pour les tops 10 de la semaine et du mois. Les options sont `DAILY`, `WEEKLY` et `MONTHLY`. Voir [Tops 10 de la semaine et du mois](#weekly-and-monthly-top-tens).
+
+    Chaque période suivie a sa propre vue dans le panneau `/[player_command] top`, ses propres placeholders et sa propre section dans [`rewards.yml`](#rewardsyml). Mets une liste vide `[]` pour les désactiver.
+
+    ```yaml
+    top-ten-periods:
+    - WEEKLY
+    - MONTHLY
+    ```
+
+    Par défaut : `[WEEKLY, MONTHLY]`
+
+??? note "top-ten-default-view"
+    La vue sur laquelle s'ouvre le panneau `/[player_command] top`. Les joueurs peuvent changer de vue avec les boutons du panneau.
+
+    Les options sont `ALL_TIME`, `TODAY`, `YESTERDAY`, `THIS_WEEK`, `LAST_WEEK`, `THIS_MONTH` et `LAST_MONTH`. Une vue dont la période n'est pas dans `top-ten-periods` est remplacée par `ALL_TIME`.
+
+    Par défaut : `ALL_TIME`
 
 ??? note "login"
     Permet de définir que le niveau de l'île est calculé à la connexion du joueur.
@@ -190,6 +211,9 @@ Cette section définit les valeurs des blocs et les limites pour ceux-ci.
     Les valeurs dans ce fichier supportent uniquement les entiers -> nombres entiers.
 
 !!! tip
+    À partir de la 2.33.0, tu peux changer une valeur sans modifier ce fichier : `/[admin_command] setvalue <block> <value> [world]` l'écrit ici et recharge les valeurs. Voir [Commandes](#commandes).
+
+!!! tip
     Les noms de matériaux corrects peuvent être trouvés sur la page des matériaux de Spigot.
 
     Note : ceci est la dernière liste des matériaux spigot : [MATERIALS](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
@@ -224,10 +248,12 @@ Cette section définit les valeurs des blocs et les limites pour ceux-ci.
 
     Depuis Level 2.27.0, les blocs personnalisés ne sont plus filtrés de `/level value`, sont rendus avec leur texture/données de modèle et leur nom d'affichage réels dans `/level detail` et le panneau de valeur, et peuvent être donnés via `/island donate hand`, `/island donate inv` et le panneau de don. Les objets CraftEngine sont résolus via les utilitaires `CraftEngineHook.getItemId` / `getItemStack` de BentoBox 3.16.0 — les versions antérieures de BentoBox refuseront de charger Level 2.27.0+.
 
+    Les objets ItemsAdder qui n'existent pas sous forme de bloc, comme des jetons, peuvent être listés de la même façon. On ne peut pas les poser, mais on peut les donner (à partir de la 2.32.0).
+
 ??? note "worlds"
-    Répertorie les blocs qui ont une valeur différente dans un monde spécifique.
-    Si un bloc n'est pas répertorié, la valeur par défaut sera utilisée à partir de la section des blocs.
-    Préfixe avec le nom du monde. Les valeurs s'appliqueront au nether associé et à la fin s'ils existent.
+    Répertorie les blocs qui ont une valeur différente dans un monde spécifique. Utilise le nom du monde, pas celui du mode de jeu.
+
+    Un bloc utilise la valeur du monde où il se trouve. Dans le nether ou l'end, un bloc sans valeur pour son propre monde prend celle de son overworld, puis celle de la section blocks. Les valeurs d'un overworld s'appliquent donc aussi à son nether et à son end, sauf si tu listes le nether ou l'end à part.
 
     Exemple:
 
@@ -241,7 +267,67 @@ Cette section définit les valeurs des blocs et les limites pour ceux-ci.
 
     Dans cet exemple, AcidIsland utilisera les mêmes valeurs que BSkyBlock pour tous les blocs sauf le sable, la pierre de sable et la glace.
 
+    À partir de la 2.32.0, tu peux aussi donner aux blocs une valeur différente dans le nether ou l'end :
+
+    ```
+        worlds:
+          bskyblock_world_nether:
+            OAK_LOG: 8
+    ```
+
+    Ici, les bûches de chêne du nether de BSkyBlock valent 8. Celles de l'overworld et de l'end de BSkyBlock gardent leur valeur habituelle. Avant la 2.32.0, les entrées pour les mondes du nether et de l'end n'avaient aucun effet.
+
     Depuis Level 2.31.0, le fichier par défaut attribue une valeur de 0 au terrain naturel, aux minerais, aux décorations de grottes, à l'obsidienne et aux générateurs apparus naturellement dans `caveblock-world`, ainsi qu'à l'obsidienne dans `acidisland_world`. Level n'écrase jamais un `blockconfig.yml` existant : les serveurs mis à niveau doivent donc copier eux-mêmes ces sections depuis le [fichier par défaut](https://github.com/BentoBoxWorld/Level/blob/master/src/main/resources/blockconfig.yml). Voir [Nouveautés dans v2.31.0](#changelog).
+
+### rewards.yml
+
+Les commandes lancées quand un top 10 de la semaine ou du mois se termine. Sers-t'en pour donner des prix aux gagnants et leur annoncer leur victoire. Le fichier est créé au premier lancement de Level.
+
+Le dernier rewards.yml se trouve [ici](https://github.com/BentoBoxWorld/Level/blob/develop/src/main/resources/rewards.yml).
+
+??? note "recipients"
+    Pour qui les commandes sont lancées, pour chaque île classée :
+
+    - `OWNER` - seulement le propriétaire de l'île.
+    - `MEMBERS` - tous les membres de l'île. Les commandes sont lancées une fois par membre : fais attention à celles qui donnent de l'argent ou des objets, et aux annonces à tout le serveur.
+
+    Par défaut : `MEMBERS`
+
+??? note "daily, weekly, monthly"
+    Liste les commandes sous la période, puis sous la place. Une place peut être une place unique, comme `'1'`, ou une plage de places, comme `'4-10'`. Si plusieurs entrées correspondent à une place, par exemple `'1'` et `'1-10'`, toutes leurs commandes sont lancées.
+
+    Les commandes sont lancées depuis la console. Commence une commande par `[SUDO]` pour la lancer en tant que joueur. Ces placeholders sont remplacés :
+
+    | Placeholder | Remplacé par |
+    |---|---|
+    | `[player]` | Le joueur qui reçoit la récompense |
+    | `[owner]` | Le propriétaire de l'île |
+    | `[rank]` | La place, par ex. `1` |
+    | `[gain]` | Les niveaux gagnés par l'île pendant la période |
+    | `[period]` | La période qui s'est terminée, par ex. `2026-11` ou `2026-W48` |
+    | `[world]` | Le nom du monde |
+
+    Si un joueur est hors ligne quand la période se termine, ses commandes sont lancées à sa prochaine connexion.
+
+    Le fichier par défaut envoie seulement des messages : les gagnants sont prévenus, mais ne reçoivent rien :
+
+    ```yaml
+    recipients: MEMBERS
+
+    daily: {}
+
+    weekly:
+      '1-10':
+        - 'tellraw [player] {"text":"Your island placed #[rank] in the weekly top ten for [period], gaining [gain] levels!","color":"gold"}'
+
+    monthly:
+      '1':
+        - 'tellraw [player] {"text":"Your island won the monthly top ten for [period], gaining [gain] levels!","color":"gold","bold":true}'
+        # Example prize. Remove the # to use it.
+        # - 'give [player] minecraft:diamond 10'
+      '2-10':
+        - 'tellraw [player] {"text":"Your island placed #[rank] in the monthly top ten for [period], gaining [gain] levels!","color":"gold"}'
+    ```
 
 ### Interfaces graphiques personnalisables
 
@@ -280,7 +366,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
       ```
 
 ??? question "Que fait le type de bouton `TOP` ?"
-    Ce bouton est disponible dans top_panel. Il montre l'île au top X par niveau d'île.
+    Ce bouton est disponible dans top_panel. Il montre l'île au top X par niveau d'île, ou par niveaux gagnés dans les vues de la semaine et du mois.
 
     L'`icon` par défaut sera `PLAYER_HEAD` avec une skin de joueur appropriée. L'activer remplacera celui-ci par le matériau spécifié.
 
@@ -312,6 +398,36 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
           icon: LIME_STAINED_GLASS_PANE
           title: level.gui.buttons.island.empty
     ```
+
+??? question "Que fait le type de bouton `PERIOD` ?"
+    Ce bouton est disponible dans top_panel. Il fait passer le panneau à une autre vue du top 10. Choisis la vue avec `view` dans le champ data :
+
+    | Vue | Ce qu'elle montre |
+    |---|---|
+    | `ALL_TIME` | Les niveaux des îles |
+    | `TODAY`, `THIS_WEEK`, `THIS_MONTH` | Les niveaux gagnés jusqu'ici dans la période en cours |
+    | `YESTERDAY`, `LAST_WEEK`, `LAST_MONTH` | Le classement final de la dernière période terminée |
+
+    Le bouton de la vue affichée brille. Les boutons des périodes absentes de [`top-ten-periods`](#configyml) sont masqués. Tu peux déplacer, retirer, remplacer ou ajouter ces boutons. `[view]` et `[period]` peuvent servir dans le titre et la description du bouton.
+
+    Le panneau par défaut a les boutons Depuis toujours, Cette semaine, Semaine dernière, Ce mois-ci et Mois dernier sur la ligne du haut.
+
+    Exemple :
+    ```yaml
+        icon: FILLED_MAP
+        title: level.gui.buttons.view.name
+        description: level.gui.buttons.view.description
+        data:
+          type: PERIOD
+          view: LAST_MONTH
+        actions:
+          select:
+            click-type: unknown
+            tooltip: level.gui.tips.click-to-select
+    ```
+
+    !!! warning "Mise à jour"
+        Les modèles de panneaux ne sont pas écrasés quand Level est mis à jour. Pour avoir ces boutons sur un serveur existant, supprime `plugins/BentoBox/addons/Level/panels/top_panel.yml` et redémarre, ou ajoute les boutons toi-même. Level affiche un avertissement au démarrage si ton `top_panel.yml` n'a aucun bouton `PERIOD`.
 
 ??? question "Que fait le type de bouton `VIEW` ?"
     Ce bouton est disponible dans top_panel. Il montre le niveau de l'île du spectateur.
@@ -345,6 +461,27 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
         type: BLOCK
     ```
 
+## Tops 10 de la semaine et du mois { #weekly-and-monthly-top-tens }
+
+En plus du top 10 depuis toujours, Level classe les îles selon les **niveaux qu'elles ont gagnés** chaque semaine et chaque mois, et chaque jour si tu veux. Les nouveaux joueurs peuvent rivaliser avec les îles bien installées sans qu'il faille réinitialiser le monde, et ceux qui ont arrêté de jouer sortent du classement.
+
+- **Choisis les périodes** avec [`top-ten-periods`](#configyml). Les semaines commencent le lundi, et les périodes suivent le fuseau horaire du serveur.
+- **Les joueurs les voient** dans le panneau `/[player_command] top`, avec des boutons pour passer de depuis toujours à cette semaine, la semaine dernière, ce mois-ci et le mois dernier. `/[player_command] top last [day|week|month]` ouvre directement le classement final d'une période terminée.
+- **Quand une période se termine**, le top 10 final est enregistré et affiché dans la console, et les commandes de [`rewards.yml`](#rewardsyml) sont lancées pour les îles classées. Si le serveur était éteint à ce moment-là, ça se fait à son prochain démarrage.
+- **Des placeholders** donnent le classement de chaque période et les gagnants de la dernière, par ex. `%Level_bskyblock_monthly_gain%` et `%Level_bskyblock_last_monthly_name_1%`. Voir [Placeholders](#placeholders).
+
+??? question "Comment les gains sont-ils calculés ?"
+    Level enregistre le niveau de chaque île au début de chaque période. Le gain d'une île est son niveau actuel moins ce niveau enregistré : il ne change donc que quand le niveau de l'île est calculé. Active [`login`](#configyml) pour calculer les niveaux à la connexion des joueurs et garder les gains à jour.
+
+    Le niveau d'une île ne change que quand il est calculé, donc le niveau de départ enregistré est celui de son dernier calcul avant le début de la période. Ce qui est construit vers la fin d'une période compte pour la suivante si l'île n'est calculée qu'après la fin de la période.
+
+    Les îles qui perdent des niveaux pendant une période ne sont pas classées. Les îles qui ne peuvent pas être dans le top 10 depuis toujours, à cause de la permission `[gamemode].intopten` ou de `/[admin_command] top remove`, ne sont pas non plus dans ceux de la semaine et du mois.
+
+??? question "Que se passe-t-il quand je fais la mise à jour ou que j'active ça ?"
+    Les îles existantes commencent la période en cours avec un gain de 0, pas avec leur niveau entier : les îles bien installées n'ont donc pas d'avance. Le classement se remplit à mesure que les îles sont calculées.
+
+    Seul le top 10 de chaque période terminée est conservé.
+
 ## Commandes
 
 !!! tip
@@ -353,7 +490,8 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     Par exemple, sur BSkyBlock, la `[player_command]` par défaut est `island`, et la `[admin_command]` par défaut est `bsbadmin`.
 
 === "Commandes joueur"
-    - `/[player_command] top`: accède au panel top. Nécessite la permission `[gamemode].island.top`.
+    - `/[player_command] top`: accède au panel top. Il s'ouvre sur la vue définie par [`top-ten-default-view`](#configyml). Nécessite la permission `[gamemode].island.top`.
+    - `/[player_command] top last [day|week|month]`: affiche le top 10 final du dernier jour, de la dernière semaine ou du dernier mois. Sans argument, elle affiche la vue par défaut si c'est celle d'une période terminée, sinon le mois dernier. Seules les périodes suivies peuvent être choisies. Nécessite la permission `[gamemode].island.top`.
     - `/[player_command] level`: déclenche le calcul du niveau pour le joueur. Nécessite la permission `[gamemode].island.level`.
     - `/[player_command] value [material]`: permet de vérifier la valeur du bloc. Nécessite la permission `[gamemode].island.value`.
     - `/[player_command] donate`: ouvre une interface de style coffre pour donner des blocs directement au niveau de ton île. Les points donnés survivent aux futurs recalculs de niveau. Nécessite la permission `[gamemode].island.level.donate`.
@@ -368,6 +506,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     - `/[admin_command] level <player>`: déclenche le calcul du niveau pour le joueur. Nécessite la permission `[gamemode].admin.level`.
     - `/[admin_command] levelstatus`: affiche combien d'îles sont dans la file d'attente. Nécessite la permission `[gamemode].admin.levelstatus`.
     - `/[admin_command] sethandicap <player> <number>`: permet de définir le numéro initial du niveau de l'île. Nécessite la permission `[gamemode].admin.level.sethandicap`.
+    - `/[admin_command] setvalue <block> <value> [world]`: définit la valeur d'un bloc dans [`blockconfig.yml`](#blockconfigyml) et recharge le fichier, pour que les îles utilisent la nouvelle valeur à leur prochain calcul de niveau. Sans monde, la valeur est définie dans `blocks` pour tous les mondes et le bloc est retiré de toutes les sections de `worlds:`. Avec un monde, elle n'est définie que dans la section de ce monde. La commande annonce ce qu'elle va changer et te demande de confirmer. Marche depuis la console. Nécessite la permission `[gamemode].admin.level.setvalue`.
     - `/[admin_command] top`: affiche les 10 meilleures îles dans le chat. Nécessite la permission `[gamemode].admin.top`.
     - `/[admin_command] top remove <player>`: permet de retirer un joueur du top. Nécessite la permission `[gamemode].admin.top.remove`.
 
@@ -394,6 +533,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     - `[gamemode].admin.level` - (défaut : `op`) - Permet au joueur d'utiliser la commande `/[admin_command] level <player>`.
     - `[gamemode].admin.levelstatus` - (défaut : `op`) - Permet au joueur d'utiliser la commande `/[admin_command] levelstatus`.
     - `[gamemode].admin.level.sethandicap` - (défaut : `op`) - Permet au joueur d'utiliser la commande `/[admin_command] sethandicap <player> <number>`.
+    - `[gamemode].admin.level.setvalue` - (défaut : `op`) - Permet au joueur d'utiliser la commande `/[admin_command] setvalue <block> <value> [world]`.
     - `[gamemode].admin.top` - (défaut : `op`) - Permet l'accès à la commande `/[admin_command] top`.
     - `[gamemode].admin.top.remove` - (défaut : `op`) - Permet l'accès à la commande `/[admin_command] top remove <player>`.
 
@@ -589,7 +729,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 
     [Release v2.30.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.30.0)
 
-!!! warning "Nouveautés dans v2.31.0 — les serveurs CaveBlock doivent modifier blockconfig.yml"
+??? warning "Nouveautés dans v2.31.0 — les serveurs CaveBlock doivent modifier blockconfig.yml"
     **Publié :** 22 novembre 2026
 
     Compatibilité : BentoBox API 3.16.0 (3.23.3+ requis pour les commandes de morts), Minecraft 1.21.x et 26.1.x – 26.3, Java 21.
@@ -612,6 +752,47 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     Les autres modes de jeu ne sont pas affectés.
 
     [Release v2.31.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.31.0)
+
+??? warning "Nouveautés dans v2.32.0 — tops 10 de la semaine et du mois ; nécessite BentoBox 3.25.0 et Java 25"
+    **Publié :** 4 décembre 2026
+
+    Compatibilité : BentoBox API 3.25.0+, Minecraft 1.21.5 – 26.3, Java 25.
+
+    - 🏆 **Tops 10 de la semaine et du mois.** En plus du top 10 depuis toujours, les îles sont classées selon les niveaux gagnés cette semaine et ce mois-ci : les nouveaux joueurs peuvent rivaliser avec les îles bien installées. `/[player_command] top` a des boutons Depuis toujours, Cette semaine, Semaine dernière, Ce mois-ci et Mois dernier, et `/[player_command] top last [day|week|month]` affiche le classement final d'une période terminée. Les commandes de récompense du nouveau `rewards.yml` sont lancées pour les gagnants à la fin d'une période. Voir [Tops 10 de la semaine et du mois](#weekly-and-monthly-top-tens), [`rewards.yml`](#rewardsyml) et les nouveaux placeholders. [#471](https://github.com/BentoBoxWorld/Level/pull/471), [#473](https://github.com/BentoBoxWorld/Level/pull/473)
+    - 🌋 **Valeurs de blocs pour le nether et l'end.** Une entrée `worlds:` pour un monde du nether ou de l'end dans `blockconfig.yml` n'avait aucun effet. Maintenant, chaque bloc utilise la valeur du monde où il se trouve, et un nether ou un end sans entrée utilise les valeurs de son overworld. Voir [`worlds`](#blockconfigyml). [#472](https://github.com/BentoBoxWorld/Level/pull/472)
+    - 💎 **Les objets ItemsAdder qu'on ne peut pas poser peuvent être donnés.** [#470](https://github.com/BentoBoxWorld/Level/pull/470)
+    - 💬 **La saisie de texte utilise les demandes de BentoBox.** La recherche de valeur de bloc ouvre une boîte de dialogue si le serveur le permet, et passe par le chat sinon. Mets `island.dialogs.prompts: false` dans le `config.yml` de BentoBox pour rester dans le chat. `level.conversations.prefix` et `cancel-string` ne sont plus utilisés. [#467](https://github.com/BentoBoxWorld/Level/pull/467)
+    - `plugin.yml` indique BentoBox comme dépendance : un jar mis dans `plugins/` par erreur donne donc un message clair. [#469](https://github.com/BentoBoxWorld/Level/pull/469)
+
+    🔺 **BentoBox 3.25.0 et Java 25 sont obligatoires.** Mets d'abord BentoBox à jour.
+
+    🔺 **Supprime `plugins/BentoBox/addons/Level/panels/top_panel.yml` et redémarre** pour avoir les nouveaux boutons du top 10, ou ajoute les boutons `PERIOD` à ta propre copie. En attendant, Level affiche un avertissement et le panneau ne montre que le classement depuis toujours.
+
+    ⚙️ **Les nouvelles options de config** `top-ten-periods` et `top-ten-default-view` sont ajoutées automatiquement, et `rewards.yml` est créé au premier démarrage. Pour désactiver les tops 10 de la semaine et du mois, mets `top-ten-periods: []`.
+
+    🔺 **Récompenses et permissions.** Les îles dont le propriétaire n'a pas `[gamemode].intopten`, ou qui ont été retirées avec `/[admin_command] top remove`, sont aussi exclues des tops 10 de la semaine et du mois. Avec `recipients: MEMBERS`, les commandes de récompense sont lancées une fois par membre : fais attention à celles qui donnent de l'argent ou des objets.
+
+    ⚙️ **Les entrées du nether et de l'end dans `blockconfig.yml` sont maintenant prises en compte.** Si tu en avais ajouté avant, vérifie leurs valeurs.
+
+    🔡 **Locales :** de nouvelles clés pour les vues du top 10 et `top last` sont ajoutées aux 18 locales fournies.
+
+    [Release v2.32.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.32.0)
+
+!!! note "Nouveautés dans v2.33.0 — régler la valeur des blocs en jeu"
+    **Publié :** 16 décembre 2026
+
+    Compatibilité : BentoBox API 3.25.0+, Minecraft 1.21.5 – 26.4, Java 25.
+
+    - 🧱 **Règle la valeur des blocs en jeu.** `/[admin_command] setvalue <block> <value> [world]` change la valeur d'un bloc dans `blockconfig.yml` depuis le jeu ou la console, sans modifier le fichier à la main. Sans monde, la valeur s'applique à tous les mondes et le bloc est retiré de toutes les sections de `worlds:`. Avec un monde, seule la section de ce monde change. La commande annonce ce qu'elle va faire et te demande de confirmer, et les îles utilisent la nouvelle valeur à leur prochain calcul de niveau. Nouvelle permission `[gamemode].admin.level.setvalue` (défaut : `op`). Voir [Commandes](#commandes). [#478](https://github.com/BentoBoxWorld/Level/pull/478)
+    - 💎 **Les icônes ItemsAdder** des objets qu'on ne peut pas poser s'affichent de nouveau correctement dans les panneaux de valeurs et de détails. [#475](https://github.com/BentoBoxWorld/Level/pull/475)
+    - 🇫🇷 **Traduction française** relue. [#477](https://github.com/BentoBoxWorld/Level/pull/477)
+    - **Minecraft 26.4** est pris en charge. Ses nouveaux blocs sont ajoutés à `blockconfig.yml` avec une valeur de 1. [#476](https://github.com/BentoBoxWorld/Level/pull/476)
+
+    🔡 **Locales :** les messages de `setvalue` sont en anglais et en français ; les autres langues les affichent en anglais.
+
+    Aucun changement de panneau ni de `config.yml`.
+
+    [Release v2.33.0](https://github.com/BentoBoxWorld/Level/releases/tag/2.33.0)
 
 ??? note "Nouveautés dans v2.28.1"
     **Publié :** 29 juillet 2026
@@ -699,6 +880,29 @@ Les JavaDocs pour Level peuvent être trouvés [ici](https://ci.codemc.io/job/Be
 
             // the report text from results.
             List<String> report = event.getReport();
+        }
+        ```
+
+=== "TopTenPeriodEndedEvent"
+    !!! summary "Description"
+        Événement déclenché quand un top 10 de la semaine ou du mois se termine, avant que les commandes de rewards.yml soient lancées. Si la période s'est terminée pendant que le serveur était éteint, l'événement est déclenché au démarrage du serveur, et peut l'être de façon asynchrone.
+
+        Lien vers la classe : [TopTenPeriodEndedEvent](https://github.com/BentoBoxWorld/Level/blob/develop/src/main/java/world/bentobox/level/events/TopTenPeriodEndedEvent.java)
+
+    !!! question "Variables"
+        - `World world` - le monde du mode de jeu.
+        - `TopTenPeriod period` - `DAILY`, `WEEKLY` ou `MONTHLY`.
+        - `String periodId` - la période qui s'est terminée, par ex. `2026-11` ou `2026-W48`.
+        - `List<PeriodTopTen.Entry> ranking` - le top 10 final, la première place en premier. Chaque entrée contient l'ID de l'île, l'UUID du propriétaire, son nom et les niveaux gagnés.
+
+    !!! example "Code example"
+        ```java
+        @EventHandler
+        public void onPeriodEnded(TopTenPeriodEndedEvent event) {
+            if (event.getPeriod() == TopTenPeriod.MONTHLY && !event.getRanking().isEmpty()) {
+                PeriodTopTen.Entry winner = event.getRanking().get(0);
+                // winner.ownerName(), winner.owner(), winner.islandId(), winner.gain()
+            }
         }
         ```
 

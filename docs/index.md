@@ -23,7 +23,7 @@ hide:
 
   <div class="bb-stats">
     <div class="bb-stat">
-      <div class="bb-stat__n">1,600+</div>
+      <div class="bb-stat__n">{{ server_count() }}</div>
       <div class="bb-stat__l">serveurs</div>
     </div>
     <div class="bb-stat">
@@ -251,7 +251,7 @@ hide:
     <div class="bb-sponsor-card">
       <p class="bb-card-eyebrow" style="color:oklch(0.78 0.13 220)">Open source</p>
       <p class="bb-card-title">Sponsoriser BentoBox</p>
-      <p class="bb-card-body">Chaque contribution maintient les jeux en vie et les mises à jour arrivent. Gratuit et open source, utilisé sur 1 600+ serveurs dans le monde.</p>
+      <p class="bb-card-body">Chaque contribution maintient les jeux en vie et les mises à jour arrivent. Gratuit et open source, utilisé sur {{ server_count() }} serveurs dans le monde.</p>
       <div class="bb-btn-row">
         <a href="https://github.com/sponsors/tastybento" class="bb-btn bb-btn-sm bb-btn-ink">&#9829; GitHub Sponsors</a>
         <a href="https://www.paypal.me/BentoBoxWorld" class="bb-btn bb-btn-sm bb-btn-ghost">PayPal</a>

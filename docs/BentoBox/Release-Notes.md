@@ -2,7 +2,48 @@
 
 Points forts des versions récentes de BentoBox pour les administrateurs de serveur. Pour chaque changement, voir les [versions GitHub](https://github.com/BentoBoxWorld/BentoBox/releases). Les modes de jeu et les add-ons listent leurs propres changements en bas de leurs pages.
 
-!!! note "Nouveautés dans v3.24.0 — blueprints plus petits, collage plus rapide, expiration des invitations et PVP en dehors des îles"
+!!! warning "Nouveautés dans v3.25.1 — faux avertissement « not a standalone plugin » sur Paper 1.21.x"
+    **Publié :** 4 décembre 2026
+
+    Une version corrective pour la 3.25.0. Compatibilité : Paper Minecraft 1.21.5 – 26.3, Java 25+.
+
+    - 🔺 **Faux avertissement « not a standalone plugin » sur Paper 1.21.x.** Avant la 26.1, Paper charge une copie remappée de chaque jar de plugin depuis `plugins/.paper-remapped`. La vérification des add-ons rangés dans le mauvais dossier, ajoutée en 3.25.0, regardait cette copie : elle signalait chaque add-on comme mal placé à chaque démarrage et déplaçait la copie en cache de Paper. BentoBox vérifie maintenant le jar que tu as installé, donc seul un add-on vraiment déposé dans `plugins/` est signalé et déplacé.
+
+    🔺 **Si tu as utilisé la 3.25.0 sur Paper 1.21.x :** cherche les copies en double d'un jar d'add-on dans `plugins/BentoBox/addons/` et n'en garde qu'une par add-on. Les serveurs sous Paper 26.x n'étaient pas touchés.
+
+    [Release v3.25.1](https://github.com/BentoBoxWorld/BentoBox/releases/tag/3.25.1)
+
+??? note "Nouveautés dans v3.25.0 — aperçu des bundles, saisie dans des dialogues et panneaux d'équipe utilisables au toucher"
+    **Publié :** 2 décembre 2026
+
+    Une version de fonctionnalités consacrée au choix et au démarrage d'une île. Compatibilité : Paper Minecraft 1.21.5 – 26.3, Java 25+.
+
+    - ⚙️🔡 **Aperçu d'un bundle avant de le choisir.** Un clic droit sur un bundle dans le menu Créer une Île laisse le joueur voler autour de son blueprint Overworld en taille réelle, dans un monde vide que lui seul voit. Seul le bundle `default` peut être prévisualisé tant que tu n'en autorises pas d'autres avec la longue-vue du Gestionnaire de Blueprint. Voir [Laisser les joueurs prévisualiser un bundle](Blueprints.md#letting-players-preview-a-bundle).
+    - ⚙️🔡 **Saisie dans des dialogues.** Renommer une maison, chercher un joueur à inviter, nommer un bundle de blueprints et d'autres questions ouvrent maintenant une boîte de dialogue avec un champ de texte au lieu de passer par le chat. Mets `island.dialogs.prompts` sur `false` pour continuer à utiliser le chat.
+    - ⚙️🔡 **Panneaux d'équipe en un simple clic.** Un clic sur un membre ou une invitation ouvre un menu d'actions (expulser, nommer propriétaire, quitter, accepter, refuser) : ceux qui ne peuvent que toucher l'écran, comme les joueurs Bedrock sur mobile, peuvent gérer leur équipe. Le panneau d'invitation a un nouveau bouton `MODE` : inviter, coop ou confiance. Voir [Équipes](About/Teams.md#what-players-can-do).
+    - **Livres dans les blueprints.** Un livre dont la première page ne contient qu'une balise, comme `[welcome]`, est rempli à partir des fichiers de locale du mode de jeu quand l'île est collée, dans la langue du propriétaire. Voir [Livres](Blueprints.md#books).
+    - 🔡 **Jars d'add-ons dans le mauvais dossier.** Un add-on déposé dans `plugins/` au lieu de `plugins/BentoBox/addons/` est déplacé dans le bon dossier, et les admins sont invités à redémarrer. Voir [Compléments](About/Addons.md).
+    - **Hooks de mode de jeu** pour les développeurs : les modes de jeu peuvent placer les îles selon le bundle, verrouiller ou masquer des bundles, nommer des îles et demander des réglages à d'autres add-ons (InvSwitcher, Border) dans leurs mondes. Les conversations Bukkit sont remplacées par une nouvelle API de saisie. Voir [Demandes de saisie](Developer-Documentation.md#prompts) et [Hooks de mode de jeu](Developer-Documentation.md#game-mode-hooks).
+    - 🐛 **Téléportation vers une maison creusée.** Quand une maison n'est pas sûre, la recherche d'un endroit sûr part de la maison et prend l'endroit le plus proche : les joueurs de Boxed ne se retrouvent plus dans une grotte.
+    - 🐛 **Une réinitialisation pouvait laisser un joueur sans île.** Elle vérifie maintenant le bundle choisi avant de toucher à l'ancienne île.
+
+    ⚙️ **Note sur la configuration :** trois paramètres sont ajoutés sous `island` dans `config.yml`. Chacun prend sa valeur par défaut si tu ne fais rien.
+
+    | Paramètre | Par défaut | Ce qu'il fait |
+    | --- | --- | --- |
+    | `blueprint-preview.enabled` | `true` | Laisse les joueurs prévisualiser un bundle de blueprints avant de le choisir. |
+    | `blueprint-preview.duration` | `60` | Durée d'un aperçu, en secondes. |
+    | `dialogs.prompts` | `true` | Demande les saisies dans une boîte de dialogue. Mets `false` pour toujours passer par le chat. |
+
+    ⚙️ **Note sur les panneaux :** `panels/team_invite_panel.yml` gagne un bouton `MODE` en ligne 1, colonne 7. Si tu as ta propre copie de ce fichier, ajoute le bouton ou régénère le fichier. Le menu d'actions du panneau d'équipe ne demande aucun changement de modèle.
+
+    🔡 **Note sur les locales :** nouvelles clés pour les demandes de saisie, les actions du panneau d'équipe et le mode d'invitation, l'aperçu des blueprints et l'avertissement d'add-on mal placé. Elles sont ajoutées automatiquement aux fichiers de locale existants et sont traduites dans toutes les langues fournies.
+
+    🔺 **Pour les développeurs d'add-ons :** les anciennes classes de conversation (`blueprints.conversation.*`, `NamePrompt`, `ConfirmPrompt`) et les surcharges `Conversable` de `BlueprintManagementPanel` marchent encore, mais sont dépréciées et seront supprimées. Passe à `world.bentobox.bentobox.api.prompts`.
+
+    [Release v3.25.0](https://github.com/BentoBoxWorld/BentoBox/releases/tag/3.25.0)
+
+??? note "Nouveautés dans v3.24.0 — blueprints plus petits, collage plus rapide, expiration des invitations et PVP en dehors des îles"
     **Publié :** 22 novembre 2026
 
     Une version apportant de nouvelles fonctionnalités. Compatibilité : Paper Minecraft 1.21.5 – 26.3, Java 25+.

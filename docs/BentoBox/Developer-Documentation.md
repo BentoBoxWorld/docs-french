@@ -147,3 +147,43 @@ PickerPanel.materials(user)
 Les panneaux à modèle (templated panels) reconnaissent aussi, sans aucun code, deux types de boutons, `COMMAND` et `CLOSE` ; voir [Boutons COMMAND et CLOSE](../Tutorials/generic/Customizable-GUI.md#command-and-close-buttons). Un panneau qui enregistre son propre type du même nom conserve son propre comportement.
 
 Voir [Release 3.24.0](https://github.com/BentoBoxWorld/BentoBox/releases/tag/3.24.0).
+
+# Demandes de saisie { #prompts }
+
+`world.bentobox.bentobox.api.prompts` demande à un joueur de taper quelque chose : une ligne de texte, un identifiant, plusieurs lignes, un nombre ou une confirmation oui/non. La demande s'affiche dans une boîte de dialogue avec un champ de texte si le serveur prend en charge les dialogues et que `island.dialogs.prompts` est activé, et dans le chat sinon. Dans les deux cas, la réponse est vérifiée, la question est reposée si la réponse est incorrecte, et le résultat arrive sur le thread principal.
+
+| Méthode | Ce qu'elle demande |
+| --- | --- |
+| `Prompts.text(user)` | Une ligne de texte |
+| `Prompts.id(user)` | Une ligne, transformée en chaîne utilisable sans risque comme identifiant unique ou nom de fichier |
+| `Prompts.lines(user)` | Plusieurs lignes, comme une description |
+| `Prompts.integer(user, min, max)`, `Prompts.decimal(user, min, max)` | Un nombre compris dans une plage |
+| `Prompts.confirm(user)` | Une confirmation oui/non |
+
+```java
+Prompts.text(user)
+    .title("myaddon.rename.title")
+    .initial(thing.getName())
+    .maxLength(32)
+    .validate(name -> taken(name) ? user.getTranslation("myaddon.rename.taken") : null)
+    .onSubmit(thing::setName)
+    .onCancel(() -> panel.open())
+    .open();
+```
+
+Cela remplace l'API de conversation de Bukkit, que Paper a dépréciée en vue de sa suppression. Les classes de conversation de BentoBox (`blueprints.conversation.*`, `NamePrompt`, `ConfirmPrompt`) marchent encore, mais sont elles aussi dépréciées et seront supprimées.
+
+# Hooks de mode de jeu { #game-mode-hooks }
+
+Quatre méthodes de `GameModeAddon`, ajoutées dans la 3.25.0, laissent un mode de jeu contrôler la façon dont les îles démarrent. Par défaut, elles gardent l'ancien comportement : un mode de jeu qui ne les redéfinit pas n'est pas affecté.
+
+| Méthode | Ce qu'elle fait |
+| --- | --- |
+| `getNewIslandLocationStrategy(user, bundle, oldIsland)` | Choisit où placer une nouvelle île, selon le bundle choisi. Lance une `IOException` avec une référence de locale pour refuser l'île avant que quoi que ce soit ne soit créé. Renvoie `null` pour la stratégie par défaut |
+| `getBundleAvailability(user, bundle, oldIsland)` | Renvoie `BundleAvailability.available()`, `locked(message)` (affiché avec la raison, non cliquable) ou `hidden()`. La création et la réinitialisation la vérifient aussi quand un bundle est indiqué dans la commande |
+| `getIslandLabel(user, island)` | Nomme une île sans nom dans la commande go et le panneau des maisons. Renvoie `null` pour avoir le nom du propriétaire et un numéro |
+| `getRequestedSettings(addonName)` | Demande à un autre add-on d'utiliser certains réglages dans les mondes de ce mode de jeu, sous forme de chemins de config associés à des valeurs, par exemple `options.islands.advancements: true` pour InvSwitcher |
+
+Un add-on qui accepte les demandes utilise `RequestedSettings.apply(settings, requests, requestable)` pour obtenir une copie de ses réglages avec les demandes acceptées, et n'utilise cette copie que dans les mondes du mode de jeu demandeur. Le fichier de config de l'admin n'est jamais modifié. InvSwitcher et Border acceptent les demandes et laissent les admins les désactiver dans leur propre section de config `game-mode-requests`.
+
+Voir [Release 3.25.0](https://github.com/BentoBoxWorld/BentoBox/releases/tag/3.25.0).
