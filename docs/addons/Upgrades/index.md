@@ -28,7 +28,7 @@ Les améliorations **ne** sont pas définies dans `config.yml`. Le dernier fichi
 
 Trois sections sont toujours lues — `block-limits-upgrade`, `entity-limits-upgrade` et `entity-group-limits-upgrade` — mais elles **ne** créent pas d'améliorations. Elles indiquent à Upgrades quelles limites il possède, afin que les limites basées sur les permissions du propre addon [Limits](../Limits/index.md) soient supprimées pour elles et que les deux ne se battent pas sur la même limite. **Seuls les noms de clés importent** (`HOPPER`, `CHICKEN`, `group1`…) ; les valeurs de palier au-dessous d'elles sont ignorées et conservées uniquement pour que les fichiers plus anciens se chargent toujours. Un bloc `gamemodes:` peut remplacer l'ensemble par mode de jeu.
 
-`disabled-gamemodes` (modes de jeu où Upgrades est inactif) et `chat-input-escape` (la chaîne qui annule une invite de chat dans les panneaux admin, défaut `END`) s'appliquent aussi toujours. Tout le reste ne fait rien : dans une config d'une ancienne version, tu peux supprimer les sections comme `range-upgrade`, `command-upgrade`, `entity-icon`, `entity-group-icon` et `command-icon`, car les fichiers existants ne sont pas réécrits lors de la mise à jour.
+`disabled-gamemodes` (modes de jeu où Upgrades est inactif) et `chat-input-escape` (un mot qui annule une saisie des panneaux admin quand elle se fait dans le chat, défaut `END`) s'appliquent aussi toujours. Tout le reste ne fait rien : dans une config d'une ancienne version, tu peux supprimer les sections comme `range-upgrade`, `command-upgrade`, `entity-icon`, `entity-group-icon` et `command-icon`, car les fichiers existants ne sont pas réécrits lors de la mise à jour.
 
 !!! warning "Mise à jour depuis une version antérieure à la 1.0.4"
     Avant, une entrée de `entity-limits-upgrade` ne marchait que si la même entité figurait aussi dans la section `entity-icon`, aujourd'hui supprimée. Les entrées d'entités marchent maintenant toutes seules : si tu avais listé une entité sans icône correspondante, ses permissions Limits sont désormais ignorées.
@@ -97,12 +97,17 @@ Les trois récompenses Limites utilisent toutes le **même éditeur de récompen
 | Paramètre | Description |
 |---|---|
 | **Type** | Clique pour faire défiler entre `BLOCK`, `ENTITY` et `ENTITY_GROUP`. Choisis `BLOCK` pour limiter un bloc tel qu'un entonnoir. |
-| **Cible** | L'élément limité. Tape-le dans le chat. Pour `BLOCK`, utilise un nom de [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) Bukkit (par ex. `HOPPER`, `CHEST`) ; pour `ENTITY`, un nom d'[EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html) (par ex. `CHICKEN`) ; pour `ENTITY_GROUP`, un nom de groupe qui **correspond à un groupe défini dans l'addon Limits**. |
+| **Cible** | L'élément limité. Tape-le quand on te le demande ; majuscules ou minuscules et préfixe `minecraft:` sont acceptés, et le panneau vérifie la saisie. La cible doit correspondre au **Type** : `BEE` demande `ENTITY`, pas `BLOCK`. Pour `BLOCK`, utilise un nom de [Material](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html) Bukkit (par ex. `HOPPER`, `CHEST`) ; pour `ENTITY`, un nom d'[EntityType](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html) (par ex. `CHICKEN`) ; pour `ENTITY_GROUP`, un nom de groupe qui **correspond à un groupe défini dans l'addon Limits**. |
 | **Montant** | De combien la limite est augmentée **par niveau**. Accepte un nombre simple ou une formule utilisant les [Variables de formule](#variables-de-formule) (par ex. `1`, ou `[level] * 2`). |
 
 4. Liste la même Cible dans la section correspondante de `config.yml` (`block-limits-upgrade`, `entity-limits-upgrade` ou `entity-group-limits-upgrade`) afin que la limite basée sur les permissions de l'addon Limits pour elle soit supprimée — voir [Ce que `config.yml` fait](#ce-que-configyml-fait).
 
 Un panneau vert dans l'éditeur de récompense signifie que la configuration est valide ; un panneau rouge signifie qu'un champ requis (généralement la Cible) est toujours manquant.
+
+!!! warning "La limite doit déjà exister dans l'add-on Limits"
+    Upgrades augmente une limite ; il ne peut pas en créer une. Si le bloc, l'entité ou le groupe n'a pas de limite de base dans le `config.yml` de l'add-on Limits (ou via une permission), il est illimité et l'amélioration ne fait rien. À partir de la 1.1.0, la console te prévient.
+
+    Toujours à partir de la 1.1.0, chaque récompense est vérifiée avant de prendre le prix. Si une récompense est mal réglée, le joueur ne paie rien, et la console dit quoi corriger.
 
 !!! tip "Différents blocs nécessitent différentes améliorations ou paliers"
     Chaque récompense Limites cible un seul bloc/entité/groupe. Pour augmenter la limite de plusieurs types de blocs, ajoute une récompense Limites distincte pour chacun — soit en tant que récompenses multiples sur le même palier, soit en tant qu'améliorations distinctes — et donne à chacune sa propre Cible.
@@ -169,6 +174,23 @@ Les permissions sont accordées automatiquement par l'addon selon la configurati
 La classe `UpgradeAPI` est exposée pour que d'autres addons puissent interroger et modifier les données d'amélioration de manière programmatique. Consulte les JavaDocs liés depuis la description de l'addon ci-dessus.
 
 ## Journal des modifications
+
+!!! warning "Nouveautés dans v1.1.0 — nécessite BentoBox 3.25.0 et Java 25"
+    **Publié :** 8 décembre 2026
+
+    Compatibilité : BentoBox API 3.25.0+ · Minecraft 1.21.5 – 26.3 · Java 25 · Limits facultatif.
+
+    - 🔺 **BentoBox 3.25.0 et Java 25 sont obligatoires.** Mets d'abord BentoBox à jour.
+    - 🐛 **Les améliorations de limites ne font plus payer pour rien.** Chaque récompense est vérifiée avant de prendre le prix. Si l'une d'elles ne peut pas être appliquée, le joueur garde son argent et son niveau, et la console dit ce qui ne va pas.
+    - 🐛 **Les améliorations de limites sont enregistrées.** Les limites augmentées étaient perdues au redémarrage.
+    - 🔡 **19 nouvelles langues**, et les traductions française, japonaise, polonaise et chinoise simplifiée sont complètes.
+    - 🔡 **Saisies admin dans des dialogues.** Les admins tapent les valeurs dans une boîte de dialogue avec un champ de texte si le serveur le permet. Mets `island.dialogs.prompts: false` dans le `config.yml` de BentoBox pour rester dans le chat.
+
+    🔺 **Vérifie tes améliorations de limites.** Après la mise à jour, cherche les avertissements `LimitsReward` dans la console. Le type de chaque récompense doit correspondre à sa cible, et la cible doit avoir une limite de base dans l'add-on Limits. Voir [Configurer une récompense de limite](#configurer-une-recompense-de-limite). Les joueurs qui ont déjà payé une amélioration sans effet ne sont pas remboursés.
+
+    🔡 **Note sur les locales :** si tu as modifié un fichier de locale, ajoute les nouvelles clés depuis la copie du jar, ou supprime le tien pour avoir le nouveau. Les clés manquantes s'affichent en anglais.
+
+    [Release v1.1.0](https://github.com/BentoBoxWorld/Upgrades/releases/tag/1.1.0)
 
 ??? note "Nouveautés dans v1.0.5"
     **Publié :** 3 août 2026

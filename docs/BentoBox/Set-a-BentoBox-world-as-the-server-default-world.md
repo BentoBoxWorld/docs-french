@@ -56,3 +56,22 @@ worlds:
   bskyblock_world:
     generator: BentoBox
 ```
+
+### Paper 26.4 et plus { #paper-264-and-later }
+
+Paper 26.4 ne lit plus les générateurs de monde dans `bukkit.yml`. Mets-les plutôt dans `config/paper-global.yml`, sous `world-generators` :
+
+```yaml
+world-generators:
+  bskyblock_world:
+    generator: BentoBox
+  bskyblock_world_nether:
+    generator: BentoBox
+  bskyblock_world_the_end:
+    generator: BentoBox
+```
+
+Comme plus haut, ne liste pas le nether ou l'end si tu veux la version vanilla.
+
+!!! warning "Utilise Paper 26.4.1 build 79 ou plus récent"
+    Les builds 26.4 antérieurs ignorent les générateurs de monde des plugins et créent du terrain vanilla, même avec les bons réglages. Voir les [notes de version de la 3.26.0](Release-Notes.md).

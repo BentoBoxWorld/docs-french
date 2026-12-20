@@ -110,6 +110,18 @@ Tu peux [sponsoriser](https://github.com/sponsors/tastybento) pour obtenir plus 
 
     [Release v1.4.1](https://github.com/BentoBoxWorld/Chat/releases/tag/1.4.1)
 
+??? note "Nouveautés dans v1.4.2"
+    **Publié :** 12 décembre 2026
+
+    Compatibilité : BentoBox API 3.14+ · Minecraft 1.21.5 – 26.4 · Java 21 (Minecraft 26.x demande Java 25). Aucun changement de config ni de locale.
+
+    - 🐛 **Le chat d'île arrive sur la bonne île.** Quand deux joueurs utilisaient `/[player_command] chat` avec un message en même temps, le message de l'un pouvait être envoyé à l'île de l'autre.
+    - 🔺 **BentoBox 3.14 est maintenant le minimum.** L'add-on ne se charge pas sur des versions plus anciennes.
+    - Maintenant publié sur CurseForge.
+    - `plugin.yml` dépend maintenant de BentoBox : Paper affiche un message clair si BentoBox est absent, et BentoBox peut déplacer le jar dans le dossier des add-ons s'il a été mis dans `plugins/` par erreur.
+
+    [Release v1.4.2](https://github.com/BentoBoxWorld/Chat/releases/tag/1.4.2)
+
 ## Traductions
 
 {{ translations("Chat") }}

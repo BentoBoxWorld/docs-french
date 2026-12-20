@@ -2,7 +2,27 @@
 
 Points forts des versions récentes de BentoBox pour les administrateurs de serveur. Pour chaque changement, voir les [versions GitHub](https://github.com/BentoBoxWorld/BentoBox/releases). Les modes de jeu et les add-ons listent leurs propres changements en bas de leurs pages.
 
-!!! warning "Nouveautés dans v3.25.1 — faux avertissement « not a standalone plugin » sur Paper 1.21.x"
+!!! warning "Nouveautés dans v3.26.0 — prise en charge de Minecraft 26.4 et progression dans la barre d'action"
+    **Publié :** 12 décembre 2026
+
+    Une version de fonctionnalités. Compatibilité : Paper Minecraft 1.21.5 – 26.4, Java 25+.
+
+    🔺 **Paper 26.4 : les mondes d'îles peuvent se retrouver avec du terrain vanilla.** Paper 26.4 ignorait le terrain généré par les plugins : les nouveaux mondes d'îles, ou les nouveaux chunks des mondes existants, peuvent donc sortir en terrain d'overworld normal ([PaperMC/Paper#14561](https://github.com/PaperMC/Paper/issues/14561)). Paper a intégré un correctif le 20 décembre 2026, présent à partir de **Paper 26.4.1 build 79**, qui est encore un build alpha. Ne fais pas tourner de mondes d'îles sur un build 26.4 antérieur. Paper 26.3 n'est pas touché et reste le choix sûr tant que tu n'as pas testé un build corrigé sur une copie de ton serveur.
+
+    🔺 **Les générateurs de monde ont changé de place sur Paper 26.4.** Paper les lit dans `world-generators:` de `config/paper-global.yml` et ne lit plus `bukkit.yml`. Ça te concerne si un monde BentoBox est le monde par défaut de ton serveur. Voir [Paper 26.4 et plus](Set-a-BentoBox-world-as-the-server-default-world.md#paper-264-and-later).
+
+    - **Minecraft 26.4.** Les nouveaux mobs et objets sont couverts par les flags de protection existants : Frostbite compte comme un mob hostile, et les Ice Balls passent par les vérifications habituelles des projectiles.
+    - 🔡 **Progression dans la barre d'action.** La création d'île affiche un simple `Construction : N %` au-dessus de la barre d'accès rapide, au lieu de lignes de chat avec des estimations et des nombres de blocs. La copie d'un blueprint affiche `Copie : N %`, et les admins voient maintenant la progression quand ils collent un blueprint.
+    - 🔡 **Traduction française relue.** Les messages utilisent maintenant le tutoiement, et la confirmation de purge dit aux admins de taper `confirm`, le mot qui marche.
+    - **Pour les développeurs d'add-ons :** `User.sendActionBar(...)` et `BlueprintPaster.withProgress(user)`. Voir [Messages dans la barre d'action](Developer-Documentation.md#action-bar-messages).
+
+    ⚠️ **Limite connue sur la 26.4 :** la Brittle Ice casse quand n'importe quelle entité vivante marche dessus, et le serveur ne dit pas qui en est la cause. BentoBox ne peut donc pas empêcher les visiteurs de casser la Brittle Ice d'une île.
+
+    🔡 **Note sur les locales :** `commands.island.create.pasting.progress` remplace `estimated-time`, `blocks` et `entities` dans la même section. La clé est traduite dans toutes les langues fournies. Si tu as modifié `fr.yml`, compare-le au nouveau fichier, car presque tous les messages ont changé.
+
+    [Release v3.26.0](https://github.com/BentoBoxWorld/BentoBox/releases/tag/3.26.0)
+
+??? warning "Nouveautés dans v3.25.1 — faux avertissement « not a standalone plugin » sur Paper 1.21.x"
     **Publié :** 4 décembre 2026
 
     Une version corrective pour la 3.25.0. Compatibilité : Paper Minecraft 1.21.5 – 26.3, Java 25+.

@@ -52,10 +52,15 @@ L'addon fonctionne en trois étapes et s'arrête à la première qui réussit.
 ### deathchest
 **Commande** : `/[commande joueur] deathchest`
 **Alias** : `deaths`, `grave`
-**Description** : Répertorie tes coffres de mort, le plus récent en premier, avec où chacun est et combien de temps il lui reste.
+**Description** : Ouvre un panneau avec une icône par coffre de mort, qui montre où il est, combien de temps il lui reste et combien de piles d'objets l'add-on garde de côté. Clic gauche pour récupérer les objets gardés ; clic droit pour te téléporter au coffre.
 **Permission** : `[gamemode].deathchest`. Défaut : `true`.
 
-Les coffres gardés de côté par l'addon plutôt que placés dans le monde s'affichent comme « gardé pour vous » au lieu de coordonnées.
+Les coffres gardés de côté par l'addon plutôt que placés dans le monde s'affichent comme « gardé pour toi » au lieu de coordonnées.
+
+### deathchest list
+**Commande** : `/[commande joueur] deathchest list`
+**Description** : Liste tes coffres de mort dans le chat au lieu du panneau. Les numéros sont ceux qu'utilisent `claim` et `tp`.
+**Permission** : `[gamemode].deathchest`. Défaut : `true`.
 
 ### deathchest claim {number}
 **Commande** : `/[commande joueur] deathchest claim {number}`
@@ -71,7 +76,7 @@ C'est ainsi qu'un joueur récupère un coffre qui ne pouvait pas être placé da
 **Permission** : `[gamemode].deathchest.teleport`. Défaut : `true`.
 **Exemple** : `/[commande joueur] deathchest tp 1`
 
-Requiert que `commands.allow-teleport` soit `true` dans `config.yml`. Un coffre sans bloc dans le monde ne peut pas être visité — récupère plutôt son contenu avec `claim`.
+Requiert que `commands.allow-teleport` soit `true` dans `config.yml`. La commande ne mène qu'aux coffres situés sur tes propres îles. Un coffre sans bloc dans le monde ne peut pas être visité — récupère plutôt son contenu avec `claim`.
 
 ### admin deathchest
 **Commande** : `/[commande administrateur] deathchest`
@@ -120,7 +125,7 @@ Le réglage est enregistré dans l'option `debug` de `config.yml` — voir [Déb
 
 | Permission | Défaut | Description |
 |---|---|---|
-| `[gamemode].deathchest` | `true` | Utilise `/[commande joueur] deathchest` pour répertorier tes coffres et récupérer les objets gardés de côté |
+| `[gamemode].deathchest` | `true` | Utilise `/[commande joueur] deathchest` pour voir tes coffres et récupérer les objets gardés de côté |
 | `[gamemode].deathchest.teleport` | `true` | Utilise `/[commande joueur] deathchest tp {number}` |
 | `[gamemode].deathchest.maxchests.<number>` | `false` | Nombre de coffres de mort que le joueur peut avoir à la fois, par ex. `bskyblock.deathchest.maxchests.5`. Remplace `chest.max-per-player`. `0` = illimité |
 | `[gamemode].deathchest.expiry.<number>` | `false` | Durée de vie en minutes des coffres de mort du joueur, par ex. `bskyblock.deathchest.expiry.120`. Remplace `chest.expiry-minutes`. `0` = jamais |
@@ -136,9 +141,9 @@ Si le bloc du coffre s'en va pour une raison que l'addon n'a pas causée — un 
 
 ## Hologrammes { #holograms }
 
-Un texte flottant au-dessus de chaque coffre de mort permet de le repérer de loin. Il affiche **Coffre de mort** et le nom du joueur mort.
+Un texte flottant au-dessus de chaque coffre de mort permet de le repérer de loin. Il affiche **Coffre de mort**, le nom du joueur mort et un compte à rebours jusqu'à l'expiration du coffre.
 
-Le texte vient de l'entrée `deathchest.hologram` des fichiers de langue de l'addon. Il accepte le formatage MiniMessage, peut tenir sur plusieurs lignes, et `[player]` est remplacé par le nom du joueur. Mets une chaîne vide pour désactiver les hologrammes.
+Le texte vient de l'entrée `deathchest.hologram` des fichiers de langue de l'addon. Il accepte le formatage MiniMessage, peut tenir sur plusieurs lignes, et `[player]` est remplacé par le nom du joueur et `[time]` par le compte à rebours. Mets une chaîne vide pour désactiver les hologrammes.
 
 Les hologrammes ne sont jamais enregistrés dans le monde : chacun est recréé au chargement de son chunk et supprimé avec son coffre, donc un crash ou un record supprimé ne peut pas en laisser traîner un.
 
@@ -148,6 +153,7 @@ Le propriétaire peut toujours ouvrir ou casser son propre coffre de mort. Les a
 
 - **Le flag d'île `DEATH_CHEST_ACCESS`** décide, par rang, qui d'autre peut ouvrir ou casser un coffre de mort sur cette île. Le propriétaire de l'île le règle dans les paramètres de son île, comme n'importe quel flag de protection. Sa valeur par défaut vient de `chest.team-access` : membres et au-dessus si `true`, propriétaire seulement si `false`.
 - Un autre joueur n'y a accès que tant que le propriétaire du coffre **fait encore partie de l'équipe de l'île**. Un joueur exclu, ou parti, ne se fait pas piller son coffre par l'équipe qu'il a quittée.
+- **Le pillage en PvP** est désactivé par défaut. Avec `pvp.killer-can-loot` activé, un joueur qui en tue un autre peut aussi ouvrir et casser le coffre de mort de sa victime. Voir [Pillage par le tueur](#killer-can-loot).
 - `chest.protect-from-explosions` retire les coffres de mort des blocs détruits par les explosions de creeper, de TNT et de lit.
 - `chest.protect-from-hoppers` empêche les entonnoirs et les wagonnets à entonnoir de vider les coffres de mort. Les entonnoirs peuvent toujours y déposer des objets.
 - Un coffre posé à côté d'un coffre de mort ne fusionne pas avec lui en grand coffre, donc un entonnoir sous la moitié ordinaire ne peut pas le vider non plus.
@@ -287,6 +293,18 @@ chest:
   protect-from-hoppers: true
 ```
 
+### Pillage par le tueur { #killer-can-loot }
+Laisse un joueur qui en tue un autre ouvrir et casser le coffre de mort de sa victime. La victime garde aussi son accès.
+
+Quand c'est activé, un joueur tué sur une île où le PvP est activé a son coffre à l'endroit de sa mort, même si ce n'est pas son île, pour que le tueur puisse l'atteindre. Les morts au-dessus du vide envoient toujours le coffre sur l'île de la victime. La protection de l'île, comme qui peut ouvrir les conteneurs, s'applique toujours au tueur.
+
+Le tueur est toujours enregistré : si tu actives l'option plus tard, elle vaut aussi pour les coffres déjà existants.
+
+```yml
+pvp:
+  killer-can-loot: false
+```
+
 ### Stocker l'expérience
 Stocke l'expérience abandonnée du joueur avec le coffre et remets-la quand il est ouvert.
 
@@ -333,6 +351,28 @@ Tu peux aussi l'activer ou le désactiver en jeu, sans redémarrage, avec `/[com
 ```yml
 debug: false
 ```
+
+## Journal des modifications
+
+!!! warning "Nouveautés dans v1.1.0 — panneau, hologrammes, flag d'accès et pillage en PvP"
+    **Publié :** 17 décembre 2026
+
+    Compatibilité : BentoBox API 3.24.0+ · Minecraft 26.1.2 – 26.4 · Java 25.
+
+    - 🔡 **Panneau des coffres de mort.** `/[commande joueur] deathchest` ouvre un panneau. La liste dans le chat est maintenant `/[commande joueur] deathchest list`.
+    - 🔡 **Hologrammes** au-dessus des coffres de mort, avec un compte à rebours. Voir [Hologrammes](#holograms).
+    - 🔺🔡 **Flag d'île `DEATH_CHEST_ACCESS`.** Les propriétaires d'île choisissent qui peut ouvrir les coffres de mort des autres joueurs. Voir [Protection](#protection).
+    - ⚙️ **Limites par permission** pour le nombre de coffres et leur durée. Voir [Permissions](#permissions).
+    - 🔡 **Commandes admin `give` et `tp`**, et une bascule `debug`.
+    - ⚙️🔡 **Pillage en PvP**, désactivé par défaut. Voir [Pillage par le tueur](#killer-can-loot).
+    - ⚙️ **Protection contre les entonnoirs**, activée par défaut. Si les joueurs vident leurs propres coffres de mort avec des entonnoirs, mets `chest.protect-from-hoppers: false`.
+    - 🐛 Les coffres de mort ne fusionnent plus avec un coffre posé à côté.
+
+    🔺 **`chest.team-access: false` laisse maintenant entrer le propriétaire de l'île.** Avant, seul le joueur mort pouvait ouvrir le coffre. Les opérateurs du serveur peuvent maintenant ouvrir n'importe quel coffre de mort sur une île.
+
+    🔡 **Note sur les locales :** si tu as personnalisé `deathchest.hologram`, ajoute `[time]` pour afficher le compte à rebours.
+
+    [Release v1.1.0](https://github.com/BentoBoxWorld/DeathChest/releases/tag/1.1.0)
 
 ## Traductions
 

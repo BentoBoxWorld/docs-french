@@ -68,7 +68,7 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
 === "Commandes du joueur"
     - `/[player_command] likes`: ouvre l'interface graphique pour ajouter / supprimer des j'aime, dislikes ou des étoiles.
     - `/[player_command] likes top`: ouvre l'interface graphique qui affiche les îles supérieures par Likes, Dislikes ou Stars
-    - `/[player_command] likes view <player>`: ouvre l'interface graphique qui montre qui a ajouté des j'aime ou des étoiles à l'île.
+    - `/[player_command] likes view <player>`: ouvre l'interface graphique qui montre qui a ajouté des j'aime ou des étoiles à l'île. Si un joueur a plusieurs îles, la commande prend celle où il se trouve s'il en est membre, et sinon son île principale. Les placeholders `island_*` marchent de la même façon.
 
 === "Commandes Admin"
     - `/[admin_command] likes`: ouvre l'interface graphique Admin.
@@ -127,6 +127,24 @@ Tu peux trouver plus d'informations sur le fonctionnement des interfaces graphiq
     2. En ajoutant une permission au propriétaire de l'île : `[gamemode].likes.icon.[MATERIAL]`
         
     Sache que PLAYER_HEAD sera converti à la tête du propriétaire de l'île.
+
+## Journal des modifications
+
+!!! warning "Nouveautés dans v2.6.0 — prise en charge de plusieurs îles ; nécessite BentoBox 3.25.0 et Java 25"
+    **Publié :** 12 décembre 2026
+
+    Compatibilité : BentoBox API 3.25.0+ · Minecraft 1.21.5 – 26.4 · Java 25.
+
+    - 🔺 **BentoBox 3.25.0 et Java 25 sont obligatoires.** Mets d'abord BentoBox à jour. Les serveurs sur un BentoBox plus ancien doivent rester sur Likes 2.5.0.
+    - 🏝️ **Joueurs avec plusieurs îles.** Une visite depuis le panneau top mène à l'île affichée, et le warp n'est proposé que sur l'île qui a la pancarte de warp du propriétaire. `likes view`, le bouton du spectateur et les placeholders `island_*` prennent l'île où se trouve le joueur s'il en est membre, et sinon son île principale. Le filtre admin « en ligne » liste toutes les îles de chaque joueur connecté.
+    - 🔡 **Saisie dans des dialogues.** Likes pose maintenant ses questions dans une boîte de dialogue avec un champ de texte si le serveur le permet. Mets `island.dialogs.prompts: false` dans le `config.yml` de BentoBox pour rester dans le chat. Dans le chat, seul le mot de confirmation de BentoBox valide une confirmation.
+    - 🐛 Les classements sont de nouveau triés quand les j'aime changent, les îles supprimées en sont retirées, et les placeholders `top_*` sont vides au lieu de provoquer une erreur quand la liste est trop courte.
+
+    ⚙️ **Note sur les panneaux :** si tu as modifié ta propre copie de `panels/view_panels.yml`, remplace ses quatre icônes `tipped_arrow{CustomPotionColor:…}` par `tipped_arrow[potion_contents={custom_color:…}]`, ou supprime le fichier pour avoir la nouvelle version par défaut.
+
+    🔡 **Note sur les locales :** les messages pour les nombres invalides et les mots pour annuler, terminer et confirmer viennent maintenant des entrées `prompts.*` de BentoBox. Les entrées `conversations.confirm-string`, `deny-string`, `exit-string`, `cancel-string`, `numeric-only`, `not-valid-value` et `prefix` de l'add-on ne sont plus utilisées.
+
+    [Release v2.6.0](https://github.com/BentoBoxWorld/Likes/releases/tag/2.6.0)
 
 ## Traductions
 

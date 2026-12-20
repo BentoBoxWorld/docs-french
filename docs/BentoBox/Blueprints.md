@@ -155,6 +155,8 @@ La copie et le collage se produisent un peu à la fois, donc les grandes îles n
 
 Si la création d'îles cause du lag, baisse d'abord `paste-time-budget`.
 
+À partir de la 3.26.0, la progression s'affiche au-dessus de la barre d'accès rapide : `Construction : N %` pour le joueur dont l'île est en cours de création, et `Copie : N %` ou `Construction : N %` pour un admin qui copie ou colle un blueprint.
+
 ## Dépannage { #troubleshooting }
 
 **« Au moins un bloc de bedrock doit être dans un blueprint ! »**
